@@ -1,0 +1,130 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/VisualGateReport.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "calibration_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Calibration Sha256",
+      "type": "string"
+    },
+    "cited_frame_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 9,
+      "title": "Cited Frame Ids",
+      "type": "array"
+    },
+    "complete": {
+      "title": "Complete",
+      "type": "boolean"
+    },
+    "evidence_sufficiency": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Evidence Sufficiency",
+      "type": "string"
+    },
+    "exit_mid_ratio": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exit Mid Ratio"
+    },
+    "expected_view_robot_visibility": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected View Robot Visibility"
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "near_mid_ratio": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Near Mid Ratio"
+    },
+    "prompt_adherence": {
+      "anyOf": [
+        {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Adherence"
+    },
+    "report_id": {
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "rubric_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Rubric Sha256",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "abstain",
+        "not_applicable"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "unresolved_disagreements": {
+      "items": {
+        "maxLength": 500,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Unresolved Disagreements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_id",
+    "manifest_sha256",
+    "rubric_sha256",
+    "calibration_sha256",
+    "complete",
+    "evidence_sufficiency",
+    "status"
+  ],
+  "title": "VisualGateReport",
+  "type": "object"
+}

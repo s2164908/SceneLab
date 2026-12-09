@@ -1,0 +1,38 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/ScenePatch.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "json_pointer": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Json Pointer",
+      "type": "string"
+    },
+    "op": {
+      "enum": [
+        "replace",
+        "add",
+        "remove"
+      ],
+      "title": "Op",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {},
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Value"
+    }
+  },
+  "required": [
+    "op",
+    "json_pointer"
+  ],
+  "title": "ScenePatch",
+  "type": "object"
+}

@@ -1,0 +1,332 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13277,
+      "output_tokens": 8467,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"park\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"street\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"pavement\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"corner_house\",\"collection\":\"objects\",\"asset_ids\":[\"building_a\",\"building_b\",\"building_c\",\"building_d\",\"building_e\",\"building_f\"]},{\"kind\":\"required_entity\",\"id\":\"house_fence\",\"collection\":\"objects\",\"asset_ids\":[\"fence_suburban\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"street_light\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\",\"street_light_curved\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_1\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_2\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"park_rock\",\"collection\":\"objects\",\"asset_ids\":[\"rock_small\"]},{\"kind\":\"required_entity\",\"id\":\"park_stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"park_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_cone\",\"tree_default\",\"tree_large\",\"tree_oak\",\"tree_simple\",\"tree_small\"]},{\"kind\":\"required_entity\",\"id\":\"hatchback\",\"collection\":\"objects\",\"asset_ids\":[\"hatchback\"]},{\"kind\":\"required_entity\",\"id\":\"curb\",\"collection\":\"features\",\"asset_ids\":[]}],\"protected_ids\":[\"hum_0\",\"hatchback\",\"curb\"],\"relations\":[{\"kind\":\"near\",\"a\":\"park_rock\",\"b\":\"park_stump\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"park_rock\",\"b\":\"park_tree\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"planter_box\",\"b\":\"house_fence\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}}],\"relation_wordings\":[\"beside\",\"beside\",\"by\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-1.0,\"min_z\":-10.0,\"max_x\":1.0,\"max_z\":-8.0},\"goal_region\":{\"min_x\":-1.0,\"min_z\":1.0,\"max_x\":1.0,\"max_z\":3.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"hatchback\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"curb\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"street_light\",\"bollard_1\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":315,\"elevation_deg\":45}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.005562"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "882536a0-93c5-4f2d-b6e8-4288d42c532a",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "park",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "street",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "pavement",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "building_a",
+          "building_b",
+          "building_c",
+          "building_d",
+          "building_e",
+          "building_f"
+        ],
+        "collection": "objects",
+        "id": "corner_house",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "fence_suburban"
+        ],
+        "collection": "objects",
+        "id": "house_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light",
+          "street_light_curved"
+        ],
+        "collection": "objects",
+        "id": "street_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rock_small"
+        ],
+        "collection": "objects",
+        "id": "park_rock",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "park_stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_cone",
+          "tree_default",
+          "tree_large",
+          "tree_oak",
+          "tree_simple",
+          "tree_small"
+        ],
+        "collection": "objects",
+        "id": "park_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "hatchback"
+        ],
+        "collection": "objects",
+        "id": "hatchback",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "curb",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 1.0,
+            "max_z": 3.0,
+            "min_x": -1.0,
+            "min_z": 1.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 1.0,
+            "max_z": -8.0,
+            "min_x": -1.0,
+            "min_z": -10.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "hatchback"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "curb"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "street_light",
+          "bollard_1"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 315.0,
+            "elevation_deg": 45.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "7c2b2275add42ccb716bf5889cbd229e9682b8421341121cecc2cfca8a06e521",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "hatchback",
+      "curb"
+    ],
+    "relations": [
+      {
+        "a": "park_rock",
+        "b": "park_stump",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "park_rock",
+        "b": "park_tree",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_box",
+        "b": "house_fence",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13277,
+  "label": "G-YH-07",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "yard"
+    }
+  ],
+  "output_tokens": 8467,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "by"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "On a clear mid-afternoon, with the sun in the north-west, the humanoid walks out of the little park, crosses the street and steps up the curb onto the pavement in front of the corner house. The park edge has a small rock beside a stump and a tree; the pavement has a street light, a pair of bollards and a planter box by the house's suburban fence. A hatchback drives along the street just as the humanoid crosses it, and the humanoid walks close by the street light and a bollard. Its shadow should be visible from the yard camera.",
+  "task_prompt_sha256": "7c2b2275add42ccb716bf5889cbd229e9682b8421341121cecc2cfca8a06e521",
+  "usd": "0.005562"
+}

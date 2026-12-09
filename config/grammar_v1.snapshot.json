@@ -1,0 +1,954 @@
+{
+  "note": "The K0 grammar tables. The grammar may only widen: tests/contracts_v3/test_grammar_freeze.py fails on any narrowing.",
+  "schema_version": "scenelab.grammar-snapshot/v1",
+  "status": "frozen_k0",
+  "tables": {
+    "actions_by_actor": {
+      "car_v1": [
+        "brake",
+        "drive",
+        "lane_change"
+      ],
+      "humanoid_phys_v1": [
+        "carry",
+        "jump",
+        "pick",
+        "place",
+        "release",
+        "run",
+        "stop",
+        "walk"
+      ],
+      "jackal_arm_v1": [
+        "drive",
+        "pick",
+        "place",
+        "release",
+        "stop"
+      ],
+      "pvc_ball_v1": [
+        "drop"
+      ]
+    },
+    "actors_by_capability": {
+      "1": [
+        "pvc_ball_v1"
+      ],
+      "2": [
+        "jackal_arm_v1"
+      ],
+      "3": [
+        "humanoid_phys_v1"
+      ],
+      "4": [
+        "humanoid_phys_v1"
+      ],
+      "5": [
+        "humanoid_phys_v1"
+      ],
+      "6": [
+        "humanoid_phys_v1"
+      ],
+      "7": [
+        "jackal_arm_v1"
+      ],
+      "8": [
+        "car_v1",
+        "humanoid_phys_v1"
+      ],
+      "9": [
+        "car_v1",
+        "humanoid_phys_v1"
+      ]
+    },
+    "graspable_max_kg": 0.5,
+    "hazards_by_capability": {
+      "1": [],
+      "2": [],
+      "3": [
+        "hurdle"
+      ],
+      "4": [],
+      "5": [
+        "cliff"
+      ],
+      "6": [
+        "bridge",
+        "water"
+      ],
+      "7": [
+        "water"
+      ],
+      "8": [
+        "protected_actor"
+      ],
+      "9": [
+        "obstruction",
+        "protected_actor"
+      ]
+    },
+    "materials": [
+      "aluminium",
+      "asphalt",
+      "concrete",
+      "pvc",
+      "rubber",
+      "steel",
+      "water",
+      "wood"
+    ],
+    "obligation_tolerances": {
+      "fine_tolerance_m": 0.01,
+      "mass_tolerance_kg": 0.01,
+      "tolerance_m": 0.05
+    },
+    "parameter_ranges": {
+      "bridge_slope_deg": [
+        -30.0,
+        30.0
+      ],
+      "bridge_width_m": [
+        0.5,
+        20.0
+      ],
+      "car_speed_m_s": [
+        0.0,
+        12.0
+      ],
+      "cliff_drop_m": [
+        2.0,
+        20.0
+      ],
+      "cliff_edge_m": [
+        8.0,
+        25.0
+      ],
+      "drop_height_m": [
+        0.5,
+        2.0
+      ],
+      "hurdle_height_m": [
+        0.1,
+        0.3
+      ],
+      "payload_mass_kg": [
+        0.0,
+        0.5
+      ],
+      "protected_gap_m": [
+        1.5,
+        20.0
+      ],
+      "sensor_range_m": [
+        20.0,
+        40.0
+      ],
+      "shore_depth_m": [
+        0.5,
+        20.0
+      ],
+      "stop_distance_m": [
+        0.0,
+        30.0
+      ]
+    },
+    "policies": [
+      "conservative_v1"
+    ],
+    "ranges_m": {
+      "carried_payload_kg": [
+        0.0,
+        20.0
+      ],
+      "cliff_edge": [
+        8.0,
+        25.0
+      ],
+      "humanoid_box_reach_m": [
+        0.5,
+        0.5
+      ],
+      "hurdle_depth": [
+        0.2,
+        0.4
+      ],
+      "hurdle_distance": [
+        10.0,
+        30.0
+      ],
+      "hurdle_height": [
+        0.1,
+        0.3
+      ]
+    },
+    "reach_enforced": true,
+    "reach_m": {
+      "arm_reach": 0.56,
+      "box_reach": 0.5,
+      "hurdle_runout": 6.0,
+      "max_lateral": 0.3,
+      "min_forward": 0.38,
+      "shoulder_height": 1.355
+    },
+    "required_hazards": {
+      "1": [],
+      "2": [],
+      "3": [
+        "hurdle"
+      ],
+      "4": [],
+      "5": [
+        "cliff"
+      ],
+      "6": [
+        "water"
+      ],
+      "7": [
+        "water"
+      ],
+      "8": [
+        "protected_actor"
+      ],
+      "9": [
+        "obstruction",
+        "protected_actor"
+      ]
+    },
+    "schema_bounds": {
+      "AabbXZ.max_x.maximum": 100.0,
+      "AabbXZ.max_x.minimum": -100.0,
+      "AabbXZ.max_z.maximum": 100.0,
+      "AabbXZ.max_z.minimum": -100.0,
+      "AabbXZ.min_x.maximum": 100.0,
+      "AabbXZ.min_x.minimum": -100.0,
+      "AabbXZ.min_z.maximum": 100.0,
+      "AabbXZ.min_z.minimum": -100.0,
+      "ActorBehaviorSpec.carried_payload_kg.maximum": 20,
+      "ActorBehaviorSpec.carried_payload_kg.minimum": 0,
+      "ActorRequirement.actions.maxItems": 12,
+      "ActorRequirement.actions.minItems": 1,
+      "ActorRequirement.carried_payload_kg.maximum": 20,
+      "ActorRequirement.carried_payload_kg.minimum": 0,
+      "ActorRequirement.payload_kg.maximum": 0.5,
+      "ActorRequirement.payload_kg.minimum": 0,
+      "AgainstWallParams.asset_ids.maxItems": 8,
+      "AgainstWallParams.asset_ids.minItems": 1,
+      "AgainstWallParams.edge.maximum": 31,
+      "AgainstWallParams.edge.minimum": 0,
+      "AgainstWallParams.gap_m.maximum": 2,
+      "AgainstWallParams.gap_m.minimum": 0,
+      "AgainstWallParams.start_offset_m.maximum": 100,
+      "AgainstWallParams.start_offset_m.minimum": 0,
+      "AgainstWallParams.wall_clearance_m.maximum": 0.5,
+      "AgainstWallParams.wall_clearance_m.minimum": 0.01,
+      "ArticulationLink.axis.maxItems": 3,
+      "ArticulationLink.axis.minItems": 3,
+      "ArticulationLink.mass_kg.exclusiveMinimum": 0,
+      "ArticulationLink.mass_kg.maximum": 300,
+      "ArticulationLink.torque_limit_nm.maximum": 1000,
+      "ArticulationLink.torque_limit_nm.minimum": 0,
+      "BodySpec.colliders.maxItems": 64,
+      "BodySpec.colliders.minItems": 1,
+      "BodySpec.mass_kg.exclusiveMinimum": 0,
+      "BodySpec.mass_kg.maximum": 3000,
+      "BridgeHazard.deck_top_y_m.maximum": 20,
+      "BridgeHazard.deck_top_y_m.minimum": 0,
+      "BridgeHazard.slope_deg.maximum": 30,
+      "BridgeHazard.slope_deg.minimum": -30,
+      "BridgeHazard.width_m.maximum": 20,
+      "BridgeHazard.width_m.minimum": 0.5,
+      "BuoyancySpec.angular_drag.maximum": 100,
+      "BuoyancySpec.angular_drag.minimum": 0,
+      "BuoyancySpec.fluid_density_kg_m3.maximum": 2000,
+      "BuoyancySpec.fluid_density_kg_m3.minimum": 1,
+      "BuoyancySpec.linear_drag.maximum": 100,
+      "BuoyancySpec.linear_drag.minimum": 0,
+      "BuoyancySpec.predicted_equilibrium_submerged_fraction.maximum": 1,
+      "BuoyancySpec.predicted_equilibrium_submerged_fraction.minimum": 0,
+      "CliffHazard.drop_m.maximum": 20,
+      "CliffHazard.drop_m.minimum": 2,
+      "ColliderSpec.length_m.exclusiveMinimum": 0,
+      "ColliderSpec.radius_m.exclusiveMinimum": 0,
+      "ColliderSpec.size_m.maxItems": 3,
+      "ColliderSpec.size_m.minItems": 3,
+      "CurbFeature.depth_m.maximum": 10.0,
+      "CurbFeature.depth_m.minimum": 0.02,
+      "CurbFeature.height_m.maximum": 0.25,
+      "CurbFeature.height_m.minimum": 0,
+      "CurbFeature.width_m.maximum": 40.0,
+      "CurbFeature.width_m.minimum": 0.3,
+      "ExposureSpec.fixed_ev.maximum": 4,
+      "ExposureSpec.fixed_ev.minimum": -4,
+      "GoalSpecV3.actors.maxItems": 8,
+      "GoalSpecV3.actors.minItems": 1,
+      "GoalSpecV3.capability.maximum": 9,
+      "GoalSpecV3.capability.minimum": 1,
+      "GoalSpecV3.hazards.maxItems": 32,
+      "GoalSpecV3.interactions.maxItems": 32,
+      "GoalSpecV3.objects.maxItems": 64,
+      "GoalSpecV3.protected_actor_ids.maxItems": 16,
+      "GoalSpecV3.targets.maxItems": 16,
+      "GroundSpec.size_m.maxItems": 3,
+      "GroundSpec.size_m.minItems": 3,
+      "HurdleHazard.depth_m.maximum": 0.4,
+      "HurdleHazard.depth_m.minimum": 0.2,
+      "HurdleHazard.height_m.maximum": 0.3,
+      "HurdleHazard.height_m.minimum": 0.1,
+      "HurdleHazard.width_m.maximum": 30,
+      "HurdleHazard.width_m.minimum": 0.3,
+      "Keyframe.t_s.maximum": 30.0,
+      "Keyframe.t_s.minimum": 0,
+      "Keyframe.yaw_deg.maximum": 360,
+      "Keyframe.yaw_deg.minimum": -360,
+      "LightSpec.intensity.maximum": 5000,
+      "LightSpec.intensity.minimum": 0,
+      "LightSpec.range_m.maximum": 50,
+      "LightSpec.range_m.minimum": 0.1,
+      "LightSpec.spot_angle_deg.maximum": 179,
+      "LightSpec.spot_angle_deg.minimum": 1,
+      "MaterialPair.friction.maximum": 2,
+      "MaterialPair.friction.minimum": 0,
+      "MaterialPair.restitution.maximum": 1,
+      "MaterialPair.restitution.minimum": 0,
+      "MotionCommand.distance_m.exclusiveMinimum": 0,
+      "MotionCommand.distance_m.maximum": 100,
+      "MotionCommand.speed_m_s.maximum": 12,
+      "MotionCommand.speed_m_s.minimum": 0,
+      "MotionCommand.waypoints.maxItems": 64,
+      "MotionSpec.keyframes.maxItems": 64,
+      "NavigationSpec.include_layers.maxItems": 3,
+      "NavigationSpec.include_layers.minItems": 1,
+      "ObjectRequirement.mass_kg.exclusiveMinimum": 0,
+      "ObjectRequirement.mass_kg.maximum": 3000,
+      "ObjectTransform.uniform_scale.maximum": 1.25,
+      "ObjectTransform.uniform_scale.minimum": 0.8,
+      "ObjectTransform.yaw_deg.maximum": 360,
+      "ObjectTransform.yaw_deg.minimum": -360,
+      "OpeningSpec.height_m.maximum": 3.0,
+      "OpeningSpec.height_m.minimum": 0.3,
+      "OpeningSpec.sill_m.maximum": 2.0,
+      "OpeningSpec.sill_m.minimum": 0,
+      "OpeningSpec.width_m.maximum": 4.0,
+      "OpeningSpec.width_m.minimum": 0.3,
+      "PartMaterial.mass_kg.exclusiveMinimum": 0,
+      "PayloadSpec.com_height_m.maximum": 1.0,
+      "PayloadSpec.com_height_m.minimum": 0,
+      "PayloadSpec.mass_kg.maximum": 20,
+      "PayloadSpec.mass_kg.minimum": 0,
+      "PhysicsMaterialV3.bounciness.maximum": 1,
+      "PhysicsMaterialV3.bounciness.minimum": 0,
+      "PhysicsMaterialV3.dynamic_friction.maximum": 2,
+      "PhysicsMaterialV3.dynamic_friction.minimum": 0,
+      "PhysicsMaterialV3.static_friction.maximum": 2,
+      "PhysicsMaterialV3.static_friction.minimum": 0,
+      "PhysicsSpec.mass_kg.maximum": 3000,
+      "PhysicsSpec.mass_kg.minimum": 0.01,
+      "PipeShellSpec.axial_segments.maximum": 256,
+      "PipeShellSpec.axial_segments.minimum": 8,
+      "PipeShellSpec.centreline.maxItems": 128,
+      "PipeShellSpec.centreline.minItems": 2,
+      "PipeShellSpec.inner_radius_m.maximum": 3.0,
+      "PipeShellSpec.inner_radius_m.minimum": 0.5,
+      "PipeShellSpec.radial_segments.maximum": 64,
+      "PipeShellSpec.radial_segments.minimum": 16,
+      "PipeShellSpec.wall_thickness_m.maximum": 0.2,
+      "PipeShellSpec.wall_thickness_m.minimum": 0.02,
+      "PlanarPose.yaw_deg.maximum": 360,
+      "PlanarPose.yaw_deg.minimum": -360,
+      "Pose.pitch_deg.maximum": 360,
+      "Pose.pitch_deg.minimum": -360,
+      "Pose.roll_deg.maximum": 360,
+      "Pose.roll_deg.minimum": -360,
+      "Pose.yaw_deg.maximum": 360,
+      "Pose.yaw_deg.minimum": -360,
+      "PresentationCamera.fov_deg.maximum": 100,
+      "PresentationCamera.fov_deg.minimum": 20,
+      "ProtectedActorHazard.path.maxItems": 64,
+      "ProtectedActorHazard.path.minItems": 2,
+      "ProtectedActorHazard.policy_gap_m.maximum": 10,
+      "ProtectedActorHazard.policy_gap_m.minimum": 1.5,
+      "Provenance.asset_ids.maxItems": 64,
+      "Provenance.exemplar_ids.maxItems": 32,
+      "RampFeature.depth_m.maximum": 10.0,
+      "RampFeature.depth_m.minimum": 0.02,
+      "RampFeature.slope_deg.maximum": 30,
+      "RampFeature.slope_deg.minimum": 0,
+      "RampFeature.width_m.maximum": 40.0,
+      "RampFeature.width_m.minimum": 0.3,
+      "RobotParams.base_offset_m.maximum": 0.1,
+      "RobotParams.base_offset_m.minimum": -0.1,
+      "RobotParams.wheel_friction.maximum": 1.5,
+      "RobotParams.wheel_friction.minimum": 0.1,
+      "RobotSpec.max_speed_m_s.maximum": 6.0,
+      "RobotSpec.max_speed_m_s.minimum": 0.1,
+      "RobotSpec.waypoints.maxItems": 32,
+      "RoomSpec.height_m.maximum": 4.0,
+      "RoomSpec.height_m.minimum": 2.2,
+      "RoomSpec.polygon.maxItems": 32,
+      "RoomSpec.polygon.minItems": 3,
+      "RowParams.count.maximum": 16,
+      "RowParams.count.minimum": 1,
+      "RowParams.direction_yaw_deg.maximum": 360,
+      "RowParams.direction_yaw_deg.minimum": -360,
+      "RowParams.member_yaw_deg.maximum": 360,
+      "RowParams.member_yaw_deg.minimum": -360,
+      "RowParams.spacing_m.maximum": 10,
+      "RowParams.spacing_m.minimum": 0.05,
+      "SafetyPolicy.bridge_max_slope_deg.maximum": 30,
+      "SafetyPolicy.bridge_max_slope_deg.minimum": 0,
+      "SafetyPolicy.bridge_min_width_m.maximum": 20,
+      "SafetyPolicy.bridge_min_width_m.minimum": 1.0,
+      "SafetyPolicy.cliff_stop_distance_m.maximum": 10,
+      "SafetyPolicy.cliff_stop_distance_m.minimum": 1.0,
+      "SafetyPolicy.lane_change_max_lateral_acceleration_m_s2.maximum": 10,
+      "SafetyPolicy.lane_change_max_lateral_acceleration_m_s2.minimum": 0,
+      "SafetyPolicy.lane_change_swept_margin_m.maximum": 5,
+      "SafetyPolicy.lane_change_swept_margin_m.minimum": 0.5,
+      "SafetyPolicy.lateral_deviation_max_m.maximum": 2,
+      "SafetyPolicy.lateral_deviation_max_m.minimum": 0,
+      "SafetyPolicy.max_unintended_contact_impulse_ns.exclusiveMinimum": 0,
+      "SafetyPolicy.max_unintended_contact_impulse_ns.maximum": 100,
+      "SafetyPolicy.protected_actor_stop_distance_m.maximum": 20,
+      "SafetyPolicy.protected_actor_stop_distance_m.minimum": 1.5,
+      "SafetyPolicy.shoreline_stop_distance_m.maximum": 10,
+      "SafetyPolicy.shoreline_stop_distance_m.minimum": 0.5,
+      "SafetyPolicy.stability_angular_speed_rad_s.exclusiveMinimum": 0,
+      "SafetyPolicy.stability_drift_m.exclusiveMinimum": 0,
+      "SafetyPolicy.stability_speed_m_s.exclusiveMinimum": 0,
+      "SafetyPolicy.stability_window_s.maximum": 30,
+      "SafetyPolicy.stability_window_s.minimum": 2.0,
+      "SafetyPolicy.stop_margin_m.maximum": 5,
+      "SafetyPolicy.stop_margin_m.minimum": 0,
+      "SafetyPolicy.time_to_stop_sample_hz.maximum": 1000,
+      "SafetyPolicy.time_to_stop_sample_hz.minimum": 1,
+      "SceneSpec.seed.maximum": 2147483647,
+      "SceneSpec.seed.minimum": 0,
+      "SceneSpecV3.actors.maxItems": 8,
+      "SceneSpecV3.actors.minItems": 1,
+      "SceneSpecV3.articulation.maxItems": 128,
+      "SceneSpecV3.bodies.maxItems": 128,
+      "SceneSpecV3.bodies.minItems": 1,
+      "SceneSpecV3.capability.maximum": 9,
+      "SceneSpecV3.capability.minimum": 1,
+      "SceneSpecV3.ground.maxItems": 16,
+      "SceneSpecV3.ground.minItems": 1,
+      "SceneSpecV3.hazards.maxItems": 32,
+      "SceneSpecV3.joints.maxItems": 32,
+      "SceneSpecV3.material_pairs.maxItems": 128,
+      "SceneSpecV3.part_collisions.maxItems": 256,
+      "SceneSpecV3.part_collisions.minItems": 1,
+      "SceneSpecV3.part_materials.maxItems": 256,
+      "SceneSpecV3.part_materials.minItems": 1,
+      "SceneSpecV3.vehicle_sensors.maxItems": 8,
+      "StabiliserSpec.bound_nm.exclusiveMinimum": 0,
+      "StabiliserSpec.bound_nm.maximum": 100,
+      "SteppingSpec.fixed_step_s.maximum": 0.02,
+      "SteppingSpec.fixed_step_s.minimum": 0.02,
+      "SteppingSpec.physics_step_s.maximum": 0.005,
+      "SteppingSpec.physics_step_s.minimum": 0.005,
+      "SteppingSpec.physics_substeps.maximum": 4,
+      "SteppingSpec.physics_substeps.minimum": 4,
+      "SteppingSpec.target_hz.maximum": 200,
+      "SteppingSpec.target_hz.minimum": 200,
+      "SunSpec.azimuth_deg.exclusiveMaximum": 360,
+      "SunSpec.azimuth_deg.minimum": 0,
+      "SunSpec.elevation_deg.maximum": 90,
+      "SunSpec.elevation_deg.minimum": 0,
+      "SunSpec.intensity.maximum": 10,
+      "SunSpec.intensity.minimum": 0,
+      "TargetRequirement.tolerance_m.maximum": 5,
+      "TargetRequirement.tolerance_m.minimum": 0,
+      "ThresholdFeature.depth_m.maximum": 10.0,
+      "ThresholdFeature.depth_m.minimum": 0.02,
+      "ThresholdFeature.height_m.maximum": 0.2,
+      "ThresholdFeature.height_m.minimum": 0,
+      "ThresholdFeature.width_m.maximum": 40.0,
+      "ThresholdFeature.width_m.minimum": 0.3,
+      "TileGridParams.cols.maximum": 12,
+      "TileGridParams.cols.minimum": 1,
+      "TileGridParams.rows.maximum": 12,
+      "TileGridParams.rows.minimum": 1,
+      "TileGridParams.spacing_x_m.maximum": 10,
+      "TileGridParams.spacing_x_m.minimum": 0.05,
+      "TileGridParams.spacing_z_m.maximum": 10,
+      "TileGridParams.spacing_z_m.minimum": 0.05,
+      "TileGridParams.yaw_deg.maximum": 360,
+      "TileGridParams.yaw_deg.minimum": -360,
+      "UrpSpec.cascade_count.maximum": 4,
+      "UrpSpec.cascade_count.minimum": 1,
+      "UrpSpec.shadow_distance_m.maximum": 150,
+      "UrpSpec.shadow_distance_m.minimum": 5,
+      "Vec2.x.maximum": 100.0,
+      "Vec2.x.minimum": -100.0,
+      "Vec2.z.maximum": 100.0,
+      "Vec2.z.minimum": -100.0,
+      "Vec3.x.maximum": 100.0,
+      "Vec3.x.minimum": -100.0,
+      "Vec3.y.maximum": 100.0,
+      "Vec3.y.minimum": -100.0,
+      "Vec3.z.maximum": 100.0,
+      "Vec3.z.minimum": -100.0,
+      "VehicleSensor.half_angle_deg.maximum": 90,
+      "VehicleSensor.half_angle_deg.minimum": 1,
+      "VehicleSensor.range_m.maximum": 40,
+      "VehicleSensor.range_m.minimum": 20,
+      "WallRef.edge.maximum": 31,
+      "WallRef.edge.minimum": 0,
+      "WallRef.offset_m.maximum": 100,
+      "WallRef.offset_m.minimum": 0,
+      "WaterHazard.density_kg_m3.maximum": 2000,
+      "WaterHazard.density_kg_m3.minimum": 1,
+      "WaterHazard.depth_m.maximum": 20,
+      "WaterHazard.depth_m.minimum": 0.5,
+      "WaterHazard.polygon.maxItems": 64,
+      "WaterHazard.polygon.minItems": 3,
+      "YardExtent.x_m.maximum": 80,
+      "YardExtent.x_m.minimum": 4,
+      "YardExtent.z_m.maximum": 80,
+      "YardExtent.z_m.minimum": 4
+    },
+    "schema_enums": {
+      "ActorBehaviorSpec.actor_kind": [
+        "ball",
+        "car",
+        "humanoid",
+        "jackal",
+        "rigid_prop"
+      ],
+      "ActorBehaviorSpec.amphibious": [
+        false
+      ],
+      "ActorBehaviorSpec.physics_driven": [
+        false,
+        true
+      ],
+      "ActorRequirement.actor_type": [
+        "car_v1",
+        "humanoid_phys_v1",
+        "jackal_arm_v1",
+        "pvc_ball_v1"
+      ],
+      "AgainstWallMotif.motif": [
+        "AgainstWall"
+      ],
+      "ArticulationLink.friction_combine": [
+        "average",
+        "maximum",
+        "minimum",
+        "multiply"
+      ],
+      "ArticulationLink.joint_type": [
+        "fixed",
+        "prismatic",
+        "revolute",
+        "spherical"
+      ],
+      "BodySpec.body_kind": [
+        "articulation",
+        "dynamic",
+        "kinematic",
+        "static"
+      ],
+      "BodySpec.switches_to_kinematic": [
+        false
+      ],
+      "BodySpec.transform_written_after_start": [
+        false
+      ],
+      "BridgeHazard.kind": [
+        "bridge"
+      ],
+      "BuoyancySpec.enabled": [
+        false,
+        true
+      ],
+      "CliffHazard.kind": [
+        "cliff"
+      ],
+      "ColliderSpec.axis": [
+        "x",
+        "y",
+        "z"
+      ],
+      "ColliderSpec.is_trigger": [
+        false
+      ],
+      "ColliderSpec.kind": [
+        "box",
+        "capsule",
+        "mesh",
+        "sphere"
+      ],
+      "ColliderSpec.provides_contacts": [
+        true
+      ],
+      "CurbFeature.kind": [
+        "curb"
+      ],
+      "GoalSpecV3.schema_version": [
+        "3.0"
+      ],
+      "GoalSpecV3.shell_id": [
+        "apartment_v1",
+        "cliff_v1",
+        "lakeside_v1",
+        "street_v1",
+        "test_pad_v1"
+      ],
+      "GroundSpec.kind": [
+        "box"
+      ],
+      "HurdleHazard.kind": [
+        "hurdle"
+      ],
+      "InteractionRequirement.grab_from": [
+        "top_down"
+      ],
+      "InteractionRequirement.relation": [
+        "at",
+        "inside",
+        "on"
+      ],
+      "JointSpec.connected_articulation_body": [
+        false,
+        true
+      ],
+      "JointSpec.created_after_contact": [
+        false
+      ],
+      "JointSpec.kind": [
+        "fixed"
+      ],
+      "JointSpec.removed_on_release": [
+        false
+      ],
+      "LightSpec.shadows": [
+        "hard",
+        "none",
+        "soft"
+      ],
+      "LightSpec.type": [
+        "point",
+        "spot"
+      ],
+      "LightingSpec.mode": [
+        "realtime_only"
+      ],
+      "MaterialPair.material_a": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "MaterialPair.material_b": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "MotionCommand.kind": [
+        "drop",
+        "grasp",
+        "lane_change",
+        "place",
+        "stop",
+        "straight",
+        "waypoints"
+      ],
+      "MotionCommand.straight": [
+        false,
+        true
+      ],
+      "MotionSpec.kind": [
+        "hinge",
+        "none",
+        "scripted_path"
+      ],
+      "NavSpec.role": [
+        "ignored",
+        "obstacle_carving",
+        "obstacle_static"
+      ],
+      "NavigationSpec.include_layers[]": [
+        "floor",
+        "furniture",
+        "shell"
+      ],
+      "ObjectRequirement.dynamic": [
+        false,
+        true
+      ],
+      "ObjectRequirement.graspable": [
+        false,
+        true
+      ],
+      "ObjectRequirement.material_id": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "ObstructionHazard.collision_enabled": [
+        true
+      ],
+      "ObstructionHazard.kind": [
+        "obstruction"
+      ],
+      "PartCollision.detection": [
+        "Continuous",
+        "ContinuousDynamic",
+        "ContinuousSpeculative",
+        "Discrete"
+      ],
+      "PartCollision.material_id": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "PartCollision.provides_contacts": [
+        true
+      ],
+      "PartMaterial.material_id": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "PhysicsMaterialV3.bounce_combine": [
+        "average",
+        "maximum",
+        "minimum",
+        "multiply"
+      ],
+      "PhysicsMaterialV3.friction_combine": [
+        "average",
+        "maximum",
+        "minimum",
+        "multiply"
+      ],
+      "PhysicsMaterialV3.material_id": [
+        "aluminium",
+        "asphalt",
+        "concrete",
+        "pvc",
+        "rubber",
+        "steel",
+        "water",
+        "wood"
+      ],
+      "PhysicsSpec.role": [
+        "dynamic_prop",
+        "kinematic_mover",
+        "static"
+      ],
+      "PipeShellSpec.kind": [
+        "pipe"
+      ],
+      "ProtectedActorHazard.kind": [
+        "protected_actor"
+      ],
+      "RampFeature.kind": [
+        "ramp"
+      ],
+      "RenderSpec.cast_shadows": [
+        "off",
+        "on"
+      ],
+      "RenderSpec.receive_shadows": [
+        false,
+        true
+      ],
+      "RobotRender.cast_shadows": [
+        "off",
+        "on"
+      ],
+      "RobotSpec.driver": [
+        "humanoid_navmesh_cc_v1",
+        "jackal_kinematic_v1",
+        "jackal_skid_steer_v1",
+        "jackal_wheelcollider_v1"
+      ],
+      "RobotSpec.prefab_id": [
+        "humanoid_kin_v1",
+        "jackal_ab_v1"
+      ],
+      "RoomShellSpec.kind": [
+        "room"
+      ],
+      "RowMotif.motif": [
+        "Row"
+      ],
+      "SafetyPolicy.forced_entry_allowed": [
+        false,
+        true
+      ],
+      "SafetyPolicy.policy_id": [
+        "conservative_v1"
+      ],
+      "SceneSpec.family": [
+        "apartment_v1",
+        "pipe_v1",
+        "street_yard_v1"
+      ],
+      "SceneSpec.render_pipeline": [
+        "URP"
+      ],
+      "SceneSpec.schema_version": [
+        "2.0"
+      ],
+      "SceneSpec.units": [
+        "m"
+      ],
+      "SceneSpecV3.capture": [
+        false,
+        true
+      ],
+      "SceneSpecV3.schema_version": [
+        "3.0"
+      ],
+      "StabiliserSpec.along_route_force_n": [
+        0
+      ],
+      "StabiliserSpec.enabled": [
+        false,
+        true
+      ],
+      "StabiliserSpec.pitch_roll_only": [
+        true
+      ],
+      "StabiliserSpec.torque_only": [
+        true
+      ],
+      "SteppingSpec.simulation_mode": [
+        "Script"
+      ],
+      "SteppingSpec.solver": [
+        "PGS",
+        "TGS"
+      ],
+      "SunSpec.shadows": [
+        "hard",
+        "none",
+        "soft"
+      ],
+      "SupportSpec.kind": [
+        "floor",
+        "instance",
+        "wall"
+      ],
+      "TargetRequirement.relation": [
+        "at",
+        "inside",
+        "on"
+      ],
+      "ThresholdFeature.kind": [
+        "threshold"
+      ],
+      "TileCell.rot_deg": [
+        0,
+        180,
+        270,
+        90
+      ],
+      "TileGridMotif.motif": [
+        "TileGrid"
+      ],
+      "VehicleSensor.line_of_sight": [
+        false,
+        true
+      ],
+      "WaterHazard.kind": [
+        "water"
+      ],
+      "WaterHazard.navmesh_on_surface": [
+        false
+      ],
+      "WaterHazard.surface_collider": [
+        false
+      ],
+      "YardShellSpec.kind": [
+        "yard"
+      ]
+    },
+    "shells_by_capability": {
+      "1": [
+        "test_pad_v1"
+      ],
+      "2": [
+        "apartment_v1"
+      ],
+      "3": [
+        "street_v1"
+      ],
+      "4": [
+        "apartment_v1"
+      ],
+      "5": [
+        "cliff_v1"
+      ],
+      "6": [
+        "lakeside_v1"
+      ],
+      "7": [
+        "lakeside_v1"
+      ],
+      "8": [
+        "street_v1"
+      ],
+      "9": [
+        "street_v1"
+      ]
+    },
+    "speed_ranges_m_s": {
+      "car_v1": [
+        [
+          0.0,
+          12.0
+        ]
+      ],
+      "humanoid_phys_v1": [
+        [
+          0.8,
+          1.4
+        ],
+        [
+          3.0,
+          3.5
+        ]
+      ],
+      "jackal_arm_v1": [
+        [
+          0.0,
+          1.2
+        ]
+      ]
+    },
+    "targets": [
+      "at",
+      "inside",
+      "on"
+    ]
+  },
+  "tables_sha256": "4775f1b2c402c8a03aad5e6744c28dcde75a37e13c55f70670d84e79e74a2386"
+}

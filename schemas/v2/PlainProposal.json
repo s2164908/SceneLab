@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "PlainSuggestion": {
+      "additionalProperties": false,
+      "description": "One suggested asset.",
+      "properties": {
+        "description": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "PlainSuggestion",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/PlainProposal.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Suggestions, or an abstention, never both.",
+  "properties": {
+    "abstain": {
+      "anyOf": [
+        {
+          "const": "INSUFFICIENT_EVIDENCE",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Abstain"
+    },
+    "need_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "suggestions": {
+      "items": {
+        "$ref": "#/$defs/PlainSuggestion"
+      },
+      "maxItems": 3,
+      "title": "Suggestions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "need_id"
+  ],
+  "title": "PlainProposal",
+  "type": "object"
+}

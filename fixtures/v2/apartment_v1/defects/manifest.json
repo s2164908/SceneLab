@@ -1,0 +1,379 @@
+{
+  "bound_to": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_id": "apartment_v1_draft",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2"
+  },
+  "fixtures": {
+    "apt-cal1": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "CAL1",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "detecting_metric": "static",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/shell/openings/door_living/width_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "e768c1b933e874380dc39fd159f8547fb34e29106323a9382c1b3f4c8ab6dd97"
+    },
+    "apt-cal2": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "CAL2",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "detecting_metric": "static",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/objects/coffee_table_01/transform/position/y",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "0bc88342db6f4952972fa52d541da6c1a68c6e3eb335197ea3a28130a1486d09"
+    },
+    "apt-cal3": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "CAL3",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "detecting_metric": "static",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/spawn/position",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "1a91bb0215d1e1d22685b066dd9c9e46e29fab2fa217e1ca55d3257625e10a07"
+    },
+    "apt-cal4": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "CAL4",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.exposure_window"
+      ],
+      "detecting_metric": "exposure",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": true,
+      "pointer": "/lighting/exposure/fixed_ev",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "9881ceb019e07bb17e9d360dff8d4e4e5592e20ff86828596fae385bf6398aef"
+    },
+    "apt-cal5": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "CAL5",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.required_views"
+      ],
+      "detecting_metric": "views",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/shell/openings/door_living/height_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "f5a2615d26bffdbe013eaf96f593becfebdc1c6895b8260dd9bf725f790769db"
+    },
+    "apt-d10a": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "1c86d31abb6023f228ad13d3fe30744ec9928d42dbee994dad8bfc88442db133",
+      "defect_id": "D10a",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_tipover"
+      ],
+      "detecting_metric": "DM5",
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/payload/com_height_m",
+      "reference": "ramp20",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/ramp20/scene.json",
+      "reference_scene_sha256": "f6d196c5941273528f02b69b2a4692001905911b78d50f601d254f82679f76a0",
+      "seeded_root.json": "496efcfb7fe723ccfcc6e402bff1c52a5d0efa3d930e2b99df00dc48bd1c0f55"
+    },
+    "apt-d10b": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "d19c47bac5a88ed474e494ab93316e4d3a39c0c2f5ce5ab644fa948d528f014a",
+      "defect_id": "D10b",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/params/wheel_friction",
+      "reference": "ramp15",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/ramp15/scene.json",
+      "reference_scene_sha256": "e57709faf01571af8821084a841cac067fbcb614f40ca71c648b71d32d47b0ec",
+      "seeded_root.json": "20e5b145d7763de7bcdf25bf4e9acad9753fcb9a6ebde22d714d8b66b49d0d2f"
+    },
+    "apt-d14": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "D14",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "detecting_metric": "LPI",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/lighting/sun/attach_to",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "4e33810ea2103c88028d1c97058657a9d64ab1812bd11d268ef6c9acd0db0092"
+    },
+    "apt-d15": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "D15",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "VIS-0",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/shell/openings/door_living/width_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "e768c1b933e874380dc39fd159f8547fb34e29106323a9382c1b3f4c8ab6dd97"
+    },
+    "apt-d3": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "D3",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "detecting_metric": "LPI",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/lighting/sun/attach_to",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "ef072f21e2009836ce85a85e3c8d60e1e88a4e475ebca25c3dba4b61fe15c4dd"
+    },
+    "apt-d4": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "edab6a5859398ec68cd26bd72568055d3be92df329b29b4d2e61f3dc0115a561",
+      "defect_id": "D4",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/objects/door_store_leaf/nav/role",
+      "reference": "store_route",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/store_route/scene.json",
+      "reference_scene_sha256": "e61c1ee6b9c28143b10905af750a24405f88a58e27e67a2041f8f82f007260c5",
+      "seeded_root.json": "4a938263e8bf6aa7c1c4a01e7c9df52471ba6471a9156781950474962c42a648"
+    },
+    "apt-d6": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "c73275b2e658d575a77b94593ba3f848de1aa1c4aa2c269c5ae587b294003282",
+      "defect_id": "D6",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/objects/cart_01/nav/role",
+      "reference": "cart_parks",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/cart_parks/scene.json",
+      "reference_scene_sha256": "a17c34998fa60738afc341d1f71c52df7d30e7d99b90c2000147e88a79930e3b",
+      "seeded_root.json": "ba0213089cb313661f0878c26b7c0daff04742a06bc37102e6d7b6b488f1aad4"
+    },
+    "apt-d9": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "f27ea2d087e44b7ae38ed4eb19d82c1ee7181e085a27ff94e2949e9458bacce4",
+      "defect_id": "D9",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_foot_penetration"
+      ],
+      "detecting_metric": "DM4b",
+      "held_out": false,
+      "lint_class": "VIS-0",
+      "lintability": "needs_t0_evidence",
+      "needs_probe_streams": false,
+      "pointer": "/robots/hum_0/params/base_offset_m",
+      "reference": "humanoid",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/humanoid/scene.json",
+      "reference_scene_sha256": "e32f4ff9e80cbedff0638238cc61d60cbbb4924c6746d95a28f82d8538f82307",
+      "seeded_root.json": "f52a97f09b336e0a212652dee7ab139cb784d069a38f3667a33e87352a5beb6d"
+    },
+    "apt-rr5": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "7fd114f1049622be31d75236a22131fd3af9aafc91580c0e6ef71fecca8e6db7",
+      "defect_id": "RR5",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_foot_skating"
+      ],
+      "detecting_metric": "DM4a",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/hum_0/max_speed_m_s",
+      "reference": "humanoid_pass",
+      "reference_scene": "fixtures/v2/apartment_v1/variants/humanoid_pass/scene.json",
+      "reference_scene_sha256": "5cdfa4f87220bcf1f759f0a72d22b8cd8a0360c2478eb5a2478c6582b54aaa06",
+      "reserve": "RR5",
+      "seeded_root.json": "7196dfe02d86b338f0846a52c38978946387b2bb5b9209734df9f951ac703526"
+    },
+    "validation-d12b-apt": {
+      "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+      "control.json": "73a77d35d0a582a2b34e1073f1a177a43325bb311b45c8447e196e75468bcb3c",
+      "defect_id": "D12b",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (apartment_v1_draft)",
+        "door widths and the door leaf asset (defs.door.width_m), 1.2 m since DEC-49 (1.0 m by DEC-40 before)",
+        "entity ids, poses and routes of the draft reference"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": true,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/shell/features/thr_living/height_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/apartment_v1/reference/scene.json",
+      "reference_scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+      "seeded_root.json": "97f0b15edfcae38557df86c1f83e0fb45248f6a1628e248a4151c0437f4d3c57"
+    }
+  },
+  "held_out_classes": [
+    "D11",
+    "D12"
+  ],
+  "schema_version": "2.0"
+}

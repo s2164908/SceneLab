@@ -1,0 +1,70 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+    "goal": "catalogue/apartment_v1/reference/goal.json",
+    "goal_sha256": "db39a8a200985f097a52414b4e69d06512e92278430ff0fa5955b1a196298003",
+    "scene": "catalogue/apartment_v1/reference/scene.json",
+    "scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f"
+  },
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/objects/cart_01/transform/position",
+      "target": "scene",
+      "value": {
+        "x": 3.9,
+        "y": 0.0,
+        "z": 1.1
+      },
+      "why": "the cart waits in the living room beside the route (north of it, clear of the route's corridor and of the floor lamp and the TV cabinet) instead of crossing the hall"
+    },
+    {
+      "op": "replace",
+      "path": "/objects/cart_01/zone_id",
+      "target": "scene",
+      "value": "z_living",
+      "why": "it now lies in the living room's zone"
+    },
+    {
+      "op": "replace",
+      "path": "/objects/cart_01/motion/keyframes",
+      "target": "scene",
+      "value": [
+        {
+          "position": {
+            "x": 3.9,
+            "y": 0.0,
+            "z": 1.1
+          },
+          "t_s": 0.0,
+          "yaw_deg": 0.0
+        },
+        {
+          "position": {
+            "x": 3.9,
+            "y": 0.0,
+            "z": 1.1
+          },
+          "t_s": 1.0,
+          "yaw_deg": 0.0
+        },
+        {
+          "position": {
+            "x": 4.7,
+            "y": 0.0,
+            "z": 2.2
+          },
+          "t_s": 2.0,
+          "yaw_deg": 0.0
+        }
+      ],
+      "why": "the cart waits beside the route and moves onto the Jackal's run between t = 1 s and 2 s, parking at (4.7, 2.2) across the straight run from the hall-living door to the goal (the run passes z 1.76 at x = 4.7, inside the cart's z 1.7 to 2.7), so the seeded root without carving drives into it at about 4.5 s; with carving the clean control has a corridor south of it (z 0.98 to 1.25). Revision 2 (DEC-46, 0.455 m) moved the park position north from (4.7, 1.8), where at 0.455 m no route around the cart remained and the robot flipped at the threshold (val-r7). Revision 3 parks it at 1 to 2 s instead of 3 to 4 s: in revision 2 the cart's carve settled at 3.0 to 3.5 s, while the Jackal was on the living-room doorway's 3 cm threshold, and the replan turned it in place there and flipped it on 3 of 3 seeds (val-d6, the S3-B25 threshold observation); parked by 2 s, the replan happens in the hall and the turn falls at (3.5, 2.0), clear of the threshold. The threshold is unchanged"
+    }
+  ],
+  "purpose": "D6: the cleaning cart parks on the Jackal's run in the living room at t = 4 s; with a carving obstacle the NavMesh routes around it (the clean control), without it the robot drives into it",
+  "scene_sha256": "a17c34998fa60738afc341d1f71c52df7d30e7d99b90c2000147e88a79930e3b",
+  "schema_version": "1.0",
+  "variant": "cart_parks"
+}

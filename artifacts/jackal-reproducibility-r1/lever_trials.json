@@ -1,0 +1,176 @@
+{
+  "description": "Two further levers on the Jackal head's bytes, apartment, default launch settings: the chassis frozen through the pre-roll (branch ws-b/jackal-freeze, commit a82ad46, five launches fz-r1..5) and the same with a release at the exact spawn pose and zero velocities (commit 548af59, launches tp-r1,3,4,5; tp-r2's EditMode launch hung until the 900 s timeout and left no summary). Neither is merged.",
+  "levers": {
+    "freeze": {
+      "runs": [
+        {
+          "run": "fz-r1",
+          "robot_x_row_0": 0.999917,
+          "robot_x_at_t0": 0.99988,
+          "robot_z_at_t0": 1.500006,
+          "arrival_s": 6.74
+        },
+        {
+          "run": "fz-r2",
+          "robot_x_row_0": 0.999997,
+          "robot_x_at_t0": 0.999988,
+          "robot_z_at_t0": 1.500001,
+          "arrival_s": 6.8
+        },
+        {
+          "run": "fz-r3",
+          "robot_x_row_0": 0.999997,
+          "robot_x_at_t0": 0.999988,
+          "robot_z_at_t0": 1.500001,
+          "arrival_s": 6.78
+        },
+        {
+          "run": "fz-r4",
+          "robot_x_row_0": 0.999997,
+          "robot_x_at_t0": 0.999988,
+          "robot_z_at_t0": 1.500001,
+          "arrival_s": 6.8
+        },
+        {
+          "run": "fz-r5",
+          "robot_x_row_0": 0.999936,
+          "robot_x_at_t0": 0.999902,
+          "robot_z_at_t0": 1.499995,
+          "arrival_s": 6.8
+        }
+      ],
+      "pairs": [
+        {
+          "a": "fz-r1",
+          "b": "fz-r2",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.043602
+        },
+        {
+          "a": "fz-r1",
+          "b": "fz-r3",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.034322
+        },
+        {
+          "a": "fz-r1",
+          "b": "fz-r4",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.043602
+        },
+        {
+          "a": "fz-r1",
+          "b": "fz-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.051214
+        },
+        {
+          "a": "fz-r2",
+          "b": "fz-r3",
+          "rows_equal_of_1601": 253,
+          "max_planar_difference_m": 0.016972
+        },
+        {
+          "a": "fz-r2",
+          "b": "fz-r4",
+          "rows_equal_of_1601": 1601,
+          "max_planar_difference_m": 0.0
+        },
+        {
+          "a": "fz-r2",
+          "b": "fz-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.022016
+        },
+        {
+          "a": "fz-r3",
+          "b": "fz-r4",
+          "rows_equal_of_1601": 253,
+          "max_planar_difference_m": 0.016972
+        },
+        {
+          "a": "fz-r3",
+          "b": "fz-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.020884
+        },
+        {
+          "a": "fz-r4",
+          "b": "fz-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.022016
+        }
+      ]
+    },
+    "freeze_and_teleport_at_release": {
+      "runs": [
+        {
+          "run": "tp-r1",
+          "robot_x_row_0": 1.000058,
+          "robot_x_at_t0": 1.000107,
+          "robot_z_at_t0": 1.500074,
+          "arrival_s": 6.76
+        },
+        {
+          "run": "tp-r3",
+          "robot_x_row_0": 1.000091,
+          "robot_x_at_t0": 1.000137,
+          "robot_z_at_t0": 1.5,
+          "arrival_s": 6.78
+        },
+        {
+          "run": "tp-r4",
+          "robot_x_row_0": 0.999997,
+          "robot_x_at_t0": 0.999987,
+          "robot_z_at_t0": 1.500001,
+          "arrival_s": 6.78
+        },
+        {
+          "run": "tp-r5",
+          "robot_x_row_0": 0.999986,
+          "robot_x_at_t0": 0.999996,
+          "robot_z_at_t0": 1.500048,
+          "arrival_s": 6.78
+        }
+      ],
+      "pairs": [
+        {
+          "a": "tp-r1",
+          "b": "tp-r3",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.019281
+        },
+        {
+          "a": "tp-r1",
+          "b": "tp-r4",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.011188
+        },
+        {
+          "a": "tp-r1",
+          "b": "tp-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.019736
+        },
+        {
+          "a": "tp-r3",
+          "b": "tp-r4",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.020729
+        },
+        {
+          "a": "tp-r3",
+          "b": "tp-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.015508
+        },
+        {
+          "a": "tp-r4",
+          "b": "tp-r5",
+          "rows_equal_of_1601": 0,
+          "max_planar_difference_m": 0.017669
+        }
+      ]
+    }
+  }
+}

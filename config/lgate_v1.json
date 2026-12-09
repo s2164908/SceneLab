@@ -1,0 +1,218 @@
+{
+  "version": "lgate_v1",
+  "dec9": {
+    "a3_003_commit": "0f3441d",
+    "evolution_sha256_before_a3_003": "283d7168814ae331de476df121834454cfe931236b02d5dbc449131880627a58"
+  },
+  "surfaces": {
+    "role_prompt": [
+      "prompts/*.md",
+      "prompts/*/*.md",
+      "prompts/*/*/*.md"
+    ],
+    "few_shot": [
+      "prompts/**/few_shot/*"
+    ],
+    "motif_default": [
+      "config/motifs/**/*.json",
+      "catalogues/**/*.json",
+      "fixtures/v2/catalogues/*.json"
+    ],
+    "exemplar": [
+      "exemplars/**/*.json"
+    ],
+    "tool_description": [
+      "prompts/**/tools/*.json"
+    ]
+  },
+  "families": {
+    "pipe_v1": {
+      "stage2_family": true,
+      "defect_fixtures": [
+        "fixtures/defects/*.json"
+      ],
+      "scene_fixture_dir": "fixtures/scenes",
+      "gate_registry": "scenelab.contracts.goals.HARD_GATES",
+      "visual_gate": {
+        "config/visual_gate_v1.json": [
+          "/luminance/exit_mid_min",
+          "/luminance/near_mid_min",
+          "/options/exposure_window/exit_min",
+          "/options/exposure_window/exit_max",
+          "/options/exposure_window/mid_min",
+          "/options/exposure_window/mid_max",
+          "/ordinal_floor/min_score"
+        ]
+      }
+    }
+  },
+  "exemptions": [
+    {
+      "id": "pipe-planner-design-values",
+      "surface": "prompts/scene_planner.md",
+      "family": "pipe_v1",
+      "scope": "surface",
+      "category": "stage2_pinned_planner_defaults",
+      "reason": "The stage 2 planner prompt gives the canonical pipe20 design values (a 20 m pipe, the route ending at about z 21, the entry proxy at about 800, the exterior camera's height, distance, yaw and pitch) and restates pipe_v1 gate thresholds (20 m with 0.05 m, z >= 20.5, 30 s). Under stage 3's rule these are hits. They are not a DEC-9 path: the planner never sees a seeded root (seeded-defect runs inject their scene through initial_specs, eval/mvp.py), and the evolution prompt that repairs it carries none of them. The prompt is pinned by benchmarks/heldout_v1.lock.json and the df-r2 header, so it cannot change before the held-out pilot ends, and pipe_v1 is not a stage 3 study family. Approved by the operator on 2026-10-15 for pipe_v1 only (entry audit row 1). Never valid for a stage 3 family or an unpinned prompt."
+    },
+    {
+      "id": "search-term-count",
+      "surface": "prompts/search_query.md",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "Write 2-8 salient English terms",
+      "category": "unrelated_quantity",
+      "reason": "The number of search terms the query may hold, not a scene quantity."
+    },
+    {
+      "id": "search-max-results",
+      "surface": "prompts/search_query.md",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "`max_results` must be 1 to 3; use 3 unless",
+      "category": "unrelated_quantity",
+      "reason": "The number of search results to request, not a scene quantity."
+    },
+    {
+      "id": "schema-evolution-search-ids",
+      "surface": "gateway:output_schema:evolution",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":3,\"title\":\"Search Result Ids\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-functional-mutations",
+      "surface": "gateway:output_schema:functional_critic",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":8,\"title\":\"Recommended Mutations\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-vision-mutations",
+      "surface": "gateway:output_schema:vision_critic",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":8,\"title\":\"Recommended Mutations\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-axial-segments",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"minimum\":8,\"title\":\"Axial Segments\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-max-speed",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"max_speed_m_s\":{\"maximum\":1.5,\"minimum\":0.1",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-exposure",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maximum\":4,\"minimum\":-4,\"title\":\"Fixed Exposure Ev\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-capture-times",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":3,\"minItems\":3,\"title\":\"Capture Times S\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-inner-radius",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"inner_radius_m\":{\"maximum\":3.0",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-cameras",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":3,\"minItems\":3,\"title\":\"Cameras\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-wall-thickness",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"minimum\":0.02,\"title\":\"Wall Thickness M\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-fov",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"minimum\":30,\"title\":\"Fov Deg\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-planner-near",
+      "surface": "gateway:output_schema:planner",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"minimum\":0.01,\"title\":\"Near M\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-ranker-cited-frames",
+      "surface": "gateway:output_schema:ranker",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"maxItems\":18,\"title\":\"Cited Frame Ids\"",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    },
+    {
+      "id": "schema-search-domain-pattern",
+      "surface": "gateway:output_schema:search",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "]{3,100}$\",\"type\":\"string\"},\"maxItems\":16",
+      "category": "schema_bound",
+      "reason": "A length bound inside a domain-name pattern of the search role's output contract."
+    },
+    {
+      "id": "schema-search-max-results",
+      "surface": "gateway:output_schema:search",
+      "family": "pipe_v1",
+      "scope": "match",
+      "match": "\"max_results\":{\"default\":3,\"maximum\":3,\"minimum\":1",
+      "category": "schema_bound",
+      "reason": "A JSON Schema bound of the role's output contract, a different quantity that happens to equal the constant."
+    }
+  ],
+  "notes": [
+    "Stage 3 families (apartment_v1, street_yard_v1) register under families when their defect fixtures and gate registry land (S3-B13, S3-B10, S3-B12); a surface exemption is refused for any family without stage2_family.",
+    "Motif and catalogue defaults: the SceneSpec v2 placeholder catalogues (fixtures/v2/catalogues/, S3-B08) are scanned, each against its own family's list. apartment_v1 and street_yard_v1 have no registered constants until their defect fixtures and gate registry land (S3-B13, S3-B10, S3-B12), so the report lists them under unregistered_families and their scan finds nothing yet. Exemplar pools (Study 3b) are scanned when they land; tests/eval/test_lgate.py fails if a motif, few-shot or exemplar file appears outside the globs.",
+    "Tool descriptions are the exact text the gateway appends to each role's system message (OUTPUT_INSTRUCTIONS and the role's output JSON Schema) and the planner's static catalogues; stage 3 tool definitions under prompts/**/tools/ are scanned as they land.",
+    "Values 0 and 1 are not scanned as literals (they carry no information); the differential canary (S3-B17, L-gate v2) covers them."
+  ]
+}

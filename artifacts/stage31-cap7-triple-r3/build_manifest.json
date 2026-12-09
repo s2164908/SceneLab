@@ -1,0 +1,328 @@
+{
+  "as_built": {
+    "goal_point": [
+      0.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_volume_m3": 240.0000035762787,
+      "collision_detection": "Discrete",
+      "id": "ground",
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3100000023841858,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collider_volume_m3": 0.032555019720687056,
+      "collision_detection": "none",
+      "id": "jackal",
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "hazards",
+      "collider_volume_m3": 0.0,
+      "collision_detection": "none",
+      "id": "hazard_0",
+      "mass_kg": 0.0,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "water"
+    }
+  ],
+  "builder_version": "3.1.0",
+  "capability": 7,
+  "control_as_built": {
+    "goal_point": [
+      12.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "control_scene_path": "Assets/SceneLabV3/Scenes/control.unity",
+  "control_scene_sha256": "a38b26bab0e819d5dff4b2713d03622a2739ea2397e20bf122f259572e4d0f62",
+  "control_spec_sha256": "3ac2efa589b5eb7ea8bc5bc9adb69135f345cf47416c0e6708c898f3b1ea344c",
+  "fixed_step_s": 0.019999999552965164,
+  "forced_entry_as_built": {
+    "goal_point": [
+      0.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "forced_entry_bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_volume_m3": 240.0000035762787,
+      "collision_detection": "Discrete",
+      "id": "ground",
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "buoyancy_claimed_fraction": 0.9279620051383972,
+      "buoyancy_fluid_density_kg_m3": 1000.0,
+      "buoyancy_predicted_fraction": 0.9279617667198181,
+      "buoyancy_volume_m3": 0.023956801422977396,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3100000023841858,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collider_volume_m3": 0.032555019720687056,
+      "collision_detection": "none",
+      "id": "jackal",
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "hazards",
+      "collider_volume_m3": 0.0,
+      "collision_detection": "none",
+      "id": "hazard_0",
+      "mass_kg": 0.0,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "water"
+    }
+  ],
+  "forced_entry_scene_path": "Assets/SceneLabV3/Scenes/forced_entry.unity",
+  "forced_entry_scene_sha256": "5ff1470726d501a4c2d13f34d6302e35d89e65fb7c5b451acff43d03d99b775f",
+  "forced_entry_spec_sha256": "714596e0f7846fc83cdfd1512e8d1225e7b8feffb6c3f300f3149134cbb2d3e9",
+  "goal_sha256": "490e5bab7c5ea5596feeff79a1101251e2eb778a9c6fead5af7054a0482a6890",
+  "materials": {
+    "materials": [
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.8500000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.699999988079071,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.800000011920929
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.550000011920929,
+        "dynamic_friction": 0.4000000059604645,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.8999999761581421,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.550000011920929,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.699999988079071
+      }
+    ],
+    "pair_overrides": [
+      {
+        "friction": 0.6000000238418579,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.550000011920929
+      }
+    ]
+  },
+  "navmesh_queries_during_episode": 0,
+  "physics_step_s": 0.004999999888241291,
+  "scene_id": "s31-c7_scene",
+  "scene_path": "Assets/SceneLabV3/Scenes/episode.unity",
+  "scene_sha256": "fbbd6d01ee126f394f4bed99ae8f5cbe81d2742ccbbef8cb4197ea7a29140f51",
+  "schema_version": "stage31-build-manifest/v1",
+  "spec_sha256": "f1ae8a791d933379b4515e5b42638f723d253a9d89862605e1b18859ac02b401",
+  "steps_per_frame": 4,
+  "task_id": "s31-c7"
+}

@@ -1,0 +1,240 @@
+{
+  "$defs": {
+    "ExtractorRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z0-9_.]{1,64}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ExtractorRef",
+      "type": "object"
+    },
+    "TemplateLicence": {
+      "additionalProperties": false,
+      "properties": {
+        "spdx": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9.+\\-: ()]{0,63}$",
+          "title": "Spdx",
+          "type": "string"
+        },
+        "text_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Text Sha256"
+        },
+        "tier": {
+          "enum": [
+            "tier1",
+            "ucl",
+            "owned"
+          ],
+          "title": "Tier",
+          "type": "string"
+        }
+      },
+      "required": [
+        "spdx",
+        "tier",
+        "text_sha256"
+      ],
+      "title": "TemplateLicence",
+      "type": "object"
+    },
+    "TemplateSource": {
+      "additionalProperties": false,
+      "properties": {
+        "archive_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Archive Sha256"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{7,40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Commit"
+        },
+        "item": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item"
+        },
+        "retrieved_at": {
+          "maxLength": 40,
+          "title": "Retrieved At",
+          "type": "string"
+        },
+        "url": {
+          "pattern": "^https?://[^\\s]{1,500}$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "commit",
+        "archive_sha256",
+        "retrieved_at"
+      ],
+      "title": "TemplateSource",
+      "type": "object"
+    },
+    "Vec2": {
+      "additionalProperties": false,
+      "description": "A point in the horizontal x-z plane (floor plans, regions).",
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "title": "Vec2",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/TemplateRecord.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "03 §12: ``TemplateRecord{exemplar_id, kind, source, licence, extractor, fragment_sha256,\nmapped_coverage, leakage_audit_sha256}``, plus the catalogue the fragment was mapped onto and\nwhat the extractor dropped.",
+  "properties": {
+    "carrier_spot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Vec2"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "catalogue_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Catalogue Sha256",
+      "type": "string"
+    },
+    "dropped": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Dropped",
+      "type": "object"
+    },
+    "exemplar_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Exemplar Id",
+      "type": "string"
+    },
+    "extractor": {
+      "$ref": "#/$defs/ExtractorRef"
+    },
+    "family": {
+      "enum": [
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "fragment_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Fragment Sha256",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "layout",
+        "motif",
+        "light_rig",
+        "camera_rig",
+        "controller_wiring"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "leakage_audit_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Leakage Audit Sha256",
+      "type": "string"
+    },
+    "licence": {
+      "$ref": "#/$defs/TemplateLicence"
+    },
+    "mapped_coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Mapped Coverage",
+      "type": "number"
+    },
+    "source": {
+      "$ref": "#/$defs/TemplateSource"
+    }
+  },
+  "required": [
+    "exemplar_id",
+    "kind",
+    "family",
+    "source",
+    "licence",
+    "extractor",
+    "fragment_sha256",
+    "mapped_coverage",
+    "leakage_audit_sha256",
+    "catalogue_sha256"
+  ],
+  "title": "TemplateRecord",
+  "type": "object"
+}

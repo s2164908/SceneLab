@@ -1,0 +1,28 @@
+# Installed by scripts/install_worker_units.py (S3-B06). The campaign daemon: recovers interrupted chunks
+# at start (boot, through lingering), then runs `scenelab benchmark` campaigns from
+# ~/.local/state/scenelab/daemon/campaigns/ in chunks under the worker lock. Secrets stay in .env.
+[Unit]
+Description=SceneLab campaign daemon (benchmark chunks under the worker lock)
+Documentation=file://@CHECKOUT@/docs/operator_guide.md
+After=scenelab-x11.service
+Wants=scenelab-x11.service
+
+[Service]
+Type=simple
+WorkingDirectory=@CHECKOUT@
+# The user manager's own XAUTHORITY is the GNOME session's Xwayland cookie, which :2 refuses; :2's cookie is
+# in ~/.Xauthority.
+Environment=DISPLAY=:2 XAUTHORITY=%h/.Xauthority
+# Wait up to two minutes for the X11 session before the first chunk can need it.
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do xdpyinfo -display :2 >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1'
+ExecStart=@UV@ run --frozen --env-file .env scenelab daemon run
+Restart=on-failure
+RestartSec=60
+# SIGTERM reaches the daemon only (uv forwards it); the daemon lets a running chunk finish for up to
+# 10 minutes, then interrupts it. Anything left after 15 minutes is killed with the unit.
+KillMode=mixed
+TimeoutStopSec=15min
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

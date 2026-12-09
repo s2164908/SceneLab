@@ -1,0 +1,65 @@
+{
+  "cold": {
+    "run_dir": "artifacts/s0-smoke-cold3",
+    "stages": [
+      {
+        "peak_rss_bytes": 4243472384,
+        "peak_vram_bytes": 886046720,
+        "seconds": 117.593,
+        "stage": "editmode",
+        "vram_source": "nvidia-smi"
+      },
+      {
+        "peak_rss_bytes": 2577756160,
+        "peak_vram_bytes": 879755264,
+        "seconds": 19.625,
+        "stage": "playmode",
+        "vram_source": "nvidia-smi"
+      },
+      {
+        "peak_rss_bytes": 2501447680,
+        "peak_vram_bytes": 937426944,
+        "seconds": 12.766,
+        "stage": "capture",
+        "vram_source": "nvidia-smi"
+      }
+    ],
+    "total_seconds": 149.984
+  },
+  "licensing_client": {
+    "evidence": "editmode/playmode/editor logs each report an existing LicensingClient channel (connect 0.00s, handshake 0.05s); no per-launch activation or entitlement update was needed.",
+    "respawned_per_launch": false
+  },
+  "measured_on": "2026-10-05",
+  "note": "Cold = fresh disposable workspace copy with no Library; warm = Library snapshot from the cold run copied into the workspace. Peak RSS sums the editor tree under the editor install; peak VRAM is nvidia-smi memory.used (global, includes desktop use).",
+  "runtime_lock_sha256": "cb9a05b9a0e2e164e5e63a2f34bcea77ac11d480a93ff9cdbc3242e0963424cb",
+  "schema_version": "1.0",
+  "warm": {
+    "library_source": "artifacts/s0-smoke-cold3/workspace/Library",
+    "run_dir": "artifacts/s0-smoke",
+    "stages": [
+      {
+        "peak_rss_bytes": 2994274304,
+        "peak_vram_bytes": 873463808,
+        "seconds": 40.031,
+        "stage": "editmode",
+        "vram_source": "nvidia-smi"
+      },
+      {
+        "peak_rss_bytes": 2598445056,
+        "peak_vram_bytes": 878706688,
+        "seconds": 20.094,
+        "stage": "playmode",
+        "vram_source": "nvidia-smi"
+      },
+      {
+        "peak_rss_bytes": 2500014080,
+        "peak_vram_bytes": 936378368,
+        "seconds": 10.094,
+        "stage": "capture",
+        "vram_source": "nvidia-smi"
+      }
+    ],
+    "total_seconds": 70.219
+  }
+}

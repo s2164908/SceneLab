@@ -1,0 +1,4953 @@
+{
+  "schema": "scenelab.stage3.catalogue_manifest_draft/v1",
+  "title": "Stage 3 catalogue manifest draft (asset admission packages)",
+  "status": "DRAFT with operator decisions of 2026-10-15 recorded. Prepared by the stage 3 procurement lane (an AI agent, FB12); an asset counts as admitted only where its admission block carries the operator's decision, name and date (DEC-35).",
+  "prepared_by": "s3-procure, the stage 3 procurement lane (WS-F), an AI agent session",
+  "prepared_at": "2026-10-15",
+  "decisions": [
+    "DEC-35 (OD-10, OD-11)",
+    "DEC-33"
+  ],
+  "incoming_root": "/data/scenelab-assets/incoming",
+  "policy": {
+    "decision": "DEC-35 (OD-10, OD-11), 2026-10-15",
+    "tier1_spdx": [
+      "CC0-1.0",
+      "MIT-0",
+      "MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "Apache-2.0",
+      "CC-BY-3.0",
+      "CC-BY-4.0"
+    ],
+    "tier2_spdx": [
+      "LicenseRef-Unity-Companion-License-1.4"
+    ],
+    "tier3_examples": [
+      "Standard Unity Asset Store EULA (including free Unity packs)",
+      "Quaternius Asset License",
+      "Mixamo terms",
+      "Synty",
+      "CC BY-NC (any version)",
+      "research-only datasets (AMASS-derived motion, HM3D)"
+    ],
+    "tier_note": "05 §6.1 lists Tier 1 as CC0, MIT-0, Apache-2.0 and BSD-3; DEC-35 states Tier 1 as permissive licences (CC0, CC-BY, MIT, BSD, Apache). Every asset packaged here is CC0-1.0 or BSD-3-Clause, so both readings agree; CC-BY and MIT would add an attribution line.",
+    "gates": {
+      "tris_max": 20000,
+      "texture_px_max": 1024,
+      "ground_texture_px_max": 2048,
+      "bundle_mb_max": {
+        "apartment_v1": 150,
+        "street_yard_v1": 200
+      },
+      "formats": "FBX first (Unity's built-in importer); OBJ acceptable for static props; no glTF (E2, 2026-10-15)",
+      "scale_check": "door about 2.0 m, chair seat about 0.45 m (03 §11.3)",
+      "movers": "convex or compound colliders",
+      "data_only_extensions": [
+        ".fbx",
+        ".obj",
+        ".mtl",
+        ".stl",
+        ".dae",
+        ".glb",
+        ".gltf",
+        ".bin",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".exr",
+        ".urdf",
+        ".xacro",
+        ".xml",
+        ".txt",
+        ".md"
+      ],
+      "data_only_names": [
+        "LICENSE",
+        "NOTICE",
+        "COPYING"
+      ]
+    },
+    "never": "No agent queries, scrapes or downloads anything from the Unity Asset Store by any route; Store pages are named only as inspiration for a human. Downloads are untrusted data: nothing in them is executed."
+  },
+  "licences": {
+    "cc0-legalcode": {
+      "spdx": "CC0-1.0",
+      "kind": "legal_code",
+      "file": "LICENSES/CC0-1.0_legalcode.txt",
+      "source_url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "repo_sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes_as_fetched": 7048
+    },
+    "ucl-1.4-public-page": {
+      "spdx": "LicenseRef-Unity-Companion-License-1.4",
+      "kind": "legal_code",
+      "file": "LICENSES/UCL-1.4_unity-public-page.txt",
+      "source_url": "https://unity.com/legal/licenses/unity-companion-license",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "32bfa0bc0b5d22d5455622d969cf9e34846f693c0baf9ecc1cad87f89db94965",
+      "repo_sha256": "32bfa0bc0b5d22d5455622d969cf9e34846f693c0baf9ecc1cad87f89db94965",
+      "bytes_as_fetched": 5882,
+      "note": "Text extracted from the public page (v1.4, dated 10.29.2024); raw HTML sha256 dbccbc9a854cd42e691612038fff252c2f572867040b5e155c6cc659799660ab. Reference copy only: T8 hashes the licence file inside the Starter Assets package."
+    },
+    "polyhaven-licence-page": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/PolyHaven_license-page.txt",
+      "source_url": "https://polyhaven.com/license",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "233a928d5733283f17a4636d64b5849fd76f597ebcbe9c4288dc6fbee182fc9a",
+      "repo_sha256": "233a928d5733283f17a4636d64b5849fd76f597ebcbe9c4288dc6fbee182fc9a",
+      "bytes_as_fetched": 5637,
+      "note": "Text extracted from the page; raw HTML sha256 6f4f617c936d14d5a80db6a2ebec145c79277a760672501eef51bff7a0d4cbba"
+    },
+    "apache-urdf-importer": {
+      "spdx": "Apache-2.0",
+      "kind": "legal_code",
+      "file": "LICENSES/Apache-2.0_urdf-importer_LICENSE.txt",
+      "source_url": "https://github.com/Unity-Technologies/URDF-Importer/blob/90f353e4352aae4df52fa2c05e49b804631d2a63/LICENSE",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "b985eb92333b08a685ad5c0ce3a361ba4e2882880e5607312a5677c97ecc4b05",
+      "repo_sha256": "b985eb92333b08a685ad5c0ce3a361ba4e2882880e5607312a5677c97ecc4b05",
+      "bytes_as_fetched": 10763
+    },
+    "urdf-importer-notices": {
+      "spdx": "Apache-2.0",
+      "kind": "notice",
+      "file": "LICENSES/Apache-2.0_urdf-importer_Third-Party-Notices.md",
+      "source_url": "https://github.com/Unity-Technologies/URDF-Importer/blob/90f353e4352aae4df52fa2c05e49b804631d2a63/Third%20Party%20Notices.md",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "f359ac38b4b69a83ccc8b2b3505313b7ca15914029378bd5a74b9b25485b3597",
+      "repo_sha256": "f359ac38b4b69a83ccc8b2b3505313b7ca15914029378bd5a74b9b25485b3597",
+      "bytes_as_fetched": 1291
+    },
+    "clearpath-jackal": {
+      "spdx": "BSD-3-Clause",
+      "kind": "legal_code",
+      "file": "LICENSES/BSD-3-Clause_clearpath-jackal_LICENSE.txt",
+      "source_url": "https://github.com/jackal/jackal/blob/4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/LICENSE",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "1e72e132d03bf81cd784cafe84fd5e1bf3012f1bc9e0807b188fd98ec720014f",
+      "repo_sha256": "1e72e132d03bf81cd784cafe84fd5e1bf3012f1bc9e0807b188fd98ec720014f",
+      "bytes_as_fetched": 1468
+    },
+    "kaykit-adventurers": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kaykit-adventurers_LICENSE.txt",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+      "repo_sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+      "bytes_as_fetched": 891
+    },
+    "kenney-animated-characters-protagonists": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-animated-characters-protagonists_License.txt",
+      "source_url": "https://kenney.nl/assets/animated-characters-protagonists",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "68280323c6dca1f532c71fb248a6f344abed39a574278a2edfa27801aea3d0cd",
+      "repo_sha256": "336ffb1ae74c21ecb37a800a72a3dba2723ac6bae169463ee1b75b253c8919e7",
+      "bytes_as_fetched": 699
+    },
+    "kenney-furniture-kit": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-furniture-kit_License.txt",
+      "source_url": "https://kenney.nl/assets/furniture-kit",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "bc0de1a0742cb490f9ed4bae0bd284286ebb27e23149b9917c7d8c0d590b8b29",
+      "repo_sha256": "e3bd7bf3ebb68ea93d4d04e460513acd120dff1419307411779a230b1ef9d3c3",
+      "bytes_as_fetched": 614
+    },
+    "kenney-city-kit-roads": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-city-kit-roads_License.txt",
+      "source_url": "https://kenney.nl/assets/city-kit-roads",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "d23f51360ca2cd81711bc5b09ddfb28ac94da96d7ca2dbdef12c50f33f35c353",
+      "repo_sha256": "ad241b75fee7fbd0e40f48b8569e3ca065f6ae741a01f1bd9e6472bf5b67dbd5",
+      "bytes_as_fetched": 703
+    },
+    "kenney-city-kit-suburban": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-city-kit-suburban_License.txt",
+      "source_url": "https://kenney.nl/assets/city-kit-suburban",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "d778fa769a89a7d9f167bc337fdf8fc2144e47d9abb0c35eb6ad897c0ee24d0a",
+      "repo_sha256": "2c0cc93bd025107c9a21a188a54935ae0c83cb7e2c0ca3c1dd5b6d15c06116fa",
+      "bytes_as_fetched": 706
+    },
+    "kenney-nature-kit": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-nature-kit_License.txt",
+      "source_url": "https://kenney.nl/assets/nature-kit",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "cb96b75e3560ac78d7a53ce6f083f4cdb5c53faea6141b62d63458dcfe1e4b9d",
+      "repo_sha256": "2d5631783a346d7a578abf9a977f590e1ff779852dc9eba3250eded7b31bd684",
+      "bytes_as_fetched": 611
+    },
+    "kenney-car-kit": {
+      "spdx": "CC0-1.0",
+      "kind": "source_statement",
+      "file": "LICENSES/kenney-car-kit_License.txt",
+      "source_url": "https://kenney.nl/assets/car-kit",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "c33b7f6453d134deae7b1b8493717d9ccfa754c25ab97f6de89b88f8fda19b00",
+      "repo_sha256": "847b37777af163f68fefce4e93fff3fb3333de5c4a9fcd3d96e92a589c6b648e",
+      "bytes_as_fetched": 696
+    },
+    "polyhaven-api-tos": {
+      "spdx": "LicenseRef-PolyHaven-API-ToS",
+      "kind": "terms_of_service",
+      "file": "LICENSES/PolyHaven_API_ToS.md",
+      "source_url": "https://github.com/Poly-Haven/Public-API/blob/2fd1796dc3506dfa8269439aac8e6f5c65876bd1/ToS.md",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd",
+      "repo_sha256": "909a50da34e70cfeb2951fe195002dcc0c57cb342a37b13c869eb2d5dd678abd",
+      "bytes_as_fetched": 5137,
+      "note": "Governs use of api.polyhaven.com, not the CC0 assets."
+    },
+    "unitree-g1": {
+      "spdx": "BSD-3-Clause",
+      "kind": "legal_code",
+      "file": "LICENSES/BSD-3-Clause_unitree-ros_LICENSE.txt",
+      "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/5994d4faef0a9cadd3287f8de0199a67eeb2a259/LICENSE",
+      "retrieved_at": "2026-10-15",
+      "source_sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+      "repo_sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+      "bytes_as_fetched": 1558
+    }
+  },
+  "assets": [
+    {
+      "id": "A01",
+      "slug": "clearpath-jackal",
+      "source": {
+        "kind": "github",
+        "page_url": "https://github.com/jackal/jackal",
+        "repository": "jackal/jackal",
+        "branch": "noetic-devel",
+        "version": "tag 0.8.10 (jackal_description 0.8.10)",
+        "commit": "4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c",
+        "download_url": "https://codeload.github.com/jackal/jackal/tar.gz/4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c.tar.gz",
+        "bytes": 2391401,
+        "sha256": "b944c1b1f1039bff4d489c9a10297188da3d322efbb24baca1667a1176d7c028",
+        "file_count": 117,
+        "path": "clearpath-jackal/archive/jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c.tar.gz"
+      },
+      "files_root": "clearpath-jackal/extracted",
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "tier": 1,
+        "statement": "clearpath-jackal",
+        "legal_text": "clearpath-jackal",
+        "redistribution": "source_ok_with_notice",
+        "ai_input_restriction": false,
+        "attribution_required": true
+      },
+      "files": [
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/LICENSE",
+          "bytes": 1468,
+          "sha256": "1e72e132d03bf81cd784cafe84fd5e1bf3012f1bc9e0807b188fd98ec720014f",
+          "role": "licence_statement",
+          "import": false
+        },
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/jackal_description/package.xml",
+          "bytes": 841,
+          "sha256": "f201f1247ab6283da563c41852519474a29b5e7d5e1a0b23381ce7132f622e7e",
+          "role": "metadata",
+          "import": false
+        },
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/jackal_description/urdf/jackal.urdf.xacro",
+          "bytes": 9199,
+          "sha256": "6ac02f6fca06415591792626f147e64110850201228624ecfabac586fc55140a",
+          "role": "urdf",
+          "import": true
+        },
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/jackal_description/meshes/jackal-base.stl",
+          "bytes": 49684,
+          "sha256": "c3b5f30039d8cc3152218f743072f8bc6968484017b989bad2ed41ee2dbda818",
+          "role": "mesh",
+          "tris": 992,
+          "import": true
+        },
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/jackal_description/meshes/jackal-wheel.stl",
+          "bytes": 133684,
+          "sha256": "a39bc365311f097b1328f7b39426939c98a299f1ef3d745f590168509d367fe4",
+          "role": "mesh",
+          "tris": 2672,
+          "import": true
+        },
+        {
+          "path": "jackal-4ddf9b578bb7abce1115c8dc59d8b7f86aa9268c/jackal_description/meshes/jackal-fender.stl",
+          "bytes": 4284,
+          "sha256": "adadb2ad503eed172beec9c13c1fd6c5028091f98ed291869e05fb296f8875aa",
+          "role": "mesh",
+          "tris": 84,
+          "import": true
+        }
+      ],
+      "name": "Clearpath Jackal URDF and meshes (jackal_description 0.8.10)",
+      "kind": "robot",
+      "recommendation": "admit",
+      "priority": "2 (T1-T3 in W1)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "reference wheeled robot (ArticulationBody skid-steer)"
+        },
+        {
+          "family": "street_yard_v1",
+          "role": "reference wheeled robot"
+        }
+      ],
+      "needs": [
+        "N01"
+      ],
+      "attribution": "Clearpath Jackal robot description (URDF and meshes) from https://github.com/jackal/jackal, jackal_description 0.8.10, commit 4ddf9b5. Copyright 2021 Clearpath Robotics Inc. BSD-3-Clause; the licence text ships in LICENSES/.",
+      "gates_summary": "Meshes 992 (base), 2,672 (wheel) and 84 (fender) triangles; no textures (URDF colours); metres, Z-up; data only.",
+      "facts_from_files": [
+        "Mass 16.523 kg chassis + 4 x 0.477 kg wheels = 18.431 kg (matches T2's 18.43 kg).",
+        "Chassis collision box 0.420 x 0.310 x 0.184 m, centred 0.092 m above base_link; wheel collision cylinders r = 0.098 m, width 0.040 m, at x = +-0.131 m, y = +-0.1878 m (track 0.37559 m, wheelbase 0.262 m).",
+        "Footprint including wheels about 0.458 x 0.416 m, half-diagonal about 0.309 m: the plan's recalled 0.51 x 0.43 m chassis (half-diagonal 0.334 m, navigation radius about 0.39 m) does not match the URDF; with the plan's +0.05 m rule the radius would be about 0.36 m. T2 reads the imported collision geometry and decides; the change touches D11's 0.334 m turn-sweep geometry (05 §9.2).",
+        "Visual meshes: jackal-base.stl (chassis, offset -0.0655 m), jackal-wheel.stl, jackal-fender.stl (front and rear, rear rotated by pi). accessory_fender.stl is used only when JACKAL_FRONT/REAR_ACCESSORY_FENDER is set and is excluded."
+      ],
+      "import_notes": [
+        "xacro expansion is E2's step in the offline import project (T1-T3). xacro evaluates ${...} expressions as Python; the lane read jackal.urdf.xacro (arithmetic only) but did not run xacro. E2 may hand-expand from the numbers above.",
+        "Remove before expansion: the include of urdf/jackal.gazebo (Gazebo plugins), urdf/accessories.urdf.xacro (its includes need the sick_tim and lms1xx ROS packages, and every accessory defaults off), the OutdoorNav block and the JACKAL_URDF_EXTRAS / CPR_URDF_EXTRAS includes.",
+        "Rewrite package://jackal_description/meshes/ paths to the import project's mesh folder. Sensor meshes (Hokuyo, SICK, NovAtel, Velodyne, cameras, brackets) are excluded, as 05 §5.1 requires."
+      ],
+      "not_imported": "jackal_control, jackal_msgs, jackal_navigation, jackal_tutorials, launch files, urdf/jackal.gazebo, accessories xacro and sensor meshes, and the shell scripts jackal_description/scripts/env_run(.bat) (never executed).",
+      "alternatives": [
+        "ROS 2: clearpathrobotics/clearpath_common, branch humble, head 5c5ec97ee0245d8543aeb29115e01d3c0f38900e (2026-09-21), clearpath_platform_description/meshes/j100/ (j100_base.stl and j100_wheel.stl have the same byte sizes as the noetic meshes), BSD-3-Clause (Copyright 2023 clearpathrobotics). Recorded, not downloaded.",
+        "jackal/jackal foxy-devel head 017b8b581a90873047f7d6fe438bd87513be4a76 (2023-05-31), tags 1.0.0-1.0.4. Recorded, not downloaded."
+      ],
+      "open_questions": [
+        "OD-10: does the repository-level BSD-3 licence cover the meshes? package.xml says only \"BSD\"; no mesh-specific notice exists. Email to Clearpath drafted (emails/clearpath_jackal_mesh_licence.md).",
+        "The LICENSE copyright line reads 2021 while the meshes predate it; the email asks Clearpath which notice to ship."
+      ],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it. OD-10: the operator sends the Clearpath mesh-licence email now (emails/clearpath_jackal_mesh_licence.md); the admission stands on the repository-level BSD-3 meanwhile."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A01"
+    },
+    {
+      "id": "A02",
+      "slug": "unity-starter-assets-thirdperson",
+      "source": {
+        "kind": "operator_only",
+        "page_url": "https://assetstore.unity.com/packages/3d/characters/first-person-third-person-character-controllers-196526",
+        "store_reference": "Unity Asset Store listing 196526, now titled \"First Person + Third Person | Character Controllers\" (Unity Technologies), version 2.0.1 released 2026-09-18, free, 76.7 MB, licence label \"Non standard EULA\"; its Overview names the Unity Companion License v1.4 as the licence",
+        "version": "2.0.1",
+        "retrieved_at": "2026-10-19",
+        "retrieved_by": "operator (s2164908), T8 import into a scratch project; an AI agent read the listing page once (read-only) at the operator's request and added or downloaded nothing"
+      },
+      "archive": null,
+      "files_root": null,
+      "licence": {
+        "spdx": "LicenseRef-Unity-Companion-License-1.4",
+        "tier": 2,
+        "statement": null,
+        "legal_text": "ucl-1.4-public-page",
+        "redistribution": "unity_bundle_only",
+        "ai_input_restriction": "unresolved (OD-18; 05 §6.4(a))",
+        "attribution_required": true
+      },
+      "files": [
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Jump--InAir.anim.fbx",
+          "bytes": 920880,
+          "sha256": "99806ec74b51f36a591dabbfea7d2cc10b1d9a233c3bc2088b0764f96cbc5ade",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Jump--Jump.anim.fbx",
+          "bytes": 783936,
+          "sha256": "78fa361c2443838db77abab4776e37dd4417ad80ce10fd504b261a57db54cb17",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Locomotion--Run_N.anim.fbx",
+          "bytes": 605520,
+          "sha256": "ab015b180e89496180a3e81a75160c9fe2b27095e6590d1f0125fcfa85bd787c",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Locomotion--Run_N_Land.anim.fbx",
+          "bytes": 605552,
+          "sha256": "c6eb01346c8898a0256cfc27df52bba82c3b49703d19b23c2859e3e2285dcd60",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Locomotion--Run_S.anim.fbx",
+          "bytes": 600032,
+          "sha256": "36bf882d36113820169653cfe90835664afdf3b6c5829226f9a46c3137dc85bf",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Locomotion--Walk_N.anim.fbx",
+          "bytes": 652672,
+          "sha256": "d5d9574fb98cc9d44e654d47ea6af766c3955e4c477d289644f25dbfb52cda92",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Locomotion--Walk_N_Land.anim.fbx",
+          "bytes": 652800,
+          "sha256": "5bf601e30e89e7601e1735a3c2ca165f370d90457e3b22ebfa366dc84ecffda5",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Animations/Stand--Idle.anim.fbx",
+          "bytes": 1123312,
+          "sha256": "22338f453bfd818ee35b6b4cf463c16f2257a7b61d4911ef9fffdbe342e36c6d",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx",
+          "bytes": 5021936,
+          "sha256": "855e05c72da761ccd2bfb2ec8e77599677d327d627ee51c0bf6a818ce958b7f1",
+          "role": "mesh",
+          "import": true,
+          "tris": 47884,
+          "waiver": "Operator waiver, 2026-10-19 (DEC-40): the 20,000-triangle cap is waived for this one kinematic avatar (47,884 triangles measured by E2 on real Unity); the radius, clips and controller are what the benchmark uses."
+        }
+      ],
+      "name": "Unity Starter Assets: Third Person 2.0.1 (humanoid armature, Avatar, clips, Animator Controller)",
+      "kind": "humanoid",
+      "status": "admitted",
+      "recommendation": "admitted 2026-10-19 (DEC-40); the template humanoid for the apartment and yard families; A03 stays the qualified CC0 fallback",
+      "priority": "1 (T8 in W0)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "kinematic humanoid avatar"
+        },
+        {
+          "family": "street_yard_v1",
+          "role": "kinematic humanoid avatar and the scripted pedestrian's mesh and walk clip"
+        }
+      ],
+      "needs": [
+        "N02",
+        "N04"
+      ],
+      "attribution": "Starter Assets (First Person + Third Person | Character Controllers, version 2.0.1) by Unity Technologies, used under the Unity Companion License v1.4 (the package ships no licence file; the Asset Store listing names the licence and its public text is recorded in this folder).",
+      "gates_summary": "Measured 2026-10-19: armature 47,884 triangles (cap 20,000: waived by the operator, DEC-40); the extracted set holds no textures (the package's largest are 2048 px, not copied); Avatar.isHuman true; clips Idle, Walk_N (2.0 m/s from the locomotion blend tree) and Run_N (6.0 m/s); r_h 0.4004 m at the template height (E2, real Unity).",
+      "facts_from_files": [
+        "Package in the Asset Store cache: First Person Third Person Character Controllers.unitypackage, 80,374,048 bytes, sha256 187ebcabbcbc512504410502b21d2454961df032912e9778e18486361ade6800 (207 entries; it ships no licence file).",
+        "The licence the listing points to is the Unity Companion License v1.4; the public page's text hashes identically to our reference copy (normalised body sha256 0e091315e556039e6987c1dd35395a337c331679dbe4955445d11e9f627ff3cb).",
+        "Extracted set for E2: 20 files (Character/Models and Character/Animations, every .meta included), 11,271,681 bytes, read-only at /data/scenelab-assets/admitted/unity-starter-assets-thirdperson/, hash record a02_extracted_hashes.json (sha256 of the copy kept next to the bytes: 1dc8d532b7d6ce970903dc2ad9bed840f9185a7f757b7526157dc6c97a0afbb5).",
+        "Armature.fbx imports as Humanoid (animationType 3, avatar created from this model); the controller StarterAssetsThirdPerson holds the locomotion blend tree on Speed (Stand--Idle 0, Locomotion--Walk_N 2.0, Locomotion--Run_N 6.0) and a landing tree (Jump--Jump 0, Walk_N_Land 2, Run_N_Land 6)."
+      ],
+      "import_notes": [
+        "E2 uses only the character model (Armature.fbx with its humanoid Avatar), the clips Idle, Walk_N and Run_N and the controller's 'Idle Walk Run Blend' locomotion tree; no scripts, textures, materials, sounds or sample environment.",
+        "Tier 2 storage (operator, 2026-10-15): bytes outside git under /data/scenelab-assets/admitted/unity-starter-assets-thirdperson/, copied into the workspace at build with a hash check; never committed. The repository keeps the hash record (a02_extracted_hashes.json) and the T8 licence record.",
+        "The T8 licence hash record is t8_starter_assets_licence_record.md (filled in 2026-10-19)."
+      ],
+      "not_imported": "All scripts (C#), the Input System actions, Cinemachine rigs, textures, materials, sounds, the sample environment, KyleRobot and the First Person content.",
+      "alternatives": [
+        "A03 KayKit Adventurers Rogue (CC0, recommended fallback)",
+        "A04 Kenney Animated Characters Protagonists (CC0, no walk clip)"
+      ],
+      "open_questions": [
+        "05 §6.4(a): the Store terms (4 Dec 2024) have no explicit §3.8 carve-out for Provider-licensed (UCL) assets, so Tier 2 status is uncertain under the plan's conservative reading. OD-18 query drafted (od18_unity_query_draft.md).",
+        "UCL v1.4 §1 bars use \"for competitive analysis or to develop a competing product or service\"; the lane reads a research benchmark of agents as neither, but records it for the operator."
+      ],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-19",
+        "note": "Decided in the manager session on 2026-10-19 (DEC-40) after T8 passed: licence UCL v1.4 (text identical to the reference copy), Humanoid Avatar, compiles after removing the package scripts, extracted set verified by hash; E2's measurement r_h 0.4004 m. The operator waived the 20,000-triangle cap for the armature (47,884). Tier 2: the bytes stay outside git under /data/scenelab-assets/admitted/unity-starter-assets-thirdperson/, copied into the workspace at build with a hash check; the repository keeps only hashes and the T8 record. Open point, unchanged: the Store terms' provider-licence uncertainty (05 section 6.4(a), OD-18)."
+      }
+    },
+    {
+      "id": "A03",
+      "slug": "kaykit-adventurers",
+      "source": {
+        "kind": "github",
+        "page_url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "repository": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+        "branch": "main",
+        "version": "1.0",
+        "commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+        "download_url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/<path>",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": null,
+      "files_root": "kaykit-adventurers/files",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kaykit-adventurers",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "bytes": 891,
+          "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+          "role": "licence_statement",
+          "import": false
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/Characters/fbx/Rogue.fbx",
+          "bytes": 19529164,
+          "sha256": "93a9ee0a67ae69b2d815050234acad2004c3b8af7d294b916e52609c8195eb71",
+          "role": "mesh",
+          "import": true
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/Characters/fbx/rogue_texture.png",
+          "bytes": 16670,
+          "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5",
+          "role": "texture",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+          "bytes": 3616284,
+          "sha256": "e825437cd4d2ee9c1960b517a74a69101e33eb409ae7fa8cedc7134a998fbb7d",
+          "role": "measurement_only",
+          "tris": 6377,
+          "skins": 1,
+          "animations_of_interest": [
+            "Idle",
+            "Running_A",
+            "T-Pose",
+            "Walking_A",
+            "Walking_B",
+            "Walking_C"
+          ],
+          "import": false
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/Characters/gltf/rogue_texture.png",
+          "bytes": 16670,
+          "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5",
+          "role": "measurement_only",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/LICENSE.txt",
+          "bytes": 891,
+          "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+          "role": "licence_statement",
+          "import": false
+        },
+        {
+          "path": "README.md",
+          "bytes": 2535,
+          "sha256": "ad13df6a5b31102f870d3165db796a641b8c1d93599547a84bb4575c8536c7f8",
+          "role": "provenance",
+          "import": false
+        },
+        {
+          "path": "addons/kaykit_character_pack_adventures/Samples/rogue.png",
+          "bytes": 568255,
+          "sha256": "23f93b3daab995d7997ced62f817c620c69ad6eba2169cbde0ca39b49c7d6818",
+          "role": "preview",
+          "import": false
+        }
+      ],
+      "name": "KayKit Character Pack: Adventurers 1.0, Rogue (CC0 humanoid fallback)",
+      "kind": "humanoid",
+      "recommendation": "admit as the CC0 fallback (qualify in W1)",
+      "priority": "1 (fallback qualified in W1, alongside T8)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "kinematic humanoid avatar if OD-11 picks the CC0 fallback"
+        },
+        {
+          "family": "street_yard_v1",
+          "role": "avatar and pedestrian mesh if OD-11 picks the CC0 fallback"
+        }
+      ],
+      "needs": [
+        "N02",
+        "N04"
+      ],
+      "attribution": "KayKit Character Pack: Adventurers 1.0 by Kay Lousberg (www.kaylousberg.com), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "6,377 triangles for the whole GLB including accessory meshes (under 20k); one 1024 x 1024 texture; data only. Native height to check at import (glTF metres).",
+      "facts_from_files": [
+        "Skeleton (41 joints): root, hips, spine, chest, head, upperarm/lowerarm/wrist/hand(.l/.r), upperleg/lowerleg/foot/toes(.l/.r), plus IK and roll control bones. Humanoid mapping looks possible; Avatar.isHuman is unverified (W1).",
+        "75 clips include Idle (1.07 s), Walking_A, Walking_B (1.07 s each), Walking_C, Running_A (0.8 s), Running_B and T-Pose.",
+        "The Rogue GLB carries accessory meshes that must be hidden or stripped: Knife, Knife_Offhand, 1H_Crossbow, 2H_Crossbow, Throwable and Rogue_Cape (the cape would widen the swept envelope)."
+      ],
+      "import_notes": [
+        "Import Rogue.fbx (E2: FBX first). The GLB copy is kept only as the measured reference.",
+        "Departure from 05 §5.2, which names \"a CC0 Kenney rigged character\": the current Kenney humanoid-rigged packs ship no walk clip (see A04), so the lane recommends KayKit for the fallback."
+      ],
+      "not_imported": "README.md and Samples/rogue.png (provenance only); the other characters, weapons and accessories in the repository.",
+      "alternatives": [
+        "A04 Kenney Animated Characters Protagonists"
+      ],
+      "open_questions": [
+        "Stylised fantasy character: acceptable as \"a kinematic humanoid avatar standing in for a humanoid robot\"? (operator)"
+      ],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it. OD-11: KayKit Adventurers Rogue is the CC0 humanoid fallback, accepting the departure from 05 §5.2 (\"a CC0 Kenney rigged character\")."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A03"
+    },
+    {
+      "id": "A04",
+      "slug": "kenney-animated-characters-protagonists",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/animated-characters-protagonists",
+        "download_url": "https://kenney.nl/media/pages/assets/animated-characters-protagonists/608191acc4-1774773108/kenney_animated-characters-protagonists.zip",
+        "version": "1.1",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_animated-characters-protagonists.zip",
+        "bytes": 581441,
+        "sha256": "ec3787de70fa2200256848d74201b10f6b6c3126594e9857bf989753312c2b84",
+        "file_count": 16,
+        "path": "kenney-animated-characters-protagonists/archive/kenney_animated-characters-protagonists.zip"
+      },
+      "files_root": "kenney-animated-characters-protagonists/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-animated-characters-protagonists",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "License.txt",
+          "bytes": 699,
+          "sha256": "68280323c6dca1f532c71fb248a6f344abed39a574278a2edfa27801aea3d0cd",
+          "role": "licence_statement",
+          "import": false
+        },
+        {
+          "path": "Model/characterMedium.fbx",
+          "bytes": 167212,
+          "sha256": "18835fef534eede635b081ee7fe647d01a885550a591d2e6bf071010906167d8",
+          "role": "mesh",
+          "import": true
+        },
+        {
+          "path": "Animations/idle.fbx",
+          "bytes": 608188,
+          "sha256": "c8a24e0294376ee5a195c56752a13310e1c0b5f8588a4db50e094120e3e4cc74",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Animations/run.fbx",
+          "bytes": 572732,
+          "sha256": "e635461fc8dace85ec67a7f7941e949a7c3f108b51ae4d2da1557e6e01749df8",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Animations/jump.fbx",
+          "bytes": 562796,
+          "sha256": "b88429077a7a1af5d3f55f43cfd8ce0f7441b4f6f7bb15a8070d7ed15d275f74",
+          "role": "animation",
+          "import": true
+        },
+        {
+          "path": "Skins/criminalMaleA.png",
+          "bytes": 35033,
+          "sha256": "e2f66e682c95253fbb45206ab44bdb4fe61b03af3481abbd0e4344a6958a0530",
+          "role": "texture",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "Skins/cyborgFemaleA.png",
+          "bytes": 51570,
+          "sha256": "321b7ba2d81b8b6380d0b0320ebf1117341bfd61ad73711dd8bf9094c26e14d6",
+          "role": "texture",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "Skins/skaterFemaleA.png",
+          "bytes": 40073,
+          "sha256": "de575f5075a8991907a4807fea3ef291b8e57778c6c4f4ada990abe7582026df",
+          "role": "texture",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "Skins/skaterMaleA.png",
+          "bytes": 41705,
+          "sha256": "cabeed9d1be58037cc1cf3e29fdb42a0cb6af15bebeed877c41a758a932d14f8",
+          "role": "texture",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Kenney Animated Characters Protagonists 1.1 (plan-named CC0 fallback)",
+      "kind": "humanoid",
+      "recommendation": "do not admit unless A02 and A03 are both rejected",
+      "priority": "3",
+      "use": [
+        {
+          "family": "both",
+          "role": "second CC0 humanoid fallback"
+        }
+      ],
+      "needs": [
+        "N02"
+      ],
+      "attribution": "Animated Characters Protagonists by Kenney (www.kenney.nl), CC0 1.0. Credit is optional.",
+      "gates_summary": "FBX only (no GLB to measure): triangle count to read at import; skins are small PNGs.",
+      "facts_from_files": [
+        "Rig bone names (read from the binary FBX strings): Root, Hips, Spine, Neck, Head, Left/RightShoulder, Arm, ForeArm, Hand, fingers, UpLeg, Leg, Foot, plus IK and control bones. Looks humanoid-mappable.",
+        "Clips: idle, run and jump only. There is NO walk clip, which T9 and 05 §5.2 need (walk speed is the clip's natural speed).",
+        "Survivors 1.x and Retro 1.x use the same model and the same three clips; their archives were downloaded to /data/scenelab-assets/considered/ and are not packaged."
+      ],
+      "import_notes": [
+        "A walk would have to be a slowed run clip (a visible artefact) or a retargeted clip from another CC0 source."
+      ],
+      "not_imported": "Preview.png, Skins/Source (SVG), the .url shortcuts.",
+      "alternatives": [
+        "A03 KayKit Adventurers Rogue"
+      ],
+      "open_questions": [],
+      "admission": {
+        "decision": "rejected",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it. Not admitted: no walk clip; KayKit (A03) is the CC0 fallback (OD-11)."
+      },
+      "status": "rejected"
+    },
+    {
+      "id": "A05",
+      "slug": "kenney-furniture-kit",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/furniture-kit",
+        "download_url": "https://kenney.nl/media/pages/assets/furniture-kit/440e0608a4-1677580847/kenney_furniture-kit.zip",
+        "version": "2.0",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_furniture-kit.zip",
+        "bytes": 5130729,
+        "sha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+        "file_count": 1546,
+        "path": "kenney-furniture-kit/archive/kenney_furniture-kit.zip"
+      },
+      "files_root": "kenney-furniture-kit/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-furniture-kit",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "Models/FBX format/table.fbx",
+          "bytes": 24396,
+          "sha256": "753e11714f74c2d476dc0eecf6de29eed66303f71eef2e194e6ef0431accce55",
+          "role": "mesh",
+          "catalogue_name": "table",
+          "tris": 120,
+          "native_size_xyz": [
+            0.8415,
+            0.3267,
+            0.4474
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tableCoffee.fbx",
+          "bytes": 21919,
+          "sha256": "638a3e9770000cf4fa89696d1ebbd559d1bd6a878fe4c7893bea6a0fdef1f0ab",
+          "role": "mesh",
+          "catalogue_name": "tableCoffee",
+          "tris": 124,
+          "native_size_xyz": [
+            0.661,
+            0.23,
+            0.4
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tableRound.fbx",
+          "bytes": 19706,
+          "sha256": "2e024db523150e4661a58012ca063c22a73724e004d1805ad2ed2fc88cd03563",
+          "role": "mesh",
+          "catalogue_name": "tableRound",
+          "tris": 80,
+          "native_size_xyz": [
+            0.6928,
+            0.3667,
+            0.8
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/sideTable.fbx",
+          "bytes": 22455,
+          "sha256": "39c4d0c640b0ed8bb3b6d116600ebc7f5a9ba72219be762ea7799deba50562da",
+          "role": "mesh",
+          "catalogue_name": "sideTable",
+          "tris": 118,
+          "native_size_xyz": [
+            0.5345,
+            0.3844,
+            0.22
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bookcaseOpen.fbx",
+          "bytes": 38100,
+          "sha256": "da2555923479f0176b48de82ebdeb2a032158bfb81645d376a501eaec46adba9",
+          "role": "mesh",
+          "catalogue_name": "bookcaseOpen",
+          "tris": 320,
+          "native_size_xyz": [
+            0.4,
+            0.88,
+            0.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bookcaseOpenLow.fbx",
+          "bytes": 26186,
+          "sha256": "4f004cd8ab779a8417c7e94e349d52fb41226f2ac0cf47843eb3959aa0246e44",
+          "role": "mesh",
+          "catalogue_name": "bookcaseOpenLow",
+          "tris": 184,
+          "native_size_xyz": [
+            0.4,
+            0.4,
+            0.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bookcaseClosedWide.fbx",
+          "bytes": 47192,
+          "sha256": "0b723a26db4cc39710ab6244ecbb4a6eef3a74c4059d7540e5f119243cebf85a",
+          "role": "mesh",
+          "catalogue_name": "bookcaseClosedWide",
+          "tris": 372,
+          "native_size_xyz": [
+            0.8,
+            0.79,
+            0.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenCabinet.fbx",
+          "bytes": 24927,
+          "sha256": "dd52037b1eabdf79ad9aa5e124bd7977c6416482cbb50ec2c6f9162f0b7216bb",
+          "role": "mesh",
+          "catalogue_name": "kitchenCabinet",
+          "tris": 114,
+          "native_size_xyz": [
+            0.43,
+            0.45,
+            0.45
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenCabinetDrawer.fbx",
+          "bytes": 32928,
+          "sha256": "713354e4032410ef05ba1979274e07fd217413bb49f0250b4ae9249ca1c0bb35",
+          "role": "mesh",
+          "catalogue_name": "kitchenCabinetDrawer",
+          "tris": 174,
+          "native_size_xyz": [
+            0.43,
+            0.45,
+            0.45
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenCabinetUpper.fbx",
+          "bytes": 21803,
+          "sha256": "10e78f6006e112530b3cf3aae331c6d7ef9593b4d807635c2daa8c8c2880766b",
+          "role": "mesh",
+          "catalogue_name": "kitchenCabinetUpper",
+          "tris": 80,
+          "native_size_xyz": [
+            0.43,
+            0.39,
+            0.22
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenBar.fbx",
+          "bytes": 17595,
+          "sha256": "a3f2c36b74c0856ee9e2d2554deb7d1cbf72a6804a139a7f30a2cae61badea39",
+          "role": "mesh",
+          "catalogue_name": "kitchenBar",
+          "tris": 76,
+          "native_size_xyz": [
+            0.43,
+            0.42,
+            0.21
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenSink.fbx",
+          "bytes": 50873,
+          "sha256": "0ec1e912c5c5e361ea3038c7644ff5f67a389dcf3fa249c09143ee8884504665",
+          "role": "mesh",
+          "catalogue_name": "kitchenSink",
+          "tris": 318,
+          "native_size_xyz": [
+            0.43,
+            0.49,
+            0.45
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenStove.fbx",
+          "bytes": 110692,
+          "sha256": "d5f63b683ad9c2f4b849442a5c8b9afec61c66bb7a220f6ff5ee998480f84db9",
+          "role": "mesh",
+          "catalogue_name": "kitchenStove",
+          "tris": 830,
+          "native_size_xyz": [
+            0.43,
+            0.45,
+            0.45
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/kitchenFridgeLarge.fbx",
+          "bytes": 72014,
+          "sha256": "711170f8d02b22a57344f9f4a0ce6a6ec5f2f1ddf0846488bcd06d49ac882a79",
+          "role": "mesh",
+          "catalogue_name": "kitchenFridgeLarge",
+          "tris": 436,
+          "native_size_xyz": [
+            0.52,
+            0.92,
+            0.4055
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/loungeSofa.fbx",
+          "bytes": 24419,
+          "sha256": "74dcf38a523390d15e1daee5f936626cee7a6174bb97bea07f6af1baf35d7711",
+          "role": "mesh",
+          "catalogue_name": "loungeSofa",
+          "tris": 128,
+          "native_size_xyz": [
+            0.98,
+            0.46,
+            0.41
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/loungeChair.fbx",
+          "bytes": 24573,
+          "sha256": "2aefe16eeb4d5b8905d4e09a32ab9941a2557bf9ea9d23961832043cc9580a1e",
+          "role": "mesh",
+          "catalogue_name": "loungeChair",
+          "tris": 128,
+          "native_size_xyz": [
+            0.49,
+            0.46,
+            0.41
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bedSingle.fbx",
+          "bytes": 40417,
+          "sha256": "fa8a585d757146fa6db244f627a6900e57b3ae980cda4aab0d6fba0fb0dac6a5",
+          "role": "mesh",
+          "catalogue_name": "bedSingle",
+          "tris": 214,
+          "native_size_xyz": [
+            0.571,
+            0.375,
+            1.125
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bedDouble.fbx",
+          "bytes": 48952,
+          "sha256": "7a47b53773c5565f0de0494a35395e5cfb57c26512ad62a08398d8b21c6106ec",
+          "role": "mesh",
+          "catalogue_name": "bedDouble",
+          "tris": 264,
+          "native_size_xyz": [
+            0.956,
+            0.375,
+            1.125
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/desk.fbx",
+          "bytes": 34207,
+          "sha256": "eb09dd20820cf755394a27459ae05bceebbda016a0a9e295fe3b89fb7dc06322",
+          "role": "mesh",
+          "catalogue_name": "desk",
+          "tris": 198,
+          "native_size_xyz": [
+            0.7345,
+            0.3844,
+            0.3923
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/chairDesk.fbx",
+          "bytes": 94274,
+          "sha256": "61015377194c58d7371e30f718f9bf04332dfa8295949ad5de49f764d3f1a1ed",
+          "role": "mesh",
+          "catalogue_name": "chairDesk",
+          "tris": 588,
+          "native_size_xyz": [
+            0.335,
+            0.6076,
+            0.3143
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/chair.fbx",
+          "bytes": 25130,
+          "sha256": "e7b7be9a7f4220db05a1bddd0cfa595e1d816e7446545223b3b04f6cdc566ca5",
+          "role": "mesh",
+          "catalogue_name": "chair",
+          "tris": 170,
+          "native_size_xyz": [
+            0.2,
+            0.47,
+            0.2
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/lampRoundFloor.fbx",
+          "bytes": 21092,
+          "sha256": "a73eb31023723d18f0801a629880a6059d7915c78ca37adf68b12013643dcfaf",
+          "role": "mesh",
+          "catalogue_name": "lampRoundFloor",
+          "tris": 76,
+          "native_size_xyz": [
+            0.152,
+            0.86,
+            0.1756
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/lampSquareTable.fbx",
+          "bytes": 18047,
+          "sha256": "b5d6e641603301405c3b8a0fffbc48381731c48cde87351d256f421b32ab75d6",
+          "role": "mesh",
+          "catalogue_name": "lampSquareTable",
+          "tris": 60,
+          "native_size_xyz": [
+            0.12,
+            0.29,
+            0.12
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/rugRectangle.fbx",
+          "bytes": 13510,
+          "sha256": "b16a3b74ef2c16f38fe9481243c7f390bfa961346f054ed564526e340fca65b6",
+          "role": "mesh",
+          "catalogue_name": "rugRectangle",
+          "tris": 28,
+          "native_size_xyz": [
+            1.57,
+            0.01,
+            0.92
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/rugRound.fbx",
+          "bytes": 29259,
+          "sha256": "1d2f0aa29eb544767c9c17e98810e58845689857d34f0a465bff7dbd5892f136",
+          "role": "mesh",
+          "catalogue_name": "rugRound",
+          "tris": 188,
+          "native_size_xyz": [
+            0.92,
+            0.01,
+            0.92
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/pottedPlant.fbx",
+          "bytes": 23744,
+          "sha256": "61e963d81fbf4e0772b5b8d542a44dbb0c794affa9994b6d5715f425d71fc97d",
+          "role": "mesh",
+          "catalogue_name": "pottedPlant",
+          "tris": 60,
+          "native_size_xyz": [
+            0.2121,
+            0.654,
+            0.2415
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/plantSmall1.fbx",
+          "bytes": 25382,
+          "sha256": "db522e243ac7dfa923fb12c0c5fac54b733ef9f577fecb29408798c73a5a1830",
+          "role": "mesh",
+          "catalogue_name": "plantSmall1",
+          "tris": 102,
+          "native_size_xyz": [
+            0.0947,
+            0.14,
+            0.0947
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/cardboardBoxClosed.fbx",
+          "bytes": 17427,
+          "sha256": "b3748b9773ff622c7806867b28ef5203f10f55ab52cb50662c77839651c67d3f",
+          "role": "mesh",
+          "catalogue_name": "cardboardBoxClosed",
+          "tris": 60,
+          "native_size_xyz": [
+            0.2125,
+            0.281,
+            0.2125
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/cardboardBoxOpen.fbx",
+          "bytes": 17511,
+          "sha256": "25c85e9407be8b61b1d25cef414edbaf9590d76737b5068c4ab089d7c02b7b78",
+          "role": "mesh",
+          "catalogue_name": "cardboardBoxOpen",
+          "tris": 60,
+          "native_size_xyz": [
+            0.3719,
+            0.281,
+            0.2125
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/trashcan.fbx",
+          "bytes": 21455,
+          "sha256": "587adb36a4a29c203e0ad478370c289d758990485c05244c7943e4d5db3ae7f8",
+          "role": "mesh",
+          "catalogue_name": "trashcan",
+          "tris": 68,
+          "native_size_xyz": [
+            0.2077,
+            0.4279,
+            0.2341
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/coatRackStanding.fbx",
+          "bytes": 33130,
+          "sha256": "eef1956d3db4e2fc6444655b36b0d5dbdc10c1d3929bec6cd2e16ab3d993383b",
+          "role": "mesh",
+          "catalogue_name": "coatRackStanding",
+          "tris": 190,
+          "native_size_xyz": [
+            0.2728,
+            0.77,
+            0.2728
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/televisionModern.fbx",
+          "bytes": 19524,
+          "sha256": "d26de9d73b6521edd1d8d32e87e308615baf8ec65356a085c09d9b6d60fbc851",
+          "role": "mesh",
+          "catalogue_name": "televisionModern",
+          "tris": 72,
+          "native_size_xyz": [
+            0.6848,
+            0.4547,
+            0.1284
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/cabinetTelevision.fbx",
+          "bytes": 25175,
+          "sha256": "5090072958a4fb4e19550eff37501f2520541dbba1149570b998133e183f91c1",
+          "role": "mesh",
+          "catalogue_name": "cabinetTelevision",
+          "tris": 154,
+          "native_size_xyz": [
+            0.8,
+            0.31,
+            0.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/bench.fbx",
+          "bytes": 25079,
+          "sha256": "2c570d3a665509f8f246b7dae42900f07a285b2db86743f0fccce7ad6cdf262f",
+          "role": "mesh",
+          "catalogue_name": "bench",
+          "tris": 170,
+          "native_size_xyz": [
+            0.4,
+            0.47,
+            0.2
+          ],
+          "import": true
+        },
+        {
+          "path": "License.txt",
+          "bytes": 614,
+          "sha256": "bc0de1a0742cb490f9ed4bae0bd284286ebb27e23149b9917c7d8c0d590b8b29",
+          "role": "licence_statement",
+          "import": false
+        }
+      ],
+      "name": "Kenney Furniture Kit 2.0 (34 selected models)",
+      "kind": "prop_kit",
+      "recommendation": "admit",
+      "priority": "4 (S3-B28, W3)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "indoor furniture (about 20 used): living room, kitchen (AgainstWall), bedroom, store room; the parcel payload (cardboardBoxClosed)"
+        },
+        {
+          "family": "street_yard_v1",
+          "role": "bench and trashcan as yard props"
+        }
+      ],
+      "needs": [
+        "N05",
+        "N07",
+        "N09",
+        "N17"
+      ],
+      "attribution": "Furniture Kit by Kenney (www.kenney.nl), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "Every selected model is under 1,000 triangles (largest kitchenStove 830); no textures (material colours); stylised, not metric: doorway is 1.01 units tall and the chair 0.47 units, so the import scale is about 2.0 (E2 sets it from the 0.45 m seat rule).",
+      "facts_from_files": [
+        "Ships FBX, GLB (in a folder named \"GLTF format\"), OBJ, DAE and STL for 140 models."
+      ],
+      "import_notes": [
+        "E2: no Kenney wall, doorway or floor meshes; the shell stays owned.",
+        "Worked-scene hairpin (05 §4.2): table + bookcaseOpen/bookcaseOpenLow (shelf)."
+      ],
+      "not_imported": "The archive's other formats (GLB/glTF, OBJ, DAE, STL), unselected models, preview PNGs, Overview.html and the .url shortcuts stay in the archive and are not imported. GLB copies were read (JSON only) to measure triangles and native sizes.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A05"
+    },
+    {
+      "id": "A06",
+      "slug": "kenney-city-kit-roads",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/city-kit-roads",
+        "download_url": "https://kenney.nl/media/pages/assets/city-kit-roads/74288c9459-1791628607/kenney_city-kit-roads.zip",
+        "version": "2.2",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_city-kit-roads.zip",
+        "bytes": 2852289,
+        "sha256": "374a4552115cbd11b4ec5c930ee31a533562dc78a09af249a655d03f7ea3b959",
+        "file_count": 487,
+        "path": "kenney-city-kit-roads/archive/kenney_city-kit-roads.zip"
+      },
+      "files_root": "kenney-city-kit-roads/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-city-kit-roads",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "Models/FBX format/road-straight.fbx",
+          "bytes": 25328,
+          "sha256": "60070ce6460b0afec112c4980bc4aa1d6c72e24402489dc4e7058395ef9acc22",
+          "role": "mesh",
+          "catalogue_name": "road-straight",
+          "tris": 44,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-straight-half.fbx",
+          "bytes": 25344,
+          "sha256": "d23d18861b3f6a5c39331659814c55e767d31b6a70519cefe58101b2328cd540",
+          "role": "mesh",
+          "catalogue_name": "road-straight-half",
+          "tris": 44,
+          "native_size_xyz": [
+            0.5,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-bend.fbx",
+          "bytes": 29632,
+          "sha256": "41512b89a53af7d710815189bd88c5df3151624289f79a027089b00e577b2c0c",
+          "role": "mesh",
+          "catalogue_name": "road-bend",
+          "tris": 260,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-curve.fbx",
+          "bytes": 30496,
+          "sha256": "47099b56184212f2f9195ba8dc11514ce8b8fe6fbc3415fdf8b7a418c7bcea41",
+          "role": "mesh",
+          "catalogue_name": "road-curve",
+          "tris": 308,
+          "native_size_xyz": [
+            2.0,
+            0.02,
+            2.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-crossroad.fbx",
+          "bytes": 25552,
+          "sha256": "cdb2b7e79cfde2b0018fe8a13dae57d565544ebe49f303a3b8ce92c3546afafe",
+          "role": "mesh",
+          "catalogue_name": "road-crossroad",
+          "tris": 116,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-intersection.fbx",
+          "bytes": 26416,
+          "sha256": "89b327c6cce6035628ba5bdb7147eb9636de3405d4ac10e416aa6bfb9df08635",
+          "role": "mesh",
+          "catalogue_name": "road-intersection",
+          "tris": 84,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-end.fbx",
+          "bytes": 28528,
+          "sha256": "923ce86a7489025adc9ab0fc428ae5510184011244f87cb0fc305c5f4e047210",
+          "role": "mesh",
+          "catalogue_name": "road-end",
+          "tris": 42,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-side.fbx",
+          "bytes": 25504,
+          "sha256": "976aae9097b3b824f9e296d55f648f4d9f8a07f6902419a855685e3ba4399638",
+          "role": "mesh",
+          "catalogue_name": "road-side",
+          "tris": 44,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.31
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-side-entry.fbx",
+          "bytes": 31408,
+          "sha256": "dc434dcfe93bd0d1a664c2568f08c07169f27f43ebcb3e9d24ef9d4f0326959d",
+          "role": "mesh",
+          "catalogue_name": "road-side-entry",
+          "tris": 306,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.31
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-side-exit.fbx",
+          "bytes": 31392,
+          "sha256": "3508854ee4e0fff4b12614733e39e027aae26de6976b04a83773b57d1c97f6d2",
+          "role": "mesh",
+          "catalogue_name": "road-side-exit",
+          "tris": 306,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.31
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-driveway-single.fbx",
+          "bytes": 26160,
+          "sha256": "8bca834ac6130ae1a4b66feb4a3cdeb3012f85254f5e3271c91d903b90a99fb6",
+          "role": "mesh",
+          "catalogue_name": "road-driveway-single",
+          "tris": 60,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-crossing.fbx",
+          "bytes": 25088,
+          "sha256": "429fd0307b7713de16809b2d447ba21d901a4af561d590d519e1f7362984000c",
+          "role": "mesh",
+          "catalogue_name": "road-crossing",
+          "tris": 104,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-square.fbx",
+          "bytes": 28272,
+          "sha256": "fe868d0c0934715bab9753d42861dc2413e7190451945269cfa4ce2cc336f349",
+          "role": "mesh",
+          "catalogue_name": "road-square",
+          "tris": 36,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tile-low.fbx",
+          "bytes": 27472,
+          "sha256": "bad98cd278ed1bf77df00b100a18261d3743f7c039867a34e2f5c480879cb08a",
+          "role": "mesh",
+          "catalogue_name": "tile-low",
+          "tris": 12,
+          "native_size_xyz": [
+            1.0,
+            0.02,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tile-high.fbx",
+          "bytes": 27488,
+          "sha256": "d9a99199193afc7ec2481eb08e27ac90e62a973dd33e33049df79f6756125bb8",
+          "role": "mesh",
+          "catalogue_name": "tile-high",
+          "tris": 12,
+          "native_size_xyz": [
+            1.0,
+            0.25,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tile-slant.fbx",
+          "bytes": 27488,
+          "sha256": "721f8197500e4c1c394aa95a893ab9dd8846448a1a7d53e1cda52cd5b6e1d776",
+          "role": "mesh",
+          "catalogue_name": "tile-slant",
+          "tris": 12,
+          "native_size_xyz": [
+            1.0,
+            0.27,
+            1.0
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/light-square.fbx",
+          "bytes": 26832,
+          "sha256": "31bbb793cc6b8d045a6b14d6ea72fc5f470b7565b109a8169d2bf75bdc47f300",
+          "role": "mesh",
+          "catalogue_name": "light-square",
+          "tris": 60,
+          "native_size_xyz": [
+            0.05,
+            0.6,
+            0.2375
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/light-curved.fbx",
+          "bytes": 26288,
+          "sha256": "be1271595b2921444cc8402bb68c554788677c45e1a2df3263cae271525fca07",
+          "role": "mesh",
+          "catalogue_name": "light-curved",
+          "tris": 92,
+          "native_size_xyz": [
+            0.05,
+            0.675,
+            0.225
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/construction-cone.fbx",
+          "bytes": 26816,
+          "sha256": "06dffcf2a624cfc1f482449fce669e8363eb58601fa67b87a57d73f4f81eebdc",
+          "role": "mesh",
+          "catalogue_name": "construction-cone",
+          "tris": 66,
+          "native_size_xyz": [
+            0.075,
+            0.0938,
+            0.075
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/construction-barrier.fbx",
+          "bytes": 28112,
+          "sha256": "ca6f00717adefcb9c5fb582e64590c0c5c59196ab7ea72426428ef5e56976d9a",
+          "role": "mesh",
+          "catalogue_name": "construction-barrier",
+          "tris": 60,
+          "native_size_xyz": [
+            0.1355,
+            0.13,
+            0.225
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/dumpster.fbx",
+          "bytes": 49744,
+          "sha256": "c1b2d6512a6feb77817e89789de3c4b014b7bbbd4c0de4934813df6bbd968089",
+          "role": "mesh",
+          "catalogue_name": "dumpster",
+          "tris": 234,
+          "native_size_xyz": [
+            0.275,
+            0.2094,
+            0.37
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-sign-stop.fbx",
+          "bytes": 27264,
+          "sha256": "d38509a907cc789a2f6bf9225357ae73a0edaee65f9a85559156ce15b517c5b0",
+          "role": "mesh",
+          "catalogue_name": "road-sign-stop",
+          "tris": 104,
+          "native_size_xyz": [
+            0.0775,
+            0.4941,
+            0.1382
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/road-sign-warning.fbx",
+          "bytes": 27808,
+          "sha256": "6616582c23bac914d189dc3f3cbdc89cbd7a4ec435c3bebe3779b40f97e5011b",
+          "role": "mesh",
+          "catalogue_name": "road-sign-warning",
+          "tris": 104,
+          "native_size_xyz": [
+            0.0773,
+            0.4986,
+            0.1472
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/traffic-light.fbx",
+          "bytes": 29968,
+          "sha256": "586b6f7b52aa320ee735fb4638ff5804b2c542d9f3f1f0dd53dd71e6b6bb2425",
+          "role": "mesh",
+          "catalogue_name": "traffic-light",
+          "tris": 212,
+          "native_size_xyz": [
+            0.1176,
+            0.515,
+            0.09
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/Textures/colormap.png",
+          "bytes": 11428,
+          "sha256": "a48e2962661ae44368ffddf3054f80ed8491d082b757dcc3011184cd9a98b185",
+          "role": "texture",
+          "texture_px": [
+            512,
+            512
+          ],
+          "import": true
+        },
+        {
+          "path": "License.txt",
+          "bytes": 703,
+          "sha256": "d23f51360ca2cd81711bc5b09ddfb28ac94da96d7ca2dbdef12c50f33f35c353",
+          "role": "licence_statement",
+          "import": false
+        }
+      ],
+      "name": "Kenney City Kit (Roads) 2.2 (24 selected models)",
+      "kind": "prop_kit",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "TileGrid road and sidewalk tiles; lamp posts (RR2), signs, traffic light, cones, barrier, dumpster"
+        }
+      ],
+      "needs": [
+        "N12",
+        "N17",
+        "N21"
+      ],
+      "attribution": "City Kit (Roads) by Kenney (www.kenney.nl), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "Every selected model is under 300 triangles; one 512 px colormap texture; tiles are 1.0 x 1.0 units (scale set by E2 from the car and door references).",
+      "facts_from_files": [],
+      "import_notes": [
+        "The kit ships no sample layouts (05 §4.3); outdoor exemplars are owned TileGrid layouts."
+      ],
+      "not_imported": "The archive's other formats (GLB/glTF, OBJ, DAE, STL), unselected models, preview PNGs, Overview.html and the .url shortcuts stay in the archive and are not imported. GLB copies were read (JSON only) to measure triangles and native sizes.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A06"
+    },
+    {
+      "id": "A07",
+      "slug": "kenney-city-kit-suburban",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/city-kit-suburban",
+        "download_url": "https://kenney.nl/media/pages/assets/city-kit-suburban/2c871b7af2-1745479373/kenney_city-kit-suburban_20.zip",
+        "version": "2.0",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_city-kit-suburban_20.zip",
+        "bytes": 3038740,
+        "sha256": "5869c35cf30b1c87bdb2d197b6d325eebadd2ef08ea27f04797e8e08d77a9a39",
+        "file_count": 216,
+        "path": "kenney-city-kit-suburban/archive/kenney_city-kit-suburban_20.zip"
+      },
+      "files_root": "kenney-city-kit-suburban/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-city-kit-suburban",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "Models/FBX format/building-type-a.fbx",
+          "bytes": 58032,
+          "sha256": "04512ed6761e63e04f9a3bf85a5c86d80dea3944c9b2401e66a523a6661d8d53",
+          "role": "mesh",
+          "catalogue_name": "building-type-a",
+          "tris": 1174,
+          "native_size_xyz": [
+            1.3,
+            0.8335,
+            1.0281
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/building-type-b.fbx",
+          "bytes": 76592,
+          "sha256": "be7639283dbd42ae888604da490cc68e401bd7147c2cb7904de2bb814ca57d20",
+          "role": "mesh",
+          "catalogue_name": "building-type-b",
+          "tris": 1748,
+          "native_size_xyz": [
+            1.828,
+            1.1375,
+            1.14
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/building-type-c.fbx",
+          "bytes": 59056,
+          "sha256": "f556ffa40ac8d0e07e5b1cf1d36dadfccae28ac8d56d30964c331ab19e9cc269",
+          "role": "mesh",
+          "catalogue_name": "building-type-c",
+          "tris": 1196,
+          "native_size_xyz": [
+            1.2864,
+            1.0335,
+            1.0281
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/building-type-d.fbx",
+          "bytes": 74624,
+          "sha256": "0121dfcafbe2dd61948be244bd345c04dfc472f7745bff5d1185dfd480a875a3",
+          "role": "mesh",
+          "catalogue_name": "building-type-d",
+          "tris": 1757,
+          "native_size_xyz": [
+            1.7564,
+            1.2375,
+            1.028
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/building-type-e.fbx",
+          "bytes": 73840,
+          "sha256": "cb3211cea3c4e0ad6694afb05418508cda819378fd5bb7eafdec539d72b2c563",
+          "role": "mesh",
+          "catalogue_name": "building-type-e",
+          "tris": 1731,
+          "native_size_xyz": [
+            1.3,
+            1.1375,
+            1.028
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/building-type-f.fbx",
+          "bytes": 76000,
+          "sha256": "82ba9e760fdf9bdc765218da9a6114805bc6050f417f5ee593e360d7b72cc2f2",
+          "role": "mesh",
+          "catalogue_name": "building-type-f",
+          "tris": 1616,
+          "native_size_xyz": [
+            1.428,
+            1.1375,
+            1.4059
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence.fbx",
+          "bytes": 26032,
+          "sha256": "ded136595bb2791d599065b8fdfd4ef18ea7946fa04d66c9df069bbcee7beca5",
+          "role": "mesh",
+          "catalogue_name": "fence",
+          "tris": 88,
+          "native_size_xyz": [
+            0.475,
+            0.27,
+            0.075
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence-1x2.fbx",
+          "bytes": 27872,
+          "sha256": "4111523cae3236f015fd78546a4a671a7e8a5f537ddebd864277e95095fad925",
+          "role": "mesh",
+          "catalogue_name": "fence-1x2",
+          "tris": 156,
+          "native_size_xyz": [
+            0.875,
+            0.27,
+            0.4375
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence-1x3.fbx",
+          "bytes": 29072,
+          "sha256": "ab158093810e814299dbf285cb1dbc6bfab18952bdaffbcd06c38dff37d0d09c",
+          "role": "mesh",
+          "catalogue_name": "fence-1x3",
+          "tris": 204,
+          "native_size_xyz": [
+            1.275,
+            0.27,
+            0.4375
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence-2x2.fbx",
+          "bytes": 29888,
+          "sha256": "fc670e3d22d0d8e1928fab19eb00cc5f70a5d90e578d01383a63218a380963bc",
+          "role": "mesh",
+          "catalogue_name": "fence-2x2",
+          "tris": 236,
+          "native_size_xyz": [
+            0.875,
+            0.27,
+            0.8375
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence-low.fbx",
+          "bytes": 28496,
+          "sha256": "0070d77bd0c93bccc5dea31b310ac7303bf4f751bfb866b6b7a5071c0a273d0f",
+          "role": "mesh",
+          "catalogue_name": "fence-low",
+          "tris": 180,
+          "native_size_xyz": [
+            1.275,
+            0.17,
+            0.8375
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/planter.fbx",
+          "bytes": 33792,
+          "sha256": "0569acd64c59c05ef1f0042b572affaf46792adffd72c69f77819c42a53f38b3",
+          "role": "mesh",
+          "catalogue_name": "planter",
+          "tris": 204,
+          "native_size_xyz": [
+            0.4,
+            0.1771,
+            0.3
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree-large.fbx",
+          "bytes": 29520,
+          "sha256": "1a83b352e177f4cee8ae681358de21774a0736446c418b8ab586db24993d252f",
+          "role": "mesh",
+          "catalogue_name": "tree-large",
+          "tris": 42,
+          "native_size_xyz": [
+            0.2104,
+            0.767,
+            0.243
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree-small.fbx",
+          "bytes": 29584,
+          "sha256": "7f76c0d1cef27c14f1cfbc3c214ef2dd276ab2d40189b01e499d2618d8e1aefb",
+          "role": "mesh",
+          "catalogue_name": "tree-small",
+          "tris": 42,
+          "native_size_xyz": [
+            0.2104,
+            0.567,
+            0.243
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/path-long.fbx",
+          "bytes": 27488,
+          "sha256": "b058ab1b43f219d6a039b6c40d22e481d21ba0fe24b2178ccef41150a9632ddb",
+          "role": "mesh",
+          "catalogue_name": "path-long",
+          "tris": 12,
+          "native_size_xyz": [
+            0.2,
+            0.01,
+            0.4
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/path-short.fbx",
+          "bytes": 27488,
+          "sha256": "9863ed23699d822e26b984a65573351aba346c30daaab33adb7b785b0b167c66",
+          "role": "mesh",
+          "catalogue_name": "path-short",
+          "tris": 12,
+          "native_size_xyz": [
+            0.2,
+            0.01,
+            0.2
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/driveway-short.fbx",
+          "bytes": 27504,
+          "sha256": "2cfa9f7bca2d5b874e7142599c8a2ee57fd268387a62448b3ee2be19bbade5c1",
+          "role": "mesh",
+          "catalogue_name": "driveway-short",
+          "tris": 12,
+          "native_size_xyz": [
+            0.36,
+            0.01,
+            0.2
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/driveway-long.fbx",
+          "bytes": 27488,
+          "sha256": "690a7f9c5dd310b97408f66e4c88b8639979bc936e6afab693e5d11c268d14b2",
+          "role": "mesh",
+          "catalogue_name": "driveway-long",
+          "tris": 12,
+          "native_size_xyz": [
+            0.36,
+            0.01,
+            0.4
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/Textures/colormap.png",
+          "bytes": 11784,
+          "sha256": "9b5de86078c25ef02351a80d35ff3c978693a1044565b73eedd9ae9b5b80665d",
+          "role": "texture",
+          "texture_px": [
+            512,
+            512
+          ],
+          "import": true
+        },
+        {
+          "path": "License.txt",
+          "bytes": 706,
+          "sha256": "d778fa769a89a7d9f167bc337fdf8fc2144e47d9abb0c35eb6ad897c0ee24d0a",
+          "role": "licence_statement",
+          "import": false
+        }
+      ],
+      "name": "Kenney City Kit (Suburban) 2.0 (18 selected models)",
+      "kind": "prop_kit",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "buildings, fences, planters (Row), trees, paths and driveways"
+        }
+      ],
+      "needs": [
+        "N14",
+        "N15",
+        "N17",
+        "N21"
+      ],
+      "attribution": "City Kit (Suburban) by Kenney (www.kenney.nl), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "Largest selected model building-type-a at 1,174 triangles; one 512 px colormap texture; stylised scale.",
+      "facts_from_files": [],
+      "import_notes": [],
+      "not_imported": "The archive's other formats (GLB/glTF, OBJ, DAE, STL), unselected models, preview PNGs, Overview.html and the .url shortcuts stay in the archive and are not imported. GLB copies were read (JSON only) to measure triangles and native sizes.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A07"
+    },
+    {
+      "id": "A08",
+      "slug": "kenney-nature-kit",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/nature-kit",
+        "download_url": "https://kenney.nl/media/pages/assets/nature-kit/37ac38a37b-1677698939/kenney_nature-kit.zip",
+        "version": "2.1",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_nature-kit.zip",
+        "bytes": 10537521,
+        "sha256": "fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d",
+        "file_count": 3618,
+        "path": "kenney-nature-kit/archive/kenney_nature-kit.zip"
+      },
+      "files_root": "kenney-nature-kit/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-nature-kit",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "Models/FBX format/fence_gate.fbx",
+          "bytes": 63280,
+          "sha256": "aed942752ef6c94fd8e677330e7c73c5d6f98dd1a3ab1d1abe6b8c6cdc5d7c91",
+          "role": "mesh",
+          "catalogue_name": "fence_gate",
+          "tris": 524,
+          "native_size_xyz": [
+            1.0,
+            0.345,
+            0.07
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence_simple.fbx",
+          "bytes": 17067,
+          "sha256": "da2730f7311c83b3d2026d7f636c19950075ece9395c675d00ff67772e09b30d",
+          "role": "mesh",
+          "catalogue_name": "fence_simple",
+          "tris": 64,
+          "native_size_xyz": [
+            1.0,
+            0.345,
+            0.07
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/fence_planks.fbx",
+          "bytes": 20273,
+          "sha256": "28ce16106d1abf67acfc122403d073e466ba78eb440fc0e23ab93aec8f8fe108",
+          "role": "mesh",
+          "catalogue_name": "fence_planks",
+          "tris": 96,
+          "native_size_xyz": [
+            1.0,
+            0.345,
+            0.0959
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree_oak.fbx",
+          "bytes": 45836,
+          "sha256": "efa277f3467e6102cce7d35381a4e8256e2346f86c6ce83a0fd02f5586b7c9fe",
+          "role": "mesh",
+          "catalogue_name": "tree_oak",
+          "tris": 196,
+          "native_size_xyz": [
+            0.6406,
+            1.2262,
+            0.7396
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree_default.fbx",
+          "bytes": 30945,
+          "sha256": "687a3f9905b8d832a130f19c62319d8f02d2caf49b74924ed3a87099c93f9566",
+          "role": "mesh",
+          "catalogue_name": "tree_default",
+          "tris": 114,
+          "native_size_xyz": [
+            0.755,
+            1.7079,
+            0.6538
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree_simple.fbx",
+          "bytes": 21511,
+          "sha256": "f35d9a29062038402b6b437d2bbb59265eb4b44a0eaa59a42f791aa4dd8f6080",
+          "role": "mesh",
+          "catalogue_name": "tree_simple",
+          "tris": 62,
+          "native_size_xyz": [
+            0.3546,
+            1.5194,
+            0.4095
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/tree_cone.fbx",
+          "bytes": 34947,
+          "sha256": "da12ecf951191df0727b53cc35898d622da4e68d252507793f4ac1399f2b40c4",
+          "role": "mesh",
+          "catalogue_name": "tree_cone",
+          "tris": 132,
+          "native_size_xyz": [
+            0.5297,
+            1.4303,
+            0.5297
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/plant_bush.fbx",
+          "bytes": 16968,
+          "sha256": "ddedd161e7d9475efddee7fa511b283b6f36f4624b388194d45fbc2bdcba7a0a",
+          "role": "mesh",
+          "catalogue_name": "plant_bush",
+          "tris": 32,
+          "native_size_xyz": [
+            0.396,
+            0.2444,
+            0.396
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/plant_bushLarge.fbx",
+          "bytes": 23496,
+          "sha256": "51860c0a7e4f438c83edc17845ed06ee4e5bde498a952f09db8c4dde889c51e5",
+          "role": "mesh",
+          "catalogue_name": "plant_bushLarge",
+          "tris": 60,
+          "native_size_xyz": [
+            0.3743,
+            0.2429,
+            0.3357
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/rock_largeA.fbx",
+          "bytes": 25590,
+          "sha256": "92d499e82fcb27146ece915cea0ba09427553221124b63bf6193c5ece7dad3e5",
+          "role": "mesh",
+          "catalogue_name": "rock_largeA",
+          "tris": 80,
+          "native_size_xyz": [
+            0.7849,
+            0.2598,
+            1.0155
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/rock_smallA.fbx",
+          "bytes": 13954,
+          "sha256": "2921b4e33d24ddd05f353dbc4aae172d76e7ae517f93f575b83834fd4de68442",
+          "role": "mesh",
+          "catalogue_name": "rock_smallA",
+          "tris": 16,
+          "native_size_xyz": [
+            0.3608,
+            0.1912,
+            0.3608
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/rock_tallA.fbx",
+          "bytes": 35573,
+          "sha256": "7b9a9aab017af1f2cfa8acff5c891e621821ae61ff17b85c90558fd7b9119048",
+          "role": "mesh",
+          "catalogue_name": "rock_tallA",
+          "tris": 136,
+          "native_size_xyz": [
+            0.9831,
+            0.9959,
+            0.6832
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/stump_round.fbx",
+          "bytes": 19248,
+          "sha256": "351e8a302f092c33952ff66681dcb3f4ea2e07c8b83810d5a845dcd61ef06517",
+          "role": "mesh",
+          "catalogue_name": "stump_round",
+          "tris": 56,
+          "native_size_xyz": [
+            0.3213,
+            0.2065,
+            0.371
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/log.fbx",
+          "bytes": 40987,
+          "sha256": "73df7e8e211c75ae95b29a1215d7dfa69548fa6d713a269d47a68a6b6d59738f",
+          "role": "mesh",
+          "catalogue_name": "log",
+          "tris": 200,
+          "native_size_xyz": [
+            0.234,
+            0.1732,
+            0.71
+          ],
+          "import": true
+        },
+        {
+          "path": "License.txt",
+          "bytes": 611,
+          "sha256": "cb96b75e3560ac78d7a53ce6f083f4cdb5c53faea6141b62d63458dcfe1e4b9d",
+          "role": "licence_statement",
+          "import": false
+        }
+      ],
+      "name": "Kenney Nature Kit 1.0 (14 selected models)",
+      "kind": "prop_kit",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "trees, bushes, rocks, stump, log; fence_gate as the RR1 gate leaf (hinge mover); fences"
+        }
+      ],
+      "needs": [
+        "N15",
+        "N18"
+      ],
+      "attribution": "Nature Kit by Kenney (www.kenney.nl), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "Every selected model is under 200 triangles; no textures (material colours).",
+      "facts_from_files": [],
+      "import_notes": [
+        "fence_gate is a mover in RR1: give it a convex or compound collider."
+      ],
+      "not_imported": "The archive's other formats (GLB/glTF, OBJ, DAE, STL), unselected models, preview PNGs, Overview.html and the .url shortcuts stay in the archive and are not imported. GLB copies were read (JSON only) to measure triangles and native sizes.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A08"
+    },
+    {
+      "id": "A09",
+      "slug": "kenney-car-kit",
+      "source": {
+        "kind": "kenney",
+        "page_url": "https://kenney.nl/assets/car-kit",
+        "download_url": "https://kenney.nl/media/pages/assets/car-kit/1a312ec241-1775131960/kenney_car-kit.zip",
+        "version": "3.1",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": {
+        "name": "kenney_car-kit.zip",
+        "bytes": 4814237,
+        "sha256": "fac7dacac5c7874348cf19729af3ef205f3d366493edaf0a827d93f4fdf3d0c4",
+        "file_count": 259,
+        "path": "kenney-car-kit/archive/kenney_car-kit.zip"
+      },
+      "files_root": "kenney-car-kit/extracted",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "kenney-car-kit",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "Models/FBX format/sedan.fbx",
+          "bytes": 114272,
+          "sha256": "0affa82e6b09440844b2d69dfccfa1ec962e5915b08c2740efe9abe3964ac579",
+          "role": "mesh",
+          "catalogue_name": "sedan",
+          "tris": 2032,
+          "native_size_xyz": [
+            1.5,
+            1.3,
+            2.55
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/hatchback-sports.fbx",
+          "bytes": 116032,
+          "sha256": "ecd7df3d2be99bd0c798836031e093a02c259cfa0a4841233d4ab62e35cdd4bf",
+          "role": "mesh",
+          "catalogue_name": "hatchback-sports",
+          "tris": 2088,
+          "native_size_xyz": [
+            1.3,
+            1.1,
+            2.85
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/suv.fbx",
+          "bytes": 135104,
+          "sha256": "d44b0558458fea1f51de83c62f5c21bf82e1feebcf1fca396a73a989bb6afb12",
+          "role": "mesh",
+          "catalogue_name": "suv",
+          "tris": 2474,
+          "native_size_xyz": [
+            1.5,
+            1.3,
+            2.7
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/van.fbx",
+          "bytes": 115488,
+          "sha256": "0717a81e7770300e96faa0a52910bea287f591ec8d0b956667f74819c5df0bbb",
+          "role": "mesh",
+          "catalogue_name": "van",
+          "tris": 2082,
+          "native_size_xyz": [
+            1.5,
+            1.35,
+            2.75
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/delivery.fbx",
+          "bytes": 134544,
+          "sha256": "20b9d04fef940e003ef1bca4a1b3533bf443e81e43aa265972aa66a9d02bf60e",
+          "role": "mesh",
+          "catalogue_name": "delivery",
+          "tris": 2476,
+          "native_size_xyz": [
+            1.5,
+            1.65,
+            3.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/delivery-flat.fbx",
+          "bytes": 131216,
+          "sha256": "c39a98fb42d3177f58b96862e20de7dbc723aca79cff2492ff253f3c0b76e61f",
+          "role": "mesh",
+          "catalogue_name": "delivery-flat",
+          "tris": 2574,
+          "native_size_xyz": [
+            1.5,
+            1.35,
+            3.25
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/truck.fbx",
+          "bytes": 116272,
+          "sha256": "3820fb12d04a558fe2a8eaecd988c8ee865ea3898817bf40089777d76b0c5a8e",
+          "role": "mesh",
+          "catalogue_name": "truck",
+          "tris": 2082,
+          "native_size_xyz": [
+            1.5,
+            1.3,
+            2.95
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/taxi.fbx",
+          "bytes": 115344,
+          "sha256": "084415c990ed48a6e05ce02da4de829b10ad0228fbe2068dfff5f4346d643a65",
+          "role": "mesh",
+          "catalogue_name": "taxi",
+          "tris": 2072,
+          "native_size_xyz": [
+            1.5,
+            1.5,
+            2.75
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/box.fbx",
+          "bytes": 29392,
+          "sha256": "a5841846122b5c3e45e48fbb125cf35875ce02e20d586effc3db689937005548",
+          "role": "mesh",
+          "catalogue_name": "box",
+          "tris": 124,
+          "native_size_xyz": [
+            0.715,
+            0.715,
+            0.715
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/cone.fbx",
+          "bytes": 30144,
+          "sha256": "dc08fcf65f6e7b6b7e22e81698a7597734e2d70e232343967cdfe45a1257bbc3",
+          "role": "mesh",
+          "catalogue_name": "cone",
+          "tris": 172,
+          "native_size_xyz": [
+            0.4762,
+            0.5952,
+            0.4762
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/cone-flat.fbx",
+          "bytes": 30176,
+          "sha256": "410b68ada884b0345cb7717afa9b292edfb66af1f4e20a0f79221a4eb81ba1f5",
+          "role": "mesh",
+          "catalogue_name": "cone-flat",
+          "tris": 172,
+          "native_size_xyz": [
+            0.4762,
+            0.281,
+            0.4762
+          ],
+          "import": true
+        },
+        {
+          "path": "Models/FBX format/Textures/colormap.png",
+          "bytes": 12371,
+          "sha256": "f3622a03a20c6696065cae9cbe391351be873508af190c2ebd1d420c055787a5",
+          "role": "texture",
+          "texture_px": [
+            512,
+            512
+          ],
+          "import": true
+        },
+        {
+          "path": "License.txt",
+          "bytes": 696,
+          "sha256": "c33b7f6453d134deae7b1b8493717d9ccfa754c25ab97f6de89b88f8fda19b00",
+          "role": "licence_statement",
+          "import": false
+        }
+      ],
+      "name": "Kenney Car Kit 3.1 (11 selected models)",
+      "kind": "prop_kit",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "parked and scripted cars, the delivery van, a box, traffic cones (Row)"
+        }
+      ],
+      "needs": [
+        "N16",
+        "N17"
+      ],
+      "attribution": "Car Kit by Kenney (www.kenney.nl), CC0 1.0. Credit is optional; given as a courtesy.",
+      "gates_summary": "Cars are about 2,000-2,500 triangles each; one 512 px colormap texture; sedan 2.55 units long (a real sedan is about 4.5 m, so the import scale is about 1.75).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Scripted cars are movers: convex or compound colliders (05 §6.2)."
+      ],
+      "not_imported": "The archive's other formats (GLB/glTF, OBJ, DAE, STL), unselected models, preview PNGs, Overview.html and the .url shortcuts stay in the archive and are not imported. GLB copies were read (JSON only) to measure triangles and native sizes. The kart racers and debris models are not selected.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A09"
+    },
+    {
+      "id": "A10",
+      "slug": "polyhaven-ArmChair_01",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/ArmChair_01",
+        "api_info_url": "https://api.polyhaven.com/info/ArmChair_01",
+        "api_files_url": "https://api.polyhaven.com/files/ArmChair_01",
+        "version": "files_hash 8a04a102d4a1e1a480bc4288384d4a2dfd649608",
+        "api_info_sha256": "83339949fa9245cddfbd2ec97768d708f7994b74ad4c2b85017ee4cec060897a",
+        "api_files_sha256": "cb73da530292cad49b3d68521284f365ea80cf35df35e9afdf2f30c8d2d2b37d",
+        "retrieved_at": "2026-10-15T06:58:52+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Kirill Sannikov": "All"
+        },
+        "name": "Arm Chair 01",
+        "api_polycount": 5626,
+        "api_dimensions_mm": [
+          848.4,
+          765.8,
+          1065.1
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-ArmChair_01",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "fbx_1k/ArmChair_01_1k.fbx",
+          "bytes": 251612,
+          "sha256": "055113eb7a583d827b5ce3fd2251cf391ee0b9fb924bc36c55e846f121959e37",
+          "role": "mesh",
+          "md5_api": "6a541a4662f355a596bb570ecb18219c",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/ArmChair_01/ArmChair_01_1k.fbx",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/Armchair_01_diff_1k.jpg",
+          "bytes": 184246,
+          "sha256": "db30fc9ab61ac50c91ab7573583d2855a2910df1ecade02b89e3e8ab8d4e4c2d",
+          "role": "texture",
+          "md5_api": "9166f2c24f2114a5fa5513950ed9b9ae",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/Armchair_01_metallic_1k.exr",
+          "bytes": 4784,
+          "sha256": "b88f1b9344bbbe330342b7eaed575e99c6cebd0c59c7c898793876d106cbc357",
+          "role": "texture",
+          "md5_api": "789f74056f576358c07bdc49453778b5",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/ArmChair_01/Armchair_01_metallic_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/Armchair_01_nor_gl_1k.exr",
+          "bytes": 2069578,
+          "sha256": "cc438c7521b06122ca9a02f2452e401cbcabbb4e9886848969132dd3aee58c47",
+          "role": "texture",
+          "md5_api": "e15277a021ec654e34f2bb1a0011ec38",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/ArmChair_01/Armchair_01_nor_gl_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/Armchair_01_roughness_1k.jpg",
+          "bytes": 100070,
+          "sha256": "c39efcacd7ed717b259106ff5309d6a1188d5cb8e706a36f149e1a3e5eef8d13",
+          "role": "texture",
+          "md5_api": "fd2afddb870a6c575146b916cbd61bed",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_roughness_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "gltf_1k/ArmChair_01.bin",
+          "bytes": 154012,
+          "sha256": "42a4206ea8bb3f7c3c1500ca3e408e084e8687cd3cc9cbf095b3344e215e0db6",
+          "role": "measurement_only",
+          "md5_api": "fbd842795fdec75d94f1335c28acfc0e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ArmChair_01/ArmChair_01.bin",
+          "import": false
+        },
+        {
+          "path": "gltf_1k/ArmChair_01_1k.gltf",
+          "bytes": 2643,
+          "sha256": "91e39d5b35f36c8074b7b6432f6fd77f5f1a257c4d6af3924c0b263eb674286b",
+          "role": "measurement_only",
+          "md5_api": "39d1e4b0ffdde688c98335c9621e3aae",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ArmChair_01/ArmChair_01_1k.gltf",
+          "tris": 5626,
+          "native_size_xyz": [
+            0.8484,
+            1.0651,
+            0.7658
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/Armchair_01_arm_1k.jpg",
+          "bytes": 138327,
+          "sha256": "d272c68e8180f2a381314ac0cef5a9165d15d951a0558cb40a17af71cf6a51c6",
+          "role": "measurement_only",
+          "md5_api": "2ea528244dd6fc0deb2af1a555c0a312",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/Armchair_01_diff_1k.jpg",
+          "bytes": 184246,
+          "sha256": "db30fc9ab61ac50c91ab7573583d2855a2910df1ecade02b89e3e8ab8d4e4c2d",
+          "role": "measurement_only",
+          "md5_api": "9166f2c24f2114a5fa5513950ed9b9ae",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/Armchair_01_nor_gl_1k.jpg",
+          "bytes": 289916,
+          "sha256": "f5e4a43a12e79537e53e27c2bd4c5296b3e191cd6b301afce9fafd9d38238dde",
+          "role": "measurement_only",
+          "md5_api": "8541821edd6dcb319b7f9841d849fbbe",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        }
+      ],
+      "name": "Poly Haven ArmChair_01 (FBX 1K)",
+      "kind": "model",
+      "recommendation": "admit",
+      "priority": "4 (S3-B28, W3)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "armchair: detailed indoor shadow caster"
+        }
+      ],
+      "needs": [
+        "N06"
+      ],
+      "attribution": "Arm Chair 01 by Kirill Sannikov, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "5,626 triangles (glTF count; API polycount 5626); JPG maps 1024x1024 px; API dimensions 0.848 x 0.766 x 1.065 m (W x D x H); data only.",
+      "facts_from_files": [],
+      "import_notes": [
+        "The FBX 1K references a JPG diffuse and roughness map and EXR normal (OpenGL convention, as Unity expects) and metallic maps; E2 builds the URP/Lit material. Check the FBX unit scale against the API dimensions (mm)."
+      ],
+      "not_imported": "The glTF 1K copy (with JPG maps) was downloaded only to measure triangles and size; E2 imports the FBX 1K and its textures.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A10"
+    },
+    {
+      "id": "A11",
+      "slug": "polyhaven-wooden_bookshelf_worn",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/wooden_bookshelf_worn",
+        "api_info_url": "https://api.polyhaven.com/info/wooden_bookshelf_worn",
+        "api_files_url": "https://api.polyhaven.com/files/wooden_bookshelf_worn",
+        "version": "files_hash 7db4a47cb5d2cf4dccb714c4ada6008321217fcb",
+        "api_info_sha256": "8cae5237da85ade65ad49fca4ba6c72389ae2d9e7011f63afcc1c938d23d53f1",
+        "api_files_sha256": "3939b6a8dd4be539d6c2f7bbcbebb51b0b5ec13755266e8e3ea2b21c98411b43",
+        "retrieved_at": "2026-10-15T06:58:59+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Ulan Cabanilla": "All"
+        },
+        "name": "Wooden Bookshelf Worn",
+        "api_polycount": 10106,
+        "api_dimensions_mm": [
+          1374.0,
+          581.3,
+          2063.4
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-wooden_bookshelf_worn",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "fbx_1k/textures/wooden_bookshelf_worn_diff_1k.jpg",
+          "bytes": 799126,
+          "sha256": "970f60178decadd0d8fb1e5872f718350a49b027fd69469210c41ead350cba56",
+          "role": "texture",
+          "md5_api": "8f92c92e6473010e7df9b11f32d1234a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/wooden_bookshelf_worn_metal_1k.exr",
+          "bytes": 25047,
+          "sha256": "fcc874ac5bda40e6196165494961eab77226f91c8deed771c40dd3aac86022ec",
+          "role": "texture",
+          "md5_api": "30f343cffe827ab74c381466c812f607",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_metal_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/wooden_bookshelf_worn_nor_gl_1k.exr",
+          "bytes": 2148373,
+          "sha256": "29aba81b6a68fdd77f83ef807c1fb8dfd25cf259df8f1828aaf3c9e2ac04bd5d",
+          "role": "texture",
+          "md5_api": "e59c32876f29f95bd16dcdf1728a5d7e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/wooden_bookshelf_worn_rough_1k.exr",
+          "bytes": 975922,
+          "sha256": "bf16b5f45c11bd2660eba64b6a2f053d2f5f7303ee6c11c7671bb43cba2e33ef",
+          "role": "texture",
+          "md5_api": "31d03e316a4808de6e9057c4b742dac5",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_rough_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/wooden_bookshelf_worn_1k.fbx",
+          "bytes": 314092,
+          "sha256": "0e7b4870f4def36822d2466ed9e47bd5162279a64117e37a7e76eca97ae640ba",
+          "role": "mesh",
+          "md5_api": "b08c221fe3f8c07b101ddf240a85bbac",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.fbx",
+          "import": true
+        },
+        {
+          "path": "gltf_1k/textures/wooden_bookshelf_worn_arm_1k.jpg",
+          "bytes": 713979,
+          "sha256": "41b3aca38fb55cb300d971016a597c80425da3744a6d33d82fe78f9dbe609eaa",
+          "role": "measurement_only",
+          "md5_api": "7252efe4bd18f6dfdc014a9f4ccdf065",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/wooden_bookshelf_worn_diff_1k.jpg",
+          "bytes": 799126,
+          "sha256": "970f60178decadd0d8fb1e5872f718350a49b027fd69469210c41ead350cba56",
+          "role": "measurement_only",
+          "md5_api": "8f92c92e6473010e7df9b11f32d1234a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/wooden_bookshelf_worn_nor_gl_1k.jpg",
+          "bytes": 993276,
+          "sha256": "90ffb1b3f7bb638d5a7e1a2b244a260d623e314a6010a6b8c23c57203e510ac9",
+          "role": "measurement_only",
+          "md5_api": "0e6f33c00eec432dd17178a4e5feb4f2",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/wooden_bookshelf_worn.bin",
+          "bytes": 267964,
+          "sha256": "170758113b50132380ab46943f6eab18f2714460dead065aae37241a94abf0f9",
+          "role": "measurement_only",
+          "md5_api": "3842de1943f58cdafb3a25d384b2400f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_bookshelf_worn/wooden_bookshelf_worn.bin",
+          "import": false
+        },
+        {
+          "path": "gltf_1k/wooden_bookshelf_worn_1k.gltf",
+          "bytes": 2849,
+          "sha256": "a1c5b3f1e71ae0b5eb73047e8097bceaa5f17e5d2d0d7ae1b8053d5ec0878fc6",
+          "role": "measurement_only",
+          "md5_api": "f8bb25dfb3c646e5c4f420d800276928",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf",
+          "tris": 10106,
+          "native_size_xyz": [
+            1.374,
+            2.0634,
+            0.5813
+          ],
+          "import": false
+        }
+      ],
+      "name": "Poly Haven wooden_bookshelf_worn (FBX 1K)",
+      "kind": "model",
+      "recommendation": "admit",
+      "priority": "4 (S3-B28, W3)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "shelf / bookcase: detailed shadow caster; AgainstWall member"
+        }
+      ],
+      "needs": [
+        "N06"
+      ],
+      "attribution": "Wooden Bookshelf Worn by Ulan Cabanilla, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "10,106 triangles (glTF count; API polycount 10106); JPG maps 1024x1024 px; API dimensions 1.374 x 0.581 x 2.063 m (W x D x H); data only.",
+      "facts_from_files": [],
+      "import_notes": [
+        "The FBX 1K references a JPG diffuse and roughness map and EXR normal (OpenGL convention, as Unity expects) and metallic maps; E2 builds the URP/Lit material. Check the FBX unit scale against the API dimensions (mm)."
+      ],
+      "not_imported": "The glTF 1K copy (with JPG maps) was downloaded only to measure triangles and size; E2 imports the FBX 1K and its textures.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A11"
+    },
+    {
+      "id": "A12",
+      "slug": "polyhaven-round_wooden_table_02",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/round_wooden_table_02",
+        "api_info_url": "https://api.polyhaven.com/info/round_wooden_table_02",
+        "api_files_url": "https://api.polyhaven.com/files/round_wooden_table_02",
+        "version": "files_hash f21803c204b5835f887cdc37016c77a16fa1d8fb",
+        "api_info_sha256": "aeca727ca574461d20f2190ad1c699d2c4a5f4c39d5ef2830dfefa534b676569",
+        "api_files_sha256": "23444ec5c895e3271f1bc5ad7607ff30e61a5edb9e38da277c12f07d0eee926b",
+        "retrieved_at": "2026-10-15T06:59:16+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Ulan Cabanilla": "All"
+        },
+        "name": "Round Wooden Table 02",
+        "api_polycount": 4254,
+        "api_dimensions_mm": [
+          796.2,
+          796.2,
+          746.0
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-round_wooden_table_02",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "fbx_1k/round_wooden_table_02_1k.fbx",
+          "bytes": 135852,
+          "sha256": "10251d1d166bea4eaeff96341be4257a38bfde705d7cc6f9aaa6bd17cc30d5c2",
+          "role": "mesh",
+          "md5_api": "67130651d54fc84ce9daf4478486c4cc",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/round_wooden_table_02/round_wooden_table_02_1k.fbx",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/round_wooden_table_02_diff_1k.jpg",
+          "bytes": 470007,
+          "sha256": "9872acedc6be92ef232c581c8e9ce435e4aa0d8f5c4b75e4ce445995a3ef8c28",
+          "role": "texture",
+          "md5_api": "2f16277bfd0ff661de3245c11d0b556e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/round_wooden_table_02_metal_1k.exr",
+          "bytes": 96138,
+          "sha256": "4235f01f48fe3b3408b1ddddb2973e85154744348c79c5c1eeac8a97fb904fd2",
+          "role": "texture",
+          "md5_api": "2863cdd8bb3c2141cecd960220afe3c7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/round_wooden_table_02/round_wooden_table_02_metal_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/round_wooden_table_02_nor_gl_1k.exr",
+          "bytes": 1428557,
+          "sha256": "9f8bd07b92498bbc8871f91fa8a27d6440919ebfe896d43d1a91c8844825b61f",
+          "role": "texture",
+          "md5_api": "9a1166fb439fc93af891fbb36cd7de6b",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/round_wooden_table_02/round_wooden_table_02_nor_gl_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/round_wooden_table_02_rough_1k.exr",
+          "bytes": 556766,
+          "sha256": "95131a0d2db6d2bc49077ac5aea5fc78212d7103efdff282e09c61fabe7e914e",
+          "role": "texture",
+          "md5_api": "e421034c6abbc1f50a70e7f54fa59b13",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/round_wooden_table_02/round_wooden_table_02_rough_1k.exr",
+          "import": true
+        },
+        {
+          "path": "gltf_1k/round_wooden_table_02.bin",
+          "bytes": 135412,
+          "sha256": "fa9a0ed80be31d9160207913762cedc5de21d1cb37b01a5ae6caa23ce7a741b6",
+          "role": "measurement_only",
+          "md5_api": "026ad1fd824b6eb38a4a260565471243",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/round_wooden_table_02/round_wooden_table_02.bin",
+          "import": false
+        },
+        {
+          "path": "gltf_1k/round_wooden_table_02_1k.gltf",
+          "bytes": 2851,
+          "sha256": "df65c35148280a06efcc06bfa75432bb13f29318e869597fc94f364ce2b55974",
+          "role": "measurement_only",
+          "md5_api": "d0d30c21d878a5f1f36a96b33458aba0",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/round_wooden_table_02/round_wooden_table_02_1k.gltf",
+          "tris": 4254,
+          "native_size_xyz": [
+            0.7962,
+            0.746,
+            0.7962
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/round_wooden_table_02_arm_1k.jpg",
+          "bytes": 677385,
+          "sha256": "613d051b4c4e093c5e65eec37d39f6f48ac5476e2cb1b59c4b034f308ef1a7ee",
+          "role": "measurement_only",
+          "md5_api": "bd5ba146734d7aa0acdfcae0c66b727f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/round_wooden_table_02_diff_1k.jpg",
+          "bytes": 470007,
+          "sha256": "9872acedc6be92ef232c581c8e9ce435e4aa0d8f5c4b75e4ce445995a3ef8c28",
+          "role": "measurement_only",
+          "md5_api": "2f16277bfd0ff661de3245c11d0b556e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/round_wooden_table_02_nor_gl_1k.jpg",
+          "bytes": 635637,
+          "sha256": "34989b9a15753b964a4d9d6b2673c048ff2c14feedbe4e6adbeb4bf32be8bc8c",
+          "role": "measurement_only",
+          "md5_api": "0f04a60c2f59f09808b26eb594732eed",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        }
+      ],
+      "name": "Poly Haven round_wooden_table_02 (FBX 1K)",
+      "kind": "model",
+      "recommendation": "admit",
+      "priority": "4 (S3-B28, W3)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "table: detailed shadow caster"
+        }
+      ],
+      "needs": [
+        "N06"
+      ],
+      "attribution": "Round Wooden Table 02 by Ulan Cabanilla, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "4,254 triangles (glTF count; API polycount 4254); JPG maps 1024x1024 px; API dimensions 0.796 x 0.796 x 0.746 m (W x D x H); data only.",
+      "facts_from_files": [],
+      "import_notes": [
+        "The FBX 1K references a JPG diffuse and roughness map and EXR normal (OpenGL convention, as Unity expects) and metallic maps; E2 builds the URP/Lit material. Check the FBX unit scale against the API dimensions (mm)."
+      ],
+      "not_imported": "The glTF 1K copy (with JPG maps) was downloaded only to measure triangles and size; E2 imports the FBX 1K and its textures.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A12"
+    },
+    {
+      "id": "A13",
+      "slug": "polyhaven-planter_box_01",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/planter_box_01",
+        "api_info_url": "https://api.polyhaven.com/info/planter_box_01",
+        "api_files_url": "https://api.polyhaven.com/files/planter_box_01",
+        "version": "files_hash e3e14427dcd99e4141916fa2a581509036657015",
+        "api_info_sha256": "8992cc17f1b2683c9b2b9af53fe510544cd0479ac633fe9b136dfb7313b76142",
+        "api_files_sha256": "ab794a5c6bbcca3a1144af7e466210bfb103a37423bba2f2a3087adb31a07b4f",
+        "retrieved_at": "2026-10-15T06:59:22+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "James Ray Cock": "All"
+        },
+        "name": "Planter Box 01",
+        "api_polycount": 8094,
+        "api_dimensions_mm": [
+          912.6,
+          413.7,
+          425.0
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-planter_box_01",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "fbx_1k/planter_box_01_1k.fbx",
+          "bytes": 294636,
+          "sha256": "d04f0c482c5b8ce9233714456331d70bd94a97b44e01520633764e5895c03b29",
+          "role": "mesh",
+          "md5_api": "ee7777aba0dbff63ba8346400ae16353",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/planter_box_01/planter_box_01_1k.fbx",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/planter_box_01_diff_1k.jpg",
+          "bytes": 633117,
+          "sha256": "5ad77068bf07ca371e18322c04641754a7758f4479e2835b93f671b4a5143bee",
+          "role": "texture",
+          "md5_api": "f30b51ecd4af4d14cfa94794d6b47787",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/planter_box_01_metal_1k.exr",
+          "bytes": 72434,
+          "sha256": "81b8f4aa3c1764e44bdb75f96f1714e8afe4609576ccc640d8a7c9db22e0b8d5",
+          "role": "texture",
+          "md5_api": "68dfb0f7a9095b4d8605504151241fbe",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/planter_box_01/planter_box_01_metal_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/planter_box_01_nor_gl_1k.exr",
+          "bytes": 1585534,
+          "sha256": "825c7e435ea7ccfe216c4f3ba3da9414cc61e85b6274fcaa68f29f3a1754e4e5",
+          "role": "texture",
+          "md5_api": "f64a5bb7c349ff7b2d48e106a7f3bde0",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/planter_box_01/planter_box_01_nor_gl_1k.exr",
+          "import": true
+        },
+        {
+          "path": "fbx_1k/textures/planter_box_01_rough_1k.exr",
+          "bytes": 1101287,
+          "sha256": "45b27181f69acb44b91450ad94e03c1916c1217ef7579b714b61d5a4feb0b7d3",
+          "role": "texture",
+          "md5_api": "e857759ec360659d92be7efec2c11b36",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/exr/1k/planter_box_01/planter_box_01_rough_1k.exr",
+          "import": true
+        },
+        {
+          "path": "gltf_1k/planter_box_01.bin",
+          "bytes": 250580,
+          "sha256": "cc97bc9ee05a90c78e27ca575a83eba86955e863dea8a12826f6ff02c2c11db3",
+          "role": "measurement_only",
+          "md5_api": "644c9dedd7c8b090a10fa2be597d36bb",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/planter_box_01/planter_box_01.bin",
+          "import": false
+        },
+        {
+          "path": "gltf_1k/planter_box_01_1k.gltf",
+          "bytes": 2787,
+          "sha256": "15c7ff7396d872e5cad6743c796ff0f42e1f3f831fd334a26aa1fdbd11834a1f",
+          "role": "measurement_only",
+          "md5_api": "731d186af61b042dc4b4a2cd4744c35a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/planter_box_01/planter_box_01_1k.gltf",
+          "tris": 8094,
+          "native_size_xyz": [
+            0.9126,
+            0.425,
+            0.4137
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/planter_box_01_arm_1k.jpg",
+          "bytes": 745610,
+          "sha256": "b80b08f88166360af32a076082daaed820f0d364a5bef0acea651485017ccbd6",
+          "role": "measurement_only",
+          "md5_api": "201a4279feacf18a18e15af184fb4e52",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/planter_box_01_diff_1k.jpg",
+          "bytes": 633117,
+          "sha256": "5ad77068bf07ca371e18322c04641754a7758f4479e2835b93f671b4a5143bee",
+          "role": "measurement_only",
+          "md5_api": "f30b51ecd4af4d14cfa94794d6b47787",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        },
+        {
+          "path": "gltf_1k/textures/planter_box_01_nor_gl_1k.jpg",
+          "bytes": 707323,
+          "sha256": "7d2ad01fdfc8ea9e39af0ddc1db710380afad859dc3848302ff72d21a6e21a27",
+          "role": "measurement_only",
+          "md5_api": "a1b6f6fd3d45f05c9554e6a59fe0cab2",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/planter_box_01/planter_box_01_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": false
+        }
+      ],
+      "name": "Poly Haven planter_box_01 (FBX 1K)",
+      "kind": "model",
+      "recommendation": "admit",
+      "priority": "4 (S3-B28, W3)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "planter for D11 (R14) and Row; detailed shadow caster"
+        }
+      ],
+      "needs": [
+        "N06",
+        "N07"
+      ],
+      "attribution": "Planter Box 01 by James Ray Cock, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "8,094 triangles (glTF count; API polycount 8094); JPG maps 1024x1024 px; API dimensions 0.913 x 0.414 x 0.425 m (W x D x H); data only.",
+      "facts_from_files": [],
+      "import_notes": [
+        "The FBX 1K references a JPG diffuse and roughness map and EXR normal (OpenGL convention, as Unity expects) and metallic maps; E2 builds the URP/Lit material. Check the FBX unit scale against the API dimensions (mm)."
+      ],
+      "not_imported": "The glTF 1K copy (with JPG maps) was downloaded only to measure triangles and size; E2 imports the FBX 1K and its textures.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A13"
+    },
+    {
+      "id": "A14",
+      "slug": "polyhaven-asphalt_02",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/asphalt_02",
+        "api_info_url": "https://api.polyhaven.com/info/asphalt_02",
+        "api_files_url": "https://api.polyhaven.com/files/asphalt_02",
+        "version": "files_hash 2839a331f389f6ad1e30a78f24db58369d92f742",
+        "api_info_sha256": "57c2531983a8cb39898ac92bddf3da84f0550128b23bcc33212b16b270ff2848",
+        "api_files_sha256": "1249520977b7ba990db96a9b4dea2d7d5b8ff6d70c61a7d348310e92f68130d2",
+        "retrieved_at": "2026-10-15T06:59:26+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Rob Tuytel": "All"
+        },
+        "name": "Asphalt 02",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          3000.0,
+          3000
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-asphalt_02",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/asphalt_02_ao_1k.jpg",
+          "bytes": 533336,
+          "sha256": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d",
+          "role": "texture",
+          "md5_api": "db52e3eb4895bbf347246fe8d2d0ebe7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/asphalt_02_arm_1k.jpg",
+          "bytes": 296770,
+          "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+          "role": "texture",
+          "md5_api": "33820445f43af5e5ee484674b6939271",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/asphalt_02_diff_1k.jpg",
+          "bytes": 731707,
+          "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+          "role": "texture",
+          "md5_api": "fa19772d4817754c3efab708c651f5a8",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/asphalt_02_disp_1k.jpg",
+          "bytes": 354943,
+          "sha256": "9e651a0fdb6f9749e9cd7a85b0f470b76c4b1a96837bd7ff30fb5f6bea92d3f1",
+          "role": "texture",
+          "md5_api": "2699b93c9eacfcf2e10582bccf849287",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/asphalt_02_nor_gl_1k.jpg",
+          "bytes": 1240122,
+          "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+          "role": "texture",
+          "md5_api": "338da8de636ea36133170578cac82e8e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/asphalt_02_rough_1k.jpg",
+          "bytes": 544032,
+          "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+          "role": "texture",
+          "md5_api": "ec80a2929797c1b3ffc121c4f665585a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture asphalt_02 (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "ground: asphalt (road and yard surface)"
+        }
+      ],
+      "needs": [
+        "N20"
+      ],
+      "attribution": "Asphalt 02 by Rob Tuytel, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A14"
+    },
+    {
+      "id": "A15",
+      "slug": "polyhaven-pavement_02",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/pavement_02",
+        "api_info_url": "https://api.polyhaven.com/info/pavement_02",
+        "api_files_url": "https://api.polyhaven.com/files/pavement_02",
+        "version": "files_hash 118276f4f44c24ffcff3c88664b905160bf0c243",
+        "api_info_sha256": "44e3454167974cca6266e10697e91820c2c3c13bc1f0d5fdccb54fbe497b0470",
+        "api_files_sha256": "cebed8b53703a41f4184d60f63291d8fbc65c35999c0a4393a2623fac5f06ce2",
+        "retrieved_at": "2026-10-15T06:59:37+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Dario Barresi": "Processing",
+          "Charlotte Baglioni": "Photography"
+        },
+        "name": "Pavement 02",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          2120.0,
+          2120.0
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-pavement_02",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/pavement_02_ao_1k.jpg",
+          "bytes": 977487,
+          "sha256": "2a55b8792cca4624985cf26e7376cbf023f294e3268cc839c37bc1fa51d4bf39",
+          "role": "texture",
+          "md5_api": "e62c0ad58bbd68be1c9cee3ca7605a7d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/pavement_02_arm_1k.jpg",
+          "bytes": 874480,
+          "sha256": "3788c9299f45167a8438af0975004a81bc7d350a770d295be3d9f4a666283ccf",
+          "role": "texture",
+          "md5_api": "d055d1a31f66439e8dd495da6efc1e5f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/pavement_02_diff_1k.jpg",
+          "bytes": 1178347,
+          "sha256": "791d39aadbd48b483468d2ed68d21efce5be197c1d91cf7f3fad7e561c8e7675",
+          "role": "texture",
+          "md5_api": "aa8b6d83c9005d001db57cd76646981a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/pavement_02_disp_1k.jpg",
+          "bytes": 437642,
+          "sha256": "3a78c4cad9ada166dc7f536f9c0734087fdc66365decc647964553226a65d8ba",
+          "role": "texture",
+          "md5_api": "32e32fe4b4c233e37dc09d600f2f554f",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/pavement_02_nor_gl_1k.jpg",
+          "bytes": 738746,
+          "sha256": "a7c962384c155498d1878cda1dca7a4ad738cb15fdb06e3c3ec11238be355b37",
+          "role": "texture",
+          "md5_api": "9a244f2fdee3ad5c7c1cd6cef81713e6",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/pavement_02_rough_1k.jpg",
+          "bytes": 574371,
+          "sha256": "128302c7d47c1273c8e1e1891d11556ebef8aa317f9b5bb111b49aba0dedc7d2",
+          "role": "texture",
+          "md5_api": "8fb04c2d33342684cad58154b88bb72e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pavement_02/pavement_02_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture pavement_02 (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "ground: pavement / concrete (sidewalk)"
+        }
+      ],
+      "needs": [
+        "N20"
+      ],
+      "attribution": "Pavement 02 by Dario Barresi, Charlotte Baglioni, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A15"
+    },
+    {
+      "id": "A16",
+      "slug": "polyhaven-leafy_grass",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/leafy_grass",
+        "api_info_url": "https://api.polyhaven.com/info/leafy_grass",
+        "api_files_url": "https://api.polyhaven.com/files/leafy_grass",
+        "version": "files_hash 90fd49a21ddface404d32d9956c3a9f3ca8e0679",
+        "api_info_sha256": "42319a9a40b8f8e01402b3cbf3bf3d7b08bae0d253a5a00818cf8d617cc98c4f",
+        "api_files_sha256": "705daf71157e399391d094d14cd9e932d5c337bb2c3044bb91823145162afc83",
+        "retrieved_at": "2026-10-15T06:59:40+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Charlotte Baglioni": "All"
+        },
+        "name": "Leafy Grass",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          2000,
+          2000
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-leafy_grass",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/leafy_grass_ao_1k.jpg",
+          "bytes": 1056302,
+          "sha256": "0a53eeb9a89531b5d2ceb42f5d86f320396612844dc376c8f0d6d93d6e14cefa",
+          "role": "texture",
+          "md5_api": "c9d0077eefe28c5b18cf2fe78e945abb",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/leafy_grass_arm_1k.jpg",
+          "bytes": 1010081,
+          "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d",
+          "role": "texture",
+          "md5_api": "44fb4e40ef0f3425a7d1a14bc328e4d8",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/leafy_grass_diff_1k.jpg",
+          "bytes": 1195394,
+          "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+          "role": "texture",
+          "md5_api": "0dbc071e91d6905edfcfbe8eb785a1ab",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/leafy_grass_disp_1k.jpg",
+          "bytes": 742755,
+          "sha256": "3c78000885796046cc90cec2a61abea0f65cd8fb6585ac2a7b5987f73c5aa98e",
+          "role": "texture",
+          "md5_api": "df6cb89fb7072d00f2de804bf9e4584d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/leafy_grass_nor_gl_1k.jpg",
+          "bytes": 1466049,
+          "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+          "role": "texture",
+          "md5_api": "8279e096e204ea326d57a318869f99df",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/leafy_grass_rough_1k.jpg",
+          "bytes": 511385,
+          "sha256": "0c2a1d91aacb8e54a496051b59854e51e456fe858abeade778e308359ef16463",
+          "role": "texture",
+          "md5_api": "05f6bb1383e12b327727d313c5899cf2",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture leafy_grass (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit",
+      "priority": "5 (S3-B34, W5)",
+      "use": [
+        {
+          "family": "street_yard_v1",
+          "role": "ground: grass"
+        }
+      ],
+      "needs": [
+        "N20"
+      ],
+      "attribution": "Leafy Grass by Charlotte Baglioni, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A16"
+    },
+    {
+      "id": "A17",
+      "slug": "polyhaven-laminate_floor_02",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/laminate_floor_02",
+        "api_info_url": "https://api.polyhaven.com/info/laminate_floor_02",
+        "api_files_url": "https://api.polyhaven.com/files/laminate_floor_02",
+        "version": "files_hash c5bf4f78e51905d1dc9c8b408abedc65b1933483",
+        "api_info_sha256": "1cffdaaf7ca32d55c3c2f01602cee6b099cabd08920c8d099ad10deebac8f76d",
+        "api_files_sha256": "fd79fd767ca8c4ba3086fdc1c909fc50366c909d2efe4744613b8a102201a518",
+        "retrieved_at": "2026-10-15T06:59:44+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Dario Barresi": "Processing",
+          "Charlotte Baglioni": "photography"
+        },
+        "name": "Laminate Floor 02",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          1700.0,
+          1700.0
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-laminate_floor_02",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/laminate_floor_02_ao_1k.jpg",
+          "bytes": 419048,
+          "sha256": "456e26260c0b46171d4005701dd17c3c073fc325b65c3b2b2c9c2383d46c4a6b",
+          "role": "texture",
+          "md5_api": "3b3461b6272a4b0849e157ecf9712e00",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/laminate_floor_02_arm_1k.jpg",
+          "bytes": 595827,
+          "sha256": "92b006e3cb98766cb904b5b373d1264290e1cd10fe4ab7a85425db33f0313a75",
+          "role": "texture",
+          "md5_api": "9db91bd64004a9e0e3c8fedd641352ba",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/laminate_floor_02_diff_1k.jpg",
+          "bytes": 721641,
+          "sha256": "c112a8fb107d8600a2974af2f9fa9b595c491a33a59982e22706e9650990bf8f",
+          "role": "texture",
+          "md5_api": "34ab81c5882c1083028ffa71d40fe44d",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/laminate_floor_02_disp_1k.jpg",
+          "bytes": 544686,
+          "sha256": "2c80b1b3af652e8d3c31f2929d74152dcd2332cb04dd6d1a0f2ee04c7f1cd8ae",
+          "role": "texture",
+          "md5_api": "3f1eac5fa6efe9241822a1c47686109e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/laminate_floor_02_nor_gl_1k.jpg",
+          "bytes": 515725,
+          "sha256": "ec501e1c76269cabc1648ab0e3f38db1b062ffef7ff4ce037fdc369383afd005",
+          "role": "texture",
+          "md5_api": "40f4b1e4a5cafbd3bd1b02e8367cf3b1",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/laminate_floor_02_rough_1k.jpg",
+          "bytes": 560815,
+          "sha256": "1d48d21a8497d83d4148e4378bf6891e052c98b58cdce1f79003bcc24a3aff8f",
+          "role": "texture",
+          "md5_api": "6ef14a4d438a44103689739248ef50b7",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/laminate_floor_02/laminate_floor_02_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture laminate_floor_02 (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit only if E2 uses textured shells",
+      "priority": "6 (optional)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "optional: wood floor (lowest priority; flat colours are the core)"
+        }
+      ],
+      "needs": [
+        "N11"
+      ],
+      "attribution": "Laminate Floor 02 by Dario Barresi, Charlotte Baglioni, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A17"
+    },
+    {
+      "id": "A18",
+      "slug": "polyhaven-painted_plaster_wall",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/painted_plaster_wall",
+        "api_info_url": "https://api.polyhaven.com/info/painted_plaster_wall",
+        "api_files_url": "https://api.polyhaven.com/files/painted_plaster_wall",
+        "version": "files_hash 77e9d68a3359a2815a60a62fd3f0eba0f2f41994",
+        "api_info_sha256": "945c95e39d5901376148872935fc688ea2c1651395a196153844877fc737cb5e",
+        "api_files_sha256": "1bd19a9d80f00ff073f4a9a8e99375286f31604728fd5835b0d1c1d8add3fdd6",
+        "retrieved_at": "2026-10-15T06:59:48+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Amal Kumar": "All"
+        },
+        "name": "Painted Plaster Wall",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          2000,
+          2000
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-painted_plaster_wall",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/painted_plaster_wall_ao_1k.jpg",
+          "bytes": 555806,
+          "sha256": "4f2080ec7cf0f30b3947c54e707507802acb1b4247afc8cdd35f60d34b54e4a0",
+          "role": "texture",
+          "md5_api": "53304166d9a6943d41c7bae037fba208",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/painted_plaster_wall_arm_1k.jpg",
+          "bytes": 511105,
+          "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+          "role": "texture",
+          "md5_api": "a4c1ff7470669daec9e274d915471246",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/painted_plaster_wall_diff_1k.jpg",
+          "bytes": 686726,
+          "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+          "role": "texture",
+          "md5_api": "15ba8c1f63a5ab412b1eabe31728540a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/painted_plaster_wall_disp_1k.jpg",
+          "bytes": 467406,
+          "sha256": "5cccd078f36dfcfeefb75d8070a37a3948cf2e23013a6df61fb63547b15f6684",
+          "role": "texture",
+          "md5_api": "25854e349663a15001215c53cf153215",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/painted_plaster_wall_nor_gl_1k.jpg",
+          "bytes": 900461,
+          "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+          "role": "texture",
+          "md5_api": "43fff290583dbdfc9bfa088a2750e840",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/painted_plaster_wall_rough_1k.jpg",
+          "bytes": 354762,
+          "sha256": "e0564c297b22ab1cf4ef02a82157b84ce3b92eb4fd49d9c64b7256a8b300af82",
+          "role": "texture",
+          "md5_api": "e076a6360329a2bc18c7397dc50c074a",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture painted_plaster_wall (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit only if E2 uses textured shells",
+      "priority": "6 (optional)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "optional: painted plaster walls (lowest priority)"
+        }
+      ],
+      "needs": [
+        "N11"
+      ],
+      "attribution": "Painted Plaster Wall by Amal Kumar, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A18"
+    },
+    {
+      "id": "A19",
+      "slug": "polyhaven-floor_tiles_06",
+      "source": {
+        "kind": "polyhaven",
+        "page_url": "https://polyhaven.com/a/floor_tiles_06",
+        "api_info_url": "https://api.polyhaven.com/info/floor_tiles_06",
+        "api_files_url": "https://api.polyhaven.com/files/floor_tiles_06",
+        "version": "files_hash 22b151bef1f180591e0d306e551fb15e4bdf2990",
+        "api_info_sha256": "bbafc7ae91c84b89d1b428a835fe0c7655d13edd9421e4eee04500004e15d2a9",
+        "api_files_sha256": "6c9e760e24c62b4e2ffa81315359e93409e68c1f6081a63c9a36da9d62489c73",
+        "retrieved_at": "2026-10-15T06:59:53+00:00",
+        "retrieved_by": "s3-procure (AI agent lane)",
+        "authors": {
+          "Rob Tuytel": "All"
+        },
+        "name": "Floor Tiles 06",
+        "api_polycount": null,
+        "api_dimensions_mm": [
+          3000,
+          3000
+        ]
+      },
+      "archive": null,
+      "files_root": "polyhaven-floor_tiles_06",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "tier": 1,
+        "statement": "polyhaven-licence-page",
+        "legal_text": "cc0-legalcode",
+        "redistribution": "source_ok",
+        "ai_input_restriction": false,
+        "attribution_required": false
+      },
+      "files": [
+        {
+          "path": "textures_1k/floor_tiles_06_ao_1k.jpg",
+          "bytes": 196815,
+          "sha256": "b83b09eb794060185d73d6395b87d2df411830b11073474a8e330d373e86ee45",
+          "role": "texture",
+          "md5_api": "47673791530734e44687f0c748c10172",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_ao_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/floor_tiles_06_arm_1k.jpg",
+          "bytes": 54871,
+          "sha256": "c2f22a181363d4b64fbdbc57c65492eaeac1d09a761b1cbc00dfd4dfc72b003d",
+          "role": "texture",
+          "md5_api": "313293cb07aca1d9c9c4cce85eeb794e",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_arm_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/floor_tiles_06_diff_1k.jpg",
+          "bytes": 356257,
+          "sha256": "ac159ca6072e30dd9d5c65e2d6eae7bb55a7dc9f06e6d141e9119390563511c2",
+          "role": "texture",
+          "md5_api": "a911ad8dc31e4f49a7cf782a114f7aa6",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_diff_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/floor_tiles_06_disp_1k.jpg",
+          "bytes": 87985,
+          "sha256": "610a2f545ab3557df67c1c9d0cf06507f3e422f2652874dad38c62ba63d1056a",
+          "role": "texture",
+          "md5_api": "6a046962ff4dc762c1ed00d45291ce97",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_disp_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/floor_tiles_06_nor_gl_1k.jpg",
+          "bytes": 121299,
+          "sha256": "efaff964d5688dd52ea3b876d5dac63ffee76d8d7270e30c11c81095246d5fdd",
+          "role": "texture",
+          "md5_api": "6089f05b33713ae6758d8301739fbc94",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_nor_gl_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        },
+        {
+          "path": "textures_1k/floor_tiles_06_rough_1k.jpg",
+          "bytes": 114013,
+          "sha256": "9c1996177892f220bcfdbc44675d0cd404482cfa80b1c577c7bcc100637ef8b6",
+          "role": "texture",
+          "md5_api": "4142e0781a51f8a3214ed9d5c59da348",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/floor_tiles_06/floor_tiles_06_rough_1k.jpg",
+          "texture_px": [
+            1024,
+            1024
+          ],
+          "import": true
+        }
+      ],
+      "name": "Poly Haven texture floor_tiles_06 (1K JPG maps)",
+      "kind": "texture",
+      "recommendation": "admit only if E2 uses textured shells",
+      "priority": "6 (optional)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "optional: kitchen tile (lowest priority)"
+        }
+      ],
+      "needs": [
+        "N11"
+      ],
+      "attribution": "Floor Tiles 06 by Rob Tuytel, from Poly Haven (polyhaven.com), CC0 1.0. Credit is optional.",
+      "gates_summary": "1024 x 1024 maps (within the 1,024 px limit; ground tiles may go to 2,048 px if E2 asks).",
+      "facts_from_files": [],
+      "import_notes": [
+        "Maps: diff (base colour), nor_gl (normal, OpenGL convention), rough, arm (AO/rough/metal packed), ao, disp. URP/Lit needs base colour, normal and a metallic/smoothness map that E2 derives from rough (smoothness = 1 - roughness)."
+      ],
+      "not_imported": "disp (height) is optional; PNG and EXR variants were not downloaded.",
+      "alternatives": [],
+      "open_questions": [],
+      "admission": {
+        "decision": "admitted",
+        "operator": "operator (s2164908)",
+        "date": "2026-10-15",
+        "note": "Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it."
+      },
+      "status": "admitted",
+      "repo_prefix": "UnityProjectV2/Assets/SceneLabV2/Catalogue/A19"
+    },
+    {
+      "id": "A20",
+      "slug": "unitree-g1",
+      "source": {
+        "kind": "github",
+        "page_url": "https://github.com/unitreerobotics/unitree_ros",
+        "repository": "unitreerobotics/unitree_ros",
+        "branch": "master",
+        "version": "master at the commit below (no release tag)",
+        "commit": "5994d4faef0a9cadd3287f8de0199a67eeb2a259",
+        "download_url": "https://raw.githubusercontent.com/unitreerobotics/unitree_ros/5994d4faef0a9cadd3287f8de0199a67eeb2a259/<path>",
+        "retrieved_at": "2026-10-15",
+        "retrieved_by": "s3-procure (AI agent lane)"
+      },
+      "archive": null,
+      "files_root": "unitree-g1/files",
+      "licence": {
+        "spdx": "BSD-3-Clause",
+        "tier": 1,
+        "statement": "unitree-g1",
+        "legal_text": "unitree-g1",
+        "redistribution": "source_ok_with_notice",
+        "ai_input_restriction": false,
+        "attribution_required": true
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 1558,
+          "sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+          "role": "licence_statement",
+          "import": false
+        },
+        {
+          "path": "README.md",
+          "bytes": 5504,
+          "sha256": "765b9d3e1fc64be2cd5e33beab19dbfe00a8e7935505b2820c63e7fe6fb3a35a",
+          "role": "metadata",
+          "import": false
+        },
+        {
+          "path": "robots/g1_description/README.md",
+          "bytes": 6818,
+          "sha256": "0f3d66629ca904b3d01d8b20186b26d17cca513d7217f66649dc68523aa94f43",
+          "role": "metadata",
+          "import": false
+        },
+        {
+          "path": "robots/g1_description/g1_23dof.urdf",
+          "bytes": 28832,
+          "sha256": "5d5a7380ec2f747e82dfd7c61fe70515715d413c3521a02911ef5dd9a007e374",
+          "role": "urdf",
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/g1_29dof.urdf",
+          "bytes": 35180,
+          "sha256": "e1dc89366bf96aa33ba4ef211884f6d81320ddd2ac6f8b1ad82986e64008be31",
+          "role": "urdf",
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/head_link.STL",
+          "bytes": 932784,
+          "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411",
+          "role": "mesh",
+          "tris": 18654,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_ankle_pitch_link.STL",
+          "bytes": 71184,
+          "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d",
+          "role": "mesh",
+          "tris": 1422,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_ankle_roll_link.STL",
+          "bytes": 653384,
+          "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f",
+          "role": "mesh",
+          "tris": 13066,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_elbow_link.STL",
+          "bytes": 88784,
+          "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3",
+          "role": "mesh",
+          "tris": 1774,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_hip_pitch_link.STL",
+          "bytes": 181684,
+          "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4",
+          "role": "mesh",
+          "tris": 3632,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_hip_roll_link.STL",
+          "bytes": 192184,
+          "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf",
+          "role": "mesh",
+          "tris": 3842,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_hip_yaw_link.STL",
+          "bytes": 296284,
+          "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b",
+          "role": "mesh",
+          "tris": 5924,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_knee_link.STL",
+          "bytes": 854884,
+          "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477",
+          "role": "mesh",
+          "tris": 17096,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_shoulder_pitch_link.STL",
+          "bytes": 176784,
+          "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52",
+          "role": "mesh",
+          "tris": 3534,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_shoulder_roll_link.STL",
+          "bytes": 400284,
+          "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88",
+          "role": "mesh",
+          "tris": 8004,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_shoulder_yaw_link.STL",
+          "bytes": 249184,
+          "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e",
+          "role": "mesh",
+          "tris": 4982,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/left_wrist_roll_rubber_hand.STL",
+          "bytes": 3484884,
+          "sha256": "e81030abd023bd9e4a308ef376d814a2c12d684d8a7670c335bbd5cd7809c909",
+          "role": "mesh",
+          "tris": 69696,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/logo_link.STL",
+          "bytes": 243384,
+          "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b",
+          "role": "mesh",
+          "tris": 4866,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/pelvis.STL",
+          "bytes": 1060884,
+          "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31",
+          "role": "mesh",
+          "tris": 21216,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/pelvis_contour_link.STL",
+          "bytes": 1805184,
+          "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420",
+          "role": "mesh",
+          "tris": 36102,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_ankle_pitch_link.STL",
+          "bytes": 71184,
+          "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9",
+          "role": "mesh",
+          "tris": 1422,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_ankle_roll_link.STL",
+          "bytes": 653784,
+          "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5",
+          "role": "mesh",
+          "tris": 13074,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_elbow_link.STL",
+          "bytes": 88784,
+          "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab",
+          "role": "mesh",
+          "tris": 1774,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_hip_pitch_link.STL",
+          "bytes": 181284,
+          "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6",
+          "role": "mesh",
+          "tris": 3624,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_hip_roll_link.STL",
+          "bytes": 192684,
+          "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6",
+          "role": "mesh",
+          "tris": 3852,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_hip_yaw_link.STL",
+          "bytes": 296284,
+          "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668",
+          "role": "mesh",
+          "tris": 5924,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_knee_link.STL",
+          "bytes": 852284,
+          "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8",
+          "role": "mesh",
+          "tris": 17044,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_shoulder_pitch_link.STL",
+          "bytes": 176784,
+          "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02",
+          "role": "mesh",
+          "tris": 3534,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_shoulder_roll_link.STL",
+          "bytes": 401884,
+          "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81",
+          "role": "mesh",
+          "tris": 8036,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_shoulder_yaw_link.STL",
+          "bytes": 249984,
+          "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5",
+          "role": "mesh",
+          "tris": 4998,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/right_wrist_roll_rubber_hand.STL",
+          "bytes": 3481584,
+          "sha256": "0729aff1ac4356f9314de13a46906267642e58bc47f0d8a7f17f6590a6242ccf",
+          "role": "mesh",
+          "tris": 69630,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/torso_link.STL",
+          "bytes": 2232984,
+          "sha256": "e96d023f0368a4e3450b86ca5d4f10227d8141156a373e7da8cb3c93266523e0",
+          "role": "mesh",
+          "tris": 44658,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/waist_support_link.STL",
+          "bytes": 150484,
+          "sha256": "1fae9e1bb609848a1667d32eed8d6083ae443538a306843056a2a660f1b2926a",
+          "role": "mesh",
+          "tris": 3008,
+          "import": true
+        },
+        {
+          "path": "robots/g1_description/meshes/waist_yaw_link.STL",
+          "bytes": 336284,
+          "sha256": "2883f20e03f09b669b5b4ce10677ee6b5191c0934b584d7cbaef2d0662856ffb",
+          "role": "mesh",
+          "tris": 6724,
+          "import": true
+        },
+        {
+          "path": "robots/h1_description/package.xml",
+          "bytes": 470,
+          "sha256": "623794a21ba9fcd4495fe21725ccc9347494c20f82e18ac3018828bc88221c2f",
+          "role": "metadata",
+          "import": false
+        }
+      ],
+      "name": "Unitree G1 23-DOF URDF and meshes (EXT-4 only)",
+      "kind": "robot",
+      "status": "deferred",
+      "recommendation": "defer: admit only if EXT-4 runs (capacity-triggered, 07 §9.5)",
+      "priority": "7 (EXT-4 only)",
+      "use": [
+        {
+          "family": "apartment_v1",
+          "role": "EXT-4 exploratory: PD-held G1 knocked over by a cart (never in DVC)"
+        }
+      ],
+      "needs": [
+        "N22"
+      ],
+      "attribution": "Unitree G1 robot description (g1_23dof.urdf and meshes) from https://github.com/unitreerobotics/unitree_ros, commit 5994d4f. Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. (\"Unitree Robotics\"). BSD-3-Clause; the licence text ships in LICENSES/.",
+      "gates_summary": "29 STL meshes (about 20 MB, ASCII and binary STL); metres, Z-up; data only. FAILS the 20k-triangle cap on five meshes: left/right_wrist_roll_rubber_hand (69,696 / 69,630), torso_link (44,658), pelvis_contour_link (36,102) and pelvis (21,216). The audit reports these as warnings only because the asset is deferred.",
+      "facts_from_files": [
+        "g1_description has no package.xml; the repository LICENSE is BSD-3-Clause. h1_description/package.xml declares <license>TODO</license> (fetched for the record).",
+        "g1_29dof.urdf (36 meshes) is also present; the 23-DOF model (about 1.3 m) is packaged as the smaller one."
+      ],
+      "import_notes": [
+        "URDF-Importer, offline project only, same as the Jackal. Not needed for any core study."
+      ],
+      "not_imported": "MJCF (.xml) files, images, the other URDF variants, the inspire_hand files and the Jupyter notebook (never executed).",
+      "alternatives": [
+        "Unitree H1 (h1_description, package.xml licence TODO); not packaged."
+      ],
+      "open_questions": [
+        "OD-10: does the repository BSD-3 cover the meshes, and what about h1_description's TODO licence? Email to Unitree drafted (emails/unitree_mesh_licence.md).",
+        "If EXT-4 runs: decimate the five over-cap meshes offline (a derived work, allowed by BSD-3 with the notice) or grant an EXT-4-only exception to the triangle cap (EXT-4 never enters DVC)."
+      ],
+      "admission": {
+        "decision": null,
+        "operator": null,
+        "date": null,
+        "note": "2026-10-15, operator (s2164908): deferred until EXT-4 triggers. Decided in the manager session (\"Stage 3 implementation setup\") and relayed to the procurement lane, which recorded it. OD-10: the Unitree email waits until EXT-4 triggers."
+      }
+    }
+  ],
+  "tooling": [
+    {
+      "id": "T1",
+      "name": "URDF-Importer (com.unity.robotics.urdf-importer)",
+      "version": "v0.5.2",
+      "commit": "90f353e4352aae4df52fa2c05e49b804631d2a63",
+      "repository": "https://github.com/Unity-Technologies/URDF-Importer",
+      "spdx": "Apache-2.0",
+      "licence": "apache-urdf-importer",
+      "notices": "urdf-importer-notices",
+      "use": "Offline import project only (T1-T3); its Urdf* scripts are stripped from baked prefabs (05 §5.1). Fork c66e442 if T2 fails (E2 to name the fork's repository).",
+      "status": "recorded; not an asset, not downloaded beyond its licence files"
+    },
+    {
+      "id": "T2",
+      "name": "AI Navigation (com.unity.ai.navigation)",
+      "version": "2.0.14 (current template lock; 2.0.16 is E2's decision at S3-B24/B25)",
+      "commit": null,
+      "repository": "Unity package registry",
+      "spdx": null,
+      "licence": null,
+      "notices": null,
+      "use": "NavMesh baking in the template. A Unity registry package: its licence file is read from the package cache by E2, not fetched by the lane.",
+      "status": "recorded"
+    }
+  ],
+  "owned": [
+    {
+      "what": "Room shells, walls, door openings, hinged door leaves, window openings, thresholds (0.03 m; 0.12 m only as D12b), indoor ramp feature",
+      "family": "apartment_v1",
+      "why": "Exact spec-controlled geometry on a 0.1 m grid (05 §4.2); E2 wants no Kenney wall or door meshes"
+    },
+    {
+      "what": "Curb prefabs (0.05 m; 0.12 m only as D12a), ramps (slope_deg), yard ground base tiles",
+      "family": "street_yard_v1",
+      "why": "Spec-controlled step and slope hazards; Unity Terrain is never built (05 §4.3)"
+    },
+    {
+      "what": "Carts (indoor cleaning cart, outdoor delivery cart)",
+      "family": "both",
+      "why": "No Tier 1 cart under 20k triangles fits a 1.0 m door: Poly Haven industrial_storage_cart is 18,902 tris but 1.60 x 1.10 m; tool_cart 29,394, CoffeeCart_01 27,659 and portable_welding_cart 29,418 tris exceed the cap; no Kenney kit has a cart. 05 §6.2 allows primitives."
+    },
+    {
+      "what": "Bollard",
+      "family": "street_yard_v1",
+      "why": "No downloaded kit has one (E2 asked for one if available)"
+    },
+    {
+      "what": "Limb, forearm and hand capsules of the humanoid",
+      "family": "both",
+      "why": "Owned colliders on the Limb layer (05 §5.2)"
+    },
+    {
+      "what": "Motif programs Row, AgainstWall, TileGrid",
+      "family": "both",
+      "why": "Owned code; members come from A05-A09 and A10-A13"
+    }
+  ],
+  "needs": [
+    {
+      "id": "N01",
+      "need": "Clearpath Jackal URDF and meshes",
+      "plan_ref": "05 §5.1, §6.2",
+      "family": "both",
+      "filled_by": [
+        "A01"
+      ],
+      "gap": null,
+      "e2": "confirmed (noetic primary)"
+    },
+    {
+      "id": "N02",
+      "need": "Kinematic humanoid avatar: humanoid rig, Avatar, Idle/Walk/Run clips, blend-tree controller",
+      "plan_ref": "05 §5.2, T8; OD-11",
+      "family": "both",
+      "filled_by": [
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "gap": null,
+      "e2": "confirmed; A02 primary, CC0 fallback"
+    },
+    {
+      "id": "N03",
+      "need": "Limb, forearm and hand capsules",
+      "plan_ref": "05 §5.2",
+      "family": "both",
+      "filled_by": [],
+      "gap": "owned primitives (no asset needed)",
+      "e2": "confirmed"
+    },
+    {
+      "id": "N04",
+      "need": "Outdoor pedestrian mesh and walk clip",
+      "plan_ref": "05 §4.3",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A02",
+        "A03"
+      ],
+      "gap": null,
+      "e2": "reuses the OD-11 humanoid"
+    },
+    {
+      "id": "N05",
+      "need": "Apartment furniture, about 20 props (table, shelf, bookcase, counter, stove, fridge, sofa, armchair, bed, desk, chair, lamp, rug, potted plant)",
+      "plan_ref": "05 §4.2, §6.2",
+      "family": "apartment_v1",
+      "filled_by": [
+        "A05"
+      ],
+      "gap": null,
+      "e2": "confirmed with the listed must-haves"
+    },
+    {
+      "id": "N06",
+      "need": "2-4 detailed shadow casters (armchair, table, shelf, planter)",
+      "plan_ref": "05 §6.2",
+      "family": "apartment_v1",
+      "filled_by": [
+        "A10",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N07",
+      "need": "Planter for D11 (R14) and Row members",
+      "plan_ref": "05 §9.2 D11; 03 §11",
+      "family": "both",
+      "filled_by": [
+        "A13",
+        "A07",
+        "A05"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N08",
+      "need": "Indoor cart (D6 cleaning cart; scripted mover)",
+      "plan_ref": "05 §4.2, §9.2 D6",
+      "family": "apartment_v1",
+      "filled_by": [],
+      "gap": "owned primitive: no CC0 cart under 20k tris narrower than a 1.0 m door (see owned)",
+      "e2": "CC0 if one exists, else owned"
+    },
+    {
+      "id": "N09",
+      "need": "Parcel payload visual",
+      "plan_ref": "05 §8.2",
+      "family": "both",
+      "filled_by": [
+        "A05"
+      ],
+      "gap": null,
+      "e2": "confirmed (cardboard box)"
+    },
+    {
+      "id": "N10",
+      "need": "Room shell, doors, door leaves, windows, thresholds, indoor ramp",
+      "plan_ref": "05 §4.2",
+      "family": "apartment_v1",
+      "filled_by": [],
+      "gap": "owned (exact geometry)",
+      "e2": "confirmed owned"
+    },
+    {
+      "id": "N11",
+      "need": "Indoor floor, wall and kitchen-tile textures",
+      "plan_ref": "E2 request (optional)",
+      "family": "apartment_v1",
+      "filled_by": [
+        "A17",
+        "A18",
+        "A19"
+      ],
+      "gap": null,
+      "e2": "optional, lowest priority; flat colours are the core"
+    },
+    {
+      "id": "N12",
+      "need": "Yard tile grid (roads, sidewalks)",
+      "plan_ref": "05 §4.3, §6.2",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A06"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N13",
+      "need": "Curbs and ramps",
+      "plan_ref": "05 §4.3",
+      "family": "street_yard_v1",
+      "filled_by": [],
+      "gap": "owned prefabs",
+      "e2": "confirmed owned"
+    },
+    {
+      "id": "N14",
+      "need": "Buildings and fences",
+      "plan_ref": "05 §4.3",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A07",
+        "A08"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N15",
+      "need": "Trees and rocks",
+      "plan_ref": "05 §4.3",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A08",
+        "A07"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N16",
+      "need": "Parked and scripted cars, the delivery van",
+      "plan_ref": "05 §4.3; E2",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A09"
+      ],
+      "gap": null,
+      "e2": "confirmed (delivery van added)"
+    },
+    {
+      "id": "N17",
+      "need": "Yard props: bench, planter, lamp post (RR2), signs, bins, traffic cones, barrier",
+      "plan_ref": "05 §4.3, §8.2, §9.5",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A05",
+        "A06",
+        "A07",
+        "A09"
+      ],
+      "gap": null,
+      "e2": "confirmed (cone added)"
+    },
+    {
+      "id": "N18",
+      "need": "Gate (RR1 mover, closes at t = 10 s)",
+      "plan_ref": "05 §9.5 RR1",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A08"
+      ],
+      "gap": null,
+      "e2": "Kenney fence gate if one exists (Nature Kit fence_gate)"
+    },
+    {
+      "id": "N19",
+      "need": "Outdoor delivery cart and carts",
+      "plan_ref": "05 §4.3, §8.2",
+      "family": "street_yard_v1",
+      "filled_by": [],
+      "gap": "owned primitive (as N08)",
+      "e2": "as N08"
+    },
+    {
+      "id": "N20",
+      "need": "Ground textures at 1K: asphalt, pavement or concrete, grass",
+      "plan_ref": "05 §4.3, §6.2",
+      "family": "street_yard_v1",
+      "filled_by": [
+        "A14",
+        "A15",
+        "A16"
+      ],
+      "gap": null,
+      "e2": "confirmed"
+    },
+    {
+      "id": "N21",
+      "need": "Motif members: Row (chairs, planters, bollards, cones), AgainstWall (shelves, bookcases, counters), TileGrid (yard tiles)",
+      "plan_ref": "03 §12; 07 S3-B28",
+      "family": "both",
+      "filled_by": [
+        "A05",
+        "A06",
+        "A07",
+        "A09",
+        "A11",
+        "A13"
+      ],
+      "gap": "bollard is owned",
+      "e2": "confirmed"
+    },
+    {
+      "id": "N22",
+      "need": "Humanoid robot for EXT-4 (PD hold, exploratory)",
+      "plan_ref": "05 §5.4",
+      "family": "apartment_v1",
+      "filled_by": [
+        "A20"
+      ],
+      "gap": null,
+      "e2": "not asked (EXT-4 only)"
+    },
+    {
+      "id": "N23",
+      "need": "Bundle licence texts (LICENSES/: CC0, BSD-3, Apache-2.0, UCL) and ATTRIBUTION",
+      "plan_ref": "05 §6.2",
+      "family": "both",
+      "filled_by": [],
+      "gap": "met by LICENSES/ and ATTRIBUTION.md in this folder (not an asset)",
+      "e2": "n/a"
+    }
+  ],
+  "considered_not_packaged": [
+    {
+      "what": "Kenney Animated Characters Survivors 1.x and Retro 1.x",
+      "where": "/data/scenelab-assets/considered/",
+      "why": "Same model and the same idle/run/jump clips as A04; no walk clip"
+    },
+    {
+      "what": "Kenney Mini Characters 1.0 and Blocky Characters 2.0 (CC0)",
+      "where": "/data/scenelab-assets/considered/",
+      "why": "Have walk clips but no forearm, hand or lower-leg bones (6 to 8 nodes), so Avatar.isHuman and the hand capsules would fail"
+    },
+    {
+      "what": "Poly Haven carts: industrial_storage_cart, tool_cart, CoffeeCart_01, portable_welding_cart",
+      "where": "not downloaded",
+      "why": "Over 20k triangles, or 1.10 m wide (cannot pass a 1.0 m door)"
+    },
+    {
+      "what": "Poly Haven street_lamp_01 (30,610 tris), large_iron_gate (38,140), potted_plant_01/02 (96,030 / 69,806), concrete_road_barrier (80,776)",
+      "where": "not downloaded",
+      "why": "Over the 20k-triangle cap; Kenney equivalents are packaged"
+    },
+    {
+      "what": "Clearpath Husky (husky/husky, BSD-3)",
+      "where": "not downloaded",
+      "why": "Higher-curb fallback only (05 §5.4); package on demand"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "source": "Unity Asset Store EULA packs, including free Unity packs (Terrain Sample Asset Pack, URP Terrain sample)",
+      "why": "No redistribution; AI-input clause (05 §6.4)",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Mixamo",
+      "why": "No redistribution of raw files; ML exclusion",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Robot Kyle",
+      "why": "Deprecated",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Unity Simulation Pro",
+      "why": "Unity Industry licence",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Sketchfab",
+      "why": "Being wound down; OAuth downloads; high polycounts",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Quaternius (including its animation libraries)",
+      "why": "Licence forbids standalone redistribution",
+      "bytes_fetched": false
+    },
+    {
+      "source": "Synty",
+      "why": "Paid; Asset Store EULA",
+      "bytes_fetched": false
+    },
+    {
+      "source": "AWSIM assets, Unity-RL-Playground motion data, cloisim samples",
+      "why": "Non-commercial, research-only or unclear terms",
+      "bytes_fetched": false
+    },
+    {
+      "source": "AI2-THOR meshes, HM3D",
+      "why": "Unverified provenance; research-only",
+      "bytes_fetched": false
+    }
+  ],
+  "repository_scan": {
+    "asset_extensions": [
+      ".fbx",
+      ".glb",
+      ".gltf",
+      ".obj",
+      ".stl",
+      ".dae",
+      ".blend",
+      ".unitypackage",
+      ".exr",
+      ".tga",
+      ".psd",
+      ".urdf",
+      ".xacro"
+    ],
+    "allowed_paths": [],
+    "note": "Every tracked file with one of these extensions must be an owned file listed in allowed_paths or an admitted asset's file. On 2026-10-15 the repository tracks none."
+  },
+  "decisions_recorded": [
+    {
+      "date": "2026-10-15",
+      "by": "operator (s2164908)",
+      "where": "manager session (\"Stage 3 implementation setup\"), relayed to s3-procure",
+      "decisions": [
+        "Admitted: A01, A03, A05-A09, A10-A16 and the optional A17-A19.",
+        "A04 not admitted. A20 deferred until EXT-4.",
+        "A02 pending T8 (operator imports into their Unity account); Tier 2 bytes stay outside git and are copied in at build; the repository keeps only hashes and the licence record.",
+        "OD-10: the Clearpath email is sent now by the operator; the Unitree email waits until EXT-4 triggers.",
+        "OD-11: the CC0 fallback is KayKit Adventurers Rogue (A03), a departure from 05 §5.2."
+      ]
+    }
+  ]
+}

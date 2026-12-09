@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "expected": "Linux",
+      "message": "Worker OS must match its lock.",
+      "name": "host_os",
+      "observed": "Linux",
+      "passed": true
+    },
+    {
+      "expected": true,
+      "message": "Execution requires verified process-tree containment (POSIX process group or Windows Job Object): POSIX process-group containment.",
+      "name": "process_containment",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": true,
+      "message": "Pinned editor must be an executable file.",
+      "name": "editor_executable",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "expected": "c94be6c10b8e6c7ca08582776b8488e9ca40728f953c529abcab5b43d54eb86c",
+      "message": "Editor bytes must match the executable pin.",
+      "name": "editor_sha256",
+      "observed": "c94be6c10b8e6c7ca08582776b8488e9ca40728f953c529abcab5b43d54eb86c",
+      "passed": true
+    },
+    {
+      "expected": 0,
+      "message": "Editor version probe must exit successfully.",
+      "name": "editor_version_exit",
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "expected": "6000.3.25f1",
+      "message": "Reported editor version must match exactly.",
+      "name": "editor_version",
+      "observed": "6000.3.25f1",
+      "passed": true
+    },
+    {
+      "expected": "c94be6c10b8e6c7ca08582776b8488e9ca40728f953c529abcab5b43d54eb86c",
+      "message": "Executable must remain unchanged during its version probe.",
+      "name": "editor_sha256_after_probe",
+      "observed": "c94be6c10b8e6c7ca08582776b8488e9ca40728f953c529abcab5b43d54eb86c",
+      "passed": true
+    },
+    {
+      "expected": [
+        "6000.3.25f1"
+      ],
+      "message": "ProjectVersion must contain exactly one matching editor pin.",
+      "name": "project_version",
+      "observed": [
+        "6000.3.25f1"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "43403638c3545800405bbda1aef0f8c2065eb8e1c7617cb454df5320ccf930d6",
+      "message": "Package lock content must match the pin.",
+      "name": "packages_lock_sha256",
+      "observed": "43403638c3545800405bbda1aef0f8c2065eb8e1c7617cb454df5320ccf930d6",
+      "passed": true
+    },
+    {
+      "expected": {
+        "com.unity.render-pipelines.universal": "17.3.0",
+        "com.unity.test-framework": "1.6.0"
+      },
+      "message": "URP/Test Framework versions agree with manifest and package lock.",
+      "name": "package_versions",
+      "observed": {
+        "com.unity.render-pipelines.universal": "17.3.0",
+        "com.unity.test-framework": "1.6.0"
+      },
+      "passed": true
+    },
+    {
+      "expected": "057f24d7c5695307333bfcf2b7bf57f509348d0327917da3a27f79c9cc3ad26a",
+      "message": "Owned template source must match its pin.",
+      "name": "template_sha256",
+      "observed": "057f24d7c5695307333bfcf2b7bf57f509348d0327917da3a27f79c9cc3ad26a",
+      "passed": true
+    }
+  ],
+  "runtime_lock_sha256": "3d04077b6ef5c05bef67f3f2e79762bda686ac85196ac29d7d6954a72028f4b7",
+  "schema_version": "1.0",
+  "valid": true
+}

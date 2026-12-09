@@ -1,0 +1,270 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13269,
+      "output_tokens": 7729,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"ped_a\",\"ped_b\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"park\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"tall_rock\",\"collection\":\"objects\",\"asset_ids\":[\"rock_tall\"]},{\"kind\":\"required_entity\",\"id\":\"park_gate\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"low_fence\",\"collection\":\"objects\",\"asset_ids\":[\"fence_low\"]},{\"kind\":\"required_entity\",\"id\":\"oak_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_oak\"]},{\"kind\":\"required_entity\",\"id\":\"cone_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_cone\"]},{\"kind\":\"required_entity\",\"id\":\"log\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"bush_a\",\"collection\":\"objects\",\"asset_ids\":[\"bush\"]},{\"kind\":\"required_entity\",\"id\":\"bush_b\",\"collection\":\"objects\",\"asset_ids\":[\"bush\"]},{\"kind\":\"required_entity\",\"id\":\"ped_a\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]},{\"kind\":\"required_entity\",\"id\":\"ped_b\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"stump\",\"b\":\"log\",\"params\":{}}],\"relation_wordings\":[\"beside\"],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"yard_fixed\"}],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-7.5,\"min_z\":-1.0,\"max_x\":-6.0,\"max_z\":1.0},\"goal_region\":{\"min_x\":6.5,\"min_z\":-1.0,\"max_x\":8.0,\"max_z\":1.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"ped_a\",\"ped_b\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"oak_tree\",\"cone_tree\",\"log\",\"bush_a\",\"bush_b\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":5}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":45,\"elevation_deg\":35}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"yard_fixed\"}}]}",
+      "usd": "0.005192"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "2fd8d14e-4ac6-4df6-a116-57297f8ce0eb",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "park",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rock_tall"
+        ],
+        "collection": "objects",
+        "id": "tall_rock",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "park_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "fence_low"
+        ],
+        "collection": "objects",
+        "id": "low_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_oak"
+        ],
+        "collection": "objects",
+        "id": "oak_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_cone"
+        ],
+        "collection": "objects",
+        "id": "cone_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush"
+        ],
+        "collection": "objects",
+        "id": "bush_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush"
+        ],
+        "collection": "objects",
+        "id": "bush_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "ped_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "ped_b",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 8.0,
+            "max_z": 1.0,
+            "min_x": 6.5,
+            "min_z": -1.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": -6.0,
+            "max_z": 1.0,
+            "min_x": -7.5,
+            "min_z": -1.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "ped_a",
+          "ped_b"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 5,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "oak_tree",
+          "cone_tree",
+          "log",
+          "bush_a",
+          "bush_b"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 35.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "0a721f5cddfc3a0110989b26753db6545b6409ba8fab838d2b52b6dc058b4f8d",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "ped_a",
+      "ped_b"
+    ],
+    "relations": [
+      {
+        "a": "stump",
+        "b": "log",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13269,
+  "label": "G-YH-10",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "yard"
+    },
+    {
+      "id": "",
+      "phrase": "open gate"
+    }
+  ],
+  "output_tokens": 7729,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "beside"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "On a sunny late morning, with the sun in the north-east, the humanoid crosses the park from the tall rock at one end to the open gate in the low fence at the other. On the way it passes an oak tree, a cone-shaped tree, a log with a stump beside it and a pair of bushes. Two pedestrians stroll through the park, one crossing in front of the humanoid and one walking towards it; it walks close by the log and the cone-shaped tree. Keep its shadow visible from the yard camera.",
+  "task_prompt_sha256": "0a721f5cddfc3a0110989b26753db6545b6409ba8fab838d2b52b6dc058b4f8d",
+  "usd": "0.005192"
+}

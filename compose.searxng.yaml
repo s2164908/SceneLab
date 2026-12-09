@@ -1,0 +1,29 @@
+# Optional: SearXNG, a self-hosted web search (no API key). It is the SceneLab search agent's discovery
+# transport on the worker (DEC-18) and the n8n Assistant's web search. Set SCENELAB_SEARXNG_URL to the
+# loopback URL below and the search agent tries it before DuckDuckGo; discovery only proposes URLs, and
+# every candidate still passes the source allowlist, private-address and redirect checks before
+# anything is fetched.
+#
+#   docker compose -f compose.searxng.yaml pull                   # once per pin: fetch the pinned digest
+#   docker compose -f compose.searxng.yaml up -d --pull never     # start
+#   docker compose -f compose.searxng.yaml down                   # stop
+#
+# The image is pinned by an exact digest in the git-ignored .env (SCENELAB_SEARXNG_IMAGE, DEC-18), as
+# compose.yaml pins its images, and Compose refuses to start without it; SEARXNG_SECRET comes from .env
+# too. On a host that has never pulled that digest, `up --pull never` fails until `pull` has run. The
+# settings file is mounted read-only, so the container cannot rewrite it or change its owner on the
+# host. n8n reaches the service through N8N_INSTANCE_AI_SEARXNG_URL (loopback port below). SearXNG
+# forwards each query to public search engines from this machine's address, so searches leave the
+# machine.
+name: scenelab-searxng
+
+services:
+  searxng:
+    image: ${SCENELAB_SEARXNG_IMAGE:?Set SCENELAB_SEARXNG_IMAGE in .env to an exact searxng/searxng@sha256 digest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?Set SEARXNG_SECRET in .env}
+    volumes:
+      - ./config/searxng-settings.yml:/etc/searxng/settings.yml:ro

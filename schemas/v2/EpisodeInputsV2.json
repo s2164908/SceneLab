@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "PlanarPose": {
+      "additionalProperties": false,
+      "description": "Position plus a heading about +y: robots, shell features, mover keyframes.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg"
+      ],
+      "title": "PlanarPose",
+      "type": "object"
+    },
+    "RobotPerturbation": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_spawn": {
+          "$ref": "#/$defs/PlanarPose"
+        },
+        "lateral_m": {
+          "title": "Lateral M",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lateral_m",
+        "yaw_deg",
+        "effective_spawn"
+      ],
+      "title": "RobotPerturbation",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/EpisodeInputsV2.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "controller": {
+      "enum": [
+        "reference",
+        "swapped"
+      ],
+      "title": "Controller",
+      "type": "string"
+    },
+    "heldout_camera": {
+      "title": "Heldout Camera",
+      "type": "boolean"
+    },
+    "light_gain": {
+      "exclusiveMinimum": 0,
+      "title": "Light Gain",
+      "type": "number"
+    },
+    "mover_time_offsets_s": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "type": "number"
+        }
+      },
+      "title": "Mover Time Offsets S",
+      "type": "object"
+    },
+    "protocol_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Protocol Sha256",
+      "type": "string"
+    },
+    "robots": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "$ref": "#/$defs/RobotPerturbation"
+        }
+      },
+      "title": "Robots",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "seed_set": {
+      "enum": [
+        "in_loop",
+        "dvc",
+        "heldout"
+      ],
+      "title": "Seed Set",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "protocol_sha256",
+    "spec_sha256",
+    "seed",
+    "seed_set",
+    "robots",
+    "light_gain",
+    "mover_time_offsets_s",
+    "controller",
+    "heldout_camera"
+  ],
+  "title": "EpisodeInputsV2",
+  "type": "object"
+}

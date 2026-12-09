@@ -1,0 +1,7 @@
+# Humanoid stopping envelope (lane B, an AI agent), 28 Oct 2026
+
+Input: `shum1_stops.json`, 352 stop records pooled from `stage31-hum-spike-acal4` and `-acal6` (fast loop, `-nographics`, ManualStepClock, stabiliser clamped at 80 N m, flat box ground, 3x spawn jitter + random pre-roll). A zero speed is commanded at 14-16 m (9-11 m for the slow cells) after the walk has reached its steady speed (commanded 0.8, 1.0, 1.2 and 1.5 m/s; steady 0.59 to 1.41 m/s); the gait then tracks the commanded deceleration `brakeRampMps2`. 32 seeds per cell in acal6, 24 in acal4.
+
+Computation: `python3 stage31_envelope.py humanoid shum1_stops.json --ramp 1.5 --clamp-nm 80 --write envelope_ramp1.5.json` (lane E's `scripts/stage31_envelope.py`, copied here with its sha256 in the entry). The rule: a_cal = 5th percentile (nearest rank) of the per-run mean post-latency deceleration (0.97 v - 0.1)/(t_stop - t_lat), t_lat = the largest latency to a 3 % speed drop.
+
+**Deployed: brake ramp 1.5 m/s^2 -> a_cal 1.037 m/s^2, t_lat 0.56 s** (176 upright stops, 0 falls; domain 0.571 to 1.593 m/s, clamp 80 N m, flat ground). The ramp 2.0 set (`envelope_ramp2.0.json`: a_cal 0.982, t_lat 0.54, also 0 falls in these 176 stops) is not deployed: one of 24 stops from a commanded 1.5 m/s fell in `stage31-hum-spike-acal5` (ramp 2.0), and a zero-ramp stop fell in 3/24 (1.2 m/s) and 7/24 (1.5 m/s) runs (`acal3`). The controller plans with exactly these constants (PhysHumanoidV3.BrakeDecelMps2, DecisionLatencyS) and never commands a walking speed above 1.5 m/s. Spike evidence, not a verdict.

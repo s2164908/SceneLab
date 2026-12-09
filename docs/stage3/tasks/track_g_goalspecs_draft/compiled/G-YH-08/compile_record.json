@@ -1,0 +1,335 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13291,
+      "output_tokens": 13598,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"back_gate\",\"pedestrian\",\"loading_ramp\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"loading_area\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"back_yard\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"loading_ramp\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"truck\",\"collection\":\"objects\",\"asset_ids\":[\"truck\"]},{\"kind\":\"required_entity\",\"id\":\"barrier_west\",\"collection\":\"objects\",\"asset_ids\":[\"construction_barrier\"]},{\"kind\":\"required_entity\",\"id\":\"barrier_east\",\"collection\":\"objects\",\"asset_ids\":[\"construction_barrier\"]},{\"kind\":\"required_entity\",\"id\":\"crate_base\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_top\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\",\"bush_large\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"back_fence\",\"collection\":\"objects\",\"asset_ids\":[\"fence_1x2\",\"fence_1x3\",\"fence_2x2\",\"fence_low\",\"fence_planks\",\"fence_simple\",\"fence_suburban\"]},{\"kind\":\"required_entity\",\"id\":\"back_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"on\",\"a\":\"crate_top\",\"b\":\"crate_base\",\"params\":{}},{\"kind\":\"near\",\"a\":\"barrier_west\",\"b\":\"loading_ramp\",\"params\":{}},{\"kind\":\"near\",\"a\":\"barrier_east\",\"b\":\"loading_ramp\",\"params\":{}},{\"kind\":\"near\",\"a\":\"dumpster\",\"b\":\"back_fence\",\"params\":{}}],\"relation_wordings\":[\"stack of\",\"line the sides of\",\"line the sides of\",\"by\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-4.0,\"min_z\":-2.5,\"max_x\":-2.0,\"max_z\":-1.0},\"goal_region\":{\"min_x\":2.0,\"min_z\":13.5,\"max_x\":3.5,\"max_z\":14.8},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"back_gate\",\"pedestrian\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"loading_ramp\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"barrier_west\",\"crate_base\",\"crate_top\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":3}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":90,\"elevation_deg\":10},\"light_poses\":{}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.008129"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "d1e94ac9-c17b-4fe3-834e-5b57cb50a230",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "loading_area",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "back_yard",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "loading_ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "truck"
+        ],
+        "collection": "objects",
+        "id": "truck",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "construction_barrier"
+        ],
+        "collection": "objects",
+        "id": "barrier_west",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "construction_barrier"
+        ],
+        "collection": "objects",
+        "id": "barrier_east",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_base",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_top",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush",
+          "bush_large"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "fence_1x2",
+          "fence_1x3",
+          "fence_2x2",
+          "fence_low",
+          "fence_planks",
+          "fence_simple",
+          "fence_suburban"
+        ],
+        "collection": "objects",
+        "id": "back_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "back_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 3.5,
+            "max_z": 14.8,
+            "min_x": 2.0,
+            "min_z": 13.5
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": -2.0,
+            "max_z": -1.0,
+            "min_x": -4.0,
+            "min_z": -2.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "back_gate",
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "loading_ramp"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 3,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "barrier_west",
+          "crate_base",
+          "crate_top"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 10.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "d1630a33a842c420acca79bf4cb5a784d5ceff02b438886dc95e6a8741f9ad1f",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "back_gate",
+      "pedestrian",
+      "loading_ramp"
+    ],
+    "relations": [
+      {
+        "a": "crate_top",
+        "b": "crate_base",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "barrier_west",
+        "b": "loading_ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "barrier_east",
+        "b": "loading_ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "dumpster",
+        "b": "back_fence",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13291,
+  "label": "G-YH-08",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "sliding gate"
+    }
+  ],
+  "output_tokens": 13598,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "stack of"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "line the sides of"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "line the sides of"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "by"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Just after dawn, with a pale sun low in the east, the humanoid walks from the loading area, over a ramp, into the back yard and across to the dumpster by the back fence. A truck is backed up to the loading area, a pair of construction barriers line the sides of the ramp, and the back yard has a stack of crates, a stump and a bush. The sliding gate into the back yard rolls open well ahead of the humanoid while it is still beside the truck, and a pedestrian walks up the yard towards it; the humanoid passes close by a barrier and the stack of crates.",
+  "task_prompt_sha256": "d1630a33a842c420acca79bf4cb5a784d5ceff02b438886dc95e6a8741f9ad1f",
+  "usd": "0.008129"
+}

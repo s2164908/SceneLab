@@ -1,0 +1,150 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "9daed5696c5a86abfaae24b3238cf9f735fe1366544272656a5058cfe2aabc06",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "unknown",
+      "id": "897da83f-23d9-46cb-8883-fd5457532827",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": null,
+      "spec_sha256": "6c7ff452ed103c34bb392148f03fb3b4b96074f60a42509f1ae4bf746a5bbb89",
+      "status": "INELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "587ac38a-a08a-4fe0-9bed-f2e34fd8c0ba",
+      "kind": "debug",
+      "parent_id": "897da83f-23d9-46cb-8883-fd5457532827",
+      "rank_score": 0.7625000000000001,
+      "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "95dde47f-084c-51c7-bba7-449684faa16b",
+      "kind": "reference",
+      "seconds": null,
+      "seed": 11,
+      "status": "FAILED"
+    },
+    {
+      "error_code": null,
+      "id": "d26e90e9-74a1-5717-970c-0e15637ac912",
+      "kind": "reference",
+      "seconds": 153.8,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "aeae1799-e202-432d-af82-b4adfd065fc9",
+      "kind": "final_replay",
+      "seconds": 167.0,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "0fac18a9-c746-4fce-8eee-34192b987e93",
+      "kind": "final_replay",
+      "seconds": 153.8,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "bd568b2a-1270-4967-a952-bff496d997f8",
+      "kind": "final_replay",
+      "seconds": 154.5,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 1,
+        "usd": 0.001504
+      },
+      "functional_critic": {
+        "calls": 2,
+        "usd": 0.004212
+      },
+      "vision_critic": {
+        "calls": 4,
+        "usd": 0.045923
+      }
+    },
+    "calls": 7,
+    "input_tokens": 35299,
+    "output_tokens": 34204,
+    "usd": 0.051639
+  },
+  "run_id": "2c3ec300-af39-40c8-bc7f-e0e4c633be29",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 102.65643638595239,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 67.72410569127186,
+      "prompt_adherence": 3,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The render prompt text was not supplied, so prompt_adherence is scored only against the visual evidence of a robot traversing a lit tunnel exit.",
+        "The intended chase-camera standoff distance and robot scale are unknown, so the size inconsistency in F3 is inferred from physics of a follow rig rather than a stated spec.",
+        "It cannot be confirmed whether the orange dots are front-facing eyes or rear markers, so apparent subject orientation was not penalised."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 103.80074075170677,
+      "expected_view_robot_visibility": 3,
+      "near_mid_ratio": 68.47233181825273,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The mapping of the nine supplied images to the chase/interior_fixed/exterior_fixed t0/t10/t20 labels was inferred from their visual ordering and cannot be confirmed from the frames alone.",
+        "The original text prompt and its hard gates were not provided, so prompt_adherence is judged only against the robot-visibility expectations and tunnel scene content.",
+        "Robot detection in interior_fixed@t20 rests on very few dim pixels, so that visibility judgement carries low confidence.",
+        "Luminance regions are reported as measurable with no flags, so no abstention was required; the exit/opening region masks themselves were not inspected pixel by pixel."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": false,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 102.785617494184,
+      "expected_view_robot_visibility": 2,
+      "near_mid_ratio": 67.8099382390984,
+      "prompt_adherence": 3,
+      "seed": 33,
+      "status": "fail",
+      "unresolved_disagreements": [
+        "Frame order assumed to be chase t0/t10/t20, interior t0/t10/t20, exterior t0/t10/t20; if order differs, visibility mapping changes.",
+        "Per-frame luminance not provided; only aggregate luminance regions.",
+        "Robot visibility in exterior_fixed@t0/t10 ambiguous due to small scale and dark tunnel."
+      ]
+    }
+  ]
+}

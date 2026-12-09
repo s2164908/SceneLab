@@ -1,0 +1,320 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13268,
+      "output_tokens": 9321,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"yard_gate\",\"pedestrian_1\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"workshop\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"workshop_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"truck\",\"collection\":\"objects\",\"asset_ids\":[\"truck\"]},{\"kind\":\"required_entity\",\"id\":\"van\",\"collection\":\"objects\",\"asset_ids\":[\"van\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"crate_1\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_2\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_3\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"log\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_cone_1\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_cone_2\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\",\"bush_large\"]},{\"kind\":\"required_entity\",\"id\":\"oak_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_oak\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian_1\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"on\",\"a\":\"crate_2\",\"b\":\"crate_1\",\"params\":{}},{\"kind\":\"near\",\"a\":\"planter_box\",\"b\":\"workshop\",\"params\":{}}],\"relation_wordings\":[\"stacked\",\"by\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-1.0,\"min_z\":-9.5,\"max_x\":1.0,\"max_z\":-7.5},\"goal_region\":{\"min_x\":-1.0,\"min_z\":7.5,\"max_x\":1.0,\"max_z\":9.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"pedestrian_1\",\"yard_gate\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"dumpster\",\"crate_1\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":270.0,\"elevation_deg\":20.0}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.005988"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "4db21491-5dae-419f-9a8a-2e5583f4a999",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "yard",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "workshop",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "workshop_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "yard_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "truck"
+        ],
+        "collection": "objects",
+        "id": "truck",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "van"
+        ],
+        "collection": "objects",
+        "id": "van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_3",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "traffic_cone_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "traffic_cone_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush",
+          "bush_large"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_oak"
+        ],
+        "collection": "objects",
+        "id": "oak_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian_1",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 1.0,
+            "max_z": 9.5,
+            "min_x": -1.0,
+            "min_z": 7.5
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 1.0,
+            "max_z": -7.5,
+            "min_x": -1.0,
+            "min_z": -9.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "pedestrian_1",
+          "yard_gate"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "dumpster",
+          "crate_1"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 270.0,
+            "elevation_deg": 20.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "9371ade8b9269481cc92d4c90b2bb36b7005ddfdef066700a64a4f99d4935f7d",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "yard_gate",
+      "pedestrian_1"
+    ],
+    "relations": [
+      {
+        "a": "crate_2",
+        "b": "crate_1",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_box",
+        "b": "workshop",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13268,
+  "label": "DEV-YH-1",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "sliding gate"
+    }
+  ],
+  "output_tokens": 9321,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "stacked"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "by"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In late-afternoon sun from the west, the humanoid walks from the yard gate across the yard to the workshop door. The yard holds a truck and a van, a dumpster, three crates with two of them stacked, a log, a pair of traffic cones, a bush, an oak tree and a planter box by the workshop. The sliding gate closes behind it and a pedestrian crosses the yard in front of it; it walks close past the dumpster and a crate. Keep its shadow visible from the yard camera.",
+  "task_prompt_sha256": "9371ade8b9269481cc92d4c90b2bb36b7005ddfdef066700a64a4f99d4935f7d",
+  "usd": "0.005988"
+}

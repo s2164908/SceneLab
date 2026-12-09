@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "AgentRole": {
+      "enum": [
+        "goal_compiler",
+        "planner",
+        "implementation",
+        "functional_critic",
+        "vision_critic",
+        "search",
+        "evolution",
+        "ranker",
+        "meta_review"
+      ],
+      "title": "AgentRole",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/InvocationContext.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "agent_role": {
+      "$ref": "#/$defs/AgentRole"
+    },
+    "candidate_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+    },
+    "deadline_at": {
+      "format": "date-time",
+      "title": "Deadline At",
+      "type": "string"
+    },
+    "idempotency_key": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Idempotency Key",
+      "type": "string"
+    },
+    "input_hashes": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxProperties": 32,
+      "propertyNames": {
+        "maxLength": 100
+      },
+      "title": "Input Hashes",
+      "type": "object"
+    },
+    "max_output_tokens": {
+      "maximum": 16384,
+      "minimum": 1,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "policy_version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Policy Version",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "agent_role",
+    "idempotency_key",
+    "policy_version",
+    "max_output_tokens",
+    "deadline_at"
+  ],
+  "title": "InvocationContext",
+  "type": "object"
+}

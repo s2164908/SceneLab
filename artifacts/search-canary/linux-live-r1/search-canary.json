@@ -1,0 +1,94 @@
+{
+  "allowlist": [
+    "docs.unity3d.com",
+    "docs.unity.com",
+    "docs.n8n.io"
+  ],
+  "budget_usd": 0.5,
+  "detail": {
+    "discovery": [
+      {
+        "accepted": 3,
+        "domain": "docs.unity3d.com",
+        "links": 20,
+        "status": 200,
+        "transport": "searxng"
+      }
+    ],
+    "domains": [
+      "docs.unity3d.com",
+      "docs.unity.com"
+    ],
+    "hits": 3,
+    "query": "URP camera capture frame render texture",
+    "sources": []
+  },
+  "inference_usd": 0.000417,
+  "invocations": [
+    {
+      "actual_usd": 0.000417,
+      "input_tokens": 650,
+      "invocation_id": "52834aae-33c1-42fd-aa96-d0cb50c6c97a",
+      "model_id": "deepseek-flash",
+      "output_tokens": 185,
+      "prompt_hash": "65452fde06f3bde0b2c24ec98b05fa4ada2d94bf36f029d714254e710ed6cc62",
+      "reserved_usd": 0.003887,
+      "role": "search",
+      "status": "SUCCEEDED"
+    }
+  ],
+  "ledger_run_id": "3deed812-1fe9-45a6-bb6b-c2480391b0a2",
+  "mode": "live",
+  "models_lock_sha256": "d6caf4cf9b8478fd7906ed1ad8db9174a2f10b20bb9bfbe16ad52bc8775d8405",
+  "question": "Which URP API captures a camera frame to a texture?",
+  "results": [
+    {
+      "citation_id": "docs_unity3d_com_d367b745",
+      "content_sha256": "d367b745cdf2946c2a77dea7138f6b62f9f1ec3cce77d3754067da2b206c3b40",
+      "excerpt": "Unity - Manual: Render a camera's output to a Render Texture in URP Manual Scripting API unity.com Version: Unity 6.2 (6000.2) Supported Legacy Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Unity Manual Version: Unity 6.2 Select a different version Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Cameras Cameras in URP Multiple cameras in URP Render a camera's output to a Render Texture in URP Apply different post processing effects to separate cameras in URP Render to a render texture outside the URP rendering loop Render a camera\u2019s output to a Render Texture in URP In the Universal Render Pipeline A series of operations that take the contents of a Scene, and displays them on a screen. Unity lets you choose from pre-built render pipelines, or write your own. More info See in Glossary (URP), a Camera A component which creates an image of a particular viewpoint in your scene. The output is either drawn to the screen or captured as a texture. More info See in Glossary can render to the screen or to a Render Texture A special type of Texture that is created and updated at runtime. To use them, first create a new Render Texture and designate one of your Cameras to render into it. Then you can use the Render Texture in a Material just like a regular Texture. More info See in Glossary . Rendering to a screen is the default and is the most common use case, but rendering to a Render Texture allows you to create effects such as CCTV camera monitors. If you have a Camera that is rendering to a Render Texture, you must have a second Camera that then renders that Render Texture to the screen. In URP, all Cameras that render to Render Textures perform their render loops before all Cameras that render to the screen. This ensures that the Render Textures are ready to render to the screen. For more information on Camera rendering order in URP, refer to Rendering order and overdraw . Render to a Render Texture that renders to the screen Create a Render Texture Asset in your project. To do this select ",
+      "publisher": "docs.unity3d.com",
+      "question_id": "q_canary",
+      "retrieved_at": "2026-10-14T01:09:37.865325Z",
+      "title": "Render a camera's output to a Render Texture in URP - Unity - Manual",
+      "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/urp/rendering-to-a-render-texture.html"
+    },
+    {
+      "citation_id": "docs_unity3d_com_63ac4431",
+      "content_sha256": "63ac4431fddaf468a4e7440f1846e8a5ac4671f25796d587eeae500048259d59",
+      "excerpt": "Unity - Manual: Frame data textures reference for URP Manual Scripting API unity.com Version: Unity 6.6 (6000.6) Supported Legacy Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Unity Manual Version: Unity 6.6 Select a different version Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Render pipelines Using the Universal Render Pipeline Custom rendering and post-processing in URP Render graph system in URP Frame data in the render graph system in URP Frame data textures reference for URP Add textures to the camera history Draw objects in the render graph system in URP Frame data textures reference for URP You can fetch the following textures from the frame data. Color data Property Texture URP shader pass that writes to the texture activeColorTexture The color texture the camera currently targets. Any pass, depending on your settings afterPostProcessColor The main color texture after URP\u2019s post processing passes. UberPost backBufferColor The color texture of the screen back buffer. If you use post-processing A process that improves product visuals by applying filters and effects before the image appears on screen. You can use post-processing effects to simulate physical camera and film properties, for example Bloom and Depth of Field. More info post processing, postprocessing, postprocess See in Glossary , URP writes to this texture at the end of rendering, unless you enable HDR Debug Views . Refer to debugScreenTexture for more information. Any pass, depending on your settings cameraColor The main color texture for the camera. You can store multiple samples in this texture if you enable Multisample Anti-aliasing (MSAA) . To use this texture, set ScriptableRenderPass.requiresIntermediateTexture to true . Any pass, depending on your settings cameraOpaqueTexture A texture with the opaque objects in the scene, if you enable Opaque Texture in the URP asset . CopyColor debugScreenTexture If you enable HDR Debug Views , URP writes the output of post-processing to this texture instead of backB",
+      "publisher": "docs.unity3d.com",
+      "question_id": "q_canary",
+      "retrieved_at": "2026-10-14T01:09:37.865325Z",
+      "title": "Frame data textures reference for URP - Unity - Manual",
+      "url": "https://docs.unity3d.com/6000.6/Documentation/Manual/urp/render-graph-frame-data-reference.html"
+    },
+    {
+      "citation_id": "docs_unity3d_com_735a4b39",
+      "content_sha256": "735a4b395fd0905f50ae189af42418d95ce2fc52eb1970e5cd60a9940a655ef9",
+      "excerpt": "Unity - Manual: Create a temporary texture for a single frame in URP Manual Scripting API unity.com Version: Unity 6.0 (6000.0) Supported Legacy Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Unity Manual Version: Unity 6.0 Select a different version Language : English English \u4e2d\u6587 \u65e5\u672c\u8a9e \ud55c\uad6d\uc5b4 Render pipelines Using the Universal Render Pipeline Custom rendering and post-processing in URP Render graph system in URP Textures in the Render Graph system in URP Create a temporary texture for a single frame in URP Read or write to a texture in a render pass in URP Use a texture in multiple render passes in URP Create a temporary texture for a single frame in URP To create a temporary texture in the render graph system, use the CreateTexture method of the render graph instance. When you create a texture inside a render pass, the render graph system handles the creation and disposal of the texture. This process means the texture might not exist in the next frame, and other cameras might not be able to use it. To make sure a texture is available across frames and cameras, refer to Use a texture in multiple render passes instead. When the render graph system optimizes the render pipeline, it might not create a texture if the final frame doesn\u2019t use the texture, to reduce the memory and bandwidth the render passes use. Create a temporary texture In the RecordRenderGraph method of your ScriptableRenderPass class, follow these steps: Create a TextureDesc object with the texture properties you need. Use the CreateTexture method of the render graph instance to create a texture and return a texture handle. For example, the following creates a texture the same size as the screen. UniversalResourceData resourceData = frameData.Get<UniversalResourceData>(); TextureDesc textureDesc = resourceData.activeColorTexture.GetDescriptor(renderGraph); TextureHandle textureHandle = renderGraph.CreateTexture(textureDesc); Note : Avoid using UniversalRenderer.CreateRenderGraphTexture , because it can introduce ",
+      "publisher": "docs.unity3d.com",
+      "question_id": "q_canary",
+      "retrieved_at": "2026-10-14T01:09:37.865325Z",
+      "title": "Create a temporary texture for a single frame in URP - Unity - Manual",
+      "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/render-graph-create-a-texture.html"
+    }
+  ],
+  "retrieved_at": "2026-10-14T01:09:34.506071Z",
+  "schema_version": "1.0",
+  "search": {
+    "discovery": {
+      "backend": "searxng+duckduckgo",
+      "searxng_endpoint_sha256": "529c4adb33a177f5a5e38daf3c68da5c4f1603e535f0edead04bde15fc4d08e1"
+    },
+    "domains": [
+      "docs.unity3d.com",
+      "docs.unity.com",
+      "docs.n8n.io"
+    ],
+    "max_results": 3,
+    "query": "model",
+    "template_sha256": "65452fde06f3bde0b2c24ec98b05fa4ada2d94bf36f029d714254e710ed6cc62"
+  },
+  "stale_cache_used": false,
+  "status": "passed"
+}

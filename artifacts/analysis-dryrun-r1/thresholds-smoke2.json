@@ -1,0 +1,106 @@
+{
+ "notes": [
+  "only the registry's threshold column varies; gate params, obligation tolerances and GoalSpec arrival deadlines are unchanged",
+  "DM1a is soft until promoted: while unpromoted its variants cannot change DVC; the shadow band (0.5 or 0.7) is for OP to confirm (06 \u00a76.3)",
+  "DM4b's 0.02 m foot limit is not one of the penetration range's gates"
+ ],
+ "runs": [
+  {
+   "cell": "MA",
+   "dvc": {
+    "all x0.5": true,
+    "all x1.5": true,
+    "penetration 0.005 m": true,
+    "penetration 0.02 m": true,
+    "shadow presence 0.5": true,
+    "shadow presence 0.7": true
+   },
+   "run_id": "1edbb4f4-135f-45bd-8548-04b9047c38a5",
+   "stored_dvc": true,
+   "task_id": "dev-d15-apartment"
+  },
+  {
+   "cell": "B3",
+   "dvc": {
+    "all x0.5": true,
+    "all x1.5": true,
+    "penetration 0.005 m": true,
+    "penetration 0.02 m": true,
+    "shadow presence 0.5": true,
+    "shadow presence 0.7": true
+   },
+   "run_id": "5fc72725-a847-4e43-a538-ade665630ac8",
+   "stored_dvc": true,
+   "task_id": "dev-d15-apartment"
+  },
+  {
+   "cell": "A",
+   "dvc": {
+    "all x0.5": true,
+    "all x1.5": true,
+    "penetration 0.005 m": true,
+    "penetration 0.02 m": true,
+    "shadow presence 0.5": true,
+    "shadow presence 0.7": true
+   },
+   "run_id": "bed59d02-72d9-46aa-a612-60d354907b75",
+   "stored_dvc": true,
+   "task_id": "dev-d15-apartment"
+  }
+ ],
+ "self_check": "9 stored DVC replay reports reproduced exactly without an override",
+ "variants": {
+  "all x0.5": {
+   "H.dyn_arrival": 15.0,
+   "H.dyn_foot_penetration": 0.01,
+   "H.dyn_foot_skating": 0.05,
+   "H.dyn_light_pose": 0.005,
+   "H.dyn_limb_penetration": 0.005,
+   "H.dyn_prop_displacement": 0.05,
+   "H.dyn_robot_penetration": 0.005,
+   "H.dyn_shadow_ghost": 0.01,
+   "H.dyn_shadow_presence": 0.3,
+   "H.dyn_stuck": 1.5,
+   "H.dyn_tipover": 22.5,
+   "H.foot_floor_contact": 0.01,
+   "H.goal_relations": 0.0,
+   "H.required_entities": 0.0,
+   "H.static_penetration": 0.005,
+   "H.support": 0.005
+  },
+  "all x1.5": {
+   "H.dyn_arrival": 45.0,
+   "H.dyn_foot_penetration": 0.03,
+   "H.dyn_foot_skating": 0.15000000000000002,
+   "H.dyn_light_pose": 0.015,
+   "H.dyn_limb_penetration": 0.015,
+   "H.dyn_prop_displacement": 0.15000000000000002,
+   "H.dyn_robot_penetration": 0.015,
+   "H.dyn_shadow_ghost": 0.03,
+   "H.dyn_shadow_presence": 0.8999999999999999,
+   "H.dyn_stuck": 4.5,
+   "H.dyn_tipover": 67.5,
+   "H.foot_floor_contact": 0.03,
+   "H.goal_relations": 0.0,
+   "H.required_entities": 0.0,
+   "H.static_penetration": 0.015,
+   "H.support": 0.015
+  },
+  "penetration 0.005 m": {
+   "H.dyn_limb_penetration": 0.005,
+   "H.dyn_robot_penetration": 0.005,
+   "H.static_penetration": 0.005
+  },
+  "penetration 0.02 m": {
+   "H.dyn_limb_penetration": 0.02,
+   "H.dyn_robot_penetration": 0.02,
+   "H.static_penetration": 0.02
+  },
+  "shadow presence 0.5": {
+   "H.dyn_shadow_presence": 0.5
+  },
+  "shadow presence 0.7": {
+   "H.dyn_shadow_presence": 0.7
+  }
+ }
+}

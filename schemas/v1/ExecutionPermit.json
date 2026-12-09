@@ -1,0 +1,47 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/ExecutionPermit.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "permit_id": {
+      "format": "uuid",
+      "title": "Permit Id",
+      "type": "string"
+    },
+    "purpose": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "remaining_worker_seconds": {
+      "minimum": 0,
+      "title": "Remaining Worker Seconds",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "worker_seconds": {
+      "minimum": 0,
+      "title": "Worker Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "permit_id",
+    "run_id",
+    "purpose",
+    "worker_seconds",
+    "remaining_worker_seconds"
+  ],
+  "title": "ExecutionPermit",
+  "type": "object"
+}

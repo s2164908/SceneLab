@@ -1,0 +1,127 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "8f985e3370c30b3e6143abfb500bf89fc3379cb4f32df9adfa05f43a5da2e31a",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "pass",
+      "id": "52a8dfad-3c88-4cd9-b532-a634734f8d81",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.7208333333333334,
+      "spec_sha256": "164a4c8037d0988f8e687e297bcdc39150fdc3dfd1b212963ec775217bd3ae59",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": null,
+      "id": "0d331e1e-9149-5325-bb98-4be2474681f0",
+      "kind": "reference",
+      "seconds": 165.2,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "d99e50dd-8296-47a0-98c7-aa87e14936d5",
+      "kind": "final_replay",
+      "seconds": 168.5,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "a051af14-70fa-4883-8819-6a3fbae2ad32",
+      "kind": "final_replay",
+      "seconds": 165.7,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "ab7217db-a4f2-482e-88aa-69ad102d0f82",
+      "kind": "final_replay",
+      "seconds": 156.5,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "functional_critic": {
+        "calls": 1,
+        "usd": 0.001039
+      },
+      "vision_critic": {
+        "calls": 4,
+        "usd": 0.050655
+      }
+    },
+    "calls": 5,
+    "input_tokens": 46515,
+    "output_tokens": 31447,
+    "usd": 0.051694
+  },
+  "run_id": "4e4c27ea-b9af-4c94-9d13-fa41a22f1dbf",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": false,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 268.4734750953663,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 1.0,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The measured near/mid luminance ratio is exactly 1.0 (mid median 0.0009), which conflicts with the prompt's statement that the interior is lit by the robot's weak headlights; from stills I cannot tell whether the headlights exist but are too weak to measure, or are absent.",
+        "The bright luminance 'exit' region is only 864 pixels, so I cannot confirm from the images alone which surface (far-opening daylight, robot body, or the lit plinth/ramp in exterior frames) that measurement covers.",
+        "At the resolution shown I could not confirm with certainty that the small dark shape inside the bright disc in interior_fixed@t20 is the robot rather than a geometry silhouette."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": false,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 268.4962229661157,
+      "expected_view_robot_visibility": 3,
+      "near_mid_ratio": 1.0,
+      "prompt_adherence": 3,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The luminance measurements report opening_median equal to mid_median (0.0008984) and near/mid ratio exactly 1.0, which does not match the clearly bright far opening visible in interior_fixed@t0/@t10/@t20 and in the chase frames; I cannot reconcile the measured 'opening' region with what the images show, so the region masking may not cover the actual aperture.",
+        "Whether the tiny dark patch inside the bright disc in interior_fixed@t10 and interior_fixed@t20 is the robot or a rendering/clipping artifact cannot be established at this resolution.",
+        "Whether the black wedge under the robot in chase@t20 is the pipe mouth, a platform, or a shadowed part of the yard cannot be determined from the single still."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": false,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 268.4710612129703,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 1.0,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the robot is physically present but hidden behind the pipe rim or off the sightline in interior_fixed@t20 could not be established from the frame.",
+        "Whether the near pipe wall is truly as black as the mid region, or simply unlit and below the render's measurable contrast, cannot be resolved from these stills (near_mid_ratio 1.0 is consistent with both)."
+      ]
+    }
+  ]
+}

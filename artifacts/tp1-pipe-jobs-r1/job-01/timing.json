@@ -1,0 +1,331 @@
+{
+  "bytes": {
+    "evidence_out": {
+      "bytes": 136700078,
+      "files": 41
+    },
+    "launches": [
+      {
+        "exit_code": 0,
+        "log": "build.process.log",
+        "seconds": 56.2212,
+        "stage": "build",
+        "started_at": "2026-10-16T03:18:24.065417+00:00"
+      },
+      {
+        "exit_code": 0,
+        "log": "editmode.process.log",
+        "seconds": 22.2417,
+        "stage": "editmode",
+        "started_at": "2026-10-16T03:19:20.286729+00:00"
+      },
+      {
+        "exit_code": 0,
+        "log": "playmode.process.log",
+        "seconds": 36.9761,
+        "stage": "playmode",
+        "started_at": "2026-10-16T03:19:42.528495+00:00"
+      }
+    ],
+    "logs": {
+      "build.process.log": 0,
+      "editmode.log": 152732,
+      "editmode.process.log": 0,
+      "editor.log": 1510382,
+      "playmode.log": 159314,
+      "playmode.process.log": 0
+    },
+    "store_added": {
+      "bytes": 136367815,
+      "files": 33
+    },
+    "workspace_bytes_before_cleanup": {
+      "bytes": 1878554522,
+      "files": 28527
+    },
+    "workspace_library_bytes": {
+      "bytes": 1738671924,
+      "files": 28376
+    },
+    "workspace_out_bytes": {
+      "bytes": 136700078,
+      "files": 41
+    }
+  },
+  "capture_valid": true,
+  "editor_version": "6000.3.25f1",
+  "episode_seed": 11,
+  "error": null,
+  "explained_coarse": {
+    "phase_seconds": 117.5845,
+    "production_share": 1.0,
+    "production_wall_seconds": 117.2813,
+    "share": 1.0,
+    "unphased_seconds": 0.0005
+  },
+  "explained_fine": {
+    "production_wall_seconds": 117.2813,
+    "share": 0.9469,
+    "unexplained_seconds": 6.2275
+  },
+  "gpu_before": {
+    "clocks.max.sm": "2100",
+    "clocks.sm": "210",
+    "clocks_throttle_reasons.active": "0x0000000000000001",
+    "memory.used": "535",
+    "power.draw": "12.58",
+    "pstate": "P8",
+    "temperature.gpu": "50",
+    "utilization.gpu": "3"
+  },
+  "index": 1,
+  "kind": "tp1_job_timing",
+  "launch_details": {
+    "build": {
+      "explained_share": 0.9714,
+      "largest_unattributed_gaps": [
+        {
+          "after": "Asset Pipeline Refresh (id=7fafff294e2243bf9944052c93d50818): Total: 0.034 seconds - Initiated by StopAssetImportingV2(N",
+          "offset_s": 54.2196,
+          "seconds": 0.594
+        },
+        {
+          "after": "Asset Pipeline Refresh (id=42ff178a1f6492ed6848624cb2c5b9a5): Total: 41.608 seconds - Initiated by InitialRefreshV2(Forc",
+          "offset_s": 53.5966,
+          "seconds": 0.486
+        },
+        {
+          "after": "GfxDevice: creating device client; kGfxThreadingModeThreaded",
+          "offset_s": 10.1586,
+          "seconds": 0.468
+        },
+        {
+          "after": "Domain Reload Profiling: 1321ms",
+          "offset_s": 11.9476,
+          "seconds": 0.041
+        },
+        {
+          "after": "Asset Pipeline Refresh (id=822147129dbb80fccaf7d9d17261442a): Total: 0.028 seconds - Initiated by StopAssetImportingV2(N",
+          "offset_s": 54.1676,
+          "seconds": 0.018
+        }
+      ],
+      "log_lines": 4794,
+      "seconds": 56.2212,
+      "segments": {
+        "asset_import": 28.455,
+        "domain_reload": 6.575,
+        "package_resolve": 9.64,
+        "script_compile": 7.826,
+        "shutdown": 1.4076,
+        "startup": 0.7086,
+        "unattributed": 1.609
+      },
+      "unattributed_seconds": 1.609
+    },
+    "editmode": {
+      "explained_share": 0.9027,
+      "largest_unattributed_gaps": [
+        {
+          "after": "Asset Pipeline Refresh (id=574d9a2007bc262d9b45c17ea08ef175): Total: 6.592 seconds - Initiated by InitialRefreshV2(Force",
+          "offset_s": 12.5193,
+          "seconds": 1.027
+        },
+        {
+          "after": "Saving results to: /home/user/.config/unity3d/Unity Technologies/com.unity.template.urp-blank/TestResults.xml",
+          "offset_s": 19.5113,
+          "seconds": 0.515
+        },
+        {
+          "after": "[vulkan] LoadVulkanLibrary libvulkan.so.1[vulkan] Loaded instance function vkGetInstanceProcAddr",
+          "offset_s": 0.6413,
+          "seconds": 0.482
+        },
+        {
+          "after": "Asset Pipeline Refresh (id=b251eb01b8407cbc38f27e8bfaff9e79): Total: 0.207 seconds - Initiated by RefreshV2(ForceSynchro",
+          "offset_s": 13.7533,
+          "seconds": 0.103
+        },
+        {
+          "after": "Domain Reload Profiling: 4766ms",
+          "offset_s": 5.8893,
+          "seconds": 0.038
+        }
+      ],
+      "log_lines": 975,
+      "seconds": 22.2417,
+      "segments": {
+        "asset_import": 5.653,
+        "domain_reload": 9.575,
+        "package_resolve": 0.21,
+        "script_compile": 0.495,
+        "shutdown": 2.2154,
+        "startup": 0.6413,
+        "test_run": 1.287,
+        "unattributed": 2.165
+      },
+      "unattributed_seconds": 2.165
+    },
+    "playmode": {
+      "explained_share": 0.9337,
+      "largest_unattributed_gaps": [
+        {
+          "after": "Application.AssetDatabase Initial Refresh End",
+          "offset_s": 12.0615,
+          "seconds": 0.952
+        },
+        {
+          "after": "Saving results to: /home/user/.config/unity3d/Unity Technologies/com.unity.template.urp-blank/TestResults.xml",
+          "offset_s": 31.6365,
+          "seconds": 0.493
+        },
+        {
+          "after": "[vulkan] LoadVulkanLibrary libvulkan.so.1[vulkan] Loaded instance function vkGetInstanceProcAddr",
+          "offset_s": 0.6405,
+          "seconds": 0.472
+        },
+        {
+          "after": "Asset Pipeline Refresh (id=e5a22d84528a412fe91569c74c66b108): Total: 0.035 seconds - Initiated by StopAssetImportingV2(N",
+          "offset_s": 32.3825,
+          "seconds": 0.269
+        },
+        {
+          "after": "Asset Pipeline Refresh (id=b4bf23d216c3fb0f1a35232c19047c73): Total: 0.091 seconds - Initiated by StopAssetImportingV2(N",
+          "offset_s": 32.2205,
+          "seconds": 0.127
+        }
+      ],
+      "log_lines": 1005,
+      "seconds": 36.9761,
+      "segments": {
+        "asset_import": 5.925,
+        "domain_reload": 11.575,
+        "package_resolve": 0.23,
+        "script_compile": 0.494,
+        "shutdown": 4.3246,
+        "startup": 0.6405,
+        "test_run": 11.334,
+        "unattributed": 2.453
+      },
+      "unattributed_seconds": 2.453
+    }
+  },
+  "loadavg_before": [
+    2.42,
+    2.83,
+    2.69
+  ],
+  "name": "job-01",
+  "ok": true,
+  "phase_seconds": {
+    "capture_verify": 0.2471,
+    "evidence_copy": 0.0438,
+    "launch:build": 56.2213,
+    "launch:editmode": 22.2417,
+    "launch:playmode": 36.9761,
+    "manifest_build": 0.5984,
+    "probe:workspace_bytes": 0.3037,
+    "template_hash_after": 0.015,
+    "template_hash_before": 0.0065,
+    "template_resolve": 0.007,
+    "workspace_cleanup": 0.9147,
+    "workspace_prepare": 0.0092
+  },
+  "phases": [
+    {
+      "name": "template_resolve",
+      "offset_s": 0.0425,
+      "seconds": 0.007,
+      "started_at": "2026-10-16T03:18:24.042606+00:00"
+    },
+    {
+      "name": "template_hash_before",
+      "offset_s": 0.0496,
+      "seconds": 0.0065,
+      "started_at": "2026-10-16T03:18:24.049635+00:00"
+    },
+    {
+      "name": "workspace_prepare",
+      "offset_s": 0.0561,
+      "seconds": 0.0092,
+      "started_at": "2026-10-16T03:18:24.056156+00:00"
+    },
+    {
+      "name": "launch:build",
+      "offset_s": 0.0653,
+      "seconds": 56.2213,
+      "started_at": "2026-10-16T03:18:24.065408+00:00"
+    },
+    {
+      "name": "launch:editmode",
+      "offset_s": 56.2867,
+      "seconds": 22.2417,
+      "started_at": "2026-10-16T03:19:20.286707+00:00"
+    },
+    {
+      "name": "launch:playmode",
+      "offset_s": 78.5284,
+      "seconds": 36.9761,
+      "started_at": "2026-10-16T03:19:42.528473+00:00"
+    },
+    {
+      "name": "probe:workspace_bytes",
+      "offset_s": 115.5046,
+      "seconds": 0.3037,
+      "started_at": "2026-10-16T03:20:19.504631+00:00"
+    },
+    {
+      "name": "capture_verify",
+      "offset_s": 115.8083,
+      "seconds": 0.2471,
+      "started_at": "2026-10-16T03:20:19.808384+00:00"
+    },
+    {
+      "name": "evidence_copy",
+      "offset_s": 116.0555,
+      "seconds": 0.0438,
+      "started_at": "2026-10-16T03:20:20.055591+00:00"
+    },
+    {
+      "name": "template_hash_after",
+      "offset_s": 116.0993,
+      "seconds": 0.015,
+      "started_at": "2026-10-16T03:20:20.099371+00:00"
+    },
+    {
+      "name": "manifest_build",
+      "offset_s": 116.1144,
+      "seconds": 0.5984,
+      "started_at": "2026-10-16T03:20:20.114408+00:00"
+    },
+    {
+      "name": "workspace_cleanup",
+      "offset_s": 116.7128,
+      "seconds": 0.9147,
+      "started_at": "2026-10-16T03:20:20.712839+00:00"
+    }
+  ],
+  "role": "measured",
+  "runtime_lock_sha256": "3d04077b6ef5c05bef67f3f2e79762bda686ac85196ac29d7d6954a72028f4b7",
+  "schema_version": "1.0",
+  "spec": "fixtures/scenes/pipe20.json",
+  "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+  "stages": [
+    {
+      "exit_code": 0,
+      "stage": "build"
+    },
+    {
+      "exit_code": 0,
+      "stage": "editmode"
+    },
+    {
+      "exit_code": 0,
+      "stage": "playmode"
+    }
+  ],
+  "started_at": "2026-10-16T03:18:24.042589+00:00",
+  "template_sha256": "057f24d7c5695307333bfcf2b7bf57f509348d0327917da3a27f79c9cc3ad26a",
+  "timestamps_flag": true,
+  "wall_seconds": 117.585
+}

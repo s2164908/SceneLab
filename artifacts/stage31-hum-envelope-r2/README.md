@@ -1,0 +1,5 @@
+# Humanoid stopping envelope at the final joint torque limits (lane B, an AI agent), 28 Oct 2026
+
+Supersedes `stage31-hum-envelope-r1` (computed at hip 150 / knee 150 / ankle 90 N m). Same protocol: `Shum1_Sweep` stops from commanded 0.8/1.0/1.2/1.5 m/s, 32 jittered seeds per cell, brake ramp 1.5 m/s^2, stabiliser clamp 80 N m, flat box ground, now with the single set of joint torque limits hip 260 / knee 240 / ankle 160 N m (docs/stage31/humanoid_limits.md). Source: `stage31-hum-spike-lim1` (also 8 jittered walk seeds: all pass S-HUM1, steady 1.465-1.505 m/s, stop 9.95-10.09 m, upright 3 s, lateral <= 0.16 m).
+
+`python3 stage31_envelope.py humanoid shum1_stops.json --ramp 1.5 --clamp-nm 80 --write envelope_ramp1.5.json` -> **a_cal 0.644 m/s^2, t_lat 0.56 s**, 128 upright stops (0 falls), domain 0.591 to 1.611 m/s. The stop distances themselves are close to the previous cut (worst 1.22 m from 1.48 m/s); the lower a_cal comes from the slower settling tail in the mean-deceleration definition, so the controller now starts the stop earlier. Smallest slack of any stop against v t_lat + v^2/(2 a_cal): 0.091 m.

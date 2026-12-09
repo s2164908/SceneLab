@@ -1,0 +1,46 @@
+{
+  "schema_version": "stage31-s-reb/v1",
+  "spike": "S-REB",
+  "observed_at": "2026-10-27T21:33:54+11:00",
+  "unity_version": "6000.3.25f1",
+  "solver": "PGS",
+  "job": "fixtures/stage31/minimal_v3_job.json",
+  "pass_criterion": "PVC/concrete restitution 0.55 +/- 0.02 on 10 of 10 drops",
+  "trials": 10,
+  "restitution": [
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618,
+    0.55618
+  ],
+  "pairs_seen": 20,
+  "pairs_modified": 10,
+  "suites": {
+    "build": "pass",
+    "editmode": {
+      "passed": 8,
+      "failed": 0
+    },
+    "playmode": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "mechanism": [
+    "per-part PhysicsMaterial values are parsed from SceneSpecV3",
+    "the PVC/concrete pair is set through ContactModifyEvent and ContactModifyEventCCD",
+    "both colliders set hasModifiableContacts",
+    "the test uses ContinuousDynamic collision detection for the ball"
+  ],
+  "limitations": [
+    "The spike covers the normative PVC/concrete pair only.",
+    "The drop is a synthetic materials scene, not a Stage 3.1 capability evaluation.",
+    "No claim is made about non-normative material pairs or sim-to-real behaviour."
+  ]
+}

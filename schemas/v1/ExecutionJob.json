@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "JobKind": {
+      "enum": [
+        "candidate",
+        "reference",
+        "final_replay"
+      ],
+      "title": "JobKind",
+      "type": "string"
+    },
+    "JobStatus": {
+      "enum": [
+        "READY",
+        "LEASED",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "TIMED_OUT",
+        "CANCELLED"
+      ],
+      "title": "JobStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/ExecutionJob.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": {
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "candidate_snapshot_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Snapshot Sha256",
+      "type": "string"
+    },
+    "fencing_token": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Fencing Token",
+      "type": "integer"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/JobKind"
+    },
+    "lease_expires_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lease Expires At"
+    },
+    "lease_owner": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lease Owner"
+    },
+    "required_capture_profile": {
+      "const": "nine_frame_v1",
+      "default": "nine_frame_v1",
+      "title": "Required Capture Profile",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "status": {
+      "$ref": "#/$defs/JobStatus"
+    },
+    "timeout_s": {
+      "default": 180,
+      "maximum": 180,
+      "minimum": 1,
+      "title": "Timeout S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "job_id",
+    "run_id",
+    "candidate_id",
+    "candidate_snapshot_sha256",
+    "kind",
+    "seed",
+    "attempt",
+    "status"
+  ],
+  "title": "ExecutionJob",
+  "type": "object"
+}

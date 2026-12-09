@@ -1,0 +1,151 @@
+{
+  "code_sha256": {
+    "src/scenelab/contracts/v2/agents.py": "e527c15af5a501b2d27a537498e4b9537841d34e8c1a1428df8dce536d6b8afb",
+    "src/scenelab/contracts/v2/blame.py": "ffc76fa6c27dddb1cc9f0c9bac2c1675c4cf03b735e8fa91d0cec2f9ddd627cc",
+    "src/scenelab/contracts/v2/diffengine.py": "bcad2df93fc1394b27f07a5547529d8e84ac751957e6db6afe9156da66ea6eb3",
+    "src/scenelab/contracts/v2/writemap.py": "19cfe5da1b58502ed1bda7cf4145aa3544d3bc5f03a459c2b22f6ae14335fe72",
+    "src/scenelab/runs_v2/scheduler.py": "cc5269fe042c994c87cf51fa9a7e4daddf97df0e8c0df9fed9490bb5ea7ea5af",
+    "src/scenelab/runs_v2/study2.py": "e72f804a1f935c4054bfc1aca0a66439928c99b84315b87effcf413f3f2dd269"
+  },
+  "constants": {
+    "child_calls": 4,
+    "construction_input_tokens": 2000000,
+    "construction_output_tokens": 640000,
+    "effort": "high",
+    "event_calls": 2,
+    "fn_bounces": 2,
+    "hi_obj_owners": 5,
+    "max_output_tokens": 32768,
+    "request_calls": 2,
+    "root_calls": 8,
+    "roots_per_run": 2,
+    "supervisor_reviews": 1
+  },
+  "lgate_v2": {
+    "exempted_hits": 9,
+    "failing_hits": 0,
+    "report_sha256": "0be37d6267b33be4929dec4069a805fc3da946bf2558e13a7f257bc76ae88a50",
+    "surfaces": [
+      "prompts/v2/study2/fn_camera.md",
+      "prompts/v2/study2/fn_layout.md",
+      "prompts/v2/study2/fn_lighting.md",
+      "prompts/v2/study2/fn_motion.md",
+      "prompts/v2/study2/fn_physics.md",
+      "prompts/v2/study2/fn_placement.md",
+      "prompts/v2/study2/hi_lights_owner.md",
+      "prompts/v2/study2/hi_robot_owner.md",
+      "prompts/v2/study2/hi_supervisor.md",
+      "prompts/v2/study2/hi_zone_owner.md",
+      "prompts/v2/study2/hiobj_object_owner.md",
+      "prompts/v2/study2/hiobj_supervisor.md",
+      "prompts/v2/study2/hy_composition.md",
+      "prompts/v2/study2/hy_lighting_service.md",
+      "prompts/v2/study2/hy_robot_owner.md",
+      "prompts/v2/study2/hy_zone_owner.md",
+      "prompts/v2/study2/sc_constructor.md",
+      "schema:ScenePatch",
+      "schema:SceneSpec",
+      "schema:reply:ConstructionDraft"
+    ],
+    "verdict": "pass"
+  },
+  "organisations": {
+    "cells": {
+      "Fn": "Q2-Fn",
+      "Hi": "Q2-Hi",
+      "Hi-obj": "Q2-Hi-obj",
+      "Hy": "Q2-Hy",
+      "Hy-inv": "Q2-Hy-inv",
+      "SC": "Q2-SC"
+    },
+    "fn_order": [
+      "layout",
+      "placement",
+      "motion",
+      "physics",
+      "lighting",
+      "camera"
+    ],
+    "orgs": [
+      "SC",
+      "Fn",
+      "Hi",
+      "Hi-obj",
+      "Hy",
+      "Hy-inv"
+    ],
+    "top_role": {
+      "Fn": "layout",
+      "Hi": "supervisor",
+      "Hi-obj": "supervisor",
+      "Hy": "composition",
+      "Hy-inv": "composition",
+      "SC": "all"
+    },
+    "write_maps": {
+      "Fn": "Fn",
+      "Hi": "Hi",
+      "Hi-obj": "Hi-obj",
+      "Hy": "Hy",
+      "Hy-inv": "Hy-inv",
+      "SC": "all"
+    },
+    "write_maps_sha256": {
+      "Fn": "1b9a8502848ebf7ae2efae1c835a945d88a878a316d7f15d20a84d2d37145837",
+      "Hi": "ab2884027bbdb92838df7ba6e2859497f3e0872cb8b1e7d03e398c563fb268de",
+      "Hi-obj": "cc970dd5ede76aa78008250f1f3c426080382acde19a1c1c7c24bcc41067c5b0",
+      "Hy": "90322ee8196917810640a0ae92799e44b8e465deb65a65957aba214b2daf31de",
+      "Hy-inv": "9fbe4e8228342838c5cecf24ed69547a869a6050ad042b64150306c620cad54e",
+      "all": "23237b9c9572d5e1870b3393e55ca519ca12c1a435b5fae9a04f7da57cee2e83"
+    }
+  },
+  "prompts": {
+    "count": 17,
+    "file_sha256": {
+      "prompts/v2/study2/fn_camera.md": "333bcf88af1040e3ae55ada49462ddabe86136a396b6b224b25f9a11d0001371",
+      "prompts/v2/study2/fn_layout.md": "ebf77ec2329c58d78fe4a08363ddec5f523f371fe5dd5f42e775db7fe272f63f",
+      "prompts/v2/study2/fn_lighting.md": "f6a7a9a9b82c6720f613f6c92c307d8429dbe8a48edb2aa7ce408ceed4a4c0b2",
+      "prompts/v2/study2/fn_motion.md": "490667359f0502fd37c9699ac65b56f33eec1d0901733745a279b5c00c3afbf5",
+      "prompts/v2/study2/fn_physics.md": "cbd70d8dfbac335271a54b6a43c8a4d2ebcd2790ba7611559a25721d340031d3",
+      "prompts/v2/study2/fn_placement.md": "94c069c076ffc433e914fabebd4e4fd866f54d087b04e78aa075c698d198683d",
+      "prompts/v2/study2/hi_lights_owner.md": "a471b819dc36665e45a19cbae652484923937d8fc743f9e17aaede17485464a9",
+      "prompts/v2/study2/hi_robot_owner.md": "8f373265504b20a97db8c66c998237944caa8905ff28d6f72788aa8176953419",
+      "prompts/v2/study2/hi_supervisor.md": "d45d57f3afeade7ab4195c9973b31ca6f724caacaed02a84a12a831fd2acb9b4",
+      "prompts/v2/study2/hi_zone_owner.md": "11687095c6ecc8e05626019ede9a2f5960a93f766d222f00228a7b0e936b462d",
+      "prompts/v2/study2/hiobj_object_owner.md": "bfa900d8837398a708a5b95618aa7000d8691bea46a2ccd3ba2dd73bdf6b4d4d",
+      "prompts/v2/study2/hiobj_supervisor.md": "8b84785692634212bb5873b331b0a851045a394ab76757d8e67506fd47531128",
+      "prompts/v2/study2/hy_composition.md": "d9136a4447108766ce969421b2e1c12fb81fbfddf7616837527dd5c3cc72cb1e",
+      "prompts/v2/study2/hy_lighting_service.md": "d58bac53bdddf75ae8ee5c0d79b6aa14850a95d068275ff0e5fe8d79e12b9215",
+      "prompts/v2/study2/hy_robot_owner.md": "b89f918e678c159c5ba5fbb01e55def04e9862f8bd12cf939f7e378dd55e7f62",
+      "prompts/v2/study2/hy_zone_owner.md": "ef02b7bf64b35792e0fbf24bac42e545d5fd449b0c33c0c3f53ab66fa974313e",
+      "prompts/v2/study2/sc_constructor.md": "a8648d65cf7bbca0604df2ccc13d90a41c2a66ef01e39926ae6a88330a5cf321"
+    },
+    "sha256_as_sent": {
+      "fn_camera": "a6953c67343e1c1ccd8b97207ad04ff022c32a8396b5eebc3bb92a6e5177d0f9",
+      "fn_layout": "cb9f8b68c17524a9ac9c10b960d07dabbfcaeab58538f0c33884c10294b7ba81",
+      "fn_lighting": "5987f8f2e5e034e2d9116c133626415d604ddb6beb427fbd4f6707a9fd2d3dff",
+      "fn_motion": "0a72813d9048c3555657c9d1628d7f8e0cd0eeeea726eb319d63ae55ae578677",
+      "fn_physics": "28b4867fbb3d0017eb4bb84b289b748546f10940fa0c32a34aef2ca5089a5927",
+      "fn_placement": "cfb36bb0b289df4845aa82b95971f0912e5f67e453caecd44c6d4a0804edf66f",
+      "hi_lights_owner": "86a5568d64a4dfbbde7bff1736d1f622cd4f171f8d0070cbc0f2cd397e7b6469",
+      "hi_robot_owner": "95d9adaf3b073eab7c8b89469737e617dfcbd6a28bc84abe75d5a063fe8f3acf",
+      "hi_supervisor": "2afe3d18c0b45879278f64cf34c8c73c4d37436deb18892873f27e693ebb83a1",
+      "hi_zone_owner": "0768fa958a4463e22b30cab723d44764bda3b89cc52db80a963aed58241aa212",
+      "hiobj_object_owner": "27b6f79c85543f3ae3659651ddbbee008dc9c13ac4191a98be17435471a7107f",
+      "hiobj_supervisor": "910ac5c94a60c9017ef08470b717dd5c1b78e35a32b7367a4692233ece17ea20",
+      "hy_composition": "67b846c36a7bd395e77a35fd8e2554185ff7a995964866657cc26b9e5c563cd6",
+      "hy_lighting_service": "c4c73208ef953bc592e1829c68ff34359c7a7d2a35eccedc54198df04e242ea3",
+      "hy_robot_owner": "a8fa4220f364234944073af57aa4ff1318e2923d47f5750511568a213a4e348e",
+      "hy_zone_owner": "b3727e99e9c9c164689a7a530722e4638dcc7890be81210fafc1b18effef3338",
+      "sc_constructor": "14bbf1a56f9ff02a612a9a5aadebdd8386371571a7016577f73b7d75a8b815b4"
+    },
+    "shared_preamble_sha256": "8e7311cecf7a1669df3e299b55455fb8e4b5fc8e8d9452333d1046d12b21ef3e"
+  },
+  "schema": "scenelab.study2.lock/v1",
+  "schemas_sha256": {
+    "ConstructionDraft": "6b26d9bb790f7b073abb9dcb310875731b778a46df7216c11e3284f0fd9e7310",
+    "ScenePatch": "97b375141b2cfe2c559b75c42b0756b9e05a5c3e72a664a3e448fd57a04f6491",
+    "SceneSpec": "fb0f6e36c444e152679d4ec1c89d97cdd1bbff261ab9b2b34640bc68353e64aa"
+  },
+  "status": "DRAFT until Prereg-2 (G3b, Fri 8 Jan 2027): E2's content review of the 17 role prompts (D8) first"
+}

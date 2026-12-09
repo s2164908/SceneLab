@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/ObjectSample.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One ``objects.jsonl`` line: an object's world OBB at time ``t`` (yaw-only, centre and half\nextents in metres).  Motif members appear with their ``<motif_id>/<k>`` ids.",
+  "properties": {
+    "center": {
+      "$ref": "#/$defs/Vec3"
+    },
+    "half_extents": {
+      "$ref": "#/$defs/Vec3"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "t": {
+      "maximum": 32.0,
+      "minimum": -2.0,
+      "title": "T",
+      "type": "number"
+    },
+    "yaw_deg": {
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Yaw Deg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "t",
+    "id",
+    "center",
+    "half_extents",
+    "yaw_deg"
+  ],
+  "title": "ObjectSample",
+  "type": "object"
+}

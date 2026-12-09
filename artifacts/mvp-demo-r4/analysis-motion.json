@@ -1,0 +1,58 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "fe185526081a7daf53a206ec71b7272d65e8f0a86638d609eb1a5fbb50ac85b4",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "fail",
+      "id": "e4a31668-352d-4314-9801-9b2a16a70128",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.25,
+      "spec_sha256": "b62d69a4619494a490e78cee00d10f22f329da983b424741a69f89a45f9be209",
+      "status": "INELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "e4d3bba8-24ad-5e43-8f24-64ec41031995",
+      "kind": "reference",
+      "seconds": 154.4,
+      "seed": 11,
+      "status": "FAILED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 1,
+        "usd": 0.010782
+      },
+      "functional_critic": {
+        "calls": 1,
+        "usd": 0.001753
+      }
+    },
+    "calls": 2,
+    "input_tokens": 4335,
+    "output_tokens": 9361,
+    "usd": 0.012535
+  },
+  "run_id": "97b0a338-4194-4405-8d11-c0c9d1247cb8",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "no eligible candidate: every initial snapshot failed its gates",
+  "v_calibrated": false,
+  "visual_gates": []
+}

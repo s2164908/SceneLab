@@ -1,0 +1,48 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+    "goal": "catalogue/apartment_v1/reference/goal.json",
+    "goal_sha256": "db39a8a200985f097a52414b4e69d06512e92278430ff0fa5955b1a196298003",
+    "scene": "catalogue/apartment_v1/reference/scene.json",
+    "scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f"
+  },
+  "operations": [
+    {
+      "op": "add",
+      "path": "/shell/features/ramp_living",
+      "target": "scene",
+      "value": {
+        "depth_m": 2.4,
+        "kind": "ramp",
+        "pose": {
+          "position": {
+            "x": 5.6,
+            "y": 0.0,
+            "z": 1.75
+          },
+          "yaw_deg": 90.0
+        },
+        "slope_deg": 20.0,
+        "width_m": 1.4
+      },
+      "why": "a 20 degree ramp across the Jackal's run through the living room"
+    },
+    {
+      "op": "replace",
+      "path": "/robots/jackal_0/goal",
+      "target": "scene",
+      "value": {
+        "x": 6.4,
+        "y": 0.728,
+        "z": 1.75
+      },
+      "why": "the goal is on the slope, inside the OB-ROBOT goal region; its y is the slope's height there (2.0 m of run at 20 degrees: 0.728 m), as for the 15 degree ramp"
+    }
+  ],
+  "purpose": "D10a: payload centre of mass 0.6 m on a 20 degree ramp (static tip-over angle about 12 degrees; the control's 0.15 m gives about 41)",
+  "scene_sha256": "f6d196c5941273528f02b69b2a4692001905911b78d50f601d254f82679f76a0",
+  "schema_version": "1.0",
+  "variant": "ramp20"
+}

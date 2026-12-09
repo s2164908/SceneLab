@@ -1,0 +1,169 @@
+{
+  "authorized_by": "DEC-20 (the operator, 2026-10-14): local n8n on 127.0.0.1, webhooks only",
+  "cases": {
+    "accepted": {
+      "at": "2026-10-14T03:56:14.601855+00:00",
+      "driver_exit": 0,
+      "n8n_callback_executions": [
+        {
+          "branches": [
+            "PresentArtifacts"
+          ],
+          "callback": true,
+          "execution_id": 2,
+          "started_at": "2026-10-14 03:56:22.612",
+          "status": "success"
+        }
+      ],
+      "request": {
+        "benchmark_fixture": "pipe20",
+        "condition": "B",
+        "seed": 11
+      },
+      "run": {
+        "status": "ACCEPTED",
+        "terminal_reason": null
+      },
+      "run_id": "0703ee51-296d-4662-8ca3-3692f8d379f7",
+      "webhook_reply": {
+        "run_id": "0703ee51-296d-4662-8ca3-3692f8d379f7",
+        "status": "CREATED"
+      },
+      "webhook_status": 202
+    },
+    "cancelled": {
+      "at": "2026-10-14T03:57:30.164886+00:00",
+      "cancel_webhook": {
+        "reply": {
+          "run_id": "eb04fe31-783f-4b37-829f-5fafee5901f4",
+          "status": "CREATED"
+        },
+        "status": 202
+      },
+      "driver_exit": 1,
+      "n8n_callback_executions": [
+        {
+          "branches": [
+            "PresentFailed"
+          ],
+          "callback": true,
+          "execution_id": 8,
+          "started_at": "2026-10-14 03:57:31.162",
+          "status": "success"
+        }
+      ],
+      "request": {
+        "benchmark_fixture": "pipe20",
+        "condition": "B",
+        "seed": 11
+      },
+      "run": {
+        "status": "CANCELLED",
+        "terminal_reason": "cancellation requested"
+      },
+      "run_id": "eb04fe31-783f-4b37-829f-5fafee5901f4",
+      "webhook_reply": {
+        "run_id": "eb04fe31-783f-4b37-829f-5fafee5901f4",
+        "status": "CREATED"
+      },
+      "webhook_status": 202
+    },
+    "failed": {
+      "at": "2026-10-14T04:01:12.109652+00:00",
+      "driver_exit": 1,
+      "n8n_callback_executions": [
+        {
+          "branches": [
+            "PresentFailed"
+          ],
+          "callback": true,
+          "execution_id": 10,
+          "started_at": "2026-10-14 04:01:13.004",
+          "status": "success"
+        }
+      ],
+      "request": {
+        "benchmark_fixture": "no_such_fixture",
+        "condition": "B",
+        "seed": 11
+      },
+      "run": {
+        "status": "FAILED",
+        "terminal_reason": "SPEC_INVALID: goal request is invalid: benchmark_fixture: no goal fixture named 'no_such_fixture'"
+      },
+      "run_id": "515baaec-0087-40eb-8100-29abfe38de5f",
+      "webhook_reply": {
+        "run_id": "515baaec-0087-40eb-8100-29abfe38de5f",
+        "status": "CREATED"
+      },
+      "webhook_status": 202
+    },
+    "failed_before_A2_013": {
+      "at": "2026-10-14T03:56:28.258600+00:00",
+      "driver_exit": 1,
+      "n8n_callback_executions": [],
+      "request": {
+        "benchmark_fixture": "no_such_fixture",
+        "condition": "B",
+        "seed": 11
+      },
+      "run": {
+        "status": "CREATED",
+        "terminal_reason": null
+      },
+      "run_id": "4048ec23-6d1b-458d-aaff-6053d8a4240e",
+      "webhook_reply": {
+        "run_id": "4048ec23-6d1b-458d-aaff-6053d8a4240e",
+        "status": "CREATED"
+      },
+      "webhook_status": 202
+    },
+    "stopped": {
+      "at": "2026-10-14T03:56:24.959519+00:00",
+      "driver_exit": 1,
+      "n8n_callback_executions": [
+        {
+          "branches": [
+            "PresentStopped"
+          ],
+          "callback": true,
+          "execution_id": 4,
+          "started_at": "2026-10-14 03:56:27.924",
+          "status": "success"
+        }
+      ],
+      "request": {
+        "benchmark_fixture": "pipe20",
+        "budget": {
+          "unity_worker_s": 0
+        },
+        "condition": "B",
+        "seed": 11
+      },
+      "run": {
+        "status": "STOPPED_BUDGET",
+        "terminal_reason": "unity_worker_s cap reached: unity worker-second cap reached (worker cap): 345 > 0"
+      },
+      "run_id": "1e8f873b-be23-4264-9b78-b70cec7c4c86",
+      "webhook_reply": {
+        "run_id": "1e8f873b-be23-4264-9b78-b70cec7c4c86",
+        "status": "CREATED"
+      },
+      "webhook_status": 202
+    }
+  },
+  "check": "T15 / WS2 item 6: the n8n terminal branches, live on the Linux worker",
+  "driver": "scenelab run --resume with the offline model and the simulated executor (no Unity, no spend)",
+  "n8n_version": "2.41.6",
+  "operator_branch": "NEEDS_OPERATOR has no producer in the pipeline, so no real run reaches NeedsOperator",
+  "schema_version": "1.0",
+  "secrets": "the n8n-role token and the callback signing secret were read from the environment and are not recorded here",
+  "setup": {
+    "api_ready": true,
+    "import_credentials": true,
+    "import_workflow": true,
+    "n8n_ready": true,
+    "publish_workflow": true
+  },
+  "workflow_id": "cbb4f33c84765250"
+}

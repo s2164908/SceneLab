@@ -1,0 +1,163 @@
+{
+  "accepted": false,
+  "budget_usd": 1.5,
+  "bundle": {
+    "accepted": false,
+    "bundle_sha256": "b8e526526bc905be4a3ae179357b5f1ebbd65874ea44f3a0b3c391033f7436fd",
+    "path": "artifacts\\run-r3-E-search\\bundles\\dd6aa20b-68b2-4d09-8ff5-fc0226f58b43",
+    "problems": [],
+    "run_id": "dd6aa20b-68b2-4d09-8ff5-fc0226f58b43",
+    "verified": true
+  },
+  "candidates": 6,
+  "children": 3,
+  "condition": "E",
+  "debug_depth": 0,
+  "executor": "unity",
+  "exploration_rounds": 1,
+  "fixture": "pipe20",
+  "goal_fallback": false,
+  "inference_usd": 0.153939,
+  "initial_candidates": 3,
+  "initial_hard_pass": 3,
+  "input_tokens": 128853,
+  "invocations": 26,
+  "jobs": 9,
+  "live": true,
+  "note": "real Unity GPU evidence through the fenced job/commit path",
+  "output_tokens": 96055,
+  "planner_scenes": 3,
+  "prompt_sha256": "ce0d27a1c458f85ee700159854f2c21aec5ee954c5642d3a1e725e9942f900dd",
+  "rankings": 2,
+  "resumed": false,
+  "run_id": "dd6aa20b-68b2-4d09-8ff5-fc0226f58b43",
+  "scenes": [
+    {
+      "model_id": "deepseek-flash",
+      "origin": "model",
+      "prompt_template_sha256": "6e30f66cec0059799632ff01c2a085520d1757d3e8e83e27065d37c21c41016e",
+      "scene_sha256": "41941d4c7d05d5faba5ca1b82125ecafbfbc363320da0e4ad0c52549e065be73"
+    },
+    {
+      "model_id": "deepseek-flash",
+      "origin": "model",
+      "prompt_template_sha256": "6e30f66cec0059799632ff01c2a085520d1757d3e8e83e27065d37c21c41016e",
+      "scene_sha256": "d8ce3e62755344f91bb228b24e1a84e6e44bbdfa5ad0041c5b6cc3db2ff82555"
+    },
+    {
+      "model_id": "deepseek-flash",
+      "origin": "model",
+      "prompt_template_sha256": "6e30f66cec0059799632ff01c2a085520d1757d3e8e83e27065d37c21c41016e",
+      "scene_sha256": "b04404b94212837d3f322b26073720acd325ec4ddaf6731fdc58774e39c76eed"
+    }
+  ],
+  "schema_version": "1.0",
+  "search": true,
+  "seed": 11,
+  "simulated": false,
+  "status": "FAILED",
+  "steps": [
+    "plan",
+    "generate",
+    "job-requested",
+    "job-requested",
+    "job-requested",
+    "execute:reference",
+    "execute:reference",
+    "execute:reference",
+    "critique:eligible",
+    "critique:eligible",
+    "critique:eligible",
+    "rank:round0:4",
+    "search-unavailable:SEARCH_UNAVAILABLE",
+    "search:q_robot_spec_unspecified:0",
+    "explore-child-requested:refine",
+    "explore-child-requested:refine",
+    "explore-child-requested:refine",
+    "explore:round0:continue",
+    "job-requested",
+    "job-requested",
+    "job-requested",
+    "execute:reference",
+    "execute:reference",
+    "execute:reference",
+    "critique:eligible",
+    "critique:eligible",
+    "critique:eligible",
+    "rank:round1:6",
+    "replay-scheduled:exploration round cap reached",
+    "execute:final_replay",
+    "execute:final_replay",
+    "execute:final_replay",
+    "vision-gate:abstain",
+    "vision-gate:abstain",
+    "vision-gate:abstain",
+    "finalize:FAILED"
+  ],
+  "tasks": {
+    "search": 1
+  },
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gate_note": "the frozen V predicate is uncalibrated until the T11 human calibration; an acceptance here is a pipeline outcome, not a calibrated research acceptance",
+  "visual_gates": {
+    "abstain": 3
+  },
+  "wall_seconds": 2009.509395400004,
+  "winner_candidate_id": "85266341-af53-4c12-b499-fe58ef18fa1e",
+  "winner_metrics": {
+    "frame_ms_mean": 0.007564290473017989,
+    "frame_ms_p95": 0.008,
+    "framing": {
+      "flags": [],
+      "measurable": true,
+      "opening_border_pixels": {
+        "exterior_fixed@t20": 0
+      },
+      "opening_pixels": {
+        "exterior_fixed@t20": 45331
+      },
+      "robot_border_pixels": {
+        "chase@t0": 0,
+        "chase@t10": 0,
+        "chase@t20": 0,
+        "exterior_fixed@t20": 0,
+        "interior_fixed@t10": 0,
+        "interior_fixed@t20": 0
+      },
+      "robot_pixels": {
+        "chase@t0": 13460,
+        "chase@t10": 13460,
+        "chase@t20": 13464,
+        "exterior_fixed@t20": 7118,
+        "interior_fixed@t10": 1831,
+        "interior_fixed@t20": 467
+      }
+    },
+    "goal_reached_time_s": 19.52,
+    "luminance": {
+      "exit_median": 0.3504077751755714,
+      "exit_mid_ratio": 105.00334415855833,
+      "exit_pixels": 2039,
+      "flags": [],
+      "measurable": true,
+      "mid_median": 0.0033371106223668906,
+      "mid_pixels": 89280,
+      "near_mid_ratio": 80.05752021763213,
+      "opening_median": 0.2671608011186123,
+      "opening_pixels": 8747
+    },
+    "manifest_sha256": "92a2dfa803ef92b08e38091d5fb709dec5f1b9745ce1f04ecbdf26622b4c3a07",
+    "max_wall_penetration_m": 0.0,
+    "min_envelope_clearance_m": 0.745248,
+    "moving_clearance_std_m": 0.2581237245852798,
+    "moving_velocity_std_m_s": 9.851078830070392e-05,
+    "pipe_length_m": 20.0,
+    "robot_max_z_m": 21.0,
+    "telemetry_finite": true,
+    "telemetry_rows": 1501,
+    "wall_contact_count": 0
+  },
+  "winner_score": 0.8125,
+  "worker_seconds": 1540.1017485999037
+}

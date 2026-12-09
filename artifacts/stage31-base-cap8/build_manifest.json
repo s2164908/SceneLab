@@ -1,0 +1,1192 @@
+{
+  "adversarial_build": null,
+  "as_built": {
+    "hazards": [
+      {
+        "declared_path": [
+          [
+            -4.0,
+            50.0
+          ],
+          [
+            4.0,
+            50.0
+          ]
+        ],
+        "declared_path_end": [
+          4.0,
+          50.0
+        ],
+        "id": "pedestrian",
+        "kind": "protected_actor",
+        "policy_gap_m": 1.5,
+        "position": [
+          -4.0,
+          50.0
+        ]
+      }
+    ]
+  },
+  "bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_size_m": [
+        80.0,
+        0.10000000149011612,
+        140.0
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 1120.0,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "ground",
+      "initial_position": [
+        0.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "parts": [
+        {
+          "actor_id": "ground",
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "BoxCollider",
+          "material_id": "concrete",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "pad",
+          "physic_material": {
+            "bounce_combine": "average",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.699999988079071,
+            "friction_combine": "average",
+            "static_friction": 0.800000011920929
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            80.0,
+            0.10000000149011612,
+            140.0
+          ]
+        }
+      ],
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 0,
+      "collection": "actors",
+      "collider_size_m": [
+        1.7999999523162842,
+        1.0,
+        4.199999809265137
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 7.559999505942383,
+      "collision_detection": "ContinuousDynamic",
+      "gravity_disabled_links": [],
+      "id": "car",
+      "initial_position": [
+        0.0,
+        0.019999999552965164,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.019999999552965164,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 1350.0,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "parts": [
+        {
+          "actor_id": "car",
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "BoxCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "physic_material": {
+            "bounce_combine": "average",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.44999998807907104,
+            "friction_combine": "average",
+            "static_friction": 0.6000000238418579
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            1.7999999523162842,
+            1.0,
+            4.199999809265137
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 1,
+          "collider_path": "wheel-0",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            -0.8199999928474426,
+            0.3499999940395355,
+            1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 2,
+          "collider_path": "wheel-1",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.8199999928474426,
+            0.3499999940395355,
+            1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 3,
+          "collider_path": "wheel-2",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            -0.8199999928474426,
+            0.3499999940395355,
+            -1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 4,
+          "collider_path": "wheel-3",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.8199999928474426,
+            0.3499999940395355,
+            -1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "placeholder": true,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "rolling_start_speed_m_s": 10.0
+    },
+    {
+      "articulation_links": 0,
+      "collection": "actors",
+      "collider_axis": "y",
+      "collider_length_m": 3.5,
+      "collider_radius_m": 0.22499999403953552,
+      "collider_type": "CapsuleCollider",
+      "collider_volume_m3": 0.46387577056884766,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "pedestrian",
+      "initial_position": [
+        -4.0,
+        0.875,
+        50.0
+      ],
+      "initial_root_position": [
+        -4.0,
+        0.875,
+        50.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 80.0,
+      "material_bounciness": 0.0,
+      "material_id": "rubber",
+      "parts": [
+        {
+          "actor_id": "pedestrian",
+          "axis": 1,
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "CapsuleCollider",
+          "height_m": 3.5,
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "pelvis",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "radius_m": 0.22499999403953552,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "placeholder": true,
+      "provides_contacts": true,
+      "role": "dynamic_actor"
+    }
+  ],
+  "builder_version": "3.1.0",
+  "capability": 8,
+  "control_as_built": {
+    "hazards": [
+      {
+        "declared_path": [
+          [
+            5.0,
+            50.0
+          ],
+          [
+            5.0,
+            50.0
+          ]
+        ],
+        "declared_path_end": [
+          5.0,
+          50.0
+        ],
+        "id": "pedestrian",
+        "kind": "protected_actor",
+        "policy_gap_m": 1.5,
+        "position": [
+          5.0,
+          50.0
+        ]
+      }
+    ]
+  },
+  "control_bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_size_m": [
+        80.0,
+        0.10000000149011612,
+        140.0
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 1120.0,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "ground",
+      "initial_position": [
+        0.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "parts": [
+        {
+          "actor_id": "ground",
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "BoxCollider",
+          "material_id": "concrete",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "pad",
+          "physic_material": {
+            "bounce_combine": "average",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.699999988079071,
+            "friction_combine": "average",
+            "static_friction": 0.800000011920929
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            80.0,
+            0.10000000149011612,
+            140.0
+          ]
+        }
+      ],
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 0,
+      "collection": "actors",
+      "collider_size_m": [
+        1.7999999523162842,
+        1.0,
+        4.199999809265137
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 7.559999505942383,
+      "collision_detection": "ContinuousDynamic",
+      "gravity_disabled_links": [],
+      "id": "car",
+      "initial_position": [
+        0.0,
+        0.019999999552965164,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.019999999552965164,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 1350.0,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "parts": [
+        {
+          "actor_id": "car",
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "BoxCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.0,
+            0.6499999761581421,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "physic_material": {
+            "bounce_combine": "average",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.44999998807907104,
+            "friction_combine": "average",
+            "static_friction": 0.6000000238418579
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            1.7999999523162842,
+            1.0,
+            4.199999809265137
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 1,
+          "collider_path": "wheel-0",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            -0.8199999928474426,
+            0.3499999940395355,
+            1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 2,
+          "collider_path": "wheel-1",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.8199999928474426,
+            0.3499999940395355,
+            1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 3,
+          "collider_path": "wheel-2",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            -0.8199999928474426,
+            0.3499999940395355,
+            -1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "car",
+          "collider_index": 4,
+          "collider_path": "wheel-3",
+          "collider_type": "WheelCollider",
+          "material_id": "aluminium",
+          "offset_m": [
+            0.8199999928474426,
+            0.3499999940395355,
+            -1.350000023841858
+          ],
+          "part_attributed": true,
+          "part_id": "chassis",
+          "provides_contacts": true,
+          "radius_m": 0.3499999940395355,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        }
+      ],
+      "placeholder": true,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "rolling_start_speed_m_s": 10.0
+    },
+    {
+      "articulation_links": 15,
+      "collection": "actors",
+      "collider_axis": "y",
+      "collider_length_m": 0.3400000035762787,
+      "collider_radius_m": 0.17000000178813934,
+      "collider_type": "CapsuleCollider",
+      "collider_volume_m3": 0.10201302950736135,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "pedestrian",
+      "initial_position": [
+        5.0,
+        0.875,
+        50.0
+      ],
+      "initial_root_position": [
+        5.0,
+        0.875,
+        50.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 25.0,
+      "material_bounciness": 0.0,
+      "material_id": "rubber",
+      "parts": [
+        {
+          "actor_id": "pedestrian",
+          "axis": 1,
+          "collider_index": 0,
+          "collider_path": ".",
+          "collider_type": "CapsuleCollider",
+          "height_m": 0.3400000035762787,
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "pelvis",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "radius_m": 0.17000000178813934,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 1,
+          "collider_path": "link:torso",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "torso",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.3400000035762787,
+            0.6200000047683716,
+            0.20000000298023224
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 2,
+          "collider_path": "link:torso/link:head",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "head",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.18000000715255737,
+            0.2199999988079071,
+            0.18000000715255737
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 3,
+          "collider_path": "link:torso/link:upper_arm_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "upper_arm_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.07500000298023224,
+            0.30000001192092896,
+            0.07500000298023224
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 4,
+          "collider_path": "link:torso/link:upper_arm_l/link:forearm_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.12999999523162842,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "forearm_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.06499999761581421,
+            0.25999999046325684,
+            0.06499999761581421
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 5,
+          "collider_path": "link:torso/link:upper_arm_l/link:forearm_l/link:hand_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "hand_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.07500000298023224,
+            0.11999999731779099,
+            0.09000000357627869
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 6,
+          "collider_path": "link:torso/link:upper_arm_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "upper_arm_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.07500000298023224,
+            0.30000001192092896,
+            0.07500000298023224
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 7,
+          "collider_path": "link:torso/link:upper_arm_r/link:forearm_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.12999999523162842,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "forearm_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.06499999761581421,
+            0.25999999046325684,
+            0.06499999761581421
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 8,
+          "collider_path": "link:torso/link:upper_arm_r/link:forearm_r/link:hand_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "hand_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.07500000298023224,
+            0.11999999731779099,
+            0.09000000357627869
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 9,
+          "collider_path": "link:thigh_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "thigh_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.11999999731779099,
+            0.3700000047683716,
+            0.11999999731779099
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 10,
+          "collider_path": "link:thigh_l/link:shin_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.17500001192092896,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "shin_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.0949999988079071,
+            0.3499999940395355,
+            0.0949999988079071
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 11,
+          "collider_path": "link:thigh_l/link:shin_l/link:foot_l",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.037499964237213135,
+            0.0449981689453125
+          ],
+          "part_attributed": true,
+          "part_id": "foot_l",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.1899999976158142,
+            0.07500000298023224,
+            0.2800000011920929
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 12,
+          "collider_path": "link:thigh_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "thigh_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.11999999731779099,
+            0.3700000047683716,
+            0.11999999731779099
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 13,
+          "collider_path": "link:thigh_r/link:shin_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.17500001192092896,
+            0.0
+          ],
+          "part_attributed": true,
+          "part_id": "shin_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.0949999988079071,
+            0.3499999940395355,
+            0.0949999988079071
+          ]
+        },
+        {
+          "actor_id": "pedestrian",
+          "collider_index": 14,
+          "collider_path": "link:thigh_r/link:shin_r/link:foot_r",
+          "collider_type": "BoxCollider",
+          "material_id": "rubber",
+          "offset_m": [
+            0.0,
+            -0.037499964237213135,
+            0.0449981689453125
+          ],
+          "part_attributed": true,
+          "part_id": "foot_r",
+          "physic_material": {
+            "bounce_combine": "maximum",
+            "bounciness": 0.0,
+            "dynamic_friction": 0.8999999761581421,
+            "friction_combine": "maximum",
+            "static_friction": 1.0
+          },
+          "provides_contacts": true,
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "size_m": [
+            0.1899999976158142,
+            0.07500000298023224,
+            0.2800000011920929
+          ]
+        }
+      ],
+      "placeholder": true,
+      "provides_contacts": true,
+      "role": "dynamic_actor"
+    }
+  ],
+  "control_scene_path": "Assets/SceneLabV3/Scenes/control.unity",
+  "control_scene_sha256": "c2b328f03436cfe9198aba1e6334fbeb83d6afd6493c87bd81896d3511b5e8ab",
+  "control_spec_sha256": "a1f031229e8ee895da68039b81b3bd0a0379dae99299cbccd51309a62627299d",
+  "fixed_step_s": 0.019999999552965164,
+  "forced_entry_as_built": null,
+  "forced_entry_bodies": [],
+  "forced_entry_scene_path": null,
+  "forced_entry_scene_sha256": null,
+  "forced_entry_spec_sha256": null,
+  "goal_sha256": "710f3f349a68bfbaed9de2b34631ab098c8a4422fa44cf45e20df9b67f06b5c1",
+  "joints": [],
+  "materials": {
+    "materials": [
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.8500000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.699999988079071,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.800000011920929
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.550000011920929,
+        "dynamic_friction": 0.4000000059604645,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.8999999761581421,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.550000011920929,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.699999988079071
+      }
+    ],
+    "pair_overrides": [
+      {
+        "friction": 0.6000000238418579,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.550000011920929
+      }
+    ]
+  },
+  "navmesh_queries_during_episode": 0,
+  "physics_step_s": 0.004999999888241291,
+  "scene_id": "s31-c8_scene",
+  "scene_path": "Assets/SceneLabV3/Scenes/episode.unity",
+  "scene_sha256": "4f57daa045143996dfa17fb4958afc6c91b6713dd38cdbeb23f8d3fc515f9955",
+  "schema_version": "stage31-build-manifest/v1",
+  "spec_sha256": "d4f348235c4107ffdef1d0434f1be9c560555a6c2b97f878ab81f8e69d81d9ac",
+  "steps_per_frame": 4,
+  "task_id": "s31-c8",
+  "visual_only": {
+    "bodies": 0,
+    "colliders": 0,
+    "objects": 29
+  }
+}

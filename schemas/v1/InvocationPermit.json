@@ -1,0 +1,52 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/InvocationPermit.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "permit_id": {
+      "format": "uuid",
+      "title": "Permit Id",
+      "type": "string"
+    },
+    "proposed_usd": {
+      "minimum": 0,
+      "title": "Proposed Usd",
+      "type": "number"
+    },
+    "remaining_usd": {
+      "title": "Remaining Usd",
+      "type": "number"
+    },
+    "reserved_usd": {
+      "minimum": 0,
+      "title": "Reserved Usd",
+      "type": "number"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spent_usd": {
+      "minimum": 0,
+      "title": "Spent Usd",
+      "type": "number"
+    }
+  },
+  "required": [
+    "permit_id",
+    "run_id",
+    "proposed_usd",
+    "spent_usd",
+    "reserved_usd",
+    "remaining_usd"
+  ],
+  "title": "InvocationPermit",
+  "type": "object"
+}

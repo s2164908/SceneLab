@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "defect_id": "geometry_short_pipe",
+  "defect_class": "geometry",
+  "base_fixture": "pipe20",
+  "description": "The pipe centreline ends at z=18 instead of z=20 (an 18 m pipe).",
+  "patches": [{"op": "replace", "json_pointer": "/pipe/centreline/1/z", "value": 18}],
+  "designated_metric": "pipe_length_m",
+  "baseline_value": 20.0,
+  "defect_value": 18.0,
+  "target_value": 20.0,
+  "primary_failing_gate": "pipe_length_m",
+  "hidden_from_agents": true
+}

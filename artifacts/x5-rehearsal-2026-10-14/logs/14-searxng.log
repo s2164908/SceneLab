@@ -1,0 +1,12 @@
+== docker inspect searxng image
+searxng/searxng@sha256:e0e0557627cc3e46cc82d8c23bb3a3a74eb203ae42f73142db555551af336096
+== docker inspect redis image
+redis@sha256:c6eabf748fc7a61dbb5a705c78bcf3d6377b1127a97d0ce965c11c44ba46896f
+== compare with .env (match only, values not printed)
+SCENELAB_SEARXNG_IMAGE matches running scenelab-searxng-searxng-1
+SCENELAB_REDIS_IMAGE matches running scenelab-redis
+== SCENELAB_SEARXNG_URL is loopback 8888?
+yes
+== curl SearXNG
+{"query": "site:docs.unity3d.com camera targetTexture", "results": [{"template": "default.html", "title": "Scripting API: Camera.targetTexture - Unity - Manual", "content": "Usually cameras render directly to screen, but for some effects it is useful to make a camera render into a texture. This is done by creating a RenderTexture\u00a0...", "img_src": "", "iframe_src": "", "audio_src": "", "thumbn
+curl exit=0

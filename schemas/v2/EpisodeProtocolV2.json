@@ -1,0 +1,115 @@
+{
+  "$defs": {
+    "Jitter": {
+      "additionalProperties": false,
+      "properties": {
+        "lateral_m": {
+          "title": "Lateral M",
+          "type": "number"
+        },
+        "light_gain": {
+          "title": "Light Gain",
+          "type": "number"
+        },
+        "mover_start_s": {
+          "title": "Mover Start S",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "lateral_m",
+        "yaw_deg",
+        "light_gain",
+        "mover_start_s"
+      ],
+      "title": "Jitter",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/EpisodeProtocolV2.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "controller_swap_seed": {
+      "const": 66,
+      "default": 66,
+      "title": "Controller Swap Seed",
+      "type": "integer"
+    },
+    "dvc_seeds": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Dvc Seeds",
+      "type": "array"
+    },
+    "episode_s": {
+      "const": 30,
+      "default": 30,
+      "title": "Episode S",
+      "type": "integer"
+    },
+    "fixed_delta_s": {
+      "default": 0.02,
+      "title": "Fixed Delta S",
+      "type": "number"
+    },
+    "heldout_seeds": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Heldout Seeds",
+      "type": "array"
+    },
+    "in_loop_seed": {
+      "const": 0,
+      "default": 0,
+      "title": "In Loop Seed",
+      "type": "integer"
+    },
+    "jitter": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Jitter"
+      },
+      "propertyNames": {
+        "enum": [
+          "in_loop",
+          "dvc",
+          "heldout"
+        ]
+      },
+      "title": "Jitter",
+      "type": "object"
+    },
+    "pre_roll_s": {
+      "const": 2,
+      "default": 2,
+      "title": "Pre Roll S",
+      "type": "integer"
+    },
+    "protocol_id": {
+      "const": "episode_v2",
+      "default": "episode_v2",
+      "title": "Protocol Id",
+      "type": "string"
+    },
+    "rng": {
+      "const": "python_random_mt19937_v1",
+      "default": "python_random_mt19937_v1",
+      "title": "Rng",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "title": "EpisodeProtocolV2",
+  "type": "object"
+}

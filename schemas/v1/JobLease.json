@@ -1,0 +1,737 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "rgb",
+        "linear_hdr",
+        "mask",
+        "editor_log",
+        "editmode_xml",
+        "playmode_xml",
+        "hierarchy",
+        "telemetry",
+        "gate_report",
+        "build_receipt",
+        "scene_spec",
+        "extension_source",
+        "error_evidence",
+        "log",
+        "bundle"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "CameraSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_id": {
+          "enum": [
+            "chase",
+            "interior_fixed",
+            "exterior_fixed"
+          ],
+          "title": "Camera Id",
+          "type": "string"
+        },
+        "capture_times_s": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Capture Times S",
+          "type": "array"
+        },
+        "far_m": {
+          "maximum": 200,
+          "minimum": 25,
+          "title": "Far M",
+          "type": "number"
+        },
+        "follow_target": {
+          "anyOf": [
+            {
+              "const": "robot",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Follow Target"
+        },
+        "fov_deg": {
+          "maximum": 90,
+          "minimum": 30,
+          "title": "Fov Deg",
+          "type": "number"
+        },
+        "height": {
+          "const": 720,
+          "default": 720,
+          "title": "Height",
+          "type": "integer"
+        },
+        "near_m": {
+          "maximum": 0.5,
+          "minimum": 0.01,
+          "title": "Near M",
+          "type": "number"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "width": {
+          "const": 1280,
+          "default": 1280,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "camera_id",
+        "pose",
+        "fov_deg",
+        "near_m",
+        "far_m"
+      ],
+      "title": "CameraSpec",
+      "type": "object"
+    },
+    "EnvironmentSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "ground_material_id": {
+          "enum": [
+            "concrete_v1",
+            "gravel_v1",
+            "packed_earth_v1"
+          ],
+          "title": "Ground Material Id",
+          "type": "string"
+        },
+        "outside_sun_intensity": {
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Outside Sun Intensity",
+          "type": "number"
+        },
+        "owned_asset_ids": {
+          "items": {
+            "enum": [
+              "yard_crate_v1",
+              "yard_barrel_v1",
+              "yard_barrier_v1"
+            ],
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Owned Asset Ids",
+          "type": "array"
+        },
+        "preset": {
+          "const": "maintenance_yard_v1",
+          "default": "maintenance_yard_v1",
+          "title": "Preset",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ground_material_id",
+        "outside_sun_intensity"
+      ],
+      "title": "EnvironmentSpec",
+      "type": "object"
+    },
+    "EpisodeInputs": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_lamp_intensity": {
+          "maximum": 5250.0,
+          "minimum": 0,
+          "title": "Effective Lamp Intensity",
+          "type": "number"
+        },
+        "effective_robot_pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "heading_yaw_offset_deg": {
+          "maximum": 2.0,
+          "minimum": -2.0,
+          "title": "Heading Yaw Offset Deg",
+          "type": "number"
+        },
+        "lamp_gain": {
+          "maximum": 1.05,
+          "minimum": 0.95,
+          "title": "Lamp Gain",
+          "type": "number"
+        },
+        "lateral_x_offset_m": {
+          "maximum": 0.05,
+          "minimum": -0.05,
+          "title": "Lateral X Offset M",
+          "type": "number"
+        },
+        "protocol_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Protocol Sha256",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocol_sha256",
+        "seed",
+        "lateral_x_offset_m",
+        "heading_yaw_offset_deg",
+        "lamp_gain",
+        "effective_robot_pose",
+        "effective_lamp_intensity"
+      ],
+      "title": "EpisodeInputs",
+      "type": "object"
+    },
+    "ExtensionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "format": "uuid",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "entry_type": {
+          "const": "GeneratedExtension",
+          "default": "GeneratedExtension",
+          "title": "Entry Type",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "validator_policy_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Validator Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "artifact_id",
+        "validator_policy_version"
+      ],
+      "title": "ExtensionRef",
+      "type": "object"
+    },
+    "JobKind": {
+      "enum": [
+        "candidate",
+        "reference",
+        "final_replay"
+      ],
+      "title": "JobKind",
+      "type": "string"
+    },
+    "JobSnapshot": {
+      "additionalProperties": false,
+      "description": "Everything a worker needs to execute one attempt; the snapshot hash is immutable.",
+      "properties": {
+        "candidate_id": {
+          "format": "uuid",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "capture_profile": {
+          "const": "nine_frame_v1",
+          "default": "nine_frame_v1",
+          "title": "Capture Profile",
+          "type": "string"
+        },
+        "episode_inputs": {
+          "$ref": "#/$defs/EpisodeInputs"
+        },
+        "extension_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Sha256"
+        },
+        "extension_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Source"
+        },
+        "kind": {
+          "$ref": "#/$defs/JobKind"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "spec": {
+          "$ref": "#/$defs/SceneSpec"
+        },
+        "spec_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Spec Sha256",
+          "type": "string"
+        },
+        "timeout_s": {
+          "default": 180,
+          "maximum": 180,
+          "minimum": 1,
+          "title": "Timeout S",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "candidate_id",
+        "kind",
+        "seed",
+        "spec",
+        "spec_sha256",
+        "episode_inputs"
+      ],
+      "title": "JobSnapshot",
+      "type": "object"
+    },
+    "LightingSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "ambient_intensity": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Ambient Intensity",
+          "type": "number"
+        },
+        "approximation_notes": {
+          "items": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Approximation Notes",
+          "type": "array"
+        },
+        "auto_exposure": {
+          "const": false,
+          "default": false,
+          "title": "Auto Exposure",
+          "type": "boolean"
+        },
+        "entry_proxy_enabled": {
+          "title": "Entry Proxy Enabled",
+          "type": "boolean"
+        },
+        "entry_proxy_intensity": {
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Entry Proxy Intensity",
+          "type": "number"
+        },
+        "fixed_exposure_ev": {
+          "maximum": 4,
+          "minimum": -4,
+          "title": "Fixed Exposure Ev",
+          "type": "number"
+        }
+      },
+      "required": [
+        "fixed_exposure_ev",
+        "entry_proxy_enabled",
+        "entry_proxy_intensity",
+        "ambient_intensity"
+      ],
+      "title": "LightingSpec",
+      "type": "object"
+    },
+    "PipeSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "axial_segments": {
+          "maximum": 256,
+          "minimum": 8,
+          "title": "Axial Segments",
+          "type": "integer"
+        },
+        "centreline": {
+          "items": {
+            "$ref": "#/$defs/Vec3"
+          },
+          "maxItems": 128,
+          "minItems": 2,
+          "title": "Centreline",
+          "type": "array"
+        },
+        "collider_mode": {
+          "const": "segmented_convex",
+          "default": "segmented_convex",
+          "title": "Collider Mode",
+          "type": "string"
+        },
+        "inner_radius_m": {
+          "maximum": 3.0,
+          "minimum": 0.5,
+          "title": "Inner Radius M",
+          "type": "number"
+        },
+        "material_id": {
+          "enum": [
+            "dark_steel_v1",
+            "brushed_steel_v1",
+            "weathered_concrete_v1"
+          ],
+          "title": "Material Id",
+          "type": "string"
+        },
+        "radial_segments": {
+          "maximum": 64,
+          "minimum": 16,
+          "title": "Radial Segments",
+          "type": "integer"
+        },
+        "wall_thickness_m": {
+          "maximum": 0.2,
+          "minimum": 0.02,
+          "title": "Wall Thickness M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "centreline",
+        "inner_radius_m",
+        "radial_segments",
+        "axial_segments",
+        "wall_thickness_m",
+        "material_id"
+      ],
+      "title": "PipeSpec",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "pitch_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "roll_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "RobotSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "controller": {
+          "const": "waypoint_v1",
+          "default": "waypoint_v1",
+          "title": "Controller",
+          "type": "string"
+        },
+        "envelope_radius_m": {
+          "const": 0.25,
+          "default": 0.25,
+          "title": "Envelope Radius M",
+          "type": "number"
+        },
+        "headlight_intensity": {
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Headlight Intensity",
+          "type": "number"
+        },
+        "intensity_unit": {
+          "const": "unity_urp_light",
+          "default": "unity_urp_light",
+          "title": "Intensity Unit",
+          "type": "string"
+        },
+        "max_speed_m_s": {
+          "maximum": 1.5,
+          "minimum": 0.1,
+          "title": "Max Speed M S",
+          "type": "number"
+        },
+        "prefab_id": {
+          "const": "inspection_robot_v1",
+          "default": "inspection_robot_v1",
+          "title": "Prefab Id",
+          "type": "string"
+        },
+        "spawn": {
+          "$ref": "#/$defs/Pose"
+        },
+        "waypoints": {
+          "items": {
+            "$ref": "#/$defs/Vec3"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Waypoints",
+          "type": "array"
+        }
+      },
+      "required": [
+        "spawn",
+        "waypoints",
+        "max_speed_m_s",
+        "headlight_intensity"
+      ],
+      "title": "RobotSpec",
+      "type": "object"
+    },
+    "SceneSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cameras": {
+          "items": {
+            "$ref": "#/$defs/CameraSpec"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Cameras",
+          "type": "array"
+        },
+        "environment": {
+          "$ref": "#/$defs/EnvironmentSpec"
+        },
+        "extension": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExtensionRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lighting": {
+          "$ref": "#/$defs/LightingSpec"
+        },
+        "pipe": {
+          "$ref": "#/$defs/PipeSpec"
+        },
+        "render_pipeline": {
+          "const": "URP",
+          "default": "URP",
+          "title": "Render Pipeline",
+          "type": "string"
+        },
+        "robot": {
+          "$ref": "#/$defs/RobotSpec"
+        },
+        "scene_id": {
+          "pattern": "^[a-z0-9_]{1,64}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "units": {
+          "const": "m",
+          "default": "m",
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene_id",
+        "seed",
+        "pipe",
+        "robot",
+        "lighting",
+        "cameras",
+        "environment"
+      ],
+      "title": "SceneSpec",
+      "type": "object"
+    },
+    "UploadPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_kinds": {
+          "items": {
+            "$ref": "#/$defs/ArtifactKind"
+          },
+          "title": "Allowed Kinds",
+          "type": "array"
+        },
+        "max_files": {
+          "default": 200,
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "title": "Max Files",
+          "type": "integer"
+        },
+        "max_total_bytes": {
+          "default": 536870912,
+          "exclusiveMinimum": 0,
+          "maximum": 536870912,
+          "title": "Max Total Bytes",
+          "type": "integer"
+        },
+        "permit_ttl_s": {
+          "default": 300,
+          "exclusiveMinimum": 0,
+          "maximum": 3600,
+          "title": "Permit Ttl S",
+          "type": "integer"
+        }
+      },
+      "title": "UploadPolicy",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/JobLease.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attempt": {
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "fencing_token": {
+      "minimum": 1,
+      "title": "Fencing Token",
+      "type": "integer"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "lease_expires_at": {
+      "format": "date-time",
+      "title": "Lease Expires At",
+      "type": "string"
+    },
+    "snapshot": {
+      "$ref": "#/$defs/JobSnapshot"
+    },
+    "upload_policy": {
+      "$ref": "#/$defs/UploadPolicy"
+    },
+    "workspace_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Workspace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id",
+    "attempt",
+    "fencing_token",
+    "lease_expires_at",
+    "workspace_id",
+    "snapshot"
+  ],
+  "title": "JobLease",
+  "type": "object"
+}

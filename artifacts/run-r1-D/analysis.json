@@ -1,0 +1,244 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 1,
+    "inference_usd": 1.5,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "fcef139f8e7beaa14390c6f07a51c30df0fec0659e69fb6ee8937eaed9f64263",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "pass",
+      "id": "563f3b51-327d-4797-81f8-27fc237e4234",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.5750000000000001,
+      "spec_sha256": "b724b9c5c4aa8169ccf0941aa7393be70842ee944676c8570b3c7d7e3fe3e041",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "802d9746-c91e-4c63-9159-85e4c8867002",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.5750000000000001,
+      "spec_sha256": "3eac784d7fc6f88cbea97f7b2e5a67dc48af65251082dd5496240b7eb1f2fe7c",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "4abcb791-5e06-4627-a12d-ff81482b6c0e",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.6000000000000001,
+      "spec_sha256": "668369b6a9126d7685dd0fc1c62f0b2963fd1911fb756200210696548d3c04c4",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "d8ae1555-4b29-43ef-a343-ac829bc095a8",
+      "kind": "refine",
+      "parent_id": "4abcb791-5e06-4627-a12d-ff81482b6c0e",
+      "rank_score": 0.7625000000000001,
+      "spec_sha256": "007b6a778c52ed3cd356cd31b794f10f53c4aa9ee813d4aad5a5dbe756af1979",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "fail",
+      "id": "40bb6b4e-bef5-45d4-b994-87a6fcd07da7",
+      "kind": "refine",
+      "parent_id": "802d9746-c91e-4c63-9159-85e4c8867002",
+      "rank_score": 0.25,
+      "spec_sha256": "9c9c905c6d6063c69617cb7a59e0634233ab96b41b9fb2fd3ebc43450de7b675",
+      "status": "INELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "b725b54b-2f2b-49c0-ae98-61c6064b08a9",
+      "kind": "refine",
+      "parent_id": "563f3b51-327d-4797-81f8-27fc237e4234",
+      "rank_score": 0.5750000000000001,
+      "spec_sha256": "3faabd189dba362421055c0d5a0cea01e54d9ed759b661b289b39b6f75db8d1f",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "426f73f1-6ab0-4548-b3e3-c612e386b27d",
+      "kind": "debug",
+      "parent_id": "40bb6b4e-bef5-45d4-b994-87a6fcd07da7",
+      "rank_score": 0.6000000000000001,
+      "spec_sha256": "fe0593447336ed42ee9a838093045edf1fdaf83a96882ae33761000e242c09ed",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "D",
+  "jobs": [
+    {
+      "error_code": null,
+      "id": "46ebfbac-6b4f-53be-ac89-fbd0e6c4068f",
+      "kind": "reference",
+      "seconds": 204.0,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "3023a0f3-7823-5afa-893b-7df0454732c7",
+      "kind": "reference",
+      "seconds": 197.9,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "a9093721-0db5-5605-928c-57a88b91d285",
+      "kind": "reference",
+      "seconds": 204.3,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "a84d92f1-cba9-5d10-a2cc-8e612cd64b01",
+      "kind": "reference",
+      "seconds": 193.9,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "5f926b06-ae50-5ec8-943f-58aec95887dd",
+      "kind": "reference",
+      "seconds": 182.9,
+      "seed": 11,
+      "status": "FAILED"
+    },
+    {
+      "error_code": null,
+      "id": "fe7dfac3-51fc-50b0-bfb3-9ad54cd66d4b",
+      "kind": "reference",
+      "seconds": 234.4,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "62722b01-74bd-52b6-a22a-f4a8ecc35b04",
+      "kind": "reference",
+      "seconds": 264.2,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "74a59040-a8e7-4ab7-a32d-58dcb3df3a13",
+      "kind": "final_replay",
+      "seconds": 240.3,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "1a684309-2d10-4ed3-a8d3-127e011c7ab9",
+      "kind": "final_replay",
+      "seconds": 230.4,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "aef3aa78-988a-4301-9ad0-1aea40f271a2",
+      "kind": "final_replay",
+      "seconds": 227.2,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 4,
+        "usd": 0.029838
+      },
+      "functional_critic": {
+        "calls": 7,
+        "usd": 0.012183
+      },
+      "goal_compiler": {
+        "calls": 1,
+        "usd": 0.007167
+      },
+      "planner": {
+        "calls": 3,
+        "usd": 0.039042
+      },
+      "ranker": {
+        "calls": 10,
+        "usd": 0.007578
+      },
+      "vision_critic": {
+        "calls": 9,
+        "usd": 0.092586
+      }
+    },
+    "calls": 34,
+    "input_tokens": 136054,
+    "output_tokens": 122967,
+    "usd": 0.188394
+  },
+  "run_id": "647926fa-e8e4-4cc7-b26c-fd242cfb0ee4",
+  "simulated": false,
+  "status": "FAILED",
+  "tasks": {},
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 136.77896475141563,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 35.271122963250534,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Cannot tell from stills whether the beige wedge inside the tube is an intentionally requested ramp/driving surface or leftover placeholder geometry, so the material finding is offered at medium confidence only.",
+        "The interior_fixed@t0 close-up could be deliberate camera placement just behind the parked robot rather than a framing error; the manifest's robot_expected_visible=false there makes it look unintentional, but intent is not verifiable from images.",
+        "Frame-level exposure settings are unknown, so the darkness of chase@t10 cannot be attributed specifically to headlight-only lighting versus a tonemapping/exposure choice."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 136.7324033235215,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 35.25881051306024,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "At interior_fixed@t20 the robot is only a few pixels wide inside the bright opening, so its pose and orientation there cannot be confirmed from the still."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 136.77840024696647,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 35.271122963250534,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "From still images alone I cannot determine whether the flat grey wedge inside the pipe is intended floor geometry or a lighting/shadow artifact; it appears in chase@t0 and exterior_fixed@t0/t10/t20 with a hard rectangular end.",
+        "The exact chase-camera placement relative to the entrance is ambiguous: chase@t0 shows the sky outside the pipe silhouette, suggesting the camera is outside/at the entrance rather than inside the pipe."
+      ]
+    }
+  ]
+}

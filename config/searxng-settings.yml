@@ -1,0 +1,14 @@
+# SearXNG settings for compose.searxng.yaml: the SceneLab search agent's discovery transport (DEC-18)
+# and the n8n Assistant's web search. The secret key comes from SEARXNG_SECRET in the git-ignored .env.
+use_default_settings: true
+
+server:
+  # A loopback-only service for this machine's own callers. The limiter bot-checks requests that do
+  # not look like a browser's, such as the search agent's JSON queries; off is also SearXNG's default.
+  limiter: false
+
+search:
+  # Both callers ask for `/search?format=json`, which SearXNG serves only when it is listed here.
+  formats:
+    - html
+    - json

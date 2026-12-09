@@ -1,0 +1,102 @@
+{
+  "$defs": {
+    "EventType": {
+      "enum": [
+        "RUN_CREATED",
+        "RUN_STATUS_CHANGED",
+        "RUN_CANCEL_REQUESTED",
+        "CANDIDATE_CREATED",
+        "CANDIDATE_STATUS_CHANGED",
+        "JOB_CREATED",
+        "JOB_CLAIMED",
+        "JOB_COMPLETED",
+        "JOB_FAILED",
+        "JOB_LEASE_EXPIRED",
+        "JOB_RETRY_SCHEDULED",
+        "JOB_CANCELLED",
+        "EVIDENCE_COMMITTED",
+        "TASK_CREATED",
+        "TASK_COMPLETED",
+        "TASK_FAILED",
+        "INVOCATION_RESERVED",
+        "INVOCATION_SENT",
+        "INVOCATION_SUCCEEDED",
+        "INVOCATION_FAILED",
+        "INVOCATION_INDETERMINATE",
+        "CRITIQUE_RECORDED",
+        "RANKING_RECORDED",
+        "BUDGET_RESERVED",
+        "REPLAY_SCHEDULED",
+        "CHILD_REQUESTED",
+        "RESULT_FINALIZED",
+        "CALLBACK_SCHEDULED",
+        "CALLBACK_DELIVERED",
+        "CALLBACK_FAILED"
+      ],
+      "title": "EventType",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/EventView.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aggregate_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aggregate Id"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "event_id": {
+      "format": "uuid",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    },
+    "payload_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Payload Hash",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/EventType"
+    }
+  },
+  "required": [
+    "event_id",
+    "run_id",
+    "revision",
+    "type",
+    "payload_hash",
+    "payload",
+    "created_at"
+  ],
+  "title": "EventView",
+  "type": "object"
+}

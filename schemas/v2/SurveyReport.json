@@ -1,0 +1,308 @@
+{
+  "$defs": {
+    "Dimensions": {
+      "additionalProperties": false,
+      "description": "Metres: x width, y height, z depth.",
+      "properties": {
+        "x": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    },
+    "Recheck": {
+      "additionalProperties": false,
+      "description": "A cited retrieval fetched again by code: the citation holds when the bytes are the same.",
+      "properties": {
+        "first_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Sha256"
+        },
+        "recheck_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recheck Sha256"
+        },
+        "retrieval_id": {
+          "pattern": "^r[0-9]{3,4}$",
+          "title": "Retrieval Id",
+          "type": "string"
+        },
+        "same": {
+          "title": "Same",
+          "type": "boolean"
+        },
+        "status": {
+          "maximum": 999,
+          "minimum": 0,
+          "title": "Status",
+          "type": "integer"
+        },
+        "url": {
+          "pattern": "^https?://[^\\s]{1,500}$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "retrieval_id",
+        "url",
+        "first_sha256",
+        "recheck_sha256",
+        "status",
+        "same"
+      ],
+      "title": "Recheck",
+      "type": "object"
+    },
+    "SurveyItem": {
+      "additionalProperties": false,
+      "description": "The check of one draft.",
+      "properties": {
+        "ai_input_restriction": {
+          "enum": [
+            "restricted",
+            "unrestricted",
+            "unknown"
+          ],
+          "title": "Ai Input Restriction",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "pattern": "^r[0-9]{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Citations",
+          "type": "array"
+        },
+        "dimensions_check": {
+          "enum": [
+            "match",
+            "mismatch",
+            "unknown"
+          ],
+          "title": "Dimensions Check",
+          "type": "string"
+        },
+        "dimensions_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "draft_index": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Draft Index",
+          "type": "integer"
+        },
+        "licence_retrieval_id": {
+          "anyOf": [
+            {
+              "pattern": "^r[0-9]{3,4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Licence Retrieval Id"
+        },
+        "limitations": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Limitations",
+          "type": "string"
+        },
+        "polycount": {
+          "anyOf": [
+            {
+              "maximum": 10000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Polycount"
+        },
+        "redistribution": {
+          "enum": [
+            "allowed",
+            "forbidden",
+            "unknown"
+          ],
+          "title": "Redistribution",
+          "type": "string"
+        },
+        "rig_facts": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rig Facts"
+        },
+        "spdx": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+\\-: ()]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spdx"
+        },
+        "textures": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Textures"
+        },
+        "units_axis": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Units Axis"
+        },
+        "verdict": {
+          "enum": [
+            "confirmed",
+            "corrected",
+            "rejected"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "draft_index",
+        "verdict",
+        "spdx",
+        "licence_retrieval_id",
+        "redistribution",
+        "ai_input_restriction",
+        "dimensions_m",
+        "dimensions_check",
+        "units_axis",
+        "polycount",
+        "textures",
+        "rig_facts",
+        "limitations"
+      ],
+      "title": "SurveyItem",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/SurveyReport.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The ``SurveyReport`` of 03 §11.3: the Surveyor's items, the licence-text hash of each item\n(the SHA-256 of the retrieval it names, computed by code) and every cited retrieval re-fetched.",
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/SurveyItem"
+      },
+      "maxItems": 3,
+      "title": "Items",
+      "type": "array"
+    },
+    "licence_text_sha256": {
+      "items": {
+        "anyOf": [
+          {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "maxItems": 3,
+      "title": "Licence Text Sha256",
+      "type": "array"
+    },
+    "need_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "rechecks": {
+      "items": {
+        "$ref": "#/$defs/Recheck"
+      },
+      "maxItems": 64,
+      "title": "Rechecks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "need_id",
+    "items",
+    "licence_text_sha256"
+  ],
+  "title": "SurveyReport",
+  "type": "object"
+}

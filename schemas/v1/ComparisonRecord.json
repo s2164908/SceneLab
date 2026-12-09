@@ -1,0 +1,94 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/ComparisonRecord.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cited_frame_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 18,
+      "title": "Cited Frame Ids",
+      "type": "array"
+    },
+    "comparison_id": {
+      "format": "uuid",
+      "title": "Comparison Id",
+      "type": "string"
+    },
+    "invocation_id": {
+      "format": "uuid",
+      "title": "Invocation Id",
+      "type": "string"
+    },
+    "left_id": {
+      "format": "uuid",
+      "title": "Left Id",
+      "type": "string"
+    },
+    "left_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Left Manifest Sha256",
+      "type": "string"
+    },
+    "presentation_order": {
+      "enum": [
+        "left_first",
+        "right_first"
+      ],
+      "title": "Presentation Order",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "title": "Reason",
+      "type": "string"
+    },
+    "right_id": {
+      "format": "uuid",
+      "title": "Right Id",
+      "type": "string"
+    },
+    "right_manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Right Manifest Sha256",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "decided",
+        "tie",
+        "abstain",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "winner_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Winner Id"
+    }
+  },
+  "required": [
+    "comparison_id",
+    "left_id",
+    "right_id",
+    "left_manifest_sha256",
+    "right_manifest_sha256",
+    "presentation_order",
+    "status",
+    "reason",
+    "invocation_id"
+  ],
+  "title": "ComparisonRecord",
+  "type": "object"
+}

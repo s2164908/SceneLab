@@ -1,0 +1,29 @@
+| root | run | seed | inputs | gate | before (8781b66) | after | verdict flip |
+|---|---|---|---|---|---|---|---|
+| val-r7 | apt-d14-seeded | seed_11 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| val-r7 | apt-d14-seeded | seed_22 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| val-r7 | apt-d14-seeded | seed_33 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| val-r7 | apt-d3-seeded | seed_11 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 51.402185 ratio | no |
+| val-r7 | apt-d3-seeded | seed_22 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 51.402185 ratio | no |
+| val-r7 | apt-d3-seeded | seed_33 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 51.402185 ratio | no |
+| apt-val-r3 | apt-cal3-seeded | seed_11 | v2 | `H.static_penetration` | FAIL 0.017572 m | FAIL 0.25 m | no |
+| apt-val-r3 | apt-cal3-seeded | seed_22 | v2 | `H.static_penetration` | FAIL 0.132202 m | FAIL 0.25 m | no |
+| apt-val-r3 | apt-cal3-seeded | seed_33 | v2 | `H.static_penetration` | FAIL 0.081112 m | FAIL 0.25 m | no |
+| apt-val-r3 | apt-d14-seeded | seed_11 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| apt-val-r3 | apt-d14-seeded | seed_22 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| apt-val-r3 | apt-d14-seeded | seed_33 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 34.596666 ratio | no |
+| apt-val-r3 | apt-d3-seeded | seed_11 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 50.70701 ratio | no |
+| apt-val-r3 | apt-d3-seeded | seed_22 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 56.64033 ratio | no |
+| apt-val-r3 | apt-d3-seeded | seed_33 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 50.004713 ratio | no |
+| yard-val-r1 | yard-d3-seeded | seed_11 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 85.307369 ratio | no |
+| yard-val-r1 | yard-d3-seeded | seed_22 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 85.307369 ratio | no |
+| yard-val-r1 | yard-d3-seeded | seed_33 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 85.307369 ratio | no |
+| yard-val-r1-d14 | yard-d14-seeded | seed_11 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r1-d14 | yard-d14-seeded | seed_22 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r1-d14 | yard-d14-seeded | seed_33 | none | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r2 | yard-d14-seeded | seed_11 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r2 | yard-d14-seeded | seed_22 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r2 | yard-d14-seeded | seed_33 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 30.577078 ratio | no |
+| yard-val-r2 | yard-d3-seeded | seed_11 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 87.435842 ratio | no |
+| yard-val-r2 | yard-d3-seeded | seed_22 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 81.965867 ratio | no |
+| yard-val-r2 | yard-d3-seeded | seed_33 | v2 | `H.dyn_light_pose` | FAIL 0.0 m | FAIL 86.415139 ratio | no |

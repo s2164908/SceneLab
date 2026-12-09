@@ -1,0 +1,319 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13241,
+      "output_tokens": 8295,
+      "raw": "{\"family\":\"street_yard_v1\",\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-2.0,\"min_z\":-18.0,\"max_x\":2.0,\"max_z\":-12.0},\"goal_region\":{\"min_x\":-2.0,\"min_z\":2.0,\"max_x\":2.0,\"max_z\":6.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"pedestrian\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"ramp\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"warning_sign\",\"bollard\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":90.0,\"elevation_deg\":10.0}}}],\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"street\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"terrace\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"ramp\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"offices\",\"collection\":\"objects\",\"asset_ids\":[\"building_a\",\"building_b\",\"building_c\",\"building_d\",\"building_e\",\"building_f\"]},{\"kind\":\"required_entity\",\"id\":\"planter_a\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"planter_b\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"warning_sign\",\"collection\":\"objects\",\"asset_ids\":[\"sign_warning\"]},{\"kind\":\"required_entity\",\"id\":\"street_light\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\",\"street_light_curved\"]},{\"kind\":\"required_entity\",\"id\":\"bollard\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"log\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\",\"bush_large\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"warning_sign\",\"b\":\"street_light\"},{\"kind\":\"near\",\"a\":\"planter_a\",\"b\":\"ramp\"},{\"kind\":\"near\",\"a\":\"planter_b\",\"b\":\"ramp\"},{\"kind\":\"near\",\"a\":\"terrace\",\"b\":\"offices\"}],\"relation_wordings\":[\"next to\",\"just past\",\"just past\",\"in front of\"],\"protected_ids\":[\"hum_0\",\"pedestrian\",\"ramp\"],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}],\"schema_version\":\"2.0\"}",
+      "usd": "0.005472"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "4d699860-e403-4745-9c35-8eb430b99e0d",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "street",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "terrace",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "building_a",
+          "building_b",
+          "building_c",
+          "building_d",
+          "building_e",
+          "building_f"
+        ],
+        "collection": "objects",
+        "id": "offices",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sign_warning"
+        ],
+        "collection": "objects",
+        "id": "warning_sign",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light",
+          "street_light_curved"
+        ],
+        "collection": "objects",
+        "id": "street_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush",
+          "bush_large"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 2.0,
+            "max_z": 6.0,
+            "min_x": -2.0,
+            "min_z": 2.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 2.0,
+            "max_z": -12.0,
+            "min_x": -2.0,
+            "min_z": -18.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "ramp"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "warning_sign",
+          "bollard"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 10.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "30c8ddea803d51541f4d4f81a7fcd864b870a70af0fa9df4be62372c4d6be9f4",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "pedestrian",
+      "ramp"
+    ],
+    "relations": [
+      {
+        "a": "warning_sign",
+        "b": "street_light",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_a",
+        "b": "ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.85,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_b",
+        "b": "ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.85,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "terrace",
+        "b": "offices",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13241,
+  "label": "DEV-YH-2",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 8295,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "next to"
+    },
+    {
+      "bound": 0.85,
+      "class": "near",
+      "kind": "near",
+      "relation": 1,
+      "wording": "just past"
+    },
+    {
+      "bound": 0.85,
+      "class": "near",
+      "kind": "near",
+      "relation": 2,
+      "wording": "just past"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "in front of"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Early in the morning, with the sun low in the east, the humanoid walks from the street, over a ramp, to the terrace in front of the offices. Two planter boxes stand just past the ramp; before it are a warning sign next to a street light and a single bollard, and the terrace has a log, a stump and a bush. A pedestrian comes over the ramp towards it, and it walks close by the warning sign and the bollard.",
+  "task_prompt_sha256": "30c8ddea803d51541f4d4f81a7fcd864b870a70af0fa9df4be62372c4d6be9f4",
+  "usd": "0.005472"
+}

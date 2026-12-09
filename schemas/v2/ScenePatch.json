@@ -1,0 +1,823 @@
+{
+  "$defs": {
+    "AddObjectOp": {
+      "additionalProperties": false,
+      "description": "Add an admitted asset; sections not given take the catalogue entry's defaults (motion\ndefaults to ``none``).",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MotionSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "nav": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NavSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "op": {
+          "const": "add_object",
+          "title": "Op",
+          "type": "string"
+        },
+        "physics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PhysicsSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "render": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RenderSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "support": {
+          "$ref": "#/$defs/SupportSpec"
+        },
+        "transform": {
+          "$ref": "#/$defs/ObjectTransform"
+        },
+        "zone_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Zone Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "asset_id",
+        "zone_id",
+        "transform",
+        "support"
+      ],
+      "title": "AddObjectOp",
+      "type": "object"
+    },
+    "AddOp": {
+      "additionalProperties": false,
+      "description": "Add a map entry (an id that is not taken) or insert a list element (index or ``-``).",
+      "properties": {
+        "op": {
+          "const": "add",
+          "title": "Op",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "path",
+        "value",
+        "op"
+      ],
+      "title": "AddOp",
+      "type": "object"
+    },
+    "AgainstWallMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "AgainstWall",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/AgainstWallParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "AgainstWallMotif",
+      "type": "object"
+    },
+    "AgainstWallParams": {
+      "additionalProperties": false,
+      "description": "Assets side by side along edge ``edge`` of the anchor room, backs to the wall: member k's\ncentre is ``start_offset_m`` + the widths of the earlier members + k ``gap_m`` + half its own\nwidth along the edge, and ``wall_clearance_m`` + half its depth in from the wall.",
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "edge": {
+          "maximum": 31,
+          "minimum": 0,
+          "title": "Edge",
+          "type": "integer"
+        },
+        "gap_m": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Gap M",
+          "type": "number"
+        },
+        "start_offset_m": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Start Offset M",
+          "type": "number"
+        },
+        "wall_clearance_m": {
+          "maximum": 0.5,
+          "minimum": 0.01,
+          "title": "Wall Clearance M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_ids",
+        "edge",
+        "start_offset_m",
+        "gap_m",
+        "wall_clearance_m"
+      ],
+      "title": "AgainstWallParams",
+      "type": "object"
+    },
+    "ApplyMotifOp": {
+      "additionalProperties": false,
+      "properties": {
+        "call": {
+          "discriminator": {
+            "mapping": {
+              "AgainstWall": "#/$defs/AgainstWallMotif",
+              "Row": "#/$defs/RowMotif",
+              "TileGrid": "#/$defs/TileGridMotif"
+            },
+            "propertyName": "motif"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RowMotif"
+            },
+            {
+              "$ref": "#/$defs/AgainstWallMotif"
+            },
+            {
+              "$ref": "#/$defs/TileGridMotif"
+            }
+          ],
+          "title": "Call"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "apply_motif",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "call"
+      ],
+      "title": "ApplyMotifOp",
+      "type": "object"
+    },
+    "EventKind": {
+      "description": "Invalidation events (03 §8.3).  The DiffEngine (S3-B09) computes the true events of a\npatch; a mismatch with ``declared_events`` is logged as a conformance failure, never denied.",
+      "enum": [
+        "PLACEMENT_CHANGED",
+        "SHADOW_FLAGS_CHANGED",
+        "MATERIAL_CHANGED",
+        "NAV_ROLE_CHANGED",
+        "PHYSICS_CHANGED",
+        "ROBOT_PARAMS_CHANGED",
+        "MOTION_CHANGED",
+        "LIGHT_CHANGED",
+        "ASSET_CHANGED",
+        "CAMERA_CHANGED"
+      ],
+      "title": "EventKind",
+      "type": "string"
+    },
+    "Keyframe": {
+      "additionalProperties": false,
+      "description": "A mover keyframe.  ``scripted_path``: world position and yaw at ``t_s``.  ``hinge``: the\nleaf's yaw at ``t_s`` about the object's own pivot (``position`` is null).  Before the first\nkeyframe the object holds its transform; poses are interpolated linearly between keyframes and\nheld after the last one.",
+      "properties": {
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t_s": {
+          "maximum": 30.0,
+          "minimum": 0,
+          "title": "T S",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_s",
+        "position",
+        "yaw_deg"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    },
+    "MotionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/Keyframe"
+          },
+          "maxItems": 64,
+          "title": "Keyframes",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "none",
+            "scripted_path",
+            "hinge"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "keyframes"
+      ],
+      "title": "MotionSpec",
+      "type": "object"
+    },
+    "MoveObjectOp": {
+      "additionalProperties": false,
+      "description": "Change pose (and optionally support) only; references to the object are kept.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "move_object",
+          "title": "Op",
+          "type": "string"
+        },
+        "support": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SupportSpec"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "transform": {
+          "$ref": "#/$defs/ObjectTransform"
+        }
+      },
+      "required": [
+        "op",
+        "id",
+        "transform"
+      ],
+      "title": "MoveObjectOp",
+      "type": "object"
+    },
+    "NavSpec": {
+      "additionalProperties": false,
+      "description": "How the object enters navigation; the builder derives layers, bake membership and\n``NavMeshObstacle`` carving from this role alone (03 §8.1).",
+      "properties": {
+        "role": {
+          "enum": [
+            "obstacle_static",
+            "obstacle_carving",
+            "ignored"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "NavSpec",
+      "type": "object"
+    },
+    "ObjectTransform": {
+      "additionalProperties": false,
+      "description": "World pose at t = 0.  Catalogue assets have their pivot at the bottom centre of their box.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "uniform_scale": {
+          "maximum": 1.25,
+          "minimum": 0.8,
+          "title": "Uniform Scale",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg",
+        "uniform_scale"
+      ],
+      "title": "ObjectTransform",
+      "type": "object"
+    },
+    "PhysicsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": {
+          "maximum": 3000,
+          "minimum": 0.01,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "material": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "static",
+            "kinematic_mover",
+            "dynamic_prop"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "mass_kg",
+        "material"
+      ],
+      "title": "PhysicsSpec",
+      "type": "object"
+    },
+    "RemoveObjectOp": {
+      "additionalProperties": false,
+      "description": "Denied for protected ids, and while anything still references the id after the patch.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "const": "remove_object",
+          "title": "Op",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "id"
+      ],
+      "title": "RemoveObjectOp",
+      "type": "object"
+    },
+    "RemoveOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "remove",
+          "title": "Op",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "path"
+      ],
+      "title": "RemoveOp",
+      "type": "object"
+    },
+    "RenderSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cast_shadows": {
+          "enum": [
+            "on",
+            "off"
+          ],
+          "title": "Cast Shadows",
+          "type": "string"
+        },
+        "material_variant": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material Variant",
+          "type": "string"
+        },
+        "receive_shadows": {
+          "title": "Receive Shadows",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cast_shadows",
+        "receive_shadows",
+        "material_variant"
+      ],
+      "title": "RenderSpec",
+      "type": "object"
+    },
+    "ReplaceOp": {
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "replace",
+          "title": "Op",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^/",
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        }
+      },
+      "required": [
+        "path",
+        "value",
+        "op"
+      ],
+      "title": "ReplaceOp",
+      "type": "object"
+    },
+    "RowMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "Row",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/RowParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "RowMotif",
+      "type": "object"
+    },
+    "RowParams": {
+      "additionalProperties": false,
+      "description": "``count`` copies of one asset in a line: member k sits at ``start`` + k ``spacing_m`` along\nthe bearing ``direction_yaw_deg``, each turned to ``member_yaw_deg``.",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 16,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "direction_yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Direction Yaw Deg",
+          "type": "number"
+        },
+        "member_yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Member Yaw Deg",
+          "type": "number"
+        },
+        "spacing_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing M",
+          "type": "number"
+        },
+        "start": {
+          "$ref": "#/$defs/Vec3"
+        }
+      },
+      "required": [
+        "asset_id",
+        "count",
+        "start",
+        "direction_yaw_deg",
+        "spacing_m",
+        "member_yaw_deg"
+      ],
+      "title": "RowParams",
+      "type": "object"
+    },
+    "SupportSpec": {
+      "additionalProperties": false,
+      "description": "What the object rests on: the floor (``ref_id`` = a room id, or null in a yard), another\nobject (``instance``, ``ref_id`` = that object) or a wall (``ref_id`` = the room).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "floor",
+            "instance",
+            "wall"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref Id"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id"
+      ],
+      "title": "SupportSpec",
+      "type": "object"
+    },
+    "TileGridMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "TileGrid",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/TileGridParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "TileGridMotif",
+      "type": "object"
+    },
+    "TileGridParams": {
+      "additionalProperties": false,
+      "description": "``rows`` x ``cols`` copies of one asset: member (r, c), k = r cols + c, sits at ``origin``\n+ c ``spacing_x_m`` along the grid's local x and + r ``spacing_z_m`` along its local z, both\nturned by ``yaw_deg``.",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "cols": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Cols",
+          "type": "integer"
+        },
+        "origin": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "rows": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "spacing_x_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing X M",
+          "type": "number"
+        },
+        "spacing_z_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing Z M",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "origin",
+        "rows",
+        "cols",
+        "spacing_x_m",
+        "spacing_z_m",
+        "yaw_deg"
+      ],
+      "title": "TileGridParams",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/ScenePatch.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "declared_events": {
+      "items": {
+        "$ref": "#/$defs/EventKind"
+      },
+      "maxItems": 10,
+      "title": "Declared Events",
+      "type": "array"
+    },
+    "ops": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "add": "#/$defs/AddOp",
+            "add_object": "#/$defs/AddObjectOp",
+            "apply_motif": "#/$defs/ApplyMotifOp",
+            "move_object": "#/$defs/MoveObjectOp",
+            "remove": "#/$defs/RemoveOp",
+            "remove_object": "#/$defs/RemoveObjectOp",
+            "replace": "#/$defs/ReplaceOp"
+          },
+          "propertyName": "op"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ReplaceOp"
+          },
+          {
+            "$ref": "#/$defs/AddOp"
+          },
+          {
+            "$ref": "#/$defs/RemoveOp"
+          },
+          {
+            "$ref": "#/$defs/AddObjectOp"
+          },
+          {
+            "$ref": "#/$defs/RemoveObjectOp"
+          },
+          {
+            "$ref": "#/$defs/MoveObjectOp"
+          },
+          {
+            "$ref": "#/$defs/ApplyMotifOp"
+          }
+        ]
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Ops",
+      "type": "array"
+    },
+    "parent_id": {
+      "format": "uuid",
+      "title": "Parent Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "parent_id",
+    "ops"
+  ],
+  "title": "ScenePatch",
+  "type": "object"
+}

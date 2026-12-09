@@ -1,0 +1,96 @@
+[project]
+name = "scenelab"
+version = "0.1.0"
+description = "SceneLab: construct, execute, critique, branch and repair Unity scenes from a prompt (research prototype)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14",
+    "psycopg[binary]>=3.2",
+    "redis>=5.2",
+    "httpx>=0.27",
+    "boto3>=1.35",
+    "pyyaml>=6.0",
+    "numpy>=2.0",
+    "pillow>=10.4",
+    "OpenEXR>=3.3",
+    "jsonschema>=4.23",
+    "defusedxml>=0.7",
+    "anthropic>=1.0",
+]
+
+[project.scripts]
+scenelab = "scenelab.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-timeout>=2.3",
+    "hypothesis>=6.115",
+    "fakeredis[lua]>=2.26",
+    "pgserver>=0.1.4",
+    "moto[server,s3]>=5.0",
+    "respx>=0.21",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "types-PyYAML",
+    "types-jsonschema",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scenelab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config"
+timeout = 300
+markers = [
+    "postgres: needs a disposable PostgreSQL (embedded pgserver or TEST_DATABASE_URL)",
+    "redis: exercises the Redis transport (fakeredis TCP server unless TEST_REDIS_URL is set)",
+    "unity: needs a real Unity editor on a GPU worker (skipped when the runtime lock is not pinned)",
+    "live_model: needs a configured provider credential and an explicit spend budget",
+    "slow: takes more than a few seconds",
+    "dotnet: needs the repo-local .NET SDK under .tools/dotnet",
+]
+filterwarnings = [
+    "error::pytest.PytestUnraisableExceptionWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["UnityProject", ".tools", "var", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "E501",    # long lines in fixtures/prompts are intentional
+    "RUF012",  # pydantic model class attributes
+    "SIM108",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011", "B017"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true
+exclude = ["UnityProject/", ".tools/", "var/", "artifacts/"]

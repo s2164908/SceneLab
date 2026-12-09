@@ -1,0 +1,362 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13129,
+      "output_tokens": 12776,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/jackal\",\"required_views\":[\"room_fixed\"],\"protected_ids\":[\"jackal_0\",\"study_door\",\"cleaning_cart\",\"hall_ramp\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hall\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study_doorway\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"front_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"east_window\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hall_ramp\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"desk\",\"collection\":\"objects\",\"asset_ids\":[\"desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_chair\",\"collection\":\"objects\",\"asset_ids\":[\"chair_desk\",\"chair\"]},{\"kind\":\"required_entity\",\"id\":\"open_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_open\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box_01\"]},{\"kind\":\"required_entity\",\"id\":\"potted_plant\",\"collection\":\"objects\",\"asset_ids\":[\"potted_plant\"]},{\"kind\":\"required_entity\",\"id\":\"bench\",\"collection\":\"objects\",\"asset_ids\":[\"bench\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"cleaning_cart\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]},{\"kind\":\"required_entity\",\"id\":\"study_door\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"desk_lamp\",\"collection\":\"lights\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study_spot\",\"collection\":\"lights\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"near\",\"a\":\"desk_chair\",\"b\":\"desk\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}},{\"kind\":\"on\",\"a\":\"desk_lamp\",\"b\":\"desk\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"planter_box\",\"b\":\"hall_ramp\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"potted_plant\",\"b\":\"hall_ramp\",\"params\":{\"max_angle_deg\":null,\"max_distance_m\":null,\"min_clearance_m\":null}}],\"relation_wordings\":[\"with\",\"on\",\"on one side of\",\"on the other\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":1.6,\"min_z\":1.0,\"max_x\":2.6,\"max_z\":2.0},\"goal_region\":{\"min_x\":8.2,\"min_z\":1.2,\"max_x\":9.4,\"max_z\":2.8},\"payload_required\":true}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"study_door\",\"cleaning_cart\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"hall_ramp\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"planter_box\",\"potted_plant\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\",\"desk_lamp\",\"study_spot\"],\"params\":{\"light_poses\":{\"desk_lamp\":{\"position\":{\"x\":1.0,\"y\":1.2,\"z\":3.0},\"yaw_deg\":0,\"pitch_deg\":0,\"roll_deg\":0},\"study_spot\":{\"position\":{\"x\":3.5,\"y\":2.6,\"z\":2.0},\"yaw_deg\":90,\"pitch_deg\":70,\"roll_deg\":0}},\"sun\":{\"azimuth_deg\":90,\"elevation_deg\":10}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\",\"desk_lamp\",\"study_spot\"]}]}",
+      "usd": "0.007701"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "desk_lamp",
+          "study_spot"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "7a9af8cc-43fa-4e59-9824-11c6915360d5",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "study",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "study_doorway",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "front_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "east_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "hall_ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "desk"
+        ],
+        "collection": "objects",
+        "id": "desk",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair_desk",
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "desk_chair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_open"
+        ],
+        "collection": "objects",
+        "id": "open_bookcase",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box_01"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "potted_plant",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bench"
+        ],
+        "collection": "objects",
+        "id": "bench",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cleaning_cart",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "door_leaf"
+        ],
+        "collection": "objects",
+        "id": "study_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "desk_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "study_spot",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 9.4,
+            "max_z": 2.8,
+            "min_x": 8.2,
+            "min_z": 1.2
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 2.6,
+            "max_z": 2.0,
+            "min_x": 1.6,
+            "min_z": 1.0
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "study_door",
+          "cleaning_cart"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "hall_ramp"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "planter_box",
+          "potted_plant"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "desk_lamp": {
+              "pitch_deg": 0.0,
+              "position": {
+                "x": 1.0,
+                "y": 1.2,
+                "z": 3.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            },
+            "study_spot": {
+              "pitch_deg": 70.0,
+              "position": {
+                "x": 3.5,
+                "y": 2.6,
+                "z": 2.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 90.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 10.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "desk_lamp",
+          "study_spot"
+        ]
+      }
+    ],
+    "prompt_sha256": "b671679447f2adb94404a3405faafaed7c827c90dde02bd39d54b8809bf98fa0",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "study_door",
+      "cleaning_cart",
+      "hall_ramp"
+    ],
+    "relations": [
+      {
+        "a": "desk_chair",
+        "b": "desk",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "desk_lamp",
+        "b": "desk",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_box",
+        "b": "hall_ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "potted_plant",
+        "b": "hall_ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "room_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/jackal"
+  },
+  "input_tokens": 13129,
+  "label": "G-AJ-07",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 12776,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "with"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "on"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "on one side of"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "on the other"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "At dawn, with a weak sun low through the east window and a ceiling spot over the study doorway, the Jackal carries a toolbox from the study, over a short ramp in the hall and on to the front door. The study has a desk with its chair, an open bookcase and a lamp on the desk; a planter box stands on one side of the ramp and a potted plant on the other, and the hall also has a bench and a coat rack. The hinged study door swings open ahead of the robot while it is still beside the desk, and a cleaning cart rolls across the hall in front of the front door. The robot must pass close between the planter box and the potted plant.",
+  "task_prompt_sha256": "b671679447f2adb94404a3405faafaed7c827c90dde02bd39d54b8809bf98fa0",
+  "usd": "0.007701"
+}

@@ -1,0 +1,25 @@
+# Rendered by scripts/install_stage31_units.py. Opus 5.5 references, at most two attempts per capability.
+# Resumable: start it again after any interruption; the ledger skips finished cells.
+[Unit]
+Description=SceneLab Stage 3.1 reference
+Documentation=file:///data/scenelab-tmp/lane-c/k2-wd/docs/stage31/README.md
+After=scenelab-x11.service
+Wants=scenelab-x11.service
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/data/scenelab-tmp/lane-c/k2-wd
+Environment=DISPLAY=:2 XAUTHORITY=%h/.Xauthority
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do xdpyinfo -display :2 >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1'
+ExecStart=/home/user/.local/bin/uv run --frozen --env-file /data/scenelab-tmp/lane-c/units-selftest-t5/env scenelab stage31 reference --config opus-reference-v1 --tasks benchmarks/stage31/C.json --out /data/scenelab-tmp/lane-c/units-selftest-t5/runs/reference --budget-usd 5 --attempts 2
+# Crash or signal: come back and resume. Exit 1 (ATTENTION / incomplete) and 2 (invalid) wait for a person.
+Restart=on-abnormal
+RestartSec=60
+KillMode=mixed
+TimeoutStopSec=20min
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

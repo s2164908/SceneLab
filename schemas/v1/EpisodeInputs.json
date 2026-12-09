@@ -1,0 +1,109 @@
+{
+  "$defs": {
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "pitch_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "roll_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/EpisodeInputs.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "effective_lamp_intensity": {
+      "maximum": 5250.0,
+      "minimum": 0,
+      "title": "Effective Lamp Intensity",
+      "type": "number"
+    },
+    "effective_robot_pose": {
+      "$ref": "#/$defs/Pose"
+    },
+    "heading_yaw_offset_deg": {
+      "maximum": 2.0,
+      "minimum": -2.0,
+      "title": "Heading Yaw Offset Deg",
+      "type": "number"
+    },
+    "lamp_gain": {
+      "maximum": 1.05,
+      "minimum": 0.95,
+      "title": "Lamp Gain",
+      "type": "number"
+    },
+    "lateral_x_offset_m": {
+      "maximum": 0.05,
+      "minimum": -0.05,
+      "title": "Lateral X Offset M",
+      "type": "number"
+    },
+    "protocol_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Protocol Sha256",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "protocol_sha256",
+    "seed",
+    "lateral_x_offset_m",
+    "heading_yaw_offset_deg",
+    "lamp_gain",
+    "effective_robot_pose",
+    "effective_lamp_intensity"
+  ],
+  "title": "EpisodeInputs",
+  "type": "object"
+}

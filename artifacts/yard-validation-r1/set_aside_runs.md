@@ -1,0 +1,6 @@
+| run directory | fixture | revision | gates failed (per seed) | cause (from `revisions.json`) |
+|---|---|---|---|---|
+| `yard-val-r1/ref.editor-flake-first-attempt` | `ref` | 1 of 1 | no episode ran | Seed 22's PlayMode launch ended after 6.8 s with 'Internal build system error. Request cancelled while reading the binlog ... Cannot access a closed pipe' and then 'Scripts have compiler errors' (the editor's build backend, the flake recorded in the apartment's registry; no episode ran on that seed; seeds 11 and 33 ran). The fixture was not changed: the run was repeated unchanged (yard-val-r1/ref). |
+| `yard-val-r1/yard-d14-seeded-rev1-translating-pedestrian` | `yard-d14-seeded` | 1 of 2 | H.dyn_shadow_presence | Revision 1 attached the sun to the reference's pedestrian, which only translates (yaw 270 throughout); a directional light carried by a translating mover keeps its direction, so the seeded scene rendered the same light as the control and LPI, which ignores the sun's position, correctly found no motion (recall 0 of 3 seeds, yard-val-r1). **Plainly: revision 2 binds it on the pedturn variant, where the pedestrian turns -20 degrees in place after its crossing (5 to 6 s), as the apartment's cart turns; the control is var-pedturn.** |
+
+Fixtures revised more than once (revisions): `yard-d14-seeded` 2

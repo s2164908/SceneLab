@@ -1,0 +1,221 @@
+{
+ "status": "facts for operator bundle item 21 (DM4a hard for the humanoid?), the audit lane, 23 Oct 2026; offline, from recorded runs",
+ "gate": "H.dyn_foot_skating (DM4a, DEC-42: toe bone; rest = lowest over the steady steps; 0.05 m; 0.5 m/s; steady = 90 percent of the drive speed; threshold 0.10; tolerance above the clean controls set at burn-in); soft in the humanoid profiles today",
+ "clean_controls": [
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/apartment-validation-r4 var-humanoid",
+   "seeds": "DVC 11/22/33 perturbed",
+   "dm4a": [
+    0.186275,
+    0.23301,
+    0.186275
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/apartment-validation-r3 var-humanoid",
+   "seeds": "DVC 11/22/33 perturbed",
+   "dm4a": [
+    0.186275,
+    0.23301,
+    0.186275
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/apartment-validation-r2 var-humanoid",
+   "seeds": "nominal",
+   "dm4a": [
+    0.186275,
+    0.186275,
+    0.186275
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/apartment-validation-rr5 var-humanoid_pass",
+   "seeds": "DVC 11/22/33 perturbed",
+   "dm4a": [
+    0.186275,
+    0.196078,
+    0.186275
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/heldout-dry-run-r2 apartment-humanoid",
+   "seeds": "held-out jitter 44/55/66",
+   "dm4a": [
+    0.223301,
+    0.230769,
+    0.230769
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "room/humanoid",
+   "speed_m_s": 2.0,
+   "run": "artifacts/heldout-dry-run-r3 apartment-humanoid",
+   "seeds": "held-out jitter 66",
+   "dm4a": [
+    0.230769
+   ],
+   "hard_failures": "none"
+  },
+  {
+   "profile": "yard/humanoid",
+   "speed_m_s": 1.2,
+   "run": "artifacts/yard-validation-r4 var-humanoid (= yard-rr7-control)",
+   "seeds": "DVC 11/22/33 perturbed",
+   "dm4a": [
+    0.557522,
+    0.564374,
+    0.559292
+   ],
+   "hard_failures": "H.dyn_foot_penetration, H.foot_floor_contact (the curb rows, blocked)"
+  },
+  {
+   "profile": "yard/humanoid",
+   "speed_m_s": 1.2,
+   "run": "artifacts/yard-validation-r3 var-humanoid",
+   "seeds": "DVC 11/22/33 perturbed",
+   "dm4a": [
+    0.557522,
+    0.564374,
+    0.559292
+   ],
+   "hard_failures": "the same"
+  },
+  {
+   "profile": "yard/humanoid",
+   "speed_m_s": 1.2,
+   "run": "artifacts/s3b30-capture-rest-r1 yard-canon (the canonical yard fixture)",
+   "seeds": "11/22/33",
+   "dm4a": [
+    0.857143,
+    0.857143,
+    0.857143
+   ],
+   "hard_failures": "none"
+  }
+ ],
+ "seeded_rows": [
+  {
+   "profile": "room/humanoid",
+   "row": "RR5 (4.0 m/s, the run blend)",
+   "dm4a": [
+    0.553571,
+    0.553571,
+    0.553571
+   ],
+   "its_control": "var-humanoid_pass"
+  },
+  {
+   "profile": "room/humanoid",
+   "row": "D8 (1.6 x clip speed, blend pinned; Unity-side, validation only)",
+   "dm4a": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "its_control": "var-humanoid"
+  },
+  {
+   "profile": "room/humanoid",
+   "row": "D9 (base offset -0.05 m; DM4b's defect)",
+   "dm4a": [
+    0.186275,
+    0.23301,
+    0.186275
+   ],
+   "its_control": "var-humanoid"
+  },
+  {
+   "profile": "yard/humanoid",
+   "row": "RR7 (D2's mechanism, shadows)",
+   "dm4a": [
+    0.557522,
+    0.564374,
+    0.559292
+   ],
+   "its_control": "yard-rr7-control"
+  }
+ ],
+ "single_clip_diagnostics": [
+  {
+   "clip": "A02 Walk_N at 2.0 m/s (T9, straight walk)",
+   "dm4a_dec42": 0.1413,
+   "whole_walk_minimum": 0.0848,
+   "source": "artifacts/humanoid-a02-skating-r1, a02-build-r1"
+  },
+  {
+   "clip": "A02 Run_N at 6.0 m/s (r1's primary reading)",
+   "ratio": 0.379,
+   "source": "artifacts/humanoid-a02-skating-r1"
+  }
+ ],
+ "tolerance_rules": {
+  "one global tolerance, clean max x 1.25 (validation controls)": {
+   "tolerance": 0.7055,
+   "detects": [
+    "D8 3/3"
+   ],
+   "misses": [
+    "RR5 (0.554)"
+   ],
+   "clean_failing": [],
+   "with_the_yard_canonical": {
+    "tolerance": 1.0714,
+    "detects": [],
+    "misses": [
+     "RR5",
+     "D8 (1.0)"
+    ]
+   }
+  },
+  "per profile, clean max x 1.25": {
+   "room/humanoid": {
+    "tolerance": 0.2913,
+    "detects": [
+     "RR5 3/3",
+     "D8 3/3"
+    ],
+    "not_detected": [
+     "D9 (not DM4a's defect)"
+    ],
+    "clean_failing": []
+   },
+   "yard/humanoid": {
+    "tolerance": 0.7055,
+    "clean_failing": [
+     "the canonical yard fixture (0.857) if it counts"
+    ],
+    "with_the_canonical": 1.0714
+   }
+  },
+  "per profile, band [min - range, max + range]": {
+   "room/humanoid": {
+    "upper": 0.2797,
+    "detects": [
+     "RR5 3/3",
+     "D8 3/3"
+    ],
+    "clean_failing": []
+   },
+   "yard/humanoid": {
+    "upper": 0.5712,
+    "note": "RR5-like run blends (0.554) would pass in the yard"
+   }
+  }
+ }
+}

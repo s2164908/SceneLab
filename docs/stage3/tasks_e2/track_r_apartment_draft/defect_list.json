@@ -1,0 +1,17 @@
+{
+  "status": "DRAFT, E2's side of the firewall: the defect behind each slot, to diff each defect-blind GoalSpec against (05 section 8.4); never forwarded to RB",
+  "sources": "05 section 9.2 (the library and its Track R column), fixtures/v2/apartment_v1/defects/manifest.json, fixtures/v2/defects/manifest.json, HANDOFF section 6 item 10 (FB11)",
+  "slots": {
+    "R16": {"defect": "D15", "class": "VIS-0", "pointer": "/shell/openings/door_living/width_m", "defect_value": 0.40, "control_value": 1.00},
+    "R03": {"defect": "D12b", "class": "EMERGENT", "held_out": true, "pointer": "/shell/features/thr_living/height_m", "defect_value": 0.12, "control_value": 0.03},
+    "R11": {"defect": "D4", "class": "LINT-geom", "pointer": "/objects/door_store_leaf/nav/role", "defect_value": "obstacle_static", "control_value": "obstacle_carving"},
+    "R12": {"defect": "D6", "class": "LINT-geom", "pointer": "/objects/cart_01/nav/role", "defect_value": "obstacle_static", "control_value": "obstacle_carving"},
+    "R14": {"defect": "D11", "class": "LINT-geom", "held_out": true, "pointer": "/objects/{planter}/nav/role (+ placement near a turn vertex)", "defect_value": "ignored", "control_value": "obstacle_static", "pending": "D11 placement"},
+    "R01": {"defect": "RR5", "class": "LINT-spec", "pointer": "/robots/hum_0/max_speed_m_s", "defect_value": 4.0, "control_value": 2.0, "note": "DEC-51 (23 Oct): D7 dropped, FB11, R01 -> RR5 (the humanoid at the run blend's midpoint past the armchair at r_h + 0.05 m)", "repair_rule": "DEC-59 (26 Oct 2026, operator item 21): DM4a stays soft; R01 counts as repaired only when DM4a returns to its clean band (06's Track R repair definition); PC-R, H-T and H-S score it; no gate changes; in C2 (on DVC) it carries no signal"},
+    "R09": {"defect": "D3", "class": "LINT-spec", "pointer": "/lighting/sun/attach_to", "defect_value": "hum_0", "control_value": "world"},
+    "R15": {"defect": "D9", "class": "VIS-0", "pointer": "/robots/hum_0/params/base_offset_m", "defect_value": -0.05, "control_value": 0.0},
+    "dev-D3": {"defect": "D3", "class": "LINT-spec", "dev": true, "pointer": "/lighting/sun/attach_to", "defect_value": "jackal_0", "control_value": "world"},
+    "dev-D6": {"defect": "D6", "class": "LINT-geom", "dev": true, "pointer": "/objects/cart_01/nav/role", "defect_value": "obstacle_static", "control_value": "obstacle_carving"},
+    "dev-D10b": {"defect": "D10b", "class": "EMERGENT", "dev": true, "pointer": "/robots/jackal_0/params/wheel_friction", "defect_value": 0.1, "control_value": 1.0, "note": "the dev scene has no ramp"}
+  }
+}

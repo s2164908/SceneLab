@@ -1,0 +1,316 @@
+{
+  "aborted": null,
+  "binding_cap": "wall",
+  "candidates": [
+    {
+      "executed": true,
+      "hard_failures": [
+        "H.dyn_arrival",
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.editmode_tests"
+      ],
+      "id": "799fba06-7091-4dbc-a756-983e12da3a5c",
+      "kind": "root",
+      "round": 0
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "bfcf9abd-76cd-4559-a0ab-84ef68b7a413",
+      "kind": "debug",
+      "round": 1
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "c79de17a-5179-43aa-912c-f09000e61924",
+      "kind": "debug",
+      "round": 1
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "4bfc696d-0098-4fd2-9f7d-e22a5f7f17ce",
+      "kind": "refine",
+      "round": 2
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "f4685a16-1b22-4374-b0c0-0c358fdabb06",
+      "kind": "refine",
+      "round": 2
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "f0d6550b-682a-4035-b883-580395edfcab",
+      "kind": "refine",
+      "round": 2
+    }
+  ],
+  "cell": "MA",
+  "ended_at": "2026-10-22T14:09:25+00:00",
+  "executions": 6,
+  "model_calls": 12,
+  "model_id": "claude-haiku-5-5",
+  "note": "a dev run: development fixtures, not campaign data",
+  "recompute_problems": [
+    "replay 11: the episode inputs are not make_episode_inputs_v2's",
+    "replay 22: the episode inputs are not make_episode_inputs_v2's",
+    "replay 33: the episode inputs are not make_episode_inputs_v2's",
+    "replay 44: the episode inputs are not make_episode_inputs_v2's",
+    "replay 55: the episode inputs are not make_episode_inputs_v2's",
+    "replay 66: the episode inputs are not make_episode_inputs_v2's"
+  ],
+  "rejection_codes": {
+    "PRECHECK_FAIL:support": 2,
+    "REPEAT:repeat": 1
+  },
+  "rejections": 3,
+  "replays": {
+    "dvc": {
+      "per_seed": {
+        "11": true,
+        "22": true,
+        "33": true
+      },
+      "valid": true
+    },
+    "dvc_heldout": {
+      "per_seed": {
+        "44": true,
+        "55": true,
+        "66": true
+      },
+      "valid": true
+    },
+    "seeds": {
+      "11": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": -0.004762044649018138,
+              "position_target": [
+                1.000053,
+                0.063505,
+                1.504754
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 0.3586343164829757
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 1.0424,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": -0.0048,
+            "yaw_deg": 0.359
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      },
+      "22": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": 0.04582093798172729,
+              "position_target": [
+                1.000053,
+                0.063505,
+                1.454171
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": -2.1577884595416315
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 0.9524,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": 0.0458,
+            "yaw_deg": -2.158
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      },
+      "33": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": 0.007032842313687317,
+              "position_target": [
+                1.000053,
+                0.063505,
+                1.492959
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 0.793397973472671
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 1.0317,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": 0.007,
+            "yaw_deg": 0.793
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      },
+      "44": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": -0.03658564829820249,
+              "position_target": [
+                1.000053,
+                0.063505,
+                1.536577
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 0.8394401820919235
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 1.0724,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": -0.0366,
+            "yaw_deg": 0.839
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "heldout"
+      },
+      "55": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": -0.1638640582922602,
+              "position_target": [
+                1.0,
+                0.0635,
+                1.663864
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 9.01267129126888
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 0.93,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": -0.1639,
+            "yaw_deg": 9.013
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "heldout"
+      },
+      "66": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/swapped"
+          },
+          "lights_scaled": 1,
+          "movers_shifted": 1,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": -0.17167642917637096,
+              "position_target": [
+                1.000053,
+                0.063505,
+                1.671668
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": -1.308244925173181
+            }
+          }
+        },
+        "built": true,
+        "controller": "swapped",
+        "hard_failures": [],
+        "light_gain": 0.9492,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": -0.1717,
+            "yaw_deg": -1.308
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "heldout"
+      }
+    }
+  },
+  "role_failures": [],
+  "rounds": 2,
+  "run_id": "5c396f99-6b92-46b1-9bea-84ade995ac85",
+  "schema_version": "1.0",
+  "selected": "bfcf9abd-76cd-4559-a0ab-84ef68b7a413",
+  "selected_hard_failures": [],
+  "selection_rule": "ranker winner among visible-valid",
+  "sink_failures": [],
+  "started_at": "2026-10-22T11:56:15+00:00",
+  "stop": "cap: wall",
+  "task_id": "dev-apartment-canonical-g",
+  "track": "G",
+  "usd": "0.081181",
+  "vision": false
+}

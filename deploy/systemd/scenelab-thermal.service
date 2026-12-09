@@ -1,0 +1,15 @@
+# Installed by scripts/install_worker_units.py (S3-B06, OD-8): GPU temperature, SM clock, power and
+# clock-event reasons every 30 s, appended to the CSV the integrity report reads.
+[Unit]
+Description=SceneLab GPU thermal log (nvidia-smi every 30 s)
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-smi --query-gpu=timestamp,temperature.gpu,clocks.sm,power.draw,clocks_event_reasons.active --format=csv,noheader -l 30
+StandardOutput=append:%h/.local/state/scenelab/daemon/thermal.csv
+StandardError=journal
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

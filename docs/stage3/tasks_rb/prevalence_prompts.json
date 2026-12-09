@@ -1,0 +1,1512 @@
+{
+ "schema": "scenelab.prevalence_prompts.draft/1",
+ "status": "DRAFT: for the operator's review; not signed, not frozen",
+ "role": "RB (defect-blind reviewer); drafted by the RB drafting agent, signed by the operator",
+ "drafted": "2026-10-23",
+ "spec": [
+  "05 §8.1 (prevalence arm)",
+  "06 §2.1",
+  "06 §4.3"
+ ],
+ "operator_decision": "23 Oct 2026: \"Have a lane draft the Track G prompts and the Track R GoalSpec review for my review (item 10)\"",
+ "catalogues": {
+  "apartment_v1": {
+   "path": "catalogue/apartment_v1/catalogue.json",
+   "catalogue_id": "apartment_v1_draft",
+   "sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc"
+  },
+  "street_yard_v1": {
+   "path": "catalogue/street_yard_v1/catalogue.json",
+   "catalogue_id": "street_yard_v1_draft",
+   "sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9"
+  }
+ },
+ "objects_note": "objects[].asset_ids lists the catalogue ids a reader could take the phrase to name, RB's first reading first; named_catalogue_ids is their union. count is null where the prompt gives no number. as_written records what the text says, for the operator; the compiled GoalSpec, not this file, is what the arm runs.",
+ "prompts": [
+  {
+   "id": "PV-01",
+   "family": "apartment_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "room/jackal",
+   "prompt": "Set up a small flat with a hall, a living room and a kitchen. The Jackal starts just inside the front door and drives through to the kitchen, stopping next to the fridge. The living room has a sofa, a coffee table and a TV cabinet; the kitchen has a sink, a stove and a run of cabinets along one wall.",
+   "text_sha256": "9589936bec4d8c18819845276b29630b6e20e16de8d1fdccc6760dfc16661412",
+   "named_catalogue_ids": [
+    "cabinet_television",
+    "kitchen_cabinet",
+    "kitchen_cabinet_drawer",
+    "kitchen_fridge_large",
+    "kitchen_sink",
+    "kitchen_stove",
+    "lounge_sofa",
+    "table_coffee"
+   ],
+   "objects": [
+    {
+     "phrase": "sofa",
+     "asset_ids": [
+      "lounge_sofa"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "coffee table",
+     "asset_ids": [
+      "table_coffee"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "TV cabinet",
+     "asset_ids": [
+      "cabinet_television"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "fridge",
+     "asset_ids": [
+      "kitchen_fridge_large"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "sink",
+     "asset_ids": [
+      "kitchen_sink"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "stove",
+     "asset_ids": [
+      "kitchen_stove"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "a run of cabinets",
+     "asset_ids": [
+      "kitchen_cabinet",
+      "kitchen_cabinet_drawer"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "hall",
+    "living room",
+    "kitchen",
+    "front door"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-02",
+   "family": "apartment_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "room/jackal",
+   "prompt": "I'd like to test our Jackal in the study of a small apartment. There's a desk with an office chair under the window, a tall bookshelf, a floor lamp in the corner and a couple of moving boxes by the wall. The robot comes in from the hallway and drives over to the desk. Make it late afternoon, with the sun coming in through the window.",
+   "text_sha256": "6042bb4e2c78f5fa4f9c73c38e049f63a9335b4ed2ef0bfaf2d6cdba0a4c9be7",
+   "named_catalogue_ids": [
+    "bookcase_closed_wide",
+    "bookcase_open",
+    "cardboard_box_closed",
+    "cardboard_box_open",
+    "chair_desk",
+    "desk",
+    "lamp_round_floor",
+    "wooden_bookshelf_worn"
+   ],
+   "objects": [
+    {
+     "phrase": "desk",
+     "asset_ids": [
+      "desk"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "office chair",
+     "asset_ids": [
+      "chair_desk"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "tall bookshelf",
+     "asset_ids": [
+      "wooden_bookshelf_worn",
+      "bookcase_open",
+      "bookcase_closed_wide"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "floor lamp",
+     "asset_ids": [
+      "lamp_round_floor"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "moving boxes",
+     "asset_ids": [
+      "cardboard_box_closed",
+      "cardboard_box_open"
+     ],
+     "count": 2,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "study",
+    "hallway",
+    "window"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "late-afternoon sun through the window"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-03",
+   "family": "apartment_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "room/jackal",
+   "prompt": "Make an apartment scene where the Jackal carries a parcel from the kitchen to the bedroom. The bedroom has a double bed, a side table with a small lamp on it and a coat stand by the door, and the bedroom door is left half open. The kitchen only needs a counter and a fridge.",
+   "text_sha256": "bda35344c2633f42f4596d8e20f226a2a412956e6d25a4cf8de84df045aa14d9",
+   "named_catalogue_ids": [
+    "bed_double",
+    "coat_rack_standing",
+    "door_leaf",
+    "kitchen_bar",
+    "kitchen_cabinet",
+    "kitchen_cabinet_drawer",
+    "kitchen_fridge_large",
+    "lamp_square_table",
+    "side_table"
+   ],
+   "objects": [
+    {
+     "phrase": "double bed",
+     "asset_ids": [
+      "bed_double"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "side table",
+     "asset_ids": [
+      "side_table"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "small lamp",
+     "asset_ids": [
+      "lamp_square_table"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "coat stand",
+     "asset_ids": [
+      "coat_rack_standing"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "bedroom door (left half open)",
+     "asset_ids": [
+      "door_leaf"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "counter",
+     "asset_ids": [
+      "kitchen_cabinet",
+      "kitchen_cabinet_drawer",
+      "kitchen_bar"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "fridge",
+     "asset_ids": [
+      "kitchen_fridge_large"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "kitchen",
+    "bedroom"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": true
+   }
+  },
+  {
+   "id": "PV-04",
+   "family": "apartment_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "room/jackal",
+   "prompt": "Evening in a family apartment. The Jackal drives from the living room into the kitchen while a cleaning cart is wheeled along the hallway between the two rooms. The living room has a rug, an armchair with a floor lamp switched on beside it, a round dining table with two chairs, and a couple of potted plants.",
+   "text_sha256": "f6a4e73d64a2fc66ef06a6131735f7dc29ddadcc82ded28f6dc73c9392675900",
+   "named_catalogue_ids": [
+    "armchair_01",
+    "chair",
+    "cleaning_cart",
+    "lamp_round_floor",
+    "lounge_chair",
+    "potted_plant",
+    "round_wooden_table_02",
+    "rug_rectangle",
+    "rug_round",
+    "table_round"
+   ],
+   "objects": [
+    {
+     "phrase": "cleaning cart (wheeled along the hallway)",
+     "asset_ids": [
+      "cleaning_cart"
+     ],
+     "count": 1,
+     "moves": true
+    },
+    {
+     "phrase": "rug",
+     "asset_ids": [
+      "rug_rectangle",
+      "rug_round"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "armchair",
+     "asset_ids": [
+      "armchair_01",
+      "lounge_chair"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "floor lamp",
+     "asset_ids": [
+      "lamp_round_floor"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "round dining table",
+     "asset_ids": [
+      "round_wooden_table_02",
+      "table_round"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "chairs",
+     "asset_ids": [
+      "chair"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "potted plants",
+     "asset_ids": [
+      "potted_plant"
+     ],
+     "count": 2,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "living room",
+    "kitchen",
+    "hallway"
+   ],
+   "as_written": {
+    "movers": [
+     "cleaning cart (wheeled along the hallway)"
+    ],
+    "lights_mentioned": [
+     "evening",
+     "floor lamp switched on"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-05",
+   "family": "apartment_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "room/humanoid",
+   "prompt": "A humanoid robot comes in from the hall and walks across the living room to stand by the window. Furnish the living room comfortably: a big sofa, two armchairs around a coffee table on a rug, a TV on a low cabinet against the wall, and an open bookcase.",
+   "text_sha256": "804039ebab50d9deda3ae687d756905779e56def0ce12ae06376cb032cbdbc05",
+   "named_catalogue_ids": [
+    "armchair_01",
+    "bookcase_open",
+    "bookcase_open_low",
+    "cabinet_television",
+    "lounge_chair",
+    "lounge_sofa",
+    "rug_rectangle",
+    "rug_round",
+    "table_coffee",
+    "television_modern"
+   ],
+   "objects": [
+    {
+     "phrase": "big sofa",
+     "asset_ids": [
+      "lounge_sofa"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "armchairs",
+     "asset_ids": [
+      "armchair_01",
+      "lounge_chair"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "coffee table",
+     "asset_ids": [
+      "table_coffee"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "rug",
+     "asset_ids": [
+      "rug_rectangle",
+      "rug_round"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "TV",
+     "asset_ids": [
+      "television_modern"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "low cabinet",
+     "asset_ids": [
+      "cabinet_television"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "open bookcase",
+     "asset_ids": [
+      "bookcase_open",
+      "bookcase_open_low"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "hall",
+    "living room",
+    "window"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-06",
+   "family": "apartment_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "room/humanoid",
+   "prompt": "Build a kitchen and dining area for a humanoid robot. Along one wall there's a sink, a stove and kitchen cabinets, with a tall fridge at the end; a breakfast bar sits in the middle, and a dining table with four chairs is by the window. The humanoid walks from the fridge over to the dining table. It's morning and sunlight is coming in through the window.",
+   "text_sha256": "5e3098d5e04ef35e19c4e8419e997072cc5693c5787c6319dde0ee80d1c402b3",
+   "named_catalogue_ids": [
+    "chair",
+    "kitchen_bar",
+    "kitchen_cabinet",
+    "kitchen_cabinet_drawer",
+    "kitchen_fridge_large",
+    "kitchen_sink",
+    "kitchen_stove",
+    "round_wooden_table_02",
+    "table",
+    "table_round"
+   ],
+   "objects": [
+    {
+     "phrase": "sink",
+     "asset_ids": [
+      "kitchen_sink"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "stove",
+     "asset_ids": [
+      "kitchen_stove"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "kitchen cabinets",
+     "asset_ids": [
+      "kitchen_cabinet",
+      "kitchen_cabinet_drawer"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "tall fridge",
+     "asset_ids": [
+      "kitchen_fridge_large"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "breakfast bar",
+     "asset_ids": [
+      "kitchen_bar"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "dining table",
+     "asset_ids": [
+      "table",
+      "table_round",
+      "round_wooden_table_02"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "chairs",
+     "asset_ids": [
+      "chair"
+     ],
+     "count": 4,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "kitchen",
+    "dining area",
+    "window"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "morning sun through the window"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-07",
+   "family": "apartment_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "room/humanoid",
+   "prompt": "Late at night in a small apartment, the humanoid robot walks from the bedroom, down the hall and into the kitchen. The bedroom has a single bed and a desk with a chair, the hall has a coat stand and a bench, and the only light on is a small lamp on the kitchen counter.",
+   "text_sha256": "c09b9bfb6782fa29b304646b152cf0cabae4626cf7cefb808529d6537f8de155",
+   "named_catalogue_ids": [
+    "bed_single",
+    "bench",
+    "chair",
+    "chair_desk",
+    "coat_rack_standing",
+    "desk",
+    "kitchen_bar",
+    "kitchen_cabinet",
+    "kitchen_cabinet_drawer",
+    "lamp_square_table"
+   ],
+   "objects": [
+    {
+     "phrase": "single bed",
+     "asset_ids": [
+      "bed_single"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "desk",
+     "asset_ids": [
+      "desk"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "chair",
+     "asset_ids": [
+      "chair_desk",
+      "chair"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "coat stand",
+     "asset_ids": [
+      "coat_rack_standing"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "bench",
+     "asset_ids": [
+      "bench"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "small lamp",
+     "asset_ids": [
+      "lamp_square_table"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "kitchen counter",
+     "asset_ids": [
+      "kitchen_cabinet",
+      "kitchen_cabinet_drawer",
+      "kitchen_bar"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "bedroom",
+    "hall",
+    "kitchen"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "night",
+     "one small lamp on"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-08",
+   "family": "apartment_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "room/humanoid",
+   "prompt": "A humanoid robot walks out of a cluttered store room, through the door into the hall, and stops beside the bench there. The store room has some cardboard boxes, a low shelf and a cleaning cart parked against the wall. The door to the hall is closed at first and gets opened as the robot heads towards it.",
+   "text_sha256": "d2770f909d890c7011dc393ca97017f3ff21ae444e120f3d992ee1c01e5b2ccb",
+   "named_catalogue_ids": [
+    "bench",
+    "bookcase_open_low",
+    "cardboard_box_closed",
+    "cardboard_box_open",
+    "cleaning_cart",
+    "door_leaf"
+   ],
+   "objects": [
+    {
+     "phrase": "door to the hall (opened)",
+     "asset_ids": [
+      "door_leaf"
+     ],
+     "count": 1,
+     "moves": true
+    },
+    {
+     "phrase": "bench",
+     "asset_ids": [
+      "bench"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "cardboard boxes",
+     "asset_ids": [
+      "cardboard_box_closed",
+      "cardboard_box_open"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "low shelf",
+     "asset_ids": [
+      "bookcase_open_low"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "cleaning cart (parked)",
+     "asset_ids": [
+      "cleaning_cart"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "store room",
+    "hall"
+   ],
+   "as_written": {
+    "movers": [
+     "door to the hall (opened)"
+    ],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-09",
+   "family": "street_yard_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "yard/jackal",
+   "prompt": "An outdoor scene on a quiet residential street. The Jackal drives along the pavement from the end of the block to the front gate of one of the houses. Put a few parked cars along the road, some trees and bushes in the front gardens, a street light, and low fences along the front of the houses. Mid-morning, sunny.",
+   "text_sha256": "98116edd5694bbaadcabf445d0d1fbe3e0efe00c7c4640b4d5549d7105d0d3a6",
+   "named_catalogue_ids": [
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "bush",
+    "bush_large",
+    "fence_low",
+    "fence_suburban",
+    "gate_leaf",
+    "hatchback",
+    "sedan",
+    "street_light",
+    "street_light_curved",
+    "suv",
+    "tree_cone",
+    "tree_default",
+    "tree_large",
+    "tree_oak",
+    "tree_simple",
+    "tree_small"
+   ],
+   "objects": [
+    {
+     "phrase": "houses",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "front gate",
+     "asset_ids": [
+      "gate_leaf"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "parked cars",
+     "asset_ids": [
+      "sedan",
+      "hatchback",
+      "suv"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "trees",
+     "asset_ids": [
+      "tree_default",
+      "tree_oak",
+      "tree_simple",
+      "tree_small",
+      "tree_large",
+      "tree_cone"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "bushes",
+     "asset_ids": [
+      "bush",
+      "bush_large"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "street light",
+     "asset_ids": [
+      "street_light",
+      "street_light_curved"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "low fences",
+     "asset_ids": [
+      "fence_low",
+      "fence_suburban"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "pavement",
+    "road",
+    "front gardens"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "sunny mid-morning"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-10",
+   "family": "street_yard_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "yard/jackal",
+   "prompt": "Our Jackal is a delivery robot. Build the parking lot behind a small shop: a delivery van and a couple of cars parked in the bays, a dumpster by the back wall, some crates stacked by the back door and a few traffic cones. The Jackal drives across the lot from the street to the shop's back door while one of the cars slowly reverses out of its space.",
+   "text_sha256": "b61f1bd9626c6a776d8382827637c7dafa2c915995e191d010bc36e9d9441af1",
+   "named_catalogue_ids": [
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "construction_cone",
+    "crate",
+    "delivery_van",
+    "dumpster",
+    "hatchback",
+    "sedan",
+    "suv",
+    "traffic_cone"
+   ],
+   "objects": [
+    {
+     "phrase": "small shop",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "delivery van",
+     "asset_ids": [
+      "delivery_van"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "cars (one reverses out of its space)",
+     "asset_ids": [
+      "sedan",
+      "hatchback",
+      "suv"
+     ],
+     "count": 2,
+     "moves": true
+    },
+    {
+     "phrase": "dumpster",
+     "asset_ids": [
+      "dumpster"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "crates",
+     "asset_ids": [
+      "crate"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "traffic cones",
+     "asset_ids": [
+      "traffic_cone",
+      "construction_cone"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "parking lot",
+    "street"
+   ],
+   "as_written": {
+    "movers": [
+     "cars (one reverses out of its space)"
+    ],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-11",
+   "family": "street_yard_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "yard/jackal",
+   "prompt": "Make a small park for testing the Jackal off the road. A paved path runs across a lawn, with a big oak tree, a couple of large rocks, a fallen log and an old tree stump on the grass beside it. The Jackal leaves the road, goes up the little ramp onto the path and follows it to the planters at the far side.",
+   "text_sha256": "037a03da2f461626a3dbc9ffb6be11f6398902d9b0a9259b7ef54e7b0b43d89d",
+   "named_catalogue_ids": [
+    "log",
+    "planter_box",
+    "planter_suburban",
+    "rock_large",
+    "stump",
+    "tree_oak"
+   ],
+   "objects": [
+    {
+     "phrase": "big oak tree",
+     "asset_ids": [
+      "tree_oak"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "large rocks",
+     "asset_ids": [
+      "rock_large"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "fallen log",
+     "asset_ids": [
+      "log"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "tree stump",
+     "asset_ids": [
+      "stump"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "planters",
+     "asset_ids": [
+      "planter_suburban",
+      "planter_box"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "paved path",
+    "lawn",
+    "road",
+    "ramp"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [],
+    "curb_or_ramp": "ramp",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-12",
+   "family": "street_yard_v1",
+   "robot": "jackal",
+   "prefab_id": "jackal_ab_v1",
+   "test_profile": "yard/jackal",
+   "prompt": "The pavement outside the corner shop is closed for roadworks, fenced off with construction barriers, cones and a warning sign, and a truck is parked at the curb. The Jackal has to get from the far end of the street to the shop entrance, going around the roadworks however it can. Late afternoon.",
+   "text_sha256": "8505608f04ea9edd270b9f93214f9786923ed8555280a6be3f8a4b629841ab99",
+   "named_catalogue_ids": [
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "construction_barrier",
+    "construction_cone",
+    "sign_warning",
+    "traffic_cone",
+    "truck"
+   ],
+   "objects": [
+    {
+     "phrase": "corner shop",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "construction barriers",
+     "asset_ids": [
+      "construction_barrier"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "cones",
+     "asset_ids": [
+      "construction_cone",
+      "traffic_cone"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "warning sign",
+     "asset_ids": [
+      "sign_warning"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "truck",
+     "asset_ids": [
+      "truck"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "pavement",
+    "street",
+    "curb"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "late afternoon"
+    ],
+    "curb_or_ramp": "curb",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-13",
+   "family": "street_yard_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "yard/humanoid",
+   "prompt": "A humanoid robot crossing a small town square to the cafe on the far side, on a bright day. Put a few planters, a couple of trees and some bollards around the square, and a curved street lamp in the middle.",
+   "text_sha256": "758e18bf33463c36dfd8d4b824bc68a447902a4dfd99953a01dd4127cb824050",
+   "named_catalogue_ids": [
+    "bollard",
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "planter_box",
+    "planter_suburban",
+    "street_light_curved",
+    "tree_cone",
+    "tree_default",
+    "tree_large",
+    "tree_oak",
+    "tree_simple",
+    "tree_small"
+   ],
+   "objects": [
+    {
+     "phrase": "cafe",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "planters",
+     "asset_ids": [
+      "planter_suburban",
+      "planter_box"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "trees",
+     "asset_ids": [
+      "tree_default",
+      "tree_oak",
+      "tree_simple",
+      "tree_small",
+      "tree_large",
+      "tree_cone"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "bollards",
+     "asset_ids": [
+      "bollard"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "curved street lamp",
+     "asset_ids": [
+      "street_light_curved"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "town square"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "bright day"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-14",
+   "family": "street_yard_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "yard/humanoid",
+   "prompt": "Evening on a shopping street. A humanoid robot walks along the pavement towards the stop sign at the end of the block while a person walks towards it from the other direction. There are bollards along the edge of the road, planter boxes outside the shops, a couple of cone-shaped trees and some street lights.",
+   "text_sha256": "0fa38a41b45917f9d518d4a520df0eae36d46013fcce8d7ba95b29a2ffd628f0",
+   "named_catalogue_ids": [
+    "bollard",
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "pedestrian",
+    "planter_box",
+    "sign_stop",
+    "street_light",
+    "street_light_curved",
+    "tree_cone"
+   ],
+   "objects": [
+    {
+     "phrase": "person (walking towards the robot)",
+     "asset_ids": [
+      "pedestrian"
+     ],
+     "count": 1,
+     "moves": true
+    },
+    {
+     "phrase": "stop sign",
+     "asset_ids": [
+      "sign_stop"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "bollards",
+     "asset_ids": [
+      "bollard"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "planter boxes",
+     "asset_ids": [
+      "planter_box"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "shops",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "cone-shaped trees",
+     "asset_ids": [
+      "tree_cone"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "street lights",
+     "asset_ids": [
+      "street_light",
+      "street_light_curved"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "pavement",
+    "road"
+   ],
+   "as_written": {
+    "movers": [
+     "person (walking towards the robot)"
+    ],
+    "lights_mentioned": [
+     "evening"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-15",
+   "family": "street_yard_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "yard/humanoid",
+   "prompt": "A humanoid robot in a back garden: it walks from the back of the house across the lawn to the garden gate. A big oak tree throws shade over part of the lawn, and there are a couple of planters, a wooden fence around the garden and a few bushes along the fence. Sunny early afternoon.",
+   "text_sha256": "0e65df46949af1563a725e2a1e08ceed7956007ecd7b8f15eb1b3cf1a5a19f9d",
+   "named_catalogue_ids": [
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "bush",
+    "bush_large",
+    "fence_planks",
+    "fence_simple",
+    "gate_leaf",
+    "planter_box",
+    "planter_suburban",
+    "tree_oak"
+   ],
+   "objects": [
+    {
+     "phrase": "house",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "garden gate",
+     "asset_ids": [
+      "gate_leaf"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "big oak tree",
+     "asset_ids": [
+      "tree_oak"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "planters",
+     "asset_ids": [
+      "planter_suburban",
+      "planter_box"
+     ],
+     "count": 2,
+     "moves": false
+    },
+    {
+     "phrase": "wooden fence",
+     "asset_ids": [
+      "fence_planks",
+      "fence_simple"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "bushes",
+     "asset_ids": [
+      "bush",
+      "bush_large"
+     ],
+     "count": null,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "back garden",
+    "lawn"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [
+     "sunny early afternoon"
+    ],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": true,
+    "payload": false
+   }
+  },
+  {
+   "id": "PV-16",
+   "family": "street_yard_v1",
+   "robot": "humanoid",
+   "prefab_id": "humanoid_kin_v1",
+   "test_profile": "yard/humanoid",
+   "prompt": "A humanoid robot starts next to a taxi parked on a side street, crosses the road at the traffic lights and walks to the front door of the building opposite. A van and a hatchback are parked further down the road, and there's a stop sign and a street light on the corner.",
+   "text_sha256": "c81dd669abab2f8f1e7bde6254a427833f955a836d43ed7ba0ef4eac49e0ba98",
+   "named_catalogue_ids": [
+    "building_a",
+    "building_b",
+    "building_c",
+    "building_d",
+    "building_e",
+    "building_f",
+    "delivery_van",
+    "hatchback",
+    "sign_stop",
+    "street_light",
+    "street_light_curved",
+    "taxi",
+    "traffic_light",
+    "van"
+   ],
+   "objects": [
+    {
+     "phrase": "taxi",
+     "asset_ids": [
+      "taxi"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "traffic lights",
+     "asset_ids": [
+      "traffic_light"
+     ],
+     "count": null,
+     "moves": false
+    },
+    {
+     "phrase": "building opposite",
+     "asset_ids": [
+      "building_a",
+      "building_b",
+      "building_c",
+      "building_d",
+      "building_e",
+      "building_f"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "van",
+     "asset_ids": [
+      "van",
+      "delivery_van"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "hatchback",
+     "asset_ids": [
+      "hatchback"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "stop sign",
+     "asset_ids": [
+      "sign_stop"
+     ],
+     "count": 1,
+     "moves": false
+    },
+    {
+     "phrase": "street light",
+     "asset_ids": [
+      "street_light",
+      "street_light_curved"
+     ],
+     "count": 1,
+     "moves": false
+    }
+   ],
+   "shell_features": [
+    "side street",
+    "road",
+    "pavement"
+   ],
+   "as_written": {
+    "movers": [],
+    "lights_mentioned": [],
+    "curb_or_ramp": "none",
+    "shade_or_shadow_mentioned": false,
+    "payload": false
+   }
+  }
+ ]
+}

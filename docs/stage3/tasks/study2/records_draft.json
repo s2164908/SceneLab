@@ -1,0 +1,1050 @@
+{
+  "schema": "scenelab.study2_task_records/draft-1",
+  "status": "DRAFT",
+  "status_note": "DRAFT for the operator's review and signature (DEC-53, P2-a; 06 §2.1, §8.1). Not signed; not frozen; not for runs.",
+  "drafted_by": "lane E (Claude Code session, an AI agent), 2026-10-25, without any Study 2 outcome (none exists)",
+  "family": "apartment_v1",
+  "robot": "jackal",
+  "conventions": {
+    "n": "N counts the instance's objects entries (D6); motif members are not objects. The N = 5 inventory is the N = 30 inventory's first five objects, so the two densities of a base prompt share their core scene",
+    "partition": "Z1 to Z3 are zone groups, each one zone owner (zone_owner_1 to zone_owner_3); a group is a list of floor rectangles named by room (and half, where a room is split). Every object belongs to one group; at N = 30 each group holds ten objects (03 §4.1: about ten each)",
+    "seed": "the root seed is the reference apartment's shell and fitted kitchen units, the frozen partition, the robot at its start and goal with no waypoints, the sun, no prompt-placed lights, and the N objects staged in their own rooms by scripts/study2_task_set.py's written rule: none in its prompted arrangement, none moving, none lit. Construction does the work the prompt asks for",
+    "movers": "every mover crosses or meets the robot's route (OB-MOVE); its motion is written by its zone owner, never by the seed",
+    "lights": "every light is a prompt-placed light (OB-LIGHT), positioned relative to rooms and objects; the seed has none",
+    "route": "the route passes close to at least two named objects (OB-PROX); its distance is set by the convention of the Track G records (set by E1), so no record carries one; each subject is named as passed close by (P2 reworded on 26 Oct so that both of its subjects are; P3 keeps one, the armchair, its record changed to match: the manager's ruling (c)), and a destination is never a close-pass subject",
+    "spawn_goal": "the robot's start and goal in metres on the apartment's floor plan, for the seed only; the GoalSpec's start and goal regions are the prompt's rooms, so a construction may move either within its room",
+    "text": "no digit, no measure word, no source or internal word, no id (scripts/check_track_g_constants.py's text rules, applied by scripts/study2_task_set.py check)"
+  },
+  "base_prompts": [
+    {
+      "id": "S2-P1",
+      "title": "Parcel run in the late afternoon",
+      "partition": {
+        "Z1": [
+          "hall",
+          "store"
+        ],
+        "Z2": [
+          "living"
+        ],
+        "Z3": [
+          "kitchen"
+        ]
+      },
+      "spawn": {
+        "x": 1.0,
+        "z": 1.0,
+        "yaw_deg": 60.0
+      },
+      "goal": {
+        "x": 5.0,
+        "z": 4.6
+      },
+      "prompts": {
+        "5": "In the late afternoon, sunlight falls low through the hall's west window. The robot carries a parcel from the hall, across the living room, to the round wooden table in the kitchen. Leaving the hall it passes close to the standing coat rack, and in the kitchen it passes close to the chair at the table. A cleaning cart is pushed across the hall towards the store room just as the robot comes through. A ceiling light above the hall casts the robot's shadow along its path. A sofa stands in the living room.",
+        "30": "In the late afternoon, sunlight falls low through the hall's west window. The robot carries a parcel from the hall, across the living room, to the round wooden table in the kitchen. Leaving the hall it passes close to the standing coat rack, and in the kitchen it passes close to a chair at the table. A cleaning cart is pushed across the hall towards the store room just as the robot comes through. A ceiling light above the hall casts the robot's shadow along its path. The hall also has a bench, a potted plant and a bin; the store room holds three closed boxes, an open box and a worn bookshelf. In the living room the sofa faces a television on its cabinet, with a coffee table between them, an armchair beside the coffee table, a floor lamp in a corner, a side table with a table lamp on it, a low bookcase and a potted plant. Around the kitchen table stand four chairs, with two mugs on the table; there is also a breakfast bar with a small plant and a mug on it."
+      },
+      "objects": [
+        {
+          "id": "cart_01",
+          "asset": "cleaning_cart",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "coat_rack_01",
+          "asset": "coat_rack_standing",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "sofa_01",
+          "asset": "lounge_sofa",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "kitchen_table_01",
+          "asset": "round_wooden_table_02",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_01",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "bench_01",
+          "asset": "bench",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_01",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "bin_01",
+          "asset": "trashcan",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "box_01",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_02",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_03",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_04",
+          "asset": "cardboard_box_open",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "shelf_01",
+          "asset": "wooden_bookshelf_worn",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "tv_cabinet_01",
+          "asset": "cabinet_television",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "tv_01",
+          "asset": "television_modern",
+          "zone": "Z2",
+          "room": "living",
+          "on": "tv_cabinet_01"
+        },
+        {
+          "id": "coffee_table_01",
+          "asset": "table_coffee",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "armchair_01",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "floor_lamp_01",
+          "asset": "lamp_round_floor",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "side_table_01",
+          "asset": "side_table",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "table_lamp_01",
+          "asset": "lamp_square_table",
+          "zone": "Z2",
+          "room": "living",
+          "on": "side_table_01"
+        },
+        {
+          "id": "bookcase_01",
+          "asset": "bookcase_open_low",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "plant_02",
+          "asset": "potted_plant",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "chair_02",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_03",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_04",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "mug_01",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "mug_02",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "bar_01",
+          "asset": "kitchen_bar",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "plant_03",
+          "asset": "plant_small1",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "bar_01"
+        },
+        {
+          "id": "mug_03",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "bar_01"
+        }
+      ],
+      "movers": [
+        {
+          "id": "cart_01",
+          "motion": "scripted_path",
+          "crosses": "hall"
+        }
+      ],
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "where": "late afternoon, low through the hall's west window"
+        },
+        {
+          "id": "hall_ceiling",
+          "type": "point",
+          "where": "ceiling of the hall, shadowing the route"
+        }
+      ],
+      "route": {
+        "start_room": "hall",
+        "goal_room": "kitchen",
+        "close_to": [
+          "coat_rack_01",
+          "chair_01"
+        ]
+      },
+      "shadow_visible": false
+    },
+    {
+      "id": "S2-P2",
+      "title": "Evening errand from the store room",
+      "partition": {
+        "Z1": [
+          "hall"
+        ],
+        "Z2": [
+          "living"
+        ],
+        "Z3": [
+          "kitchen",
+          "store"
+        ]
+      },
+      "spawn": {
+        "x": 0.8,
+        "z": 5.0,
+        "yaw_deg": 90.0
+      },
+      "goal": {
+        "x": 6.4,
+        "z": 2.2
+      },
+      "prompts": {
+        "5": "It is evening and the sun has set. The robot leaves the store room close past a worn bookshelf, crosses the hall close past a bench and drives into the living room to stop beside the sofa, near the coffee table. A cleaning cart is pushed across the hall towards the living room, crossing the robot's way. A ceiling light in the living room and a ceiling light in the hall light the way, and the robot's shadow should be visible from the doorway camera as it enters the living room.",
+        "30": "It is evening and the sun has set. The robot leaves the store room close past a worn bookshelf that stands beside three closed boxes, crosses the hall close past a bench and drives into the living room to stop beside the sofa, near the coffee table. A cleaning cart is pushed across the hall towards the living room, crossing the robot's way. A ceiling light in the living room and a ceiling light in the hall light the way, and the robot's shadow should be visible from the doorway camera as it enters the living room. The hall also has a standing coat rack, two potted plants, a bin, a planter box, a small plant on the bench and a side table with a table lamp on it. In the living room the sofa faces a television on its cabinet, with two armchairs beside the coffee table, a floor lamp, a low bookcase, a small plant on the coffee table and a second side table. The kitchen has a round wooden table with two chairs and a mug on it, a breakfast bar and a bin."
+      },
+      "objects": [
+        {
+          "id": "cart_01",
+          "asset": "cleaning_cart",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "shelf_01",
+          "asset": "wooden_bookshelf_worn",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "bench_01",
+          "asset": "bench",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "sofa_01",
+          "asset": "lounge_sofa",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "coffee_table_01",
+          "asset": "table_coffee",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "coat_rack_01",
+          "asset": "coat_rack_standing",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_01",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_02",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "bin_01",
+          "asset": "trashcan",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "box_01",
+          "asset": "cardboard_box_closed",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "planter_01",
+          "asset": "planter_box_01",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_04",
+          "asset": "plant_small1",
+          "zone": "Z1",
+          "room": "hall",
+          "on": "bench_01"
+        },
+        {
+          "id": "side_table_01",
+          "asset": "side_table",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "table_lamp_01",
+          "asset": "lamp_square_table",
+          "zone": "Z1",
+          "room": "hall",
+          "on": "side_table_01"
+        },
+        {
+          "id": "tv_cabinet_01",
+          "asset": "cabinet_television",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "tv_01",
+          "asset": "television_modern",
+          "zone": "Z2",
+          "room": "living",
+          "on": "tv_cabinet_01"
+        },
+        {
+          "id": "armchair_01",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "armchair_02",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "floor_lamp_01",
+          "asset": "lamp_round_floor",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "bookcase_01",
+          "asset": "bookcase_open_low",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "plant_03",
+          "asset": "plant_small1",
+          "zone": "Z2",
+          "room": "living",
+          "on": "coffee_table_01"
+        },
+        {
+          "id": "side_table_02",
+          "asset": "side_table",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "box_02",
+          "asset": "cardboard_box_closed",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "box_03",
+          "asset": "cardboard_box_closed",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "kitchen_table_01",
+          "asset": "round_wooden_table_02",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_01",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_02",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "mug_01",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "bar_01",
+          "asset": "kitchen_bar",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "bin_02",
+          "asset": "trashcan",
+          "zone": "Z3",
+          "room": "kitchen"
+        }
+      ],
+      "movers": [
+        {
+          "id": "cart_01",
+          "motion": "scripted_path",
+          "crosses": "hall"
+        }
+      ],
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "where": "set: off or below the horizon"
+        },
+        {
+          "id": "living_ceiling",
+          "type": "point",
+          "where": "ceiling of the living room"
+        },
+        {
+          "id": "hall_ceiling",
+          "type": "point",
+          "where": "ceiling of the hall"
+        }
+      ],
+      "route": {
+        "start_room": "store",
+        "goal_room": "living",
+        "close_to": [
+          "shelf_01",
+          "bench_01"
+        ]
+      },
+      "shadow_visible": true
+    },
+    {
+      "id": "S2-P3",
+      "title": "Morning delivery to the kitchen table",
+      "partition": {
+        "Z1": [
+          "hall",
+          "store"
+        ],
+        "Z2": [
+          "living_west"
+        ],
+        "Z3": [
+          "living_east",
+          "kitchen"
+        ]
+      },
+      "spawn": {
+        "x": 7.4,
+        "z": 3.0,
+        "yaw_deg": 270.0
+      },
+      "goal": {
+        "x": 4.8,
+        "z": 4.7
+      },
+      "prompts": {
+        "5": "On a bright morning the sun stands high in the east. The robot sets off from the sofa's end of the living room, crosses the room past the armchair and drives into the kitchen to the round wooden table. A cleaning cart is pushed across the living room, crossing the robot's way while it is still in the room. A spotlight hangs above the kitchen table and casts the robot's shadow as it arrives. A standing coat rack is in the hall.",
+        "30": "On a bright morning the sun stands high in the east. The robot sets off from the sofa's end of the living room, crosses the room past the armchair and drives into the kitchen to the round wooden table. A cleaning cart is pushed across the living room, crossing the robot's way while it is still in the room. A spotlight hangs above the kitchen table and casts the robot's shadow as it arrives. The hall has a standing coat rack, a bench, a potted plant, a planter box and a bin; the store room holds three closed boxes, an open box and a worn bookshelf. In the living room a television stands on its cabinet across from the armchair, with a floor lamp, a side table carrying a table lamp, a low bookcase with a small plant on it and a potted plant nearby; the sofa has a coffee table in front of it with a small plant on it. Two chairs stand at the kitchen table, which has two mugs on it, and there is a breakfast bar and a bin."
+      },
+      "objects": [
+        {
+          "id": "coat_rack_01",
+          "asset": "coat_rack_standing",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "cart_01",
+          "asset": "cleaning_cart",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "armchair_01",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "sofa_01",
+          "asset": "lounge_sofa",
+          "zone": "Z3",
+          "room": "living"
+        },
+        {
+          "id": "kitchen_table_01",
+          "asset": "round_wooden_table_02",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "bench_01",
+          "asset": "bench",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_01",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "planter_01",
+          "asset": "planter_box_01",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "bin_01",
+          "asset": "trashcan",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "box_01",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_02",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_03",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "box_04",
+          "asset": "cardboard_box_open",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "shelf_01",
+          "asset": "wooden_bookshelf_worn",
+          "zone": "Z1",
+          "room": "store"
+        },
+        {
+          "id": "side_table_01",
+          "asset": "side_table",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "table_lamp_01",
+          "asset": "lamp_square_table",
+          "zone": "Z2",
+          "room": "living",
+          "on": "side_table_01"
+        },
+        {
+          "id": "tv_cabinet_01",
+          "asset": "cabinet_television",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "tv_01",
+          "asset": "television_modern",
+          "zone": "Z2",
+          "room": "living",
+          "on": "tv_cabinet_01"
+        },
+        {
+          "id": "floor_lamp_01",
+          "asset": "lamp_round_floor",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "bookcase_01",
+          "asset": "bookcase_open_low",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "plant_04",
+          "asset": "plant_small1",
+          "zone": "Z2",
+          "room": "living",
+          "on": "bookcase_01"
+        },
+        {
+          "id": "plant_02",
+          "asset": "potted_plant",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "coffee_table_01",
+          "asset": "table_coffee",
+          "zone": "Z3",
+          "room": "living"
+        },
+        {
+          "id": "plant_03",
+          "asset": "plant_small1",
+          "zone": "Z3",
+          "room": "living",
+          "on": "coffee_table_01"
+        },
+        {
+          "id": "chair_01",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_02",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "mug_01",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "mug_02",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "bar_01",
+          "asset": "kitchen_bar",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "bin_02",
+          "asset": "trashcan",
+          "zone": "Z3",
+          "room": "kitchen"
+        }
+      ],
+      "movers": [
+        {
+          "id": "cart_01",
+          "motion": "scripted_path",
+          "crosses": "living"
+        }
+      ],
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "where": "morning, high in the east"
+        },
+        {
+          "id": "kitchen_spot",
+          "type": "spot",
+          "where": "above the kitchen table, shadowing the arrival"
+        }
+      ],
+      "route": {
+        "start_room": "living",
+        "goal_room": "kitchen",
+        "close_to": [
+          "armchair_01"
+        ]
+      },
+      "shadow_visible": false
+    }
+  ],
+  "burn_in": {
+    "rule": "06 §8.4 and D10: four runs on configurations outside the reported base-prompt instances. A development base prompt (never reported), at N = 30, run once by each of the four organisations whose in-loop wall the plan expects to be longest: Fn (six roles in sequence), Hi (a Supervisor review per root), Hy (event calls) and SC (one context carrying every object). Hi-obj runs at N = 5 only and Hy-inv is Hy without notifications, so neither is expected to set the wall (design judgment)",
+    "configurations": [
+      {
+        "task_id": "dev-s2-p0-n30",
+        "prompt_id": "S2-DEV-P0",
+        "n": 30,
+        "organisations": [
+          "Q2-Fn"
+        ]
+      },
+      {
+        "task_id": "dev-s2-p0-n30",
+        "prompt_id": "S2-DEV-P0",
+        "n": 30,
+        "organisations": [
+          "Q2-Hi"
+        ]
+      },
+      {
+        "task_id": "dev-s2-p0-n30",
+        "prompt_id": "S2-DEV-P0",
+        "n": 30,
+        "organisations": [
+          "Q2-Hy"
+        ]
+      },
+      {
+        "task_id": "dev-s2-p0-n30",
+        "prompt_id": "S2-DEV-P0",
+        "n": 30,
+        "organisations": [
+          "Q2-SC"
+        ]
+      }
+    ],
+    "dev_prompt": {
+      "id": "S2-DEV-P0",
+      "title": "Development: tidy-up round (burn-in only, never reported)",
+      "partition": {
+        "Z1": [
+          "hall"
+        ],
+        "Z2": [
+          "living"
+        ],
+        "Z3": [
+          "kitchen",
+          "store"
+        ]
+      },
+      "spawn": {
+        "x": 0.8,
+        "z": 0.8,
+        "yaw_deg": 60.0
+      },
+      "goal": {
+        "x": 7.2,
+        "z": 1.2
+      },
+      "prompts": {
+        "30": "At midday, with the sun overhead, the robot drives from the corner of the hall by the coat rack into the living room and stops by the window end of the room, passing close to the bench and to the low bookcase. A cleaning cart is wheeled across the living room in front of the robot. A ceiling light in the living room lights the robot's way. The hall holds a bench, a standing coat rack, two potted plants, a bin, a planter box, a lounge chair and a side table with a table lamp, and a closed box. The living room has a sofa facing a television on its cabinet, a coffee table with a small plant on it, two armchairs, a low bookcase and a floor lamp. The kitchen has a round wooden table with two chairs and a mug on it, a breakfast bar and a bin, and the store room a worn bookshelf and two closed boxes."
+      },
+      "objects": [
+        {
+          "id": "cart_01",
+          "asset": "cleaning_cart",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "bench_01",
+          "asset": "bench",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "bookcase_01",
+          "asset": "bookcase_open_low",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "coat_rack_01",
+          "asset": "coat_rack_standing",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "sofa_01",
+          "asset": "lounge_sofa",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "plant_01",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "plant_02",
+          "asset": "potted_plant",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "bin_01",
+          "asset": "trashcan",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "planter_01",
+          "asset": "planter_box_01",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "lounge_chair_01",
+          "asset": "lounge_chair",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "side_table_01",
+          "asset": "side_table",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "table_lamp_01",
+          "asset": "lamp_square_table",
+          "zone": "Z1",
+          "room": "hall",
+          "on": "side_table_01"
+        },
+        {
+          "id": "box_01",
+          "asset": "cardboard_box_closed",
+          "zone": "Z1",
+          "room": "hall"
+        },
+        {
+          "id": "tv_cabinet_01",
+          "asset": "cabinet_television",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "tv_01",
+          "asset": "television_modern",
+          "zone": "Z2",
+          "room": "living",
+          "on": "tv_cabinet_01"
+        },
+        {
+          "id": "coffee_table_01",
+          "asset": "table_coffee",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "plant_03",
+          "asset": "plant_small1",
+          "zone": "Z2",
+          "room": "living",
+          "on": "coffee_table_01"
+        },
+        {
+          "id": "armchair_01",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "armchair_02",
+          "asset": "armchair_01",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "floor_lamp_01",
+          "asset": "lamp_round_floor",
+          "zone": "Z2",
+          "room": "living"
+        },
+        {
+          "id": "kitchen_table_01",
+          "asset": "round_wooden_table_02",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_01",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "chair_02",
+          "asset": "chair",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "mug_01",
+          "asset": "mug",
+          "zone": "Z3",
+          "room": "kitchen",
+          "on": "kitchen_table_01"
+        },
+        {
+          "id": "bar_01",
+          "asset": "kitchen_bar",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "bin_02",
+          "asset": "trashcan",
+          "zone": "Z3",
+          "room": "kitchen"
+        },
+        {
+          "id": "shelf_01",
+          "asset": "wooden_bookshelf_worn",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "box_02",
+          "asset": "cardboard_box_closed",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "box_03",
+          "asset": "cardboard_box_closed",
+          "zone": "Z3",
+          "room": "store"
+        },
+        {
+          "id": "box_04",
+          "asset": "cardboard_box_open",
+          "zone": "Z3",
+          "room": "store"
+        }
+      ],
+      "movers": [
+        {
+          "id": "cart_01",
+          "motion": "scripted_path",
+          "crosses": "living"
+        }
+      ],
+      "lights": [
+        {
+          "id": "sun",
+          "type": "sun",
+          "where": "midday, overhead"
+        },
+        {
+          "id": "living_ceiling",
+          "type": "point",
+          "where": "ceiling of the living room"
+        }
+      ],
+      "route": {
+        "start_room": "hall",
+        "goal_room": "living",
+        "close_to": [
+          "bench_01",
+          "bookcase_01"
+        ]
+      },
+      "shadow_visible": false
+    }
+  },
+  "extra_seeds": {
+    "rule": "06 §2.1: at S-full and S-plus, two extra seeds for Hi, Hy and Hy-inv at N = 30. A seed is a replicate of the same instance (the same root seed, GoalSpec and prompt): nothing in the instance changes, so the manifest gives seeds 1 and 2 their own task ids with the seed-0 instance's files (design judgment)",
+    "seeds": [
+      1,
+      2
+    ],
+    "organisations": [
+      "Q2-Hi",
+      "Q2-Hy",
+      "Q2-Hy-inv"
+    ]
+  }
+}

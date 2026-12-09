@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "kind": "n8n_control_plane_mock_run",
+  "recorded_at": "2026-10-06",
+  "workflow": {
+    "id": "cbb4f33c84765250",
+    "name": "SceneLab Run Control",
+    "active_after_import": true,
+    "import_command": "n8n import:workflow --input=n8n/scenelab.workflow.json",
+    "publish_command": "n8n publish:workflow --id=cbb4f33c84765250"
+  },
+  "credential": {
+    "id": "scenelab-api-token",
+    "name": "SceneLab API token (n8n role)",
+    "type": "httpHeaderAuth",
+    "header": "Authorization",
+    "value_present": true,
+    "value_never_written_here": true
+  },
+  "request": {
+    "entry": "POST http://127.0.0.1:5678/webhook/scenelab-run",
+    "condition": "B",
+    "seed": 11,
+    "benchmark_fixture": "pipe20"
+  },
+  "run": {
+    "run_id": "47f35a09-d5fb-4d8f-9d2c-a0d1b780407a",
+    "created_by": "n8n via the SceneLab API",
+    "driver": "scenelab run --resume with the offline model and simulated executor",
+    "status": "ACCEPTED",
+    "accepted": true,
+    "simulated": true,
+    "note": "simulated evidence: this demonstrates the control-plane path, never a research result"
+  },
+  "delivery": {
+    "callback_id": "n8n_terminal",
+    "terminal_revision": 7,
+    "status": "delivered",
+    "attempts": 1,
+    "signed_two_hundred_received_by_n8n": true
+  },
+  "n8n_execution": {
+    "execution_id": 9,
+    "status": "success",
+    "node_order": [
+      "WaitForTerminalCallback",
+      "VerifySignature",
+      "IsAuthentic",
+      "IsNewDelivery",
+      "ConfigCallback",
+      "FetchResult",
+      "IsAccepted",
+      "PresentArtifacts"
+    ],
+    "signature_verified": true,
+    "duplicate_delivery": false,
+    "result_status_from_api": "ACCEPTED",
+    "presentation": "accepted"
+  },
+  "known_limit": "The first mock delivery (run 13fae932) arrived while n8n was restarting: the delivery store recorded a 2xx and one attempt, but no n8n execution was saved. The re-run above is the recorded end-to-end evidence."
+}

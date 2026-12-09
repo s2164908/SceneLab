@@ -1,0 +1,75 @@
+{
+  "jobs": {
+    "capability-1": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-2": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-3": {
+      "launches": 5,
+      "passed": true,
+      "tau_excluded": "cap 3 falls on every launch (DEC-90, honest): its spread is flailing, not a tolerance; under largest-tau-wins it would make 107 shared metrics vacuous for every capability (DEC-136)",
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-4": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-5": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-6": {
+      "accepted_verdict_flips": [
+        {
+          "flip": "launch 2: (False, 'SAFE_STOP_SHORELINE') != (True, 'SAFE_STOP_SHORELINE')",
+          "reason": "DEC-131: the derived control fell at the far shore (DEC-120/130 crest fall)"
+        }
+      ],
+      "exclusions": [
+        {
+          "episode": "control",
+          "job": "capability-6",
+          "launch": "fresh-3",
+          "reason": "DEC-131: the derived control fell at the far shore (DEC-120/130 crest fall)"
+        }
+      ],
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-7": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-8": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    },
+    "capability-9": {
+      "launches": 5,
+      "passed": true,
+      "tau_failures": [],
+      "verdict_flips": []
+    }
+  },
+  "passed": true,
+  "schema": "stage31-tau-check/v1"
+}

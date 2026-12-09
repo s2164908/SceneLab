@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "ExtensionRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "format": "uuid",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "entry_type": {
+          "const": "GeneratedExtension",
+          "default": "GeneratedExtension",
+          "title": "Entry Type",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "validator_policy_version": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Validator Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "artifact_id",
+        "validator_policy_version"
+      ],
+      "title": "ExtensionRef",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/ImplementationPlan.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Output of the ImplementationAgent: a plan, never arbitrary file patches.",
+  "properties": {
+    "builder_version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Builder Version",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "maxLength": 170,
+        "pattern": "^(frame|metric|artifact|finding|gate|search|log):[A-Za-z0-9_.:@\\-]{1,150}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "extension_ref": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExtensionRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "extension_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extension Source"
+    },
+    "proposal_id": {
+      "format": "uuid",
+      "title": "Proposal Id",
+      "type": "string"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "scene_spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Scene Spec Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "proposal_id",
+    "scene_spec_sha256",
+    "builder_version",
+    "rationale"
+  ],
+  "title": "ImplementationPlan",
+  "type": "object"
+}

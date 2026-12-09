@@ -1,0 +1,1 @@
+The Jackal brings a parcel from the hall into the store room. The store-room door swings shut early in the trip. The store room also opens onto the kitchen, and the late-afternoon sun comes in through the west window.

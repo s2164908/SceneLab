@@ -1,0 +1,29 @@
+{
+  "attention_reasons": [
+    "harness_defect"
+  ],
+  "functional_policy": "everything_else_is_functional_and_final",
+  "max_retries": 2,
+  "policy_id": "stage31_infra_policy_v1",
+  "resume_from_last_completed_step": true,
+  "retryable_reasons": [
+    "display_unavailable",
+    "provider_outage",
+    "suite_timeout",
+    "unity_crash",
+    "worker_fault"
+  ],
+  "schema": "scenelab.stage31.infra-policy/v1",
+  "watchdog": {
+    "evidence": [
+      "artifacts/stage31-k2/watchdog.json",
+      "artifacts/stage31-k2/load-all-completed.json",
+      "docs/stage31/operations.md#k2-watchdog-and-timeout-derivation-lane-c-30-oct-dec-77"
+    ],
+    "job_timeout_s": 230.7,
+    "load_s": 190.3,
+    "rule": "1.5 x the maximum of every completed measurement since int 110: job = p99.9 of the 147 healthy episode-profile runs (their maximum, under 1,000 samples), load = maximum of all 11,958 completed loads; suite = the job timeout rounded up to 10 s",
+    "status": "frozen",
+    "suite_timeout_s": 240.0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "Footprint": {
+      "additionalProperties": false,
+      "properties": {
+        "x_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "title": "X M",
+          "type": "number"
+        },
+        "z_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "title": "Z M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "z_m"
+      ],
+      "title": "Footprint",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/TemplateQuery.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "03 §12's ``TemplateQuery``, derived by code from the frozen GoalSpec (``study3b.query_of``).",
+  "properties": {
+    "family": {
+      "enum": [
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "footprint_m": {
+      "$ref": "#/$defs/Footprint"
+    },
+    "goal_spec_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Goal Spec Hash",
+      "type": "string"
+    },
+    "k": {
+      "maximum": 16,
+      "minimum": 0,
+      "title": "K",
+      "type": "integer"
+    },
+    "lighting_intent": {
+      "enum": [
+        "sun_only",
+        "sun_and_lights"
+      ],
+      "title": "Lighting Intent",
+      "type": "string"
+    },
+    "motion_requirements": {
+      "items": {
+        "maxLength": 40,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Motion Requirements",
+      "type": "array"
+    },
+    "required_object_types": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Required Object Types",
+      "type": "array"
+    },
+    "robot_kind": {
+      "enum": [
+        "jackal_ab_v1",
+        "humanoid_kin_v1"
+      ],
+      "title": "Robot Kind",
+      "type": "string"
+    },
+    "room_types": {
+      "items": {
+        "enum": [
+          "living",
+          "kitchen",
+          "bedroom",
+          "bathroom",
+          "hall",
+          "store"
+        ],
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Room Types",
+      "type": "array"
+    }
+  },
+  "required": [
+    "goal_spec_hash",
+    "family",
+    "room_types",
+    "footprint_m",
+    "robot_kind",
+    "lighting_intent",
+    "k"
+  ],
+  "title": "TemplateQuery",
+  "type": "object"
+}

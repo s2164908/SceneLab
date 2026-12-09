@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "config_id": "heldout_replay_v1",
+  "protocol_sha256": "35d33f60a6116cd49e62610a92f03c3d0842b2fd65dd9a5e7ea6cf69fa380a03",
+  "applies_to": "the selected candidate of every Track G cell that carries DVC-heldout (05 section 13; 06 section 4.2); Track R tasks are never replayed on held-out seeds",
+  "tracks": ["G"],
+  "seeds": [44, 55, 66],
+  "jitter": {"lateral_m": 0.2, "yaw_deg": 10.0, "light_gain": 0.1, "mover_start_s": 1.0},
+  "components": {"jitter_only": [44, 55], "controller_swap": [66]},
+  "controller_swap_seed": 66,
+  "controller_swaps": {
+    "jackal_ab_v1": {
+      "reference_driver": "jackal_skid_steer_v1",
+      "reference": "the stop-and-rotate follower (05 section 5.1): NavMesh.CalculatePath corners through the route, a replan every 1.0 s and when the next corner is unreachable, a stop and an in-place rotation at every vertex turning more than 30 degrees, pure pursuit with a lookahead of at most 0.25 m between vertices, no local avoidance",
+      "swapped": "NavMeshAgent-steered velocity commands with obstacle avoidance on (05 section 13): a NavMeshAgent on the jackal_ab_v1 agent type (radius 0.455 m, updatePosition and updateRotation off, put where the chassis is every step) follows the path to the next route point; its desired velocity, avoidance included, becomes the drive's commands: a direction more than rotate_in_place_above_deg off the heading is turned to in place at the full yaw rate, else v = |desired| cos(error) and w = heading_gain_per_s * error, both clamped to the limits the reference follower uses in the same scene (the speed is the spec's max_speed_m_s capped at max_speed_cap_m_s, read from the one property both controllers use, JackalDriver.SpeedLimitMS; the yaw rate is the template's max_yaw_rate_rad_s); no stop-and-rotate at path vertices",
+      "settings": {
+        "obstacle_avoidance": "HighQualityObstacleAvoidance",
+        "rotate_in_place_above_deg": 60.0,
+        "heading_gain_per_s": 2.0,
+        "stopping_distance_m": 0.1,
+        "replan_interval_s": 1.0,
+        "max_speed_cap_m_s": 1.0,
+        "max_yaw_rate_rad_s": 1.5
+      },
+      "unchanged": [
+        "the ArticulationBody skid-steer drive and its gains, the solver iterations and the wheel friction",
+        "the speed limit (the spec's max_speed_m_s, e.g. the reference yard's 0.7 m/s for its 5 cm curbs), the yaw-rate limit, the accelerations and the replan interval",
+        "the arrival rule (0.15 m from the goal) and the waypoint order",
+        "the spec's driver id jackal_skid_steer_v1 and the spec hash: the swap is the episode's input, never the candidate's"
+      ]
+    },
+    "humanoid_kin_v1": {
+      "reference_driver": "humanoid_navmesh_cc_v1",
+      "reference": "the NavMeshAgent and CharacterController driver (05 section 5.2): no local avoidance, autoRepath and an owned replan every 1.0 s, stopping distance 0.1 m, acceleration 8 m/s2, angular speed 120 deg/s, autoBraking",
+      "swapped": "exactly two fields of the reference controller change (05 sections 5.2 and 13): avoidance to high quality and the replan to every 0.5 s",
+      "settings": {
+        "obstacle_avoidance": "HighQualityObstacleAvoidance",
+        "replan_interval_s": 0.5
+      },
+      "unchanged": [
+        "every other field of the reference controller, the body, the limb capsules and the walk clip",
+        "the spec's driver id humanoid_navmesh_cc_v1 and the spec hash"
+      ]
+    }
+  },
+  "heldout_camera": {
+    "camera": "heldout",
+    "rule": "the family's stream-B camera (doorway_fixed indoors, yard_fixed outdoors) mirrored about the start-goal axis (05 section 12.1; scenelab.contracts.v2.capture.capture_profile's heldout_camera); one extra fixed camera per family, never a canonical frame, recorded through the probe renderer on stream B's schedule (every 1.0 s, 31 samples, 1280 x 720) as capture/probe_heldout/; DM1a and DM1b read its samples with the other probes",
+    "kind": "probe_heldout",
+    "schedule_of_stream": "B",
+    "seeds": [66],
+    "condition": "dm1a_promoted"
+  },
+  "episode_inputs": "in/episode.json carries the whole EpisodeInputsV2 of scenelab.contracts.v2.episode.make_episode_inputs_v2 for the seed (the spawn offsets, the light gain, the mover time offsets, the controller and the held-out camera flag); the template applies it before the pre-roll (EpisodePerturbation.cs) and records what it applied in episode_receipt.json's episode_inputs"
+}

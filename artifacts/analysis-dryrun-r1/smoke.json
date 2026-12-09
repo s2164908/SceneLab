@@ -1,0 +1,343 @@
+{
+ "raw": "/data/scenelab-evidence/stage3-burnin-smoke-2026-10-23/raw",
+ "design_size_assumed": "S-full",
+ "threshold_sensitivity": "artifacts/analysis-dryrun-r1/thresholds-smoke.json",
+ "records": 1,
+ "derived": 1,
+ "slots_with_slot_json": 3,
+ "deviations": 0,
+ "recompute_equality": {
+  "MA G dev-apartment-canonical-g 721606eb": "equal",
+  "derived MA-1shot dev-apartment-canonical-g": "equal"
+ },
+ "full_analysis": {
+  "section": "analyze_stage3 (the whole analysis)",
+  "status": "refused",
+  "reason": "C1: MA-static has no DVC for blocks ['dev-apartment-canonical-g']"
+ },
+ "sections": [
+  {
+   "section": "prevalence_arm",
+   "status": "not run",
+   "reason": "no prevalence-arm record: the arm's 16 MA-static roots did not run"
+  },
+  {
+   "section": "blocks",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "blocks": 1,
+    "cells": "[1 items]"
+   }
+  },
+  {
+   "section": "h_e_estimands",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "static_dynamic_gap_ma_static_track_g": {
+     "k": 0,
+     "n": 0,
+     "wilson95": "[2 items]",
+     "claimed": false
+    },
+    "ma_repair_rate": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "wilson95": "[2 items]"
+    },
+    "ma_repair_rate_gap_conditioned": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "wilson95": "[2 items]"
+    },
+    "by_family": {
+     "apartment_v1": "{2 keys}"
+    },
+    "prevalence_arm_rate": {
+     "k": 0,
+     "n": 0,
+     "wilson95": "[2 items]"
+    },
+    "reading": "r as written is primary (any dynamically failing round-0 root); the gap-conditioned r counts only runs with a root static-valid and dynamically failing; OP confirms the definitions at OD-14 (06 \u00a75.2)"
+   }
+  },
+  {
+   "section": "confirmatory",
+   "status": "refused",
+   "reason": "C1: MA-static has no DVC for blocks ['dev-apartment-canonical-g']"
+  },
+  {
+   "section": "status_thresholds",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "C1": {
+     "track_g_blocks": 1,
+     "minimum": 24,
+     "met": false
+    },
+    "C2": {
+     "study1_blocks": 1,
+     "minimum": 40,
+     "met": false
+    },
+    "note": "07 \u00a79.2: a test is confirmatory at the freeze only if these exist (under FB6 or the no-fit rule C1 also needs 40 Study 1 blocks); the statuses themselves are inputs"
+   }
+  },
+  {
+   "section": "pc_r",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "positive": null,
+    "decision": "not run: no MA-static run on Track R",
+    "outcome": "DVC (no control bands given)"
+   }
+  },
+  {
+   "section": "track_r_repair",
+   "status": "not run",
+   "reason": "needs the per-task control bands (05 \u00a79.3, frozen in Prereg-1): analyze_stage3(control_bands=...); until then PC-R, H-T and H-S read DVC"
+  },
+  {
+   "section": "table1",
+   "status": "not run",
+   "reason": "needs the confirmatory result, which was refused"
+  },
+  {
+   "section": "null_power",
+   "status": "not run",
+   "reason": "needs the confirmatory result, which was refused"
+  },
+  {
+   "section": "table1 derived rows",
+   "status": "computed",
+   "empty": false,
+   "output": "[2 items]"
+  },
+  {
+   "section": "sensitivity c1_execution_matched",
+   "status": "refused",
+   "reason": "C1 execution-matched: no C1-exec-matched record for blocks ['dev-apartment-canonical-g']"
+  },
+  {
+   "section": "sensitivity cap_bound_exclusion",
+   "status": "refused",
+   "reason": "C1 cap-bound excluded: MA-static has no DVC for blocks ['dev-apartment-canonical-g']"
+  },
+  {
+   "section": "sensitivity c2_token_matched",
+   "status": "not run",
+   "reason": "no block with both runs on the token axis"
+  },
+  {
+   "section": "sensitivity thresholds",
+   "status": "refused",
+   "reason": "C1 all x0.5: MA-static has no DVC for blocks ['dev-apartment-canonical-g']"
+  },
+  {
+   "section": "sensitivity dvc_heldout",
+   "status": "refused",
+   "reason": "c1 DVC-heldout overall: MA-static has no DVC for blocks ['dev-apartment-canonical-g']"
+  },
+  {
+   "section": "sensitivity dvc_all",
+   "status": "not run",
+   "reason": "needs rater session 1's demotions (06 \u00a79.2): analyze_stage3(demoted_gates=...) with the demoted gate ids"
+  },
+  {
+   "section": "secondary h_w",
+   "status": "computed",
+   "empty": true,
+   "output": {
+    "a": "S*-struct",
+    "b": "S*",
+    "pooled": {
+     "n": 0,
+     "delta": null,
+     "ci95": null,
+     "p_delta_positive": null,
+     "discordant": "{2 keys}",
+     "note": "no block where both ran (0 and 0 blocks)"
+    },
+    "by_track": {
+     "G": "{6 keys}",
+     "R": "{6 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary denied_repeats",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "MA": {
+     "runs": 1,
+     "mean_per_run": 0.0,
+     "runs_with_one": "{4 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary t_first",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "MA": {
+     "selected_on_replay": "{2 keys}",
+     "round0_roots_in_loop": "{2 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary idr",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "MA": {
+     "G": "{4 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary h_s",
+   "status": "computed",
+   "empty": true,
+   "output": {
+    "outcome": "DVC (Track R repair once its control bands exist; 06 \u00a74.2)",
+    "final_ma_minus_b3": {
+     "n": 0,
+     "delta": null,
+     "ci95": null,
+     "p_delta_positive": null,
+     "discordant": "{2 keys}",
+     "note": "no block where both ran (0 and 0 blocks)"
+    },
+    "anytime": "[8 items]",
+    "anytime_measure": "best-so-far in-loop visible validity within the first k executions (the shared root included); coverage = runs that reached k",
+    "b_k": "[3 items]",
+    "b_k_measure": "the best representative of chains 1..k (chains.best_chain), its in-loop visible validity (06 \u00a710: never replayed, read in-loop); k = 1 also gives B(k = 1)'s derived DVC"
+   }
+  },
+  {
+   "section": "secondary h_g",
+   "status": "computed",
+   "empty": true,
+   "output": {
+    "a": "B(k = 1)",
+    "b": "A",
+    "outcome": "DVC: no control bands given; H-G's outcome is Track R repair (01; 05 \u00a79.3), which needs them",
+    "b_k1": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "wilson95": "[2 items]"
+    },
+    "baseline_a": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "wilson95": "[2 items]"
+    },
+    "b_k1_minus_a": {
+     "n": 0,
+     "delta": null,
+     "ci95": null,
+     "p_delta_positive": null,
+     "discordant": "{2 keys}",
+     "note": "no block where both ran (0 and 0 blocks)"
+    },
+    "budget": "matched executions (<= 3; 06 \u00a73)"
+   }
+  },
+  {
+   "section": "secondary conformance",
+   "status": "computed",
+   "empty": true,
+   "output": {
+    "MA": {
+     "events": "{7 keys}",
+     "predicted_gate": "{1 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary h_r",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "MA": {
+     "1": "{4 keys}",
+     "all": "{4 keys}",
+     "all/unmasked": "{4 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary h_n",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "MA": {
+     "failures": "{4 keys}",
+     "runs_with_one": "{4 keys}",
+     "ledger_based": "{4 keys}"
+    }
+   }
+  },
+  {
+   "section": "secondary h_c",
+   "status": "not run",
+   "reason": "needs the frozen task features: scripts/task_features.py (06 \u00a76.3; the easy-block rule is PROPOSED, operator decision at G3, gap 6), passed as task_features"
+  },
+  {
+   "section": "secondary h_k",
+   "status": "not run",
+   "reason": "no S*-struct Track G run: no stratum to rate"
+  },
+  {
+   "section": "strata",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "c1_family_robot": {},
+    "c2_family_track_robot": {},
+    "c2_track_r_lintability": {},
+    "h_t_lintability": {},
+    "rule": "06 \u00a76.1: 8 or more blocks, whole-block bootstrap 90% (exploratory); 5 to 7, k/n per cell and the sign count; 4 or fewer, descriptive.  sign_vs_pooled compares each stratum's difference with the pooled one",
+    "confound": "indoor EMERGENT mixes robots; outdoor EMERGENT is 3 of 4 Jackal (06 \u00a76.3)"
+   }
+  },
+  {
+   "section": "continuous_metrics",
+   "status": "not run",
+   "reason": "no other cell ran a block MA ran"
+  },
+  {
+   "section": "run_metrics",
+   "status": "computed",
+   "empty": false,
+   "output": "[1 items]"
+  },
+  {
+   "section": "study_versions",
+   "status": "computed",
+   "empty": false,
+   "output": {
+    "study_versions": {
+     "present": "{1 keys}",
+     "primary": "version 1 of each study (Table 1, the tests and every section above)",
+     "v1_excluded_blocks": "{0 keys}",
+     "split_blocks": "{0 keys}",
+     "pooled_named": "[0 items]"
+    },
+    "later_versions": {},
+    "pooled_sensitivity": {},
+    "deviation_log": "[0 items]"
+   }
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "item": "S3-B34 yard validation fixtures: every revision",
+  "note": "Every version of every fixture the yard validation runs, oldest first: the commit that introduced it, the sha256 of the spec file the suite is run with (the run's summary.json carries the same hash), and, for a version that was replaced, WHY it was replaced (what the run of that version showed and what the next version changes). The same registry as the apartment's (fixtures/v2/apartment_v1/revisions.json).",
+  "fixtures": {
+    "ref": {
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-ramp15": {
+      "spec": "fixtures/v2/street_yard_v1/variants/ramp15/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "636aa1a9369fa875144512d40d215ee5397ff3f4638ff8cd6867ab65b0a74770",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-ramp20": {
+      "spec": "fixtures/v2/street_yard_v1/variants/ramp20/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "a22e9fed3dc1865213f616f7ee0c57113d32181e21d4a95024a63a732d2366d1",
+          "why_revised": null
+        }
+      ]
+    },
+    "validation-d12a-yard-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/validation-d12a-yard/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "cc5a9bf33e3c507cf34f8099a80148b468ee3fa1418f6a323a546c43e7c45a21",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d10a-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d10a/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "507875de2344c4a33c74eebc1db4a6b7aa5df47a2e9ed42938940f467ad33fc9",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d10b-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d10b/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "6ba60464b13f9af7022cd13f02c47256f5725b08b3274a7c7a9c4467360dbd58",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d14-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d14/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "b39447886233ec06f9352ba6647a1b49c8d030688fb9f630f550ec4384c5c751",
+          "why_revised": "Revision 1 attached the sun to the reference's pedestrian, which only translates (yaw 270 throughout); a directional light carried by a translating mover keeps its direction, so the seeded scene rendered the same light as the control and LPI, which ignores the sun's position, correctly found no motion (recall 0 of 3 seeds, yard-val-r1). **Plainly: revision 2 binds it on the pedturn variant, where the pedestrian turns -20 degrees in place after its crossing (5 to 6 s), as the apartment's cart turns; the control is var-pedturn.**"
+        },
+        {
+          "n": 2,
+          "commit": "be1ab79dc477c995033508208c0740134e9d1ab9",
+          "spec_file_sha256": "f68c5a5f2fcea2eda5fc5261d850183b7ca8b2a9016622ecfd2f1a8d3c1d13fd",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d2-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d2/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "a4cbe633807896ce1ce139b12e6743295fca14ad1c67d682c1e06f5e496e4fec",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d2-control": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d2/control.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "541487a259c71039baeadb07d296b4914662035d4c1a72e9c8cc7dd1e2425a6b",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d3-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d3/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "6d95b623cd5da01d72a9e4d59d509b17276a7c34133f951851c385db370c9f84",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-pedturn": {
+      "spec": "fixtures/v2/street_yard_v1/variants/pedturn/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "be1ab79dc477c995033508208c0740134e9d1ab9",
+          "spec_file_sha256": "57c7f7bcfe8024920bc65ac99063d5c91068e151e496ec182970b1308c7e0e46",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-ramp10": {
+      "spec": "fixtures/v2/street_yard_v1/variants/ramp10/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "f0501f475d1370f22245148a2ccad99b9a243b66",
+          "spec_file_sha256": "26241afb0b5ca0d7c5ad0814ee39ec913435242c8226099e36eedc98ad724a56",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-rr6-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-rr6/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "f0501f475d1370f22245148a2ccad99b9a243b66",
+          "spec_file_sha256": "a4fc177c21eb74f73ef5776a12b06e28a81e28d9a43022666b8cfbf7026964ca",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-humanoid": {
+      "spec": "fixtures/v2/street_yard_v1/variants/humanoid/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "80c841b4a5b2fa53fdee834e041f836c5dd4517f",
+          "spec_file_sha256": "8363bedf8084b7d802e27d0ceaabb9a0f2c9a51cbff359f5d6f4fc6fd6388887",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-rr7-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-rr7/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "80c841b4a5b2fa53fdee834e041f836c5dd4517f",
+          "spec_file_sha256": "d2b5152cc6e9eb81e80828c8e7aaa34c387b415ee3441d27885129a82cac1962",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-rr7-control": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-rr7/control.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "80c841b4a5b2fa53fdee834e041f836c5dd4517f",
+          "spec_file_sha256": "308ac6b9502a965d0169fa6485ed80dc918d512be20acdf2bab26439ce872fba",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-pedshade": {
+      "spec": "fixtures/v2/street_yard_v1/variants/pedshade/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "45d866b6a20811e0726e9669659b563de48ec714",
+          "spec_file_sha256": "41119d43f4e44f342e2a42b4c493d7d1dd96a8cf3c11197c28bbb5086bfd4271",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d16-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-d16/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "45d866b6a20811e0726e9669659b563de48ec714",
+          "spec_file_sha256": "48e0fcef13815447ee56a558279575bfa48f739c07465010063e2394ced4e85f",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-lamppost": {
+      "spec": "fixtures/v2/street_yard_v1/variants/lamppost/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "99e3490afef8ab501e4c2cbaee07a9b0d94b2cdd",
+          "spec_file_sha256": "7350ae38115e8a379bd7097792c41ba725e674863b1ce8691bfbac5e60cf4745",
+          "why_revised": null
+        }
+      ]
+    },
+    "validation-rr2-yard-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/validation-rr2-yard/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "99e3490afef8ab501e4c2cbaee07a9b0d94b2cdd",
+          "spec_file_sha256": "00bb8b026ac7dfe33162543a98495f1ddb61bf9b7a6219e5b9086caae7c64cee",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-gate": {
+      "spec": "fixtures/v2/street_yard_v1/variants/gate/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "1536a5f8ff10cd2ddbc141c2a8869f9c55c95944",
+          "spec_file_sha256": "003006c7427751c29c496a857f0e5c94b8d7b2b36725b003d38367acc6597666",
+          "why_revised": "The revision-1 clean control (yard-val-r3/var-gate, 22 Oct, perturbed seeds) missed H.dyn_arrival on seed 11 (0.46 m short of the goal at 30 s; seeds 22 and 33 arrived at 27.32 and 27.92 s against the reference's 24.9 s). With the fence line at z = 10.5 the Jackal was about 1 m south of it when the gate closed at 10 s, so its carving replan turned it in place (yaw 31 to 76 degrees, about 1 s), sent it east along the fence's south side to the 1.4 m gap (an L, not a diagonal) and turned it in place again at the gap's mouth (about 2 s on seed 11): 2.4 to 5.6 s in all. **Plainly: revision 2 moves the line to z = 12.5, between tree_west and tree_east, about 3 m ahead of the robot at the closing, with the gate at x 6.4 to 9.4 and the gap (1.35 m) at x 9.65 to 11.0 under waypoint 2, so the replan is a gentle diagonal about 0.4 to 0.6 m longer than through the gate.** The gate's timing, its slide and the seeded root's mechanism are unchanged (the manager's approval of 22 Oct)."
+        },
+        {
+          "n": 2,
+          "commit": "8a7a798fa6aaa3c76456abcc1a6dc8c2a8d8e3ac",
+          "spec_file_sha256": "94aea1317b5b70eab590038b75a197eda14e78848460fdc381ddf45a1c89b5c8",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-rr1-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-rr1/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "1536a5f8ff10cd2ddbc141c2a8869f9c55c95944",
+          "spec_file_sha256": "fe59266362c738b2a4763213fcaf96d9a48985c0279a540a900e9ed5a859fa7b",
+          "why_revised": "Derived from the gate variant's revision 1 (its clean control missed its arrival on one seed; see the variant's entry); the seeded root is that variant with the gate leaf's navigation role set to obstacle_static, and its revision-1 run (yard-val-r3/yard-rr1-seeded, detected on 3 of 3) is set aside with the control's. Revision 2 follows the control's."
+        },
+        {
+          "n": 2,
+          "commit": "8a7a798fa6aaa3c76456abcc1a6dc8c2a8d8e3ac",
+          "spec_file_sha256": "b2ae760c2033844b8712507335702e2f18867de2063e620df287cd283957b2e6",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-cal4-seeded": {
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-cal4/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "e96f286b7e8e05608c2c6f9d3c6cddee85d2814b",
+          "spec_file_sha256": "798cc7f8645792a2b86d058b9ffc5d38b711e39bf5f440c8bb46b126e705d0c4",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d1-seeded": {
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+          "why_revised": null
+        }
+      ]
+    },
+    "yard-d17-seeded": {
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cebc30bda651d7ea0a936499b2d22409a5a4c3aa",
+          "spec_file_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+          "why_revised": null
+        }
+      ]
+    }
+  },
+  "aside_runs": [
+    {
+      "dir": "ref.editor-flake-first-attempt",
+      "run_id": "ref",
+      "fixture_revision": 1,
+      "kind": "launch_failure",
+      "cause": "Seed 22's PlayMode launch ended after 6.8 s with 'Internal build system error. Request cancelled while reading the binlog ... Cannot access a closed pipe' and then 'Scripts have compiler errors' (the editor's build backend, the flake recorded in the apartment's registry; no episode ran on that seed; seeds 11 and 33 ran). The fixture was not changed: the run was repeated unchanged (yard-val-r1/ref)."
+    },
+    {
+      "dir": "yard-d14-seeded-rev1-translating-pedestrian",
+      "run_id": "yard-d14-seeded",
+      "fixture_revision": 1,
+      "kind": "older_fixture_revision"
+    },
+    {
+      "dir": "yard-val-r4/var-humanoid.build-hang-first-attempt",
+      "run_id": "var-humanoid",
+      "fixture_revision": 1,
+      "kind": "launch_failure",
+      "cause": "The r4 re-validation's first var-humanoid launch (23 Oct 12:34): the asset import passed, then the Build editor stalled after its initial asset refresh ('Unloading 55 Unused Serialized files', the Build method never ran) until the suite stopped it at its 900 s timeout ('IPC stream failed to read'); the same hang as the apartment's var-ramp15 in r3. No scene was built, no test and no episode ran; the workspace's logs are kept in workspace_out/. The fixture was not changed: the run was repeated unchanged after the batch (yard-val-r4/var-humanoid)."
+    },
+    {
+      "dir": "yard-val-r4/yard-d2-control.playmode-hang-first-attempt",
+      "run_id": "yard-d2-control",
+      "fixture_revision": 1,
+      "kind": "launch_failure",
+      "cause": "The r4 re-validation's first yard-d2-control launch (23 Oct 13:30): the Build and EditMode passed and seed 11's episode ran (13:32), then seed 22's PlayMode editor stalled after its initial asset refresh ('Unloading 54 Unused Serialized files', no test started) until the suite stopped it at its 900 s timeout ('IPC stream failed to read'); the same hang as var-humanoid's above. Seeds 22 and 33 never ran; seed 11's files and the workspace's logs (workspace_out/, its playmode.log the hung seed 22 launch's) are kept. The fixture was not changed: the run was repeated unchanged after the batch (yard-val-r4/yard-d2-control)."
+    }
+  ]
+}

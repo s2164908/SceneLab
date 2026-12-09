@@ -1,0 +1,790 @@
+{
+ "clean_runs_new_in_this_table": [
+  {
+   "hard_failures": {
+    "11": [],
+    "22": [],
+    "33": []
+   },
+   "run": "var-gate"
+  },
+  {
+   "hard_failures": {
+    "11": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ],
+    "22": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ],
+    "33": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ]
+   },
+   "run": "var-humanoid"
+  },
+  {
+   "hard_failures": {
+    "11": [],
+    "22": [],
+    "33": []
+   },
+   "run": "var-pedshade"
+  },
+  {
+   "hard_failures": {
+    "11": [],
+    "22": [],
+    "33": []
+   },
+   "run": "var-ramp10"
+  },
+  {
+   "hard_failures": {
+    "11": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ],
+    "22": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ],
+    "33": [
+     "H.dyn_foot_penetration",
+     "H.foot_floor_contact"
+    ]
+   },
+   "run": "yard-rr7-control"
+  }
+ ],
+ "clean_runs_whose_hard_gates_changed": [],
+ "rows": [
+  {
+   "control_bands": {
+    "H.dyn_arrival": {
+     "band": [
+      24.9,
+      24.92
+     ],
+     "episode_inputs": "v2",
+     "max": 24.92,
+     "min": 24.9,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_stuck": {
+     "band": [
+      0.52,
+      0.82
+     ],
+     "episode_inputs": "v2",
+     "max": 0.82,
+     "min": 0.52,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "ref",
+   "control_values": {
+    "H.dyn_arrival": [
+     24.9,
+     24.9,
+     24.92
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.82,
+     0.52,
+     0.82
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_arrival": [
+     24.9,
+     24.9,
+     24.92
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.82,
+     0.52,
+     0.82
+    ]
+   },
+   "defect_id": "D12a",
+   "detected": null,
+   "detected_before": null,
+   "episode_inputs": "v2",
+   "evaluation": null,
+   "evaluation_before": null,
+   "reserve": null,
+   "seeded_values": {},
+   "seeded_values_before": {},
+   "status": "not run",
+   "task_id": "validation-d12a-yard"
+  },
+  {
+   "control_bands": null,
+   "control_clean": null,
+   "control_clean_before": null,
+   "control_run": null,
+   "control_values": {},
+   "control_values_before": {},
+   "defect_id": "D11",
+   "detected": null,
+   "detected_before": null,
+   "episode_inputs": null,
+   "evaluation": null,
+   "evaluation_before": null,
+   "reserve": "RR2",
+   "seeded_values": {},
+   "seeded_values_before": {},
+   "status": "not run",
+   "task_id": "validation-rr2-yard"
+  },
+  {
+   "control_bands": {
+    "H.dyn_tipover": {
+     "band": [
+      11.217436,
+      11.624266
+     ],
+     "episode_inputs": "v2",
+     "max": 11.624266,
+     "min": 11.217436,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "var-ramp20",
+   "control_values": {
+    "H.dyn_tipover": [
+     11.612317,
+     11.624266,
+     11.217436
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_tipover": [
+     11.612317,
+     11.624266,
+     11.217436
+    ]
+   },
+   "defect_id": "D10a",
+   "detected": 3,
+   "detected_before": 3,
+   "episode_inputs": "v2",
+   "evaluation": "recall 3 of 3 seeds",
+   "evaluation_before": "recall 3 of 3 seeds",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_tipover": [
+     180.0,
+     180.0,
+     180.0
+    ]
+   },
+   "seeded_values_before": {
+    "H.dyn_tipover": [
+     180.0,
+     180.0,
+     180.0
+    ]
+   },
+   "status": "run",
+   "task_id": "yard-d10a"
+  },
+  {
+   "control_bands": {
+    "H.dyn_arrival": {
+     "band": [
+      23.04,
+      23.08
+     ],
+     "episode_inputs": "v2",
+     "max": 23.08,
+     "min": 23.04,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_stuck": {
+     "band": [
+      0.4,
+      0.94
+     ],
+     "episode_inputs": "v2",
+     "max": 0.94,
+     "min": 0.4,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "var-ramp15",
+   "control_values": {
+    "H.dyn_arrival": [
+     23.04,
+     23.08,
+     23.06
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.94,
+     0.58,
+     0.4
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_arrival": [
+     23.04,
+     23.08,
+     23.06
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.94,
+     0.58,
+     0.4
+    ]
+   },
+   "defect_id": "D10b",
+   "detected": 3,
+   "detected_before": 3,
+   "episode_inputs": "v2",
+   "evaluation": "recall 3 of 3 seeds",
+   "evaluation_before": "recall 3 of 3 seeds",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_arrival": [
+     null,
+     null,
+     null
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.92,
+     0.92,
+     0.88
+    ]
+   },
+   "seeded_values_before": {
+    "H.dyn_arrival": [
+     null,
+     null,
+     null
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.92,
+     0.92,
+     0.88
+    ]
+   },
+   "status": "run",
+   "task_id": "yard-d10b"
+  },
+  {
+   "control_bands": {
+    "H.dyn_light_pose": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "var-pedturn",
+   "control_values": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "defect_id": "D14",
+   "detected": 3,
+   "detected_before": 3,
+   "episode_inputs": "v2",
+   "evaluation": "recall 3 of 3 seeds",
+   "evaluation_before": "recall 3 of 3 seeds",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seeded_values_before": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "status": "run",
+   "task_id": "yard-d14"
+  },
+  {
+   "control_bands": {
+    "H.dyn_shadow_presence": {
+     "band": [
+      0.905138,
+      0.957346
+     ],
+     "episode_inputs": "v2",
+     "max": 0.957346,
+     "min": 0.905138,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": null,
+   "control_run": "var-pedshade",
+   "control_values": {
+    "H.dyn_shadow_presence": [
+     0.95098,
+     0.957346,
+     0.905138
+    ]
+   },
+   "control_values_before": {},
+   "defect_id": "D16",
+   "detected": 3,
+   "detected_before": null,
+   "episode_inputs": "v2",
+   "evaluation": "not evaluated: the detecting metric needs the probe streams (S3-B30)",
+   "evaluation_before": "not built: needs a GoalSpec whose OB-SHADOW names the moving object (DM1a's required casters are the robots and the OB-SHADOW subjects) and DM1a's calibration (the clean reference yard reads presence 0.46 against the plan's 0.6)",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_shadow_presence": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seeded_values_before": {},
+   "status": "run",
+   "task_id": "yard-d16"
+  },
+  {
+   "control_bands": {
+    "H.dyn_shadow_presence": {
+     "band": [
+      0.898438,
+      0.908
+     ],
+     "episode_inputs": "v2",
+     "max": 0.908,
+     "min": 0.898438,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "yard-d2-control",
+   "control_values": {
+    "H.dyn_shadow_presence": [
+     0.898438,
+     0.908,
+     0.901186
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_shadow_presence": [
+     0.898438,
+     0.908,
+     0.901186
+    ]
+   },
+   "defect_id": "D2",
+   "detected": 3,
+   "detected_before": 3,
+   "episode_inputs": "v2",
+   "evaluation": "not evaluated: the detecting metric needs the probe streams (S3-B30)",
+   "evaluation_before": "not evaluated: the detecting metric needs the probe streams (S3-B30)",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_shadow_presence": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seeded_values_before": {
+    "H.dyn_shadow_presence": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "status": "run",
+   "task_id": "yard-d2"
+  },
+  {
+   "control_bands": {
+    "H.dyn_light_pose": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": 3,
+   "control_run": "ref",
+   "control_values": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "control_values_before": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "defect_id": "D3",
+   "detected": 3,
+   "detected_before": 3,
+   "episode_inputs": "v2",
+   "evaluation": "recall 3 of 3 seeds",
+   "evaluation_before": "recall 3 of 3 seeds",
+   "reserve": null,
+   "seeded_values": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seeded_values_before": {
+    "H.dyn_light_pose": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "status": "run",
+   "task_id": "yard-d3"
+  },
+  {
+   "control_bands": {
+    "H.dyn_arrival": {
+     "band": [
+      27.54,
+      27.76
+     ],
+     "episode_inputs": "v2",
+     "max": 27.76,
+     "min": 27.54,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_stuck": {
+     "band": [
+      0.78,
+      1.6
+     ],
+     "episode_inputs": "v2",
+     "max": 1.6,
+     "min": 0.78,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": null,
+   "control_run": "var-gate",
+   "control_values": {
+    "H.dyn_arrival": [
+     27.54,
+     27.76,
+     27.76
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     1.6,
+     1.34,
+     0.78
+    ]
+   },
+   "control_values_before": {},
+   "defect_id": "D4",
+   "detected": 3,
+   "detected_before": null,
+   "episode_inputs": "v2",
+   "evaluation": "recall 3 of 3 seeds",
+   "evaluation_before": "not built: a gate closing across the route at t = 10 s (the fence_gate leaf, a hinged mover) needs a variant with a gate in the yard's fence line, as D4 needed its door's",
+   "reserve": "RR1",
+   "seeded_values": {
+    "H.dyn_arrival": [
+     null,
+     null,
+     null
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     10.98,
+     9.78,
+     9.4
+    ]
+   },
+   "seeded_values_before": {},
+   "status": "run",
+   "task_id": "yard-rr1"
+  },
+  {
+   "control_bands": {
+    "H.dyn_arrival": {
+     "band": [
+      22.2,
+      23.0
+     ],
+     "episode_inputs": "v2",
+     "max": 23.0,
+     "min": 22.2,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+     "band": [
+      0.0,
+      0.0
+     ],
+     "episode_inputs": "v2",
+     "max": 0.0,
+     "min": 0.0,
+     "samples": 3,
+     "tau": 0.0
+    },
+    "H.dyn_stuck": {
+     "band": [
+      0.84,
+      0.98
+     ],
+     "episode_inputs": "v2",
+     "max": 0.98,
+     "min": 0.84,
+     "samples": 3,
+     "tau": 0.0
+    }
+   },
+   "control_clean": 3,
+   "control_clean_before": null,
+   "control_run": "var-ramp10",
+   "control_values": {
+    "H.dyn_arrival": [
+     23.0,
+     22.2,
+     23.0
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.98,
+     0.86,
+     0.84
+    ]
+   },
+   "control_values_before": {},
+   "defect_id": "D10b",
+   "detected": 0,
+   "detected_before": null,
+   "episode_inputs": "v2",
+   "evaluation": "premise not met: the template's Jackal climbs the 10 degree ramp at wheel friction 0.1 at full speed (0.66 to 0.68 m/s) and holds at the goal, although both frictions are 0.1 and combine by the minimum with the ramp's 0.8 (read back by PhysicsMaterialTests on this root's build): its traction exceeds mu N (tan 10 = 0.18 > 0.1); at 15 degrees (D10b) it still creeps up at 0.12 to 0.15 m/s; recall 0 of 3 seeds, not counted in the gate matrix's recall",
+   "evaluation_before": null,
+   "reserve": "RR6",
+   "seeded_values": {
+    "H.dyn_arrival": [
+     23.46,
+     23.52,
+     23.48
+    ],
+    "H.dyn_blocked_at_start": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "H.dyn_stuck": [
+     0.86,
+     0.86,
+     0.88
+    ]
+   },
+   "seeded_values_before": {},
+   "status": "run",
+   "task_id": "yard-rr6"
+  },
+  {
+   "control_bands": {
+    "not_computed": "the control is not clean on every seed"
+   },
+   "control_clean": 0,
+   "control_clean_before": null,
+   "control_run": "yard-rr7-control",
+   "control_values": {
+    "H.dyn_shadow_presence": [
+     0.622407,
+     0.718876,
+     0.603376
+    ]
+   },
+   "control_values_before": {},
+   "defect_id": "D2",
+   "detected": 3,
+   "detected_before": null,
+   "episode_inputs": "v2",
+   "evaluation": "blocked, not validated: the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change); not evaluated: the detecting metric needs the probe streams (S3-B30)",
+   "evaluation_before": null,
+   "reserve": "RR7",
+   "seeded_values": {
+    "H.dyn_shadow_presence": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "seeded_values_before": {},
+   "status": "run",
+   "task_id": "yard-rr7"
+  },
+  {
+   "control_bands": null,
+   "control_clean": null,
+   "control_clean_before": null,
+   "control_run": null,
+   "control_values": {},
+   "control_values_before": {},
+   "defect_id": "D6",
+   "detected": null,
+   "detected_before": null,
+   "episode_inputs": null,
+   "evaluation": "not built, blocked: D6's outdoor slot R13 is a humanoid task (the wheeled bin parking across leg 2 at t = 5 s, carving off), and its host is blocked: the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change)",
+   "evaluation_before": "not built: D6's outdoor slot R13 is a humanoid task; the draft reference yard is a Jackal task",
+   "reserve": null,
+   "seeded_values": {},
+   "seeded_values_before": {},
+   "status": "not built (blocked)",
+   "task_id": "yard-d6"
+  },
+  {
+   "control_bands": null,
+   "control_clean": null,
+   "control_clean_before": null,
+   "control_run": null,
+   "control_values": {},
+   "control_values_before": {},
+   "defect_id": "D6",
+   "detected": null,
+   "detected_before": null,
+   "episode_inputs": null,
+   "evaluation": "not built, blocked: reserve RR3 (a cart entering from the side at t = 10 s, humanoid; D6's mechanism, the wheeled bin as the cart) needs the humanoid yard host, which is blocked: the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change)",
+   "evaluation_before": null,
+   "reserve": "RR3",
+   "seeded_values": {},
+   "seeded_values_before": {},
+   "status": "not built (blocked)",
+   "task_id": "yard-rr3"
+  }
+ ]
+}

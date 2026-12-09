@@ -1,0 +1,865 @@
+{
+  "attempts": [
+    {
+      "error": "ValueError: the reply contains no JSON object",
+      "input_tokens": 14471,
+      "output_tokens": 16384,
+      "raw": "",
+      "usd": "0.009640"
+    },
+    {
+      "error": null,
+      "input_tokens": 14535,
+      "output_tokens": 16052,
+      "raw": "{\"schema_version\": \"2.0\", \"family\": \"apartment_v1\", \"test_profile\": \"room/jackal\", \"required_views\": [\"room_fixed\", \"doorway_fixed\", \"chase\"], \"protected_ids\": [\"jackal_0\", \"cart_01\"], \"protected_feature_ranges\": {}, \"hard_constraints\": [{\"kind\": \"required_entity\", \"id\": \"jackal_0\", \"collection\": \"robots\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"hall\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"living\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"kitchen\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"store\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"west_window\", \"collection\": \"openings\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"hall_ceiling\", \"collection\": \"lights\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"coat_rack_01\", \"collection\": \"objects\", \"asset_ids\": [\"coat_rack_standing\"]}, {\"kind\": \"required_entity\", \"id\": \"chair_01\", \"collection\": \"objects\", \"asset_ids\": [\"chair\"]}, {\"kind\": \"required_entity\", \"id\": \"chair_02\", \"collection\": \"objects\", \"asset_ids\": [\"chair\"]}, {\"kind\": \"required_entity\", \"id\": \"chair_03\", \"collection\": \"objects\", \"asset_ids\": [\"chair\"]}, {\"kind\": \"required_entity\", \"id\": \"chair_04\", \"collection\": \"objects\", \"asset_ids\": [\"chair\"]}, {\"kind\": \"required_entity\", \"id\": \"kitchen_table_01\", \"collection\": \"objects\", \"asset_ids\": [\"round_wooden_table_02\"]}, {\"kind\": \"required_entity\", \"id\": \"mug_01\", \"collection\": \"objects\", \"asset_ids\": [\"mug\"]}, {\"kind\": \"required_entity\", \"id\": \"mug_02\", \"collection\": \"objects\", \"asset_ids\": [\"mug\"]}, {\"kind\": \"required_entity\", \"id\": \"mug_03\", \"collection\": \"objects\", \"asset_ids\": [\"mug\"]}, {\"kind\": \"required_entity\", \"id\": \"cart_01\", \"collection\": \"objects\", \"asset_ids\": [\"cleaning_cart\"]}, {\"kind\": \"required_entity\", \"id\": \"sofa_01\", \"collection\": \"objects\", \"asset_ids\": [\"lounge_sofa\"]}, {\"kind\": \"required_entity\", \"id\": \"tv_01\", \"collection\": \"objects\", \"asset_ids\": [\"television_modern\"]}, {\"kind\": \"required_entity\", \"id\": \"tv_cabinet_01\", \"collection\": \"objects\", \"asset_ids\": [\"cabinet_television\"]}, {\"kind\": \"required_entity\", \"id\": \"coffee_table_01\", \"collection\": \"objects\", \"asset_ids\": [\"table_coffee\"]}, {\"kind\": \"required_entity\", \"id\": \"armchair_01\", \"collection\": \"objects\", \"asset_ids\": [\"armchair_01\"]}, {\"kind\": \"required_entity\", \"id\": \"side_table_01\", \"collection\": \"objects\", \"asset_ids\": [\"side_table\"]}, {\"kind\": \"required_entity\", \"id\": \"table_lamp_01\", \"collection\": \"objects\", \"asset_ids\": [\"lamp_square_table\"]}, {\"kind\": \"required_entity\", \"id\": \"bar_01\", \"collection\": \"objects\", \"asset_ids\": [\"kitchen_bar\"]}, {\"kind\": \"required_entity\", \"id\": \"plant_03\", \"collection\": \"objects\", \"asset_ids\": [\"plant_small1\"]}, {\"kind\": \"required_entity\", \"id\": \"floor_lamp_01\", \"collection\": \"objects\", \"asset_ids\": [\"lamp_round_floor\"]}, {\"kind\": \"required_entity\", \"id\": \"bookcase_01\", \"collection\": \"objects\", \"asset_ids\": [\"bookcase_open_low\"]}, {\"kind\": \"required_entity\", \"id\": \"plant_01\", \"collection\": \"objects\", \"asset_ids\": [\"potted_plant\"]}, {\"kind\": \"required_entity\", \"id\": \"plant_02\", \"collection\": \"objects\", \"asset_ids\": [\"potted_plant\"]}, {\"kind\": \"required_entity\", \"id\": \"bench_01\", \"collection\": \"objects\", \"asset_ids\": [\"bench\"]}, {\"kind\": \"required_entity\", \"id\": \"shelf_01\", \"collection\": \"objects\", \"asset_ids\": [\"wooden_bookshelf_worn\"]}], \"obligations\": [{\"id\": \"OB-ROBOT\", \"subject_ids\": [\"jackal_0\"], \"params\": {\"prefab_id\": \"jackal_ab_v1\", \"start_region\": {\"min_x\": 0.4, \"min_z\": 0.4, \"max_x\": 2.2, \"max_z\": 1.8}, \"goal_region\": {\"min_x\": 5.0, \"min_z\": 4.3, \"max_x\": 6.4, \"max_z\": 5.3}, \"payload_required\": true}}, {\"id\": \"OB-MOVE\", \"subject_ids\": [\"cart_01\"], \"params\": {\"robot_id\": \"jackal_0\"}}, {\"id\": \"OB-PROX\", \"subject_ids\": [\"coat_rack_01\", \"chair_01\"], \"params\": {\"robot_id\": \"jackal_0\", \"max_distance_m\": 0.68, \"min_count\": 2}}, {\"id\": \"OB-LIGHT\", \"subject_ids\": [\"sun\", \"hall_ceiling\"], \"params\": {\"light_poses\": {\"hall_ceiling\": {\"position\": {\"x\": 1.5, \"y\": 2.6, \"z\": 2.0}, \"yaw_deg\": 0.0, \"pitch_deg\": 90.0, \"roll_deg\": 0.0}}, \"sun\": {\"azimuth_deg\": 265.0, \"elevation_deg\": 14.0}}}, {\"id\": \"OB-SHADOW\", \"subject_ids\": [\"jackal_0\"], \"params\": {\"camera\": \"doorway_fixed\"}}], \"relations\": [{\"kind\": \"facing\", \"a\": \"sofa_01\", \"b\": \"tv_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"tv_01\", \"b\": \"tv_cabinet_01\", \"params\": {}}, {\"kind\": \"between\", \"a\": \"coffee_table_01\", \"b\": \"sofa_01\", \"c\": \"tv_01\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"armchair_01\", \"b\": \"coffee_table_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"table_lamp_01\", \"b\": \"side_table_01\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"chair_01\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"chair_02\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"chair_03\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"chair_04\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"mug_01\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"mug_02\", \"b\": \"kitchen_table_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"plant_03\", \"b\": \"bar_01\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"mug_03\", \"b\": \"bar_01\", \"params\": {}}], \"relation_wordings\": [\"faces\", \"on\", \"between\", \"beside\", \"on it\", \"around\", \"around\", \"around\", \"around\", \"on\", \"on\", \"with\", \"on it\"], \"dynamic_requirements\": [{\"kind\": \"arrival\", \"robot_id\": \"jackal_0\", \"within_s\": 30.0}, {\"kind\": \"light_fixed\", \"light_ids\": [\"sun\", \"hall_ceiling\"]}, {\"kind\": \"shadow_visible\", \"subject_ids\": [\"jackal_0\"], \"camera\": \"doorway_fixed\"}]}",
+      "usd": "0.009480"
+    }
+  ],
+  "bindings": [
+    {
+      "bound_from": "study2_room",
+      "path": "/obligations/0/params/start_region",
+      "room": "hall",
+      "value": {
+        "max_x": 3.0,
+        "max_z": 4.0,
+        "min_x": 0.0,
+        "min_z": 0.0
+      }
+    },
+    {
+      "bound_from": "study2_room",
+      "path": "/obligations/0/params/goal_region",
+      "room": "kitchen",
+      "value": {
+        "max_x": 8.0,
+        "max_z": 6.0,
+        "min_x": 3.0,
+        "min_z": 4.0
+      }
+    }
+  ],
+  "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+  "entity_index": {
+    "family": "apartment_v1",
+    "features": [
+      "thr_living"
+    ],
+    "lights": [
+      "sun",
+      "hall_ceiling"
+    ],
+    "motifs": [
+      "kitchen_units"
+    ],
+    "objects": {
+      "armchair_01": {
+        "asset_id": "armchair_01"
+      },
+      "bar_01": {
+        "asset_id": "kitchen_bar"
+      },
+      "bench_01": {
+        "asset_id": "bench"
+      },
+      "bin_01": {
+        "asset_id": "trashcan"
+      },
+      "bookcase_01": {
+        "asset_id": "bookcase_open_low"
+      },
+      "box_01": {
+        "asset_id": "cardboard_box_closed"
+      },
+      "box_02": {
+        "asset_id": "cardboard_box_closed"
+      },
+      "box_03": {
+        "asset_id": "cardboard_box_closed"
+      },
+      "box_04": {
+        "asset_id": "cardboard_box_open"
+      },
+      "cart_01": {
+        "asset_id": "cleaning_cart"
+      },
+      "chair_01": {
+        "asset_id": "chair"
+      },
+      "chair_02": {
+        "asset_id": "chair"
+      },
+      "chair_03": {
+        "asset_id": "chair"
+      },
+      "chair_04": {
+        "asset_id": "chair"
+      },
+      "coat_rack_01": {
+        "asset_id": "coat_rack_standing"
+      },
+      "coffee_table_01": {
+        "asset_id": "table_coffee"
+      },
+      "floor_lamp_01": {
+        "asset_id": "lamp_round_floor"
+      },
+      "kitchen_table_01": {
+        "asset_id": "round_wooden_table_02"
+      },
+      "mug_01": {
+        "asset_id": "mug"
+      },
+      "mug_02": {
+        "asset_id": "mug"
+      },
+      "mug_03": {
+        "asset_id": "mug"
+      },
+      "plant_01": {
+        "asset_id": "potted_plant"
+      },
+      "plant_02": {
+        "asset_id": "potted_plant"
+      },
+      "plant_03": {
+        "asset_id": "plant_small1"
+      },
+      "shelf_01": {
+        "asset_id": "wooden_bookshelf_worn"
+      },
+      "side_table_01": {
+        "asset_id": "side_table"
+      },
+      "sofa_01": {
+        "asset_id": "lounge_sofa"
+      },
+      "table_lamp_01": {
+        "asset_id": "lamp_square_table"
+      },
+      "tv_01": {
+        "asset_id": "television_modern"
+      },
+      "tv_cabinet_01": {
+        "asset_id": "cabinet_television"
+      }
+    },
+    "openings": [
+      "door_kitchen",
+      "door_living",
+      "door_store",
+      "west_window"
+    ],
+    "robots": {
+      "jackal_0": {
+        "prefab_id": "jackal_ab_v1"
+      }
+    },
+    "rooms": {
+      "hall": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 0.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "kitchen": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 6.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          }
+        ]
+      },
+      "living": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "store": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          },
+          {
+            "x": 0.0,
+            "z": 6.0
+          }
+        ]
+      }
+    },
+    "zones": [
+      "z1_hall",
+      "z1_store",
+      "z2_living",
+      "z3_kitchen"
+    ]
+  },
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "hall_ceiling"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "7999a31a-9b56-4ea2-b6d3-8eae636d59c7",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "living",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "kitchen",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "store",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "west_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "hall_ceiling",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "chair_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "chair_02",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "chair_03",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "chair_04",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "round_wooden_table_02"
+        ],
+        "collection": "objects",
+        "id": "kitchen_table_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "mug"
+        ],
+        "collection": "objects",
+        "id": "mug_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "mug"
+        ],
+        "collection": "objects",
+        "id": "mug_02",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "mug"
+        ],
+        "collection": "objects",
+        "id": "mug_03",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cart_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lounge_sofa"
+        ],
+        "collection": "objects",
+        "id": "sofa_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "television_modern"
+        ],
+        "collection": "objects",
+        "id": "tv_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cabinet_television"
+        ],
+        "collection": "objects",
+        "id": "tv_cabinet_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "table_coffee"
+        ],
+        "collection": "objects",
+        "id": "coffee_table_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "armchair_01"
+        ],
+        "collection": "objects",
+        "id": "armchair_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "side_table"
+        ],
+        "collection": "objects",
+        "id": "side_table_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_square_table"
+        ],
+        "collection": "objects",
+        "id": "table_lamp_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_bar"
+        ],
+        "collection": "objects",
+        "id": "bar_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "plant_small1"
+        ],
+        "collection": "objects",
+        "id": "plant_03",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_round_floor"
+        ],
+        "collection": "objects",
+        "id": "floor_lamp_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_open_low"
+        ],
+        "collection": "objects",
+        "id": "bookcase_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "plant_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "plant_02",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bench"
+        ],
+        "collection": "objects",
+        "id": "bench_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "wooden_bookshelf_worn"
+        ],
+        "collection": "objects",
+        "id": "shelf_01",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 6.4,
+            "max_z": 5.3,
+            "min_x": 5.0,
+            "min_z": 4.3
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 2.2,
+            "max_z": 1.8,
+            "min_x": 0.4,
+            "min_z": 0.4
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "cart_01"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "coat_rack_01",
+          "chair_01"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "hall_ceiling": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 1.5,
+                "y": 2.6,
+                "z": 2.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 265.0,
+            "elevation_deg": 14.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "hall_ceiling"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "b8ab1a83e91ae63e05ddcb17eab86aa478b563bc19416a6b3fa1965588b616e9",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "cart_01"
+    ],
+    "relations": [
+      {
+        "a": "sofa_01",
+        "b": "tv_01",
+        "c": null,
+        "kind": "facing",
+        "params": {
+          "max_angle_deg": 22.5,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "tv_01",
+        "b": "tv_cabinet_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "coffee_table_01",
+        "b": "sofa_01",
+        "c": "tv_01",
+        "kind": "between",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "armchair_01",
+        "b": "coffee_table_01",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "table_lamp_01",
+        "b": "side_table_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "chair_01",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "chair_02",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "chair_03",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "chair_04",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "mug_01",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "mug_02",
+        "b": "kitchen_table_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "plant_03",
+        "b": "bar_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "mug_03",
+        "b": "bar_01",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "room_fixed",
+      "doorway_fixed",
+      "chase"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/jackal"
+  },
+  "input_tokens": 29006,
+  "label": "s2-p1-n30",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 32436,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 22.5,
+      "class": "facing",
+      "kind": "facing",
+      "relation": 0,
+      "wording": "faces"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "on"
+    },
+    {
+      "bound": null,
+      "class": "between",
+      "kind": "between",
+      "relation": 2,
+      "wording": "between"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "beside"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 4,
+      "wording": "on it"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 5,
+      "wording": "around"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 6,
+      "wording": "around"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 7,
+      "wording": "around"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 8,
+      "wording": "around"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 9,
+      "wording": "on"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 10,
+      "wording": "on"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 11,
+      "wording": "with"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 12,
+      "wording": "on it"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In the late afternoon, sunlight falls low through the hall's west window. The robot carries a parcel from the hall, across the living room, to the round wooden table in the kitchen. Leaving the hall it passes close to the standing coat rack, and in the kitchen it passes close to a chair at the table. A cleaning cart is pushed across the hall towards the store room just as the robot comes through. A ceiling light above the hall casts the robot's shadow along its path. The hall also has a bench, a potted plant and a bin; the store room holds three closed boxes, an open box and a worn bookshelf. In the living room the sofa faces a television on its cabinet, with a coffee table between them, an armchair beside the coffee table, a floor lamp in a corner, a side table with a table lamp on it, a low bookcase and a potted plant. Around the kitchen table stand four chairs, with two mugs on the table; there is also a breakfast bar with a small plant and a mug on it.",
+  "task_prompt_sha256": "b8ab1a83e91ae63e05ddcb17eab86aa478b563bc19416a6b3fa1965588b616e9",
+  "usd": "0.019120"
+}

@@ -1,0 +1,17 @@
+{
+  "a_cal_m_s2": 1.926,
+  "actor_type": "jackal_arm_v1",
+  "domain": {
+    "brake_ramp_m_s2": 2.0,
+    "ground": "concrete",
+    "speed_max_m_s": 1.196,
+    "speed_min_m_s": 0.375
+  },
+  "pending": false,
+  "rule": "a_cal: 5th percentile (nearest rank) of the per-run mean post-latency deceleration, (0.97 v_trigger - 0.1 m/s) / (t_stop - t_lat); t_lat: the largest latency to a 3 % speed drop; a_cal rounded down and t_lat rounded up to 3 decimals",
+  "runs": 80,
+  "script_sha256": "73ebbd7f98069e6006e927f4147278349bc0785a0187d606d9994f97f2dab52d",
+  "source": "artifacts/stage31-jackal-env-r1/envelope_input.json",
+  "source_sha256": "11791348cea6817f67f93a3ae5888d9a88aebcb35d0caf1c263da11d5b67f735",
+  "t_lat_s": 0.026
+}

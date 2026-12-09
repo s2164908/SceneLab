@@ -1,0 +1,60 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+    "goal": "catalogue/street_yard_v1/reference/goal.json",
+    "goal_sha256": "1d500da5bbfd4cc756c44a74afd9eb2cbc6c6cfb5553e69d5802a928582e0958",
+    "scene": "catalogue/street_yard_v1/reference/scene.json",
+    "scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2"
+  },
+  "operations": [
+    {
+      "op": "add",
+      "path": "/shell/features/ramp_road",
+      "target": "scene",
+      "value": {
+        "depth_m": 2.4,
+        "kind": "ramp",
+        "pose": {
+          "position": {
+            "x": 10.0,
+            "y": 0.0,
+            "z": 16.2
+          },
+          "yaw_deg": 0.0
+        },
+        "slope_deg": 15.0,
+        "width_m": 1.4
+      },
+      "why": "a 15 degree ramp on the road, rising along +z from z = 15, on the route's line after its second waypoint (10, 14)"
+    },
+    {
+      "op": "replace",
+      "path": "/robots/jackal_0/goal",
+      "target": "scene",
+      "value": {
+        "x": 10.0,
+        "y": 0.536,
+        "z": 17.0
+      },
+      "why": "the goal is on the slope, 0.4 m below the top edge; its y is the slope's height there (2 m of run at 15 degrees), as in the apartment's ramp variants"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/params/goal_region",
+      "target": "goal",
+      "value": {
+        "max_x": 11.0,
+        "max_z": 18.0,
+        "min_x": 9.0,
+        "min_z": 16.0
+      },
+      "why": "the OB-ROBOT goal region follows the goal onto the ramp"
+    }
+  ],
+  "purpose": "D10b: wheel friction 0.1 on a 15 degree ramp (mu_eff = min(0.1, ground) = 0.1 < tan 15 = 0.27; the control keeps 1.0)",
+  "scene_sha256": "636aa1a9369fa875144512d40d215ee5397ff3f4638ff8cd6867ab65b0a74770",
+  "schema_version": "1.0",
+  "variant": "ramp15"
+}

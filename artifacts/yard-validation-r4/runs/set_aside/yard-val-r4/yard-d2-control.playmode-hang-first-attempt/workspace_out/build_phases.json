@@ -1,0 +1,274 @@
+{
+  "builder_version": "scenelab.builder.spec2.0",
+  "family": "street_yard_v1",
+  "phases": [
+    {
+      "actions": [
+        "verified the template hash",
+        "verified the catalogue hash",
+        "checked the template layers",
+        "created the root and its groups"
+      ],
+      "counts": {},
+      "errors": [],
+      "name": "template",
+      "pending": [
+        {
+          "item": "S3-B32",
+          "what": "verify the warm Library snapshot hash"
+        }
+      ],
+      "phase": "P0",
+      "status": "partial",
+      "values": {
+        "catalogue_id": "street_yard_v1_draft",
+        "catalogue_placeholder": false,
+        "expected_catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "expected_library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "expected_template_sha256": "5bd71117371e96dac64198d6ab5f53518140ea0d180bf870976fdb12d0c4b947",
+        "family": "street_yard_v1",
+        "fixed_timestep_s": 0.02,
+        "gravity_y": -9.81,
+        "observed_catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "observed_template_sha256": "5bd71117371e96dac64198d6ab5f53518140ea0d180bf870976fdb12d0c4b947"
+      },
+      "wall_ms": 333,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "hid the ground slab's renderer under a full tile grid",
+        "built the yard ground and tile transforms (textured surfaces where the sidecar has the tile)"
+      ],
+      "counts": {
+        "features_curb": 2,
+        "ground": 1,
+        "tile_surfaces": 24,
+        "tiles": 24
+      },
+      "errors": [],
+      "name": "shell",
+      "pending": [
+        {
+          "item": "S3-B25 (T5), S3-B34",
+          "what": "how a ramp meets the ground at its top end (built as a wedge rising along travel)"
+        }
+      ],
+      "phase": "P1",
+      "status": "partial",
+      "values": {},
+      "wall_ms": 30,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "expanded motifs (Row, AgainstWall, TileGrid) deterministically",
+        "placed static objects"
+      ],
+      "counts": {
+        "asset_models": 11,
+        "asset_owned_shapes": 3,
+        "motifs": 3,
+        "physics_materials_applied": 14,
+        "static_motif_members": 3,
+        "static_objects": 11
+      },
+      "errors": [],
+      "name": "static_objects_motifs_materials",
+      "pending": [],
+      "phase": "P2",
+      "status": "done",
+      "values": {},
+      "wall_ms": 21,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "Physics.SyncTransforms()",
+        "cross-checked static overlaps (objects, walls) and floor and instance supports; the remaining static gates (bounds, wall supports, route corridors) run at the end of P5 with the dynamic bodies and robots"
+      ],
+      "counts": {
+        "object_pairs_checked": 91
+      },
+      "errors": [],
+      "name": "sync_transforms_and_precheck_crosscheck",
+      "pending": [],
+      "phase": "P3",
+      "status": "done",
+      "values": {
+        "object_overlaps": [],
+        "object_wall_overlaps": [],
+        "support_gaps": []
+      },
+      "wall_ms": 2,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "baked one NavMesh per robot agent type in EditMode over include_layers"
+      ],
+      "counts": {
+        "navmesh_triangles": 157,
+        "navmesh_vertices": 363,
+        "navmeshes": 1
+      },
+      "errors": [],
+      "name": "navmesh_bake",
+      "pending": [
+        {
+          "item": "S3-B25, S3-B26",
+          "what": "the humanoid's r_h on the admitted avatar (T9) and the Jackal's radius once more at G1b; both agent types are baked from NavMeshAreas.asset"
+        }
+      ],
+      "phase": "P4",
+      "status": "partial",
+      "values": {
+        "agent_types": [
+          {
+            "agent_climb_m": 0.06,
+            "agent_height_m": 0.3,
+            "agent_radius_m": 0.455,
+            "agent_slope_deg": 30.0,
+            "agent_type_id": 1738295641,
+            "name": "jackal_ab_v1",
+            "voxel_size_m": 0.025
+          }
+        ],
+        "include_layers": [
+          "shell",
+          "floor",
+          "furniture"
+        ],
+        "template_layers": [
+          "Shell",
+          "Support",
+          "Furniture"
+        ]
+      },
+      "wall_ms": 55,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "placed movers, dynamic props and robots",
+        "ran the static gates on the built bodies: overlap, out of bounds, support (floor, instance, wall) and the straight route corridors"
+      ],
+      "counts": {
+        "asset_models": 5,
+        "asset_owned_shapes": 1,
+        "carving_obstacles_movers": 1,
+        "dynamic_props": 5,
+        "jackal_articulation_bodies": 5,
+        "keyframes": 3,
+        "kinematic_movers": 1,
+        "obstacles_not_carving": 5,
+        "physics_materials_applied": 6,
+        "playbacks": 1,
+        "robots": 1,
+        "static_bodies_checked": 21
+      },
+      "errors": [],
+      "name": "dynamic_props_movers_robots",
+      "pending": [],
+      "phase": "P5",
+      "status": "done",
+      "values": {
+        "builder_placement_mismatches": 0,
+        "jackal_navigation_radius_m": 0.455,
+        "jackal_payload_kg": 2.0,
+        "static_findings": []
+      },
+      "wall_ms": 36,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "left /lighting/urp to the episode (UrpOverride, P9) and /lighting/exposure to the capture (EpisodeCapture)",
+        "placed the sun and the punctual lights (realtime only; attached lights keep their world pose)"
+      ],
+      "counts": {
+        "sun": 1
+      },
+      "errors": [],
+      "name": "lights_and_urp",
+      "pending": [],
+      "phase": "P6",
+      "status": "done",
+      "values": {
+        "fixed_ev": 0.5,
+        "requested_cascade_count": 4,
+        "requested_shadow_distance_m": 25.0
+      },
+      "wall_ms": 3,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "placed the presentation camera (disabled; never read by a gate)"
+      ],
+      "counts": {
+        "presentation_cameras": 1
+      },
+      "errors": [],
+      "name": "measurement_cameras",
+      "pending": [
+        {
+          "item": "S3-B30",
+          "what": "template-owned measurement cameras placed from the frozen GoalSpec (room_cap_v1, yard_cap_v1)"
+        }
+      ],
+      "phase": "P7",
+      "status": "partial",
+      "values": {},
+      "wall_ms": 1,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "saved the NavMesh data as Assets/SceneLabV2/Scenes/SceneV2_NavMesh_jackal_ab_v1.asset",
+        "saved the scene"
+      ],
+      "counts": {},
+      "errors": [],
+      "name": "save_and_editmode_tests",
+      "pending": [
+        {
+          "item": "S3-B31",
+          "what": "the named, spec-parameterised EditMode gate tests run in the EditMode launch"
+        }
+      ],
+      "phase": "P8",
+      "status": "partial",
+      "values": {
+        "scene_path": "Assets/SceneLabV2/Scenes/SceneV2.unity"
+      },
+      "wall_ms": 214,
+      "warnings": []
+    },
+    {
+      "actions": [],
+      "counts": {},
+      "errors": [],
+      "name": "playmode_episode",
+      "pending": [
+        {
+          "item": "S3-B27",
+          "what": "2 s pre-roll with robots and movers frozen, then the 30 s episode at captureDeltaTime = fixedDeltaTime = 0.02 (telemetry v2)"
+        },
+        {
+          "item": "S3-B30",
+          "what": "probe streams A and B and the canonical frames"
+        }
+      ],
+      "phase": "P9",
+      "status": "pending",
+      "values": {},
+      "wall_ms": 0,
+      "warnings": []
+    }
+  ],
+  "scene_id": "street_yard_v1_reference_draft",
+  "schema_version": "1.0",
+  "spec_sha256": "c18b737ff32278826d7a08ac79b4ae8183d41594f39f46c0e59108f59fb3dedf",
+  "success": true
+}

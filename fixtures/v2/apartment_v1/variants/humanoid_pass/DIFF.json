@@ -1,0 +1,155 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+    "goal": "catalogue/apartment_v1/reference/goal.json",
+    "goal_sha256": "db39a8a200985f097a52414b4e69d06512e92278430ff0fa5955b1a196298003",
+    "scene": "catalogue/apartment_v1/reference/scene.json",
+    "scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f"
+  },
+  "operations": [
+    {
+      "op": "remove",
+      "path": "/robots/jackal_0",
+      "target": "scene",
+      "why": "the humanoid replaces the Jackal on the same route"
+    },
+    {
+      "op": "add",
+      "path": "/robots/hum_0",
+      "target": "scene",
+      "value": {
+        "driver": "humanoid_navmesh_cc_v1",
+        "goal": {
+          "x": 6.5,
+          "y": 0.0,
+          "z": 1.5
+        },
+        "max_speed_m_s": 2.0,
+        "params": {
+          "base_offset_m": 0.0,
+          "wheel_friction": null
+        },
+        "payload": {
+          "com_height_m": 0.0,
+          "mass_kg": 0.0
+        },
+        "prefab_id": "humanoid_kin_v1",
+        "render": {
+          "cast_shadows": "on"
+        },
+        "spawn": {
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 1.5
+          },
+          "yaw_deg": 70.0
+        },
+        "waypoints": [
+          {
+            "x": 2.5,
+            "y": 0.0,
+            "z": 2.0
+          },
+          {
+            "x": 3.5,
+            "y": 0.0,
+            "z": 2.0
+          }
+        ]
+      },
+      "why": "the humanoid walks the reference route at 2.0 m/s, the walk speed of its A02 clip (the Jackal's was 0.8 m/s)"
+    },
+    {
+      "op": "replace",
+      "path": "/hard_constraints/0/id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the required robot is the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/protected_ids/0",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the protected robot is the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/dynamic_requirements/0/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the arrival requirement is the humanoid's"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/0/params/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "OB-MOVE: the mover is requested to move on the humanoid's run"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/2/subject_ids",
+      "target": "goal",
+      "value": [
+        "hum_0"
+      ],
+      "why": "OB-SHADOW: the humanoid's shadow"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/3/params/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "OB-PROX: the humanoid passes the threshold"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/subject_ids",
+      "target": "goal",
+      "value": [
+        "hum_0"
+      ],
+      "why": "OB-ROBOT: the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/params/prefab_id",
+      "target": "goal",
+      "value": "humanoid_kin_v1",
+      "why": "OB-ROBOT: its prefab"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/params/payload_required",
+      "target": "goal",
+      "value": false,
+      "why": "the humanoid carries no payload"
+    },
+    {
+      "op": "replace",
+      "path": "/test_profile",
+      "target": "goal",
+      "value": "room/humanoid",
+      "why": "the humanoid's profile: its gates (feet, limbs) apply"
+    },
+    {
+      "op": "replace",
+      "path": "/objects/armchair_01/transform/position",
+      "target": "scene",
+      "value": {
+        "x": 5.0,
+        "y": 0.0,
+        "z": 2.6603
+      },
+      "why": "the armchair's box (0.848 x 0.766 m, yaw 180, 1.065 m tall, so at the hands' height) is 0.4504 m from the walker's straight run from the doorway waypoint (3.5, 2.0) to the goal (6.5, 1.5): r_h + 0.05 m on A02's measured r_h (0.4004 m)"
+    }
+  ],
+  "purpose": "RR5 (DEC-51): the humanoid on the humanoid variant's route walks past the armchair at r_h + 0.05 m (0.4504 m: A02's walk envelope 0.3504 m + 0.05 m = r_h, + 0.05 m), the clean reference of RR5 (the humanoid in the run-blend speed range past furniture at r_h + 0.05 m) and R01's clean scene",
+  "scene_sha256": "5cdfa4f87220bcf1f759f0a72d22b8cd8a0360c2478eb5a2478c6582b54aaa06",
+  "schema_version": "1.0",
+  "variant": "humanoid_pass"
+}

@@ -1,0 +1,207 @@
+{
+  "events": {
+    "ASSET_CHANGED": {
+      "domain": "placement",
+      "hy_notifies": [
+        "all"
+      ],
+      "rechecks": [
+        "ALL"
+      ]
+    },
+    "CAMERA_CHANGED": {
+      "domain": "camera",
+      "hy_notifies": [],
+      "rechecks": []
+    },
+    "LIGHT_CHANGED": {
+      "domain": "lighting",
+      "hy_notifies": [],
+      "rechecks": [
+        "DM1",
+        "LPI",
+        "OB-LIGHT",
+        "LUMINANCE"
+      ]
+    },
+    "MATERIAL_CHANGED": {
+      "domain": "material",
+      "hy_notifies": [
+        "lighting_service"
+      ],
+      "rechecks": [
+        "LUMINANCE",
+        "EXPOSURE",
+        "VISION"
+      ]
+    },
+    "MOTION_CHANGED": {
+      "domain": "motion",
+      "hy_notifies": [
+        "lighting_service",
+        "composition",
+        "owners_in_new_corridor"
+      ],
+      "rechecks": [
+        "DM1",
+        "DM2",
+        "DM3",
+        "DM4",
+        "DM5",
+        "DM6",
+        "OB-MOVE"
+      ]
+    },
+    "NAV_ROLE_CHANGED": {
+      "domain": "navigation",
+      "hy_notifies": [
+        "composition",
+        "robot_owner"
+      ],
+      "rechecks": [
+        "DM2",
+        "DM3"
+      ]
+    },
+    "PHYSICS_CHANGED": {
+      "domain": "physics",
+      "hy_notifies": [
+        "robot_owner_if_in_corridor"
+      ],
+      "rechecks": [
+        "DM2",
+        "PROP_DISPLACEMENT",
+        "DM3_IF_IN_CORRIDOR"
+      ]
+    },
+    "PLACEMENT_CHANGED": {
+      "domain": "placement",
+      "hy_notifies": [
+        "composition",
+        "lighting_service",
+        "robot_owner_if_near_corridor"
+      ],
+      "rechecks": [
+        "PRECHECK",
+        "DM1",
+        "DM2",
+        "DM3",
+        "OB-PROX"
+      ]
+    },
+    "ROBOT_PARAMS_CHANGED": {
+      "domain": "robot",
+      "hy_notifies": [
+        "robot_owner",
+        "composition"
+      ],
+      "rechecks": [
+        "DM2a",
+        "DM3",
+        "DM4",
+        "DM5",
+        "DM6"
+      ]
+    },
+    "SHADOW_FLAGS_CHANGED": {
+      "domain": "render",
+      "hy_notifies": [
+        "lighting_service"
+      ],
+      "rechecks": [
+        "DM1",
+        "OB-SHADOW"
+      ]
+    }
+  },
+  "gate_domains": {
+    "DM1": [
+      "lighting",
+      "motion",
+      "placement",
+      "render"
+    ],
+    "DM2": [
+      "motion",
+      "navigation",
+      "physics",
+      "placement",
+      "robot"
+    ],
+    "DM3": [
+      "motion",
+      "navigation",
+      "physics",
+      "placement",
+      "robot"
+    ],
+    "DM4": [
+      "motion",
+      "robot"
+    ],
+    "DM5": [
+      "motion",
+      "placement",
+      "robot"
+    ],
+    "DM6": [
+      "motion",
+      "physics",
+      "robot"
+    ],
+    "EXPOSURE": [
+      "lighting",
+      "material"
+    ],
+    "LPI": [
+      "lighting"
+    ],
+    "OB-LIGHT": [
+      "lighting"
+    ],
+    "OB-MOVE": [
+      "motion",
+      "placement"
+    ],
+    "OB-PROX": [
+      "motion",
+      "navigation",
+      "placement"
+    ],
+    "OB-ROBOT": [
+      "motion",
+      "robot"
+    ],
+    "OB-SHADOW": [
+      "lighting",
+      "motion",
+      "placement",
+      "render"
+    ],
+    "PRECHECK": [
+      "placement"
+    ],
+    "PROP_DISPLACEMENT": [
+      "motion",
+      "physics",
+      "placement"
+    ],
+    "STATIC": [
+      "physics",
+      "placement",
+      "robot"
+    ],
+    "VIEWS": [
+      "camera",
+      "motion",
+      "placement"
+    ]
+  },
+  "global_domains": [
+    "lighting",
+    "navigation",
+    "render"
+  ],
+  "near_corridor_m": 1.5,
+  "schema_version": "2.0"
+}

@@ -1,0 +1,249 @@
+{
+ "since": "2026-10-16T00:00",
+ "onset": "2026-10-22T12:00",
+ "unique_logs": 7337,
+ "by_type": {
+  "build": {
+   "normal_exit": 2260,
+   "hang": 1,
+   "abnormal_other": 9
+  },
+  "editmode": {
+   "normal_exit": 2251,
+   "hang": 2,
+   "abnormal_other": 5
+  },
+  "playmode": {
+   "normal_exit": 2792,
+   "hang": 3,
+   "abnormal_other": 14
+  }
+ },
+ "by_day": {
+  "2026-10-16": {
+   "launches": 1238,
+   "normal_exit": 1225,
+   "abnormal_other": 13
+  },
+  "2026-10-17": {
+   "launches": 330,
+   "normal_exit": 330
+  },
+  "2026-10-18": {
+   "launches": 484,
+   "hang": 1,
+   "normal_exit": 480,
+   "abnormal_other": 3
+  },
+  "2026-10-19": {
+   "launches": 1228,
+   "normal_exit": 1227,
+   "abnormal_other": 1
+  },
+  "2026-10-20": {
+   "launches": 1325,
+   "abnormal_other": 2,
+   "normal_exit": 1323
+  },
+  "2026-10-21": {
+   "launches": 641,
+   "normal_exit": 637,
+   "abnormal_other": 4
+  },
+  "2026-10-22": {
+   "launches": 1011,
+   "normal_exit": 1007,
+   "hang": 1,
+   "abnormal_other": 3
+  },
+  "2026-10-23": {
+   "launches": 1080,
+   "normal_exit": 1074,
+   "hang": 4,
+   "abnormal_other": 2
+  }
+ },
+ "hang_rates": {
+  "before": {
+   "all": {
+    "k": 1,
+    "n": 5579,
+    "rate": 0.0001792435920415845,
+    "exact95": [
+     5e-06,
+     0.000998
+    ]
+   },
+   "build": {
+    "k": 0,
+    "n": 1779,
+    "rate": 0.0,
+    "exact95": [
+     0.0,
+     0.002071
+    ]
+   },
+   "editmode": {
+    "k": 1,
+    "n": 1768,
+    "rate": 0.0005656108597285068,
+    "exact95": [
+     1.4e-05,
+     0.003147
+    ]
+   },
+   "playmode": {
+    "k": 0,
+    "n": 2032,
+    "rate": 0.0,
+    "exact95": [
+     0.0,
+     0.001814
+    ]
+   }
+  },
+  "after": {
+   "all": {
+    "k": 5,
+    "n": 1758,
+    "rate": 0.002844141069397042,
+    "exact95": [
+     0.000924,
+     0.006625
+    ]
+   },
+   "build": {
+    "k": 1,
+    "n": 491,
+    "rate": 0.002036659877800407,
+    "exact95": [
+     5.2e-05,
+     0.011295
+    ]
+   },
+   "editmode": {
+    "k": 1,
+    "n": 490,
+    "rate": 0.0020408163265306124,
+    "exact95": [
+     5.2e-05,
+     0.011318
+    ]
+   },
+   "playmode": {
+    "k": 3,
+    "n": 777,
+    "rate": 0.003861003861003861,
+    "exact95": [
+     0.000797,
+     0.011242
+    ]
+   }
+  }
+ },
+ "after_onset_equal_rates_p": {
+  "reading": "P(at least the observed hangs after the onset | equal rates), given all hangs; one-sided; optimistic when the onset was chosen after seeing the hangs",
+  "hangs": 6,
+  "after": 5,
+  "after_share_of_launches": 0.2396,
+  "p": 0.003792
+ },
+ "groups_after_onset": {
+  "data:soak-rehearsal-2026-10-22": {
+   "launches": 120,
+   "normal_exit": 120
+  },
+  "data:soak-rehearsal-2026-10-22-b": {
+   "launches": 582,
+   "normal_exit": 582
+  },
+  "data:stage3-burnin-smoke-2026-10-23": {
+   "launches": 28,
+   "normal_exit": 28
+  },
+  "data:stage3-burnin-smoke2-2026-10-23": {
+   "launches": 82,
+   "normal_exit": 80,
+   "hang": 2
+  },
+  "data:stage3-burnin-smoke3-2026-10-23": {
+   "launches": 44,
+   "abnormal_other": 1,
+   "normal_exit": 43
+  },
+  "runs:archive": {
+   "launches": 283,
+   "normal_exit": 281,
+   "abnormal_other": 2
+  },
+  "runs:base-run": {
+   "launches": 10,
+   "normal_exit": 10
+  },
+  "runs:flip-2cm": {
+   "launches": 5,
+   "normal_exit": 5
+  },
+  "runs:flip-main": {
+   "launches": 59,
+   "normal_exit": 59
+  },
+  "runs:flip-rule": {
+   "launches": 5,
+   "normal_exit": 5
+  },
+  "runs:lanea-replay": {
+   "launches": 41,
+   "normal_exit": 41
+  },
+  "runs:reval-run": {
+   "launches": 465,
+   "normal_exit": 461,
+   "hang": 3,
+   "abnormal_other": 1
+  },
+  "runs:rule-run": {
+   "launches": 34,
+   "normal_exit": 34
+  }
+ },
+ "hangs": [
+  {
+   "mtime": "2026-10-18T15:27:44",
+   "type": "editmode",
+   "group": "runs:archive",
+   "path": "/home/user/Dev/projects/SceneLab-runs/archive/2026-10-21/e2-jm6/var/ws/6346d163/out/editmode.log"
+  },
+  {
+   "mtime": "2026-10-22T17:35:21",
+   "type": "editmode",
+   "group": "runs:reval-run",
+   "path": "/home/user/Dev/projects/SceneLab-runs/reval-run/var/unity-v2/apt-val-r3/var-ramp15.editmode-hang-first-attempt/editmode.log"
+  },
+  {
+   "mtime": "2026-10-23T09:46:38",
+   "type": "playmode",
+   "group": "data:stage3-burnin-smoke2-2026-10-23",
+   "path": "/data/scenelab-evidence/stage3-burnin-smoke2-2026-10-23/raw/aborted/3ea1a50b-2b72-43fe-9f11-675ba85f4796/hung_workspace_0f266b9c/playmode.log"
+  },
+  {
+   "mtime": "2026-10-23T11:06:00",
+   "type": "playmode",
+   "group": "data:stage3-burnin-smoke2-2026-10-23",
+   "path": "/data/scenelab-evidence/stage3-burnin-smoke2-2026-10-23/raw/aborted/6885a738-f29f-436c-bfbf-3afe9d9687cb/hung_workspace_c02f9a33/playmode.log"
+  },
+  {
+   "mtime": "2026-10-23T12:51:03",
+   "type": "build",
+   "group": "runs:reval-run",
+   "path": "/home/user/Dev/projects/SceneLab-runs/reval-run/var/unity-v2/yard-val-r4/var-humanoid.build-hang-first-attempt/workspace_out/editor.log"
+  },
+  {
+   "mtime": "2026-10-23T13:47:57",
+   "type": "playmode",
+   "group": "runs:reval-run",
+   "path": "/home/user/Dev/projects/SceneLab-runs/reval-run/var/unity-v2/yard-val-r4/yard-d2-control.playmode-hang-first-attempt/workspace_out/playmode.log"
+  }
+ ],
+ "denominator_caveat": "launches whose logs were kept; a workspace removed without a copy of its logs is not counted, while a hung launch's logs are kept"
+}

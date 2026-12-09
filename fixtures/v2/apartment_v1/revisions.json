@@ -1,0 +1,682 @@
+{
+  "schema_version": "1.0",
+  "item": "S3-B33 apartment validation fixtures: every revision",
+  "note": "Every version of every fixture the validation runs, oldest first: the commit that introduced it, the sha256 of the spec file the suite is run with (the run's summary.json carries the same hash), and, for a version that was replaced, WHY it was replaced (what the run of that version showed and what the next version changed). The last revision of a fixture is the current one and is the only one the table judges; the runs of earlier revisions are kept and listed in the table's set_aside_runs with their failing gates, so that the number of revisions of a fixture and every control that failed before it was fixed are visible. A fixture whose current file is not the last revision here is reported as undocumented, and a run of a version not listed here is reported as undocumented too. Regenerate the skeleton with `scripts/stage3_apartment_validation.py revisions`; the causes are written by hand.",
+  "fixtures": {
+    "ref": {
+      "spec": "catalogue/apartment_v1/reference/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "e304adbc2bfde19001871ea2afd770db51fc862c",
+          "spec_file_sha256": "48dbd133d80908b5f8a7b9e9f275d9dac42f865a5d1dbb93641a1a68aaaecefa",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-cart_parks": {
+      "spec": "fixtures/v2/apartment_v1/variants/cart_parks/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "584bf32fadef011866fd1f4a2ddfed8e9ce94789",
+          "spec_file_sha256": "be39825de7bf37c76434dd4969781a1ffe1d64e5e7bbf5a4765450655085f30b",
+          "why_revised": "The revision-1 clean control was clean at the 0.36 m radius (val-s3a) and failed at 0.455 m (DEC-46; val-r7/var-cart_parks): H.dyn_arrival, H.dyn_stuck, H.dyn_tipover and OB-MOVE on 3 of 3 seeds. Once the cart had parked at (4.7, 1.8) at t = 4 s, every replan was partial: north of the cart its carve and the armchair's overlap at 0.455 m, and south the shelves, the TV cabinet and the cart leave no corridor. The robot, at (3.45, 2.22) with a partial route, turned in place just past the living-room doorway's 3 cm threshold and turned over (tip-over 180 degrees, the S3-B25 threshold observation). **Plainly: the next revision parks the cart at (4.7, 2.2), 0.4 m further north, still across the straight run (so the seeded root still drives into it), leaving the control a corridor south of it (z 0.98 to 1.25).** The cart's waiting place and timing are unchanged; the threshold is unchanged."
+        },
+        {
+          "n": 2,
+          "commit": "ffdee27922f8b5f6ae174eaf3ee4e756fab6e8a5",
+          "spec_file_sha256": "a57a473218f1e41924aaf1fe02e227a6708645d44c0987f100f029eb143a7dd6",
+          "why_revised": "The revision-2 clean control (val-d6/var-cart_parks, 0.455 m) had a route around the parked cart (south of it, complete from 4.0 s) but failed H.dyn_arrival, H.dyn_stuck, H.dyn_tipover and OB-MOVE on 3 of 3 seeds: the cart moved at 3 to 4 s and its carve settled while the Jackal was crossing the living-room doorway's 3 cm threshold (first tilt at 3.3 s at (3.15, 1.99), no contact); the replan at 3.5 s turned the robot in place there and it turned over (the S3-B25 threshold observation, now on 3 of 3 seeds). **Plainly: revision 3 moves the cart onto the run at 1 to 2 s instead of 3 to 4 s, so the replan happens in the hall and the turn falls at (3.5, 2.0), clear of the threshold; the park position, the threshold and the Jackal are unchanged.** A replan that turns the Jackal in place on the threshold still flips it: that weakness stays open in S3-B25."
+        },
+        {
+          "n": 3,
+          "commit": "89a361e101033aec090872489b5e65c3c27d6680",
+          "spec_file_sha256": "570433d630a046513fb3868c038db99e289d3a038f645148b0abade24c3dfc47",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 4,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "a17c34998fa60738afc341d1f71c52df7d30e7d99b90c2000147e88a79930e3b",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-humanoid": {
+      "spec": "fixtures/v2/apartment_v1/variants/humanoid/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "06c5ccce623dc82ba0ef959ec75f659611a6b309",
+          "spec_file_sha256": "97d2ac51ae1ca232cad490f423d904087c317cf2588d0c9b9332725b5bee4bdf",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e32f4ff9e80cbedff0638238cc61d60cbbb4924c6746d95a28f82d8538f82307",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-ramp15": {
+      "spec": "fixtures/v2/apartment_v1/variants/ramp15/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "9b810abc677aa893e742a301417f783b3df7adf75df921b0cd20830af62e33d3",
+          "why_revised": "The goal was at floor level (y = 0.0) beyond the ramp, which lifts the floor to 0.536 m: the planner has no complete path to it (leg 2 PathPartial at t = 0), so the clean run failed H.dyn_blocked_at_start and the named EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0. Revision 2 puts the goal at the slope's height (0.536 m)."
+        },
+        {
+          "n": 2,
+          "commit": "e7336b8e778b3f20b5a2bef4084fa407ac0d40b6",
+          "spec_file_sha256": "5809990374b5007af1c78531489eed8a0226753c0ecd37b4ef5f88e797d20160",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 3,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e57709faf01571af8821084a841cac067fbcb614f40ca71c648b71d32d47b0ec",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-ramp20": {
+      "spec": "fixtures/v2/apartment_v1/variants/ramp20/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "38bc5a560343bb98171000c4ab5186a11311d5a3365457ea5661be6da2a2c47c",
+          "why_revised": "The goal was at floor level (y = 0.0) beyond the ramp, which lifts the floor to 0.728 m: the planner has no complete path to it (leg 2 PathPartial at t = 0), so the clean run failed H.dyn_blocked_at_start and the named EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0. Revision 2 puts the goal at the slope's height (0.728 m)."
+        },
+        {
+          "n": 2,
+          "commit": "e7336b8e778b3f20b5a2bef4084fa407ac0d40b6",
+          "spec_file_sha256": "915036c37e2c608d1d61cbe9053f02914e70a955212225d3e101852a27fcb75a",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 3,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "f6d196c5941273528f02b69b2a4692001905911b78d50f601d254f82679f76a0",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-store_route": {
+      "spec": "fixtures/v2/apartment_v1/variants/store_route/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "81b7c524273a3a3397eef08704fac0f0165222f35c73e18a1c38a85af788ab17",
+          "why_revised": "The door's closing keyframes were at 5 to 6.5 s, when the Jackal (0.5 m/s from (1.5, 0.6)) was already in the leaf's swing zone: the leaf closed onto the robot (H.dyn_robot_penetration, no arrival) in the CLEAN control. Revision 2 closes the door at 2 to 3.5 s, before the Jackal is near."
+        },
+        {
+          "n": 2,
+          "commit": "0f644f71138092d9472d6983b834c0c7737db81e",
+          "spec_file_sha256": "f2aef90f84930013870fc0dcad24e2bf0047158128e149ef70ea898cf558952b",
+          "why_revised": "With the door closed by 3.5 s the Jackal's path to the goal was partial and it waited at the door (z 3.6 to 3.7) until the end (H.dyn_arrival, H.dyn_robot_penetration 0.0004 m): the doorway added between the store and the kitchen (centred 1.0 m from the corner, z 4.5 to 5.5) is closed by the store's own box grid (four 0.43 m boxes at z 4.94 to 5.88), so no detour existed; and OB-MOVE failed because its mover, the cart, no longer crosses the Jackal's route in this variant. Revision 3 moves the doorway to 0.6 m (z 4.1 to 5.1, clear of the boxes) and gives OB-MOVE the closing door as its subject."
+        },
+        {
+          "n": 3,
+          "commit": "a8dfe3fc8ac96c95092c56348a668403c2eb592c",
+          "spec_file_sha256": "da9940b695644878ef5488b42efd031e3525602e349a2be08f52ff495621c005",
+          "why_revised": "With the door closed by 2 s (revisions 3: closing at 2 to 3.5 s, the Jackal at 0.5 m/s) and the doorway moved clear of the store's box grid, the clean control no longer failed on the robot penetration or OB-MOVE: the only failing gate was H.dyn_arrival. The Jackal drove to the closed door first (its partial path ends there), replanned at about 12 s, and was still 2.6 m from the goal at 30 s: the route through the kitchen is about 8 m, the walk to the door and back about 6 m more, which at 0.5 m/s needs about 45 s against the 30 s episode (the run is kept: val-s3c/var-store_route). Revision 4 removes the variant's speed override (the reference's 0.8 m/s applies) and closes the door earlier, at 1 to 2 s, while the Jackal is still 0.85 to 1.65 m short of the door's swing zone. **Plainly: this control needed a different route or a different episode length, and I chose neither of those.** The options were the reference's faster Jackal with an earlier closing (chosen), a longer episode, or a shorter detour. The 30 s episode (1,501 rows) is the protocol's for every fixture, so lengthening it would change the protocol for this one fixture; the route through the store door and the goal in the store are the defect's geometry (D4 is a door on the Jackal's route), so moving the goal to shorten the detour would change what D4 tests. Speed and closing time are free parameters of the fixture: revision 4 uses the reference's own 0.8 m/s and a door that closes while the Jackal is still outside its swing zone; the detour is the same 8 m and now fits (a margin of the run, read in val-s3d). [Correction written after revision 4's run: the cart's motion across the detour was the larger cause of this arrival failure and the 45 s estimate above was incomplete; see revision 4's entry. The 'Plainly' paragraph above describes my choice at the time (speed and door timing) and was not enough.]"
+        },
+        {
+          "n": 4,
+          "commit": "399808eac2c8237efaf50d2702062d222b6e69e5",
+          "spec_file_sha256": "644fa3980f9069507ecf0c8c3c8808c1747f28dc22f73732a41323b96cbe88df",
+          "why_revised": "The revision-4 clean control failed worse: H.dyn_arrival, H.dyn_robot_penetration (0.0132 m) and H.dyn_tipover (180 degrees) on all 3 seeds (the Jackal drove into the closing door at 0.8 m/s later in the episode; val-s3d/var-store_route). Its trace showed the real cause, which revisions 2 to 4 had missed: the cleaning cart, a carving mover, drives from (2.2, 0.7) to (2.2, 3.0) between 2 and 10 s, across the Jackal's detour to the living-room door; as its carve sweeps through, the Jackal's path flips between complete (through the kitchen) and partial (to the closed door) and the Jackal stops, rotates and drives back and forth (complete at 2.5 s, partial from 4.5 to 10 s, complete again at 10.5 s, then a second round trip). The 'detour needs about 45 s at 0.5 m/s' of revision 3 was therefore an incomplete diagnosis and revision 4's speed and door timing did not touch the cause. **Plainly, as asked: this control did NOT need a different route or a different episode length; it needed the cart not to cross the detour.** Revision 5 keeps the cart where it starts (its keyframes hold that position for the episode) and keeps revision 4's 0.8 m/s, its door timing, the route and the 30 s episode."
+        },
+        {
+          "n": 5,
+          "commit": "76a80f2f1ceddeffe24031cf7b8161939139a997",
+          "spec_file_sha256": "43256c8ea7ee312564aa8f3f395e00d121d0475d4f5b0a04ffcf929dfd8a1c94",
+          "why_revised": "The revision-5 clean control still failed: val-s3e/var-store_route failed H.dyn_arrival, H.dyn_stuck, H.dyn_tipover, OB-MOVE and OB-PROX on all 3 seeds, and the four diagnostic repeats of the 20 to 21 Oct (diag-ref/var-store_route and flip-c1 to flip-c3: telemetry only, no gate verdicts) flipped (up_y below 0) in every launch (artifacts/apartment-validation-r1/doorway_flip_repeats). Two different causes. (1) Four of the five runs flipped 13.3 to 14.3 s in, in the store room: the Jackal drove into box 1 of the store's 2 x 2 box grid (front wheels off the floor, contact penetration 0.007 to 0.014 m, then over backward). The boxes are 2 kg dynamic props with navigation role obstacle_static, which the builder does not bake (it gives a dynamic prop a non-carving NavMeshObstacle, which the path planner does not see): the NavMesh route from the kitchen to the goal (1.5, 5.3) ran 0.045 m from the box's corner, inside the 0.335 m the NavMesh keeps from what it bakes. (2) The first run (val-s3e) flipped at the living-room doorway 7.3 s in, with no contact: the Jackal crossed the 3 cm threshold with its rear wheels off the floor (smallest up_y 0.296; 0.89 to 0.95 in the other four runs, 1.0 and no wheel off the floor in all four runs of the variant with the threshold lowered to 2 mm). That is a Jackal observation, open in the ledger (S3-B25), and revision 6 does not touch it. **Plainly: revision 6 moves the GOAL, from (1.5, 5.3) behind the box grid to (1.5, 4.4) straight through the store door, so that the route no longer runs past the boxes; it does not make the Jackal tolerate a box or the 3 cm doorway threshold, and the doorway tilt can still flip the control (1 of 5 runs did).** The goal region of OB-ROBOT follows the goal. The route through the store door (closing at 1 to 2 s, replanned through the kitchen with the cart held where it starts), the Jackal, the speed and the 30 s episode are unchanged."
+        },
+        {
+          "n": 6,
+          "commit": "97977367ee3d5946d66a2c9f55b31ac471a9247f",
+          "spec_file_sha256": "6e630e3276714aab0e9d14456f096c76c5246918fe48df959f4c2bbabe4557a0",
+          "why_revised": "The revision-6 clean control passed every hard gate on 3 of 3 seeds (no contact, no penetration, no tip-over, arrival 14.5 s, 6 cm from the goal) except the obligation OB-MOVE: the door closed across the hall-store doorway at 1 to 2 s, the Jackal replanned through the kitchen and stopped at (1.55, 4.435), the edge of the closed leaf's NavMesh carve, 0.36 m from the leaf against OB-MOVE's 0.258 m corridor half-width. A route that respects a carved, stationary mover never comes that close to it, and closing the door later (2 to 3 s, diagnostic r7a, not committed) gave the same 0.36 m. The operator chose (DEC-46, 21 Oct) to route the control through the leaf's swing and keep OB-MOVE as defined, and set the Jackal's NavMesh radius to 0.455 m, at which the hall-side open leaf's carve would also have closed the doorway approach. **Plainly: revision 7 hangs the leaf from the same hinge (1.05, 4.05) open INTO the store (yaw -90, closing to 0 at 1 to 2 s), so it sweeps the quarter disk x 1.05 to 1.95, z 4.05 to 4.95; the goal moves to (1.65, 4.65), inside that disk, so the route's end crosses the leaf's swing positions; the store's 2 x 2 box grid moves 0.15 m north with its rows 0.45 m apart (south face z 5.09) so the last leg keeps clear of the unbaked boxes.** OB-ROBOT's goal region follows the goal. The route through the kitchen, the Jackal, the speed and the 30 s episode are unchanged; the 3 cm living-room threshold is unchanged and still an open Jackal observation (S3-B25)."
+        },
+        {
+          "n": 7,
+          "commit": "92d3867edd450f496699c576b709b6a37b1039b5",
+          "spec_file_sha256": "89f4f86c98a33782073add2d3c4ad628001f95bfab230c4a955c1e1ca10e1ca6",
+          "why_revised": "The revision-7 clean control (val-r7/var-store_route, the first run at the Jackal's 0.455 m radius, DEC-46) had no path at t = 0: the EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0 failed (leg 0 PathPartial) and every seed failed H.dyn_arrival, H.dyn_blocked_at_start and OB-MOVE (0.378 m; the robot never entered the store). The navtrace shows why: at t = 0 the plan ended at the store door (1.53, 3.94), and after the door closed the replan ended in the hall (1.65, 3.57), not through the kitchen. At 0.455 m a 1.0 m doorway leaves 0.09 m of corridor; the door leaf hinged at its jamb (0.025 m half-thickness, the hinge 0.05 m inside the jamb) carves about 0.07 m of it whether open or closed, and the 1.0 m store-kitchen doorway against the last kitchen cabinet's front (z 5.08) left about 0.07 m, both closing after the bake rounds to 0.025 m voxels. **Plainly: revision 8 widens the store door and the store-kitchen doorway to 1.2 m, hangs the leaf at the widened doorway's west jamb (0.95, 4.05), moves the goal to (1.55, 4.65) inside its swing, leaves the westmost kitchen cabinet out and moves the spawn to (1.3, 0.6), 0.6 m from the parked cart.** A 1.0 m door with a hinged leaf is not passable for the Jackal at 0.455 m: the door-width parameter (S3-B28, frozen by G1a) has to allow for it."
+        },
+        {
+          "n": 8,
+          "commit": "d42ad78a422e6fb82ec9ab71cdbb6f3768b03e84",
+          "spec_file_sha256": "bcd962de913ddac5649f804806066549bf6749b7d54f7a6a98fe1d625ea6d262",
+          "why_revised": "The revision-8 clean control (val-r8/var-store_route) planned through the store door at t = 0 (EditMode passed) but failed H.dyn_arrival on 3 of 3 seeds: once the door closed (1 to 2 s), every replan ended in the hall at (1.55, 3.57), so the robot waited at the closed door for the rest of the episode (no contact, no tip-over). Two closed-door diagnostics (var/diag-r8 in the run checkout, not fixtures: the leaf closed from t = 0, the goal in the store and in the kitchen) located the cut: the plan ended at the living-kitchen doorway (3.98, 3.95), and only after the robot had pushed into the doorway was the route on the kitchen side complete. At the 0.455 m radius a 1.0 m doorway keeps about two 0.025 m voxels of corridor, and whether it stays open depends on where its jambs fall on the voxel grid: the reference's hall-living door (1.0 m) stays open, this one closed. **Plainly: revision 9 widens the living-kitchen door to 1.2 m; nothing else changes.** A 1.0 m door is not a reliable passage for the Jackal at 0.455 m: the door-width parameter (S3-B28, frozen by G1a) has to allow for it."
+        },
+        {
+          "n": 9,
+          "commit": "0fc508a11c4fd040a33733d7184a2c8e476c6901",
+          "spec_file_sha256": "d38cd507dfd1e823181b8bb021135b2ce8e1456d6e0cd8bc4f1f97fd3d9da8b2",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 10,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e61c1ee6b9c28143b10905af750a24405f88a58e27e67a2041f8f82f007260c5",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-cal2-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal2/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "523b4fdd3d7cb82675fd735c43515abad4f6fe78b8ae817b8df0603b352274b2",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "0bc88342db6f4952972fa52d541da6c1a68c6e3eb335197ea3a28130a1486d09",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-cal3-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal3/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "5540af349dbc48eb9a02d1d7318fe8b86362524bd66a6906cae799e1cfa4a3e1",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "1a91bb0215d1e1d22685b066dd9c9e46e29fab2fa217e1ca55d3257625e10a07",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-cal4-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal4/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "c28b94ff60670be0f0cc1c8f01c12f208ac3c8d856bfee1cd27b77b9c1d9d732",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "9881ceb019e07bb17e9d360dff8d4e4e5592e20ff86828596fae385bf6398aef",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d10a-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d10a/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "16c046dc37614d389f817a8674a6066b819f73ed290f2c139172055a28302223",
+          "why_revised": "Derived from the ramp20 variant, whose revision 1 had the goal at floor level (y = 0.0) beyond the ramp: no complete path at t = 0 (H.dyn_blocked_at_start and the named EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0 failed). Revision 2 follows the variant's goal at the slope's height."
+        },
+        {
+          "n": 2,
+          "commit": "e7336b8e778b3f20b5a2bef4084fa407ac0d40b6",
+          "spec_file_sha256": "1c8b66d1240fb8b6306703560d0b138f4e6ae60723cae2b72c854c2b5fd536cc",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 3,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "496efcfb7fe723ccfcc6e402bff1c52a5d0efa3d930e2b99df00dc48bd1c0f55",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d10a-control": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d10a/control.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "91040b1628e521e90a1a080ec2e9edd9630d1d3c4cf506dc8e0eef74604764de",
+          "why_revised": "Derived from the ramp20 variant, whose revision 1 had the goal at floor level (y = 0.0) beyond the ramp: no complete path at t = 0 (H.dyn_blocked_at_start and the named EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0 failed). Revision 2 follows the variant's goal at the slope's height."
+        },
+        {
+          "n": 2,
+          "commit": "e7336b8e778b3f20b5a2bef4084fa407ac0d40b6",
+          "spec_file_sha256": "c8e2f572f396cdc69ec60a7451a3265d60d7be393f7fac75d3fb4442df091250",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 3,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "1c86d31abb6023f228ad13d3fe30744ec9928d42dbee994dad8bfc88442db133",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d10b-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d10b/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "91b5bad931be3d18c3ef0fa8afb5baaf14ecd070ac273ebc4f7290360ed89200",
+          "why_revised": "Derived from the ramp15 variant, whose revision 1 had the goal at floor level (y = 0.0) beyond the ramp: no complete path at t = 0 (H.dyn_blocked_at_start and the named EditMode test RobotPath_ExistsFromSpawnThroughTheWaypointsToTheGoal_AtT0 failed). Revision 2 follows the variant's goal at the slope's height."
+        },
+        {
+          "n": 2,
+          "commit": "e7336b8e778b3f20b5a2bef4084fa407ac0d40b6",
+          "spec_file_sha256": "fed52bdd476229deb0657824cea24065a83770dfa22b473fc8361c780b48a1e6",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 3,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "20e5b145d7763de7bcdf25bf4e9acad9753fcb9a6ebde22d714d8b66b49d0d2f",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d14-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d14/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "d067cc51c0508caef76c34bdd4a2345595840a25375ce0ebe6fdcd6ff495835b",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "4e33810ea2103c88028d1c97058657a9d64ab1812bd11d268ef6c9acd0db0092",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d15-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d15/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "8c4c22923f2d9e8fe462782735ccf4bc2da67807f9f00e6e069aef39c1545d06",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e768c1b933e874380dc39fd159f8547fb34e29106323a9382c1b3f4c8ab6dd97",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d3-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d3/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "7dd34fbf4548721ff98f467aa3f78ccf29d8b09a683543db345c33a9129ca8f0",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "ef072f21e2009836ce85a85e3c8d60e1e88a4e475ebca25c3dba4b61fe15c4dd",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d4-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d4/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "cb729a5d77182f28480dd9821ad405ff72f87d0d",
+          "spec_file_sha256": "96ed32721926ec01c2837a87f016124b623c839abccd31d1c05f42c73b29a719",
+          "why_revised": "Derived from the store_route variant (revision 1 of it: the door closed onto the robot at 5 to 6.5 s); the seeded root is that variant with the door's nav role set to obstacle_static."
+        },
+        {
+          "n": 2,
+          "commit": "0f644f71138092d9472d6983b834c0c7737db81e",
+          "spec_file_sha256": "2f597a81fb7b5d11f06ce714d0e16acbd52d9bbe4704077f2f51ff8f7365937d",
+          "why_revised": "Derived from the store_route variant (revision 2 of it: the store-kitchen doorway was closed by the store's box grid and OB-MOVE named the cart); the seeded root is that variant with the door's nav role set to obstacle_static."
+        },
+        {
+          "n": 3,
+          "commit": "a8dfe3fc8ac96c95092c56348a668403c2eb592c",
+          "spec_file_sha256": "0dee88dd99685a1fc639cbc9496f7296ad7d37e07757b183cec4740aae4147f2",
+          "why_revised": "Derived from the store_route variant's revision 3 (the clean control could not finish the detour in the 30 s episode at 0.5 m/s: H.dyn_arrival); the seeded root is that variant with the door's nav role set to obstacle_static. It was detected on 3 of 3 seeds all the same (val-s3c/apt-d4-seeded: stuck 22.3 s, tip-over 180 degrees)."
+        },
+        {
+          "n": 4,
+          "commit": "399808eac2c8237efaf50d2702062d222b6e69e5",
+          "spec_file_sha256": "d6321dd2308f7a050dfb8e4833b34c62a46c5d3e92d92b95e207585474199998",
+          "why_revised": "Derived from the store_route variant's revision 4 (the clean control: the cart's carve flipped the Jackal's path between complete and partial, see the variant's entry); the seeded root is that variant with the door's nav role set to obstacle_static. It was detected on 3 of 3 seeds all the same (val-s3d/apt-d4-seeded: stuck 24.8 s, tip-over 180 degrees), but its three fresh-launch replays were NOT identical (first divergent step 0: the first launch started from another first-step state, z 0.6 against 0.599993, a launch-to-launch difference of the Jackal's initial articulation state that the earlier runs had not shown: it is reported in the determinism note of the README)."
+        },
+        {
+          "n": 5,
+          "commit": "76a80f2f1ceddeffe24031cf7b8161939139a997",
+          "spec_file_sha256": "30eddcc06cadee192433b8f54700373c2d691a40557601730089b4fc8e528e83",
+          "why_revised": "Derived from the store_route variant's revision 5 (the clean control flipped on the boxes the planner does not see, and once at the living-room doorway; see the variant's entry); the seeded root is that variant with the door's navigation role set to obstacle_static. Its revision-5 run (val-s3e/apt-d4-seeded) detected the defect on 3 of 3 seeds (H.dyn_arrival, H.dyn_robot_penetration, H.dyn_stuck, H.dyn_tipover on each; the same first-step state on its three launches). Revision 6 moves the goal like the control's, so that the seeded run's route past the boxes is not what is detected."
+        },
+        {
+          "n": 6,
+          "commit": "97977367ee3d5946d66a2c9f55b31ac471a9247f",
+          "spec_file_sha256": "c588a432074b9a2e2a85f234ac3f3f4f167ffab43994894c7615792af5b4c101",
+          "why_revised": "Derived from the store_route variant's revision 6 (the clean control failed OB-MOVE only: its route stops at the closed leaf's carve edge, 0.36 m from it; see the variant's entry); the seeded root is that variant with the door's navigation role set to obstacle_static. Its revision-6 run detected the defect on 3 of 3 seeds (H.dyn_arrival and H.dyn_stuck, with H.dyn_robot_penetration and H.dyn_tipover). Revision 7 follows the control's (DEC-46): the leaf opens into the store and the goal sits inside its swing, so seeded root and control differ only in the door's carving."
+        },
+        {
+          "n": 7,
+          "commit": "92d3867edd450f496699c576b709b6a37b1039b5",
+          "spec_file_sha256": "9842d8645e7b8b979a33213de995f36cd2833c31afdaf83b6bb16933e3449552",
+          "why_revised": "Derived from the store_route variant's revision 7 (no path at t = 0 at the 0.455 m radius: the 1.0 m doorways with the hinged leaf and the kitchen cabinet; see the variant's entry); the seeded root is that variant with the door's navigation role set to obstacle_static. Its revision-7 run (val-r7/apt-d4-seeded) is set aside with the control's: a detection by a seeded root whose control cannot reach the goal says nothing. Revision 8 follows the control's."
+        },
+        {
+          "n": 8,
+          "commit": "d42ad78a422e6fb82ec9ab71cdbb6f3768b03e84",
+          "spec_file_sha256": "149812137409c4b2264ce62b119fd1983d55e7299e9141d58209cdb307acc133",
+          "why_revised": "Derived from the store_route variant's revision 8 (the detour cut at the 1.0 m living-kitchen doorway; see the variant's entry); the seeded root is that variant with the door's navigation role set to obstacle_static. Its revision-8 run (val-r8/apt-d4-seeded) is set aside with the control's. Revision 9 follows the control's."
+        },
+        {
+          "n": 9,
+          "commit": "0fc508a11c4fd040a33733d7184a2c8e476c6901",
+          "spec_file_sha256": "8407e629fee3ccdf66481a1aff887319476cb742e3a1b0f6ee90378ec078eaf2",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 10,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "4a938263e8bf6aa7c1c4a01e7c9df52471ba6471a9156781950474962c42a648",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d6-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d6/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "cfdbe31e4a29f4fb90896e3645b6e28d440b699c83c1d96e60495cd8a18486cc",
+          "why_revised": "D6 was bound to the draft reference itself, where the cleaning cart already drives clear of the Jackal's route before the Jackal gets there: without carving nothing blocked the robot, no gate failed on any seed (the defect did not manifest; the run is kept as apt-d6-seeded-on-the-reference-first-run). Revision 2 binds D6 to the cart_parks variant, where the cart parks on the route at 4 s."
+        },
+        {
+          "n": 2,
+          "commit": "584bf32fadef011866fd1f4a2ddfed8e9ce94789",
+          "spec_file_sha256": "a56b702487d60321e7bd6d7c6b631ac74e6d92c885d9b3a794eac3c56ed93096",
+          "why_revised": "Derived from the cart_parks variant's revision 1 (its clean control flipped at 0.455 m with no route around the parked cart; see the variant's entry); the seeded root is that variant with the cart's navigation role set to obstacle_static. Its revision-2 run at 0.455 m (val-r7/apt-d6-seeded) is set aside with the control's. The next revision follows the control's park position."
+        },
+        {
+          "n": 3,
+          "commit": "ffdee27922f8b5f6ae174eaf3ee4e756fab6e8a5",
+          "spec_file_sha256": "0f3597f6dcd18bda795cfe134239af5af64dbef79e02405421f1401d4092667e",
+          "why_revised": "Derived from the cart_parks variant's revision 2 (its control flipped on the threshold when the cart's carve settled at 3 to 3.5 s; see the variant's entry); the seeded root is that variant with the cart's navigation role set to obstacle_static. Its revision-3 run (val-d6/apt-d6-seeded) is set aside with the control's. Revision 4 follows the control's timing."
+        },
+        {
+          "n": 4,
+          "commit": "89a361e101033aec090872489b5e65c3c27d6680",
+          "spec_file_sha256": "a5517a314516c6fee19b787739e53cf1c0ea999b7947c842f6a1a38ed0e767fb",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 5,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "ba0213089cb313661f0878c26b7c0daff04742a06bc37102e6d7b6b488f1aad4",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-d9-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-d9/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "06c5ccce623dc82ba0ef959ec75f659611a6b309",
+          "spec_file_sha256": "9573895c27056b7ccac86e981acb2214063d2d11b2d73bae55cb47d9faa1f942",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "f52a97f09b336e0a212652dee7ab139cb784d069a38f3667a33e87352a5beb6d",
+          "why_revised": null
+        }
+      ]
+    },
+    "validation-d12b-apt-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/validation-d12b-apt/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "cefbd3f901bda4bd76c0a8683b044abd5926bc17ff0f3a4966cecdcdafe5a323",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "97f0b15edfcae38557df86c1f83e0fb45248f6a1628e248a4151c0437f4d3c57",
+          "why_revised": null
+        }
+      ]
+    },
+    "unity-d8-seeded": {
+      "spec": "fixtures/v2/apartment_v1/variants/humanoid/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "06c5ccce623dc82ba0ef959ec75f659611a6b309",
+          "spec_file_sha256": "97d2ac51ae1ca232cad490f423d904087c317cf2588d0c9b9332725b5bee4bdf",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e32f4ff9e80cbedff0638238cc61d60cbbb4924c6746d95a28f82d8538f82307",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-chair_route": {
+      "spec": "fixtures/v2/apartment_v1/variants/chair_route/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "1d7159a24f743ccd568b4c6b8f27e4bb10d36ad3",
+          "spec_file_sha256": "7cd8f90b12b0e68e467a8af9299f8be7c4364ee34df0960decd621fd98a63c2a",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "0b9897e6523ab12e1c13564ac710eab763ae4984d66e0005b5c9e08bfee3a585",
+          "why_revised": null
+        }
+      ]
+    },
+    "unity-d5-seeded": {
+      "spec": "fixtures/v2/apartment_v1/variants/chair_route/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "1d7159a24f743ccd568b4c6b8f27e4bb10d36ad3",
+          "spec_file_sha256": "7cd8f90b12b0e68e467a8af9299f8be7c4364ee34df0960decd621fd98a63c2a",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "0b9897e6523ab12e1c13564ac710eab763ae4984d66e0005b5c9e08bfee3a585",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-cal1-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal1/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "52bd7b55375f0d1432ed9d66ddb48136cf4c2e53",
+          "spec_file_sha256": "8c4c22923f2d9e8fe462782735ccf4bc2da67807f9f00e6e069aef39c1545d06",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "e768c1b933e874380dc39fd159f8547fb34e29106323a9382c1b3f4c8ab6dd97",
+          "why_revised": null
+        }
+      ]
+    },
+    "var-humanoid_pass": {
+      "spec": "fixtures/v2/apartment_v1/variants/humanoid_pass/scene.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "475e1ea0c9bd2df0fe082f244d80643eec2c67f8",
+          "spec_file_sha256": "be8fa3cf72f0367c50a710397058d72301e9e6b0e37b4223a8287783706da4c1",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "3a8cb280b2ae93c1ec6ccf241ac26518a5fa504b",
+          "spec_file_sha256": "5cdfa4f87220bcf1f759f0a72d22b8cd8a0360c2478eb5a2478c6582b54aaa06",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-rr5-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-rr5/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "475e1ea0c9bd2df0fe082f244d80643eec2c67f8",
+          "spec_file_sha256": "0d3886aafe28adf63a0c2e866226e0351ec2481feba34bf5d07bd7087d5a8b8f",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "3a8cb280b2ae93c1ec6ccf241ac26518a5fa504b",
+          "spec_file_sha256": "7196dfe02d86b338f0846a52c38978946387b2bb5b9209734df9f951ac703526",
+          "why_revised": null
+        }
+      ]
+    },
+    "apt-cal5-seeded": {
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal5/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "e96f286b7e8e05608c2c6f9d3c6cddee85d2814b",
+          "spec_file_sha256": "c03e26eae133581831effb7e3a9bd0b3449456525d2356aeaa6a9fad3506c767",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash; regenerated when the handoff train merged the item 5 branch after DEC-49 (never run at 1.0 m)"
+        },
+        {
+          "n": 2,
+          "commit": "96569825e99950f8185c9826133e2e59c048a34b",
+          "spec_file_sha256": "f5a2615d26bffdbe013eaf96f593becfebdc1c6895b8260dd9bf725f790769db",
+          "why_revised": null
+        }
+      ]
+    }
+  },
+  "aside_runs": [
+    {
+      "dir": "apt-d6-seeded-on-the-reference-first-run",
+      "run_id": "apt-d6-seeded",
+      "fixture_revision": 1,
+      "kind": "older_fixture_revision"
+    },
+    {
+      "dir": "apt-d6-seeded.editor-flake-first-attempt",
+      "run_id": "apt-d6-seeded",
+      "fixture_revision": 2,
+      "kind": "launch_failure",
+      "cause": "The Unity editor's build ended after 16 s with 'Internal build system error. Request cancelled while reading the binlog' (4 such failures in about 100 launches, always at the start of a build; no scene was built and no episode ran). The fixture was not changed: the run was repeated unchanged in the next slice (val-s3b/apt-d6-seeded)."
+    },
+    {
+      "dir": "val-hum5/unity-d8-seeded",
+      "run_id": "unity-d8-seeded",
+      "fixture_revision": 1,
+      "kind": "evidence_gap",
+      "cause": "The suite's per-seed evidence list did not collect the validation's feet side file (validation_feet/) or injection.json, which the PlayMode launch wrote: the telemetry, the gates and the replays of this run are complete (the toe columns came from the telemetry writer: H.dyn_foot_skating 0.186 on the clean humanoid and 1.0 on D8 on every seed), but the side-file DM4a of the table and the injection record are missing. The collector was fixed and the run repeated unchanged (val-hum6)."
+    },
+    {
+      "dir": "val-hum5/var-humanoid",
+      "run_id": "var-humanoid",
+      "fixture_revision": 1,
+      "kind": "evidence_gap",
+      "cause": "The suite's per-seed evidence list did not collect the validation's feet side file (validation_feet/) or injection.json, which the PlayMode launch wrote: the telemetry, the gates and the replays of this run are complete (the toe columns came from the telemetry writer: H.dyn_foot_skating 0.186 on the clean humanoid and 1.0 on D8 on every seed), but the side-file DM4a of the table and the injection record are missing. The collector was fixed and the run repeated unchanged (val-hum6)."
+    },
+    {
+      "dir": "val-d5/unity-d5-seeded",
+      "run_id": "unity-d5-seeded",
+      "fixture_revision": 1,
+      "kind": "evidence_gap",
+      "cause": "The first D5 run: the suite's per-seed evidence list did not collect injection.json (the record that the chair was moved to the NavIgnored layer and the surface rebuilt) or the feet side file; the telemetry, the gates and the replays are complete and agree with the rerun (arrival 7.06 s against 7.04 s). The collector was fixed and the run repeated unchanged (val-d5b)."
+    },
+    {
+      "dir": "val-hum4/var-humanoid",
+      "run_id": "var-humanoid",
+      "fixture_revision": 1,
+      "kind": "superseded_unchanged",
+      "cause": "The clean humanoid run of the A02-build verification (s3-e2zz, 20 Oct 07:17): made before the toe-column writer and the feet side file existed, so its telemetry has no toe cells; its gates and replays are complete (no failing gate on 3 seeds, bit-identical replays). The fixture is unchanged: val-hum6 is the run judged."
+    },
+    {
+      "dir": "apt-val-r3/var-ramp15.editmode-hang-first-attempt",
+      "run_id": "var-ramp15",
+      "fixture_revision": 2,
+      "kind": "launch_failure",
+      "cause": "The perturbed re-validation's first var-ramp15 launch (22 Oct 17:01): the Build passed, then the EditMode editor stalled after its initial asset refresh ('Unloading 55 Unused Serialized files', no test started) until the suite stopped it at its 900 s timeout ('IPC stream failed to read'); no other lane held the worker. No test and no episode ran, so the run directory held nothing; the workspace's build receipt, build phases and editmode.log are kept in it. The fixture was not changed: the run was repeated unchanged after the batch (apt-val-r3/var-ramp15)."
+    },
+    {
+      "dir": "apt-val-r3/apt-d10b-seeded.editor-flake-first-attempt",
+      "run_id": "apt-d10b-seeded",
+      "fixture_revision": 2,
+      "kind": "launch_failure",
+      "cause": "The perturbed re-validation's first apt-d10b-seeded launch (22 Oct 17:45): the Build ended after 18 s with 'Internal build system error. Request cancelled while reading the binlog ... Cannot access a closed pipe' and then 'Scripts have compiler errors' (the editor's build backend flake; no scene was built, no test and no episode ran). The fixture was not changed: the run was repeated unchanged after the batch (apt-val-r3/apt-d10b-seeded)."
+    }
+  ],
+  "retired": {
+    "apt-d16-seeded": {
+      "why": "retired by DEC-56 (26 Oct 2026, operator item 4): D1, D16 and D17 are validated in the yard (yard-d16), since DM1a measures nothing in the reference apartment; the fixture left the apartment's set and was never run on its last version",
+      "last_spec": "fixtures/v2/apartment_v1/defects/apt-d16/seeded_root.json",
+      "revisions": [
+        {
+          "n": 1,
+          "commit": "120b704a7b860db9ad4901579ca8b35cb1013de6",
+          "spec_file_sha256": "d122d870e806007793b21a76934546b2a68bb1b0ae54c502138595ff95c1b8e7",
+          "why_revised": "replaced by DEC-49 (23 Oct, the operator's G1a decision, not a run's finding): every doorway a Jackal route uses is 1.2 m, so the next version has the doorways and the threshold at 1.2 m and the rebuilt catalogue's hash (the door leaf 1.1 m); D15's and CAL1's controls take 1.2 m too"
+        },
+        {
+          "n": 2,
+          "commit": "68d8be94fa1486af79dd36fab3e34b03d2eeed73",
+          "spec_file_sha256": "592d280243e9a42b3c8c9d6b7f67559ca286a887220402aa9c55c1543a948efa",
+          "why_revised": null
+        }
+      ]
+    }
+  }
+}

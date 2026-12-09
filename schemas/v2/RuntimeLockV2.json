@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "ShaderCacheKey": {
+      "additionalProperties": false,
+      "description": "``workers.shader_cache.CacheKey``: the workspace's template hash is as the first launch sees it (staged bytes in).",
+      "properties": {
+        "catalogue_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Catalogue Sha256",
+          "type": "string"
+        },
+        "graphics_api": {
+          "enum": [
+            "Metal",
+            "Vulkan",
+            "Direct3D11",
+            "Direct3D12",
+            "OpenGLCore"
+          ],
+          "title": "Graphics Api",
+          "type": "string"
+        },
+        "template_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Template Sha256",
+          "type": "string"
+        },
+        "unity_version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+[fp]\\d+$",
+          "title": "Unity Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "unity_version",
+        "graphics_api",
+        "template_sha256",
+        "catalogue_sha256"
+      ],
+      "title": "ShaderCacheKey",
+      "type": "object"
+    },
+    "ShaderCachePin": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Cache Sha256",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/ShaderCacheKey"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Key Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "key",
+        "cache_sha256"
+      ],
+      "title": "ShaderCachePin",
+      "type": "object"
+    },
+    "WarmLibraryPin": {
+      "additionalProperties": false,
+      "description": "Reserved for the rest of S3-B32 (the full warm ``Library`` per template and bundle, 05 §12.2).",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/ShaderCacheKey"
+        },
+        "key_id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "title": "Key Id",
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Snapshot Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "key",
+        "snapshot_sha256"
+      ],
+      "title": "WarmLibraryPin",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/RuntimeLockV2.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concurrent_worker_allowance": {
+      "maximum": 2,
+      "minimum": 1,
+      "title": "Concurrent Worker Allowance",
+      "type": "integer"
+    },
+    "editor_path": {
+      "title": "Editor Path",
+      "type": "string"
+    },
+    "editor_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Editor Sha256",
+      "type": "string"
+    },
+    "editor_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+[fp]\\d+$",
+      "title": "Editor Version",
+      "type": "string"
+    },
+    "gate": {
+      "anyOf": [
+        {
+          "enum": [
+            "G1c",
+            "G2a",
+            "G2b",
+            "G3"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gate"
+    },
+    "gpu_driver_version": {
+      "minLength": 1,
+      "title": "Gpu Driver Version",
+      "type": "string"
+    },
+    "gpu_name": {
+      "minLength": 1,
+      "title": "Gpu Name",
+      "type": "string"
+    },
+    "graphics_api": {
+      "enum": [
+        "Metal",
+        "Vulkan",
+        "Direct3D11",
+        "Direct3D12",
+        "OpenGLCore"
+      ],
+      "title": "Graphics Api",
+      "type": "string"
+    },
+    "host_os": {
+      "enum": [
+        "Darwin",
+        "Linux",
+        "Windows"
+      ],
+      "title": "Host Os",
+      "type": "string"
+    },
+    "licence_mode": {
+      "enum": [
+        "personal",
+        "pro",
+        "enterprise",
+        "build_server"
+      ],
+      "title": "Licence Mode",
+      "type": "string"
+    },
+    "packages_lock_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Packages Lock Sha256",
+      "type": "string"
+    },
+    "render_mode": {
+      "const": "gpu",
+      "title": "Render Mode",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shader_caches": {
+      "items": {
+        "$ref": "#/$defs/ShaderCachePin"
+      },
+      "title": "Shader Caches",
+      "type": "array"
+    },
+    "template_dir": {
+      "const": "UnityProjectV2",
+      "default": "UnityProjectV2",
+      "title": "Template Dir",
+      "type": "string"
+    },
+    "template_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Template Sha256",
+      "type": "string"
+    },
+    "test_framework_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Test Framework Version",
+      "type": "string"
+    },
+    "urp_version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Urp Version",
+      "type": "string"
+    },
+    "warm_library_snapshots": {
+      "items": {
+        "$ref": "#/$defs/WarmLibraryPin"
+      },
+      "title": "Warm Library Snapshots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "editor_version",
+    "editor_path",
+    "editor_sha256",
+    "host_os",
+    "gpu_name",
+    "gpu_driver_version",
+    "graphics_api",
+    "urp_version",
+    "test_framework_version",
+    "packages_lock_sha256",
+    "render_mode",
+    "licence_mode",
+    "concurrent_worker_allowance",
+    "template_sha256"
+  ],
+  "title": "RuntimeLockV2",
+  "type": "object"
+}

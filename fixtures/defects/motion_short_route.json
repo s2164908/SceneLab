@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "defect_id": "motion_short_route",
+  "defect_class": "motion",
+  "base_fixture": "pipe20",
+  "description": "The final robot waypoint is z=18 instead of z=21, so the robot stops inside the pipe.",
+  "patches": [{"op": "replace", "json_pointer": "/robot/waypoints/1/z", "value": 18}],
+  "designated_metric": "robot_max_z_m",
+  "baseline_value": 21.0,
+  "defect_value": 18.0,
+  "target_value": 20.5,
+  "primary_failing_gate": "robot_max_z_m",
+  "hidden_from_agents": true
+}

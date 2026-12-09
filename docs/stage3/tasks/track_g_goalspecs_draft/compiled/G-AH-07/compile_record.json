@@ -1,0 +1,309 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13108,
+      "output_tokens": 7091,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/humanoid\",\"required_views\":[\"doorway_fixed\"],\"protected_ids\":[\"hum_0\",\"cleaning_cart\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"bedroom\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"dining_room\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"kitchen\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"east_window\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"single_bed\",\"collection\":\"objects\",\"asset_ids\":[\"bed_single\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"dining_table\",\"collection\":\"objects\",\"asset_ids\":[\"round_wooden_table_02\"]},{\"kind\":\"required_entity\",\"id\":\"dining_chair_a\",\"collection\":\"objects\",\"asset_ids\":[\"chair\"]},{\"kind\":\"required_entity\",\"id\":\"dining_chair_b\",\"collection\":\"objects\",\"asset_ids\":[\"chair\"]},{\"kind\":\"required_entity\",\"id\":\"dining_floor_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_round_floor\"]},{\"kind\":\"required_entity\",\"id\":\"fridge\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_fridge_large\"]},{\"kind\":\"required_entity\",\"id\":\"stove\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_stove\"]},{\"kind\":\"required_entity\",\"id\":\"kitchen_cabinet\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_cabinet_drawer\"]},{\"kind\":\"required_entity\",\"id\":\"cleaning_cart\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"stove\",\"b\":\"kitchen_cabinet\",\"params\":{}},{\"kind\":\"near\",\"a\":\"dining_chair_a\",\"b\":\"dining_table\",\"params\":{}},{\"kind\":\"near\",\"a\":\"dining_chair_b\",\"b\":\"dining_table\",\"params\":{}}],\"relation_wordings\":[\"next to\",\"with\",\"with\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-4.0,\"min_z\":-1.0,\"max_x\":-2.5,\"max_z\":0.5},\"goal_region\":{\"min_x\":5.0,\"min_z\":-0.5,\"max_x\":6.5,\"max_z\":1.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"cleaning_cart\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"coat_rack\",\"dining_table\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":90.0,\"elevation_deg\":30.0}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"doorway_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"doorway_fixed\"}]}",
+      "usd": "0.004857"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "f211f38e-f570-470f-9d37-cbae45998675",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "bedroom",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "dining_room",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "kitchen",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "east_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bed_single"
+        ],
+        "collection": "objects",
+        "id": "single_bed",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "round_wooden_table_02"
+        ],
+        "collection": "objects",
+        "id": "dining_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "dining_chair_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "dining_chair_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_round_floor"
+        ],
+        "collection": "objects",
+        "id": "dining_floor_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_fridge_large"
+        ],
+        "collection": "objects",
+        "id": "fridge",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_stove"
+        ],
+        "collection": "objects",
+        "id": "stove",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_cabinet_drawer"
+        ],
+        "collection": "objects",
+        "id": "kitchen_cabinet",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cleaning_cart",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 6.5,
+            "max_z": 1.0,
+            "min_x": 5.0,
+            "min_z": -0.5
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": -2.5,
+            "max_z": 0.5,
+            "min_x": -4.0,
+            "min_z": -1.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "cleaning_cart"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "coat_rack",
+          "dining_table"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 30.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "48eec4f95f0123f1257e8281d4af8ea4b36d984436c416d178d44bcf8c29a110",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "cleaning_cart"
+    ],
+    "relations": [
+      {
+        "a": "stove",
+        "b": "kitchen_cabinet",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "dining_chair_a",
+        "b": "dining_table",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "dining_chair_b",
+        "b": "dining_table",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "doorway_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/humanoid"
+  },
+  "input_tokens": 13108,
+  "label": "G-AH-07",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "table doorway"
+    }
+  ],
+  "output_tokens": 7091,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "next to"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "with"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "with"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Bright mid-morning sun pours through the east window as the humanoid walks from the bedroom, through the dining room, to the fridge in the kitchen. The bedroom has a single bed and a coat rack; the dining room has a round wooden table with two chairs and a standing floor lamp; the kitchen has the large fridge and the stove next to a kitchen cabinet with drawers. A cleaning cart rolls across the dining room in front of it, and it has to walk close by the coat rack and the round wooden table. The doorway camera should show its shadow.",
+  "task_prompt_sha256": "48eec4f95f0123f1257e8281d4af8ea4b36d984436c416d178d44bcf8c29a110",
+  "usd": "0.004857"
+}

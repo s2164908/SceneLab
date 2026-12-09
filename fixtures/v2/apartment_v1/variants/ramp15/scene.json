@@ -1,0 +1,935 @@
+{
+  "schema_version": "2.0",
+  "scene_id": "apartment_v1_reference_draft",
+  "family": "apartment_v1",
+  "units": "m",
+  "render_pipeline": "URP",
+  "seed": 0,
+  "template_ref": {
+    "template_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2"
+  },
+  "shell": {
+    "kind": "room",
+    "rooms": {
+      "hall": {
+        "polygon": [
+          {
+            "x": 0.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 0.0,
+            "z": 4.0
+          }
+        ],
+        "height_m": 2.6
+      },
+      "living": {
+        "polygon": [
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          }
+        ],
+        "height_m": 2.6
+      },
+      "kitchen": {
+        "polygon": [
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 6.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          }
+        ],
+        "height_m": 2.6
+      },
+      "store": {
+        "polygon": [
+          {
+            "x": 0.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          },
+          {
+            "x": 0.0,
+            "z": 6.0
+          }
+        ],
+        "height_m": 2.6
+      }
+    },
+    "openings": {
+      "door_living": {
+        "wall_ref": {
+          "room_id": "hall",
+          "edge": 1,
+          "offset_m": 2.0
+        },
+        "width_m": 1.2,
+        "height_m": 2.1,
+        "sill_m": 0.0
+      },
+      "door_store": {
+        "wall_ref": {
+          "room_id": "hall",
+          "edge": 2,
+          "offset_m": 1.5
+        },
+        "width_m": 1.2,
+        "height_m": 2.1,
+        "sill_m": 0.0
+      },
+      "door_kitchen": {
+        "wall_ref": {
+          "room_id": "living",
+          "edge": 2,
+          "offset_m": 4.0
+        },
+        "width_m": 1.2,
+        "height_m": 2.1,
+        "sill_m": 0.0
+      },
+      "west_window": {
+        "wall_ref": {
+          "room_id": "hall",
+          "edge": 3,
+          "offset_m": 2.0
+        },
+        "width_m": 1.2,
+        "height_m": 1.2,
+        "sill_m": 0.9
+      }
+    },
+    "features": {
+      "thr_living": {
+        "pose": {
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 2.0
+          },
+          "yaw_deg": 90.0
+        },
+        "width_m": 1.2,
+        "depth_m": 0.1,
+        "kind": "threshold",
+        "height_m": 0.03
+      },
+      "ramp_living": {
+        "pose": {
+          "position": {
+            "x": 5.6,
+            "y": 0.0,
+            "z": 1.75
+          },
+          "yaw_deg": 90.0
+        },
+        "width_m": 1.4,
+        "depth_m": 2.4,
+        "kind": "ramp",
+        "slope_deg": 15.0
+      }
+    }
+  },
+  "zones": {
+    "z_hall": {
+      "aabb_xz": {
+        "min_x": 0.0,
+        "min_z": 0.0,
+        "max_x": 3.0,
+        "max_z": 4.0
+      },
+      "owner_role": "zone_owner_1"
+    },
+    "z_living": {
+      "aabb_xz": {
+        "min_x": 3.0,
+        "min_z": 0.0,
+        "max_x": 8.0,
+        "max_z": 4.0
+      },
+      "owner_role": "zone_owner_2"
+    },
+    "z_kitchen": {
+      "aabb_xz": {
+        "min_x": 3.0,
+        "min_z": 4.0,
+        "max_x": 8.0,
+        "max_z": 6.0
+      },
+      "owner_role": "zone_owner_3"
+    },
+    "z_store": {
+      "aabb_xz": {
+        "min_x": 0.0,
+        "min_z": 4.0,
+        "max_x": 3.0,
+        "max_z": 6.0
+      },
+      "owner_role": "zone_owner_3"
+    }
+  },
+  "objects": {
+    "coat_rack_01": {
+      "asset_id": "coat_rack_standing",
+      "zone_id": "z_hall",
+      "transform": {
+        "position": {
+          "x": 0.4,
+          "y": 0.0,
+          "z": 0.4
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 4.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "wall_cabinet_01": {
+      "asset_id": "kitchen_cabinet_upper",
+      "zone_id": "z_hall",
+      "transform": {
+        "position": {
+          "x": 1.4,
+          "y": 1.4,
+          "z": 0.22
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "wall",
+        "ref_id": "hall"
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 20.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "nav": {
+        "role": "ignored"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "cart_01": {
+      "asset_id": "cleaning_cart",
+      "zone_id": "z_hall",
+      "transform": {
+        "position": {
+          "x": 2.2,
+          "y": 0.0,
+          "z": 0.7
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 25.0,
+        "material": "metal_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "grey"
+      },
+      "nav": {
+        "role": "obstacle_carving"
+      },
+      "motion": {
+        "kind": "scripted_path",
+        "keyframes": [
+          {
+            "t_s": 2.0,
+            "position": {
+              "x": 2.2,
+              "y": 0.0,
+              "z": 0.7
+            },
+            "yaw_deg": 0.0
+          },
+          {
+            "t_s": 10.0,
+            "position": {
+              "x": 2.2,
+              "y": 0.0,
+              "z": 3.0
+            },
+            "yaw_deg": 0.0
+          },
+          {
+            "t_s": 14.0,
+            "position": {
+              "x": 1.5,
+              "y": 0.0,
+              "z": 5.0
+            },
+            "yaw_deg": -20.0
+          }
+        ]
+      }
+    },
+    "door_store_leaf": {
+      "asset_id": "door_leaf",
+      "zone_id": "z_store",
+      "transform": {
+        "position": {
+          "x": 1.5,
+          "y": 0.0,
+          "z": 4.05
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 15.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "nav": {
+        "role": "obstacle_carving"
+      },
+      "motion": {
+        "kind": "hinge",
+        "keyframes": [
+          {
+            "t_s": 0.0,
+            "position": null,
+            "yaw_deg": 0.0
+          },
+          {
+            "t_s": 3.0,
+            "position": null,
+            "yaw_deg": 90.0
+          }
+        ]
+      }
+    },
+    "tv_cabinet_01": {
+      "asset_id": "cabinet_television",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 5.1,
+          "y": 0.0,
+          "z": 0.27
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 20.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "oak"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "tv_01": {
+      "asset_id": "television_modern",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 5.1,
+          "y": 0.62,
+          "z": 0.27
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "instance",
+        "ref_id": "tv_cabinet_01"
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 8.0,
+        "material": "metal_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "ignored"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "sofa_01": {
+      "asset_id": "lounge_sofa",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 7.57,
+          "y": 0.0,
+          "z": 3.0
+        },
+        "yaw_deg": 270.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 40.0,
+        "material": "fabric_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "coffee_table_01": {
+      "asset_id": "table_coffee",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 6.4,
+          "y": 0.0,
+          "z": 3.2
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 12.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "oak"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "armchair_01": {
+      "asset_id": "armchair_01",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 5.1,
+          "y": 0.0,
+          "z": 3.4
+        },
+        "yaw_deg": 180.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 15.0,
+        "material": "fabric_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "floor_lamp_01": {
+      "asset_id": "lamp_round_floor",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 3.3,
+          "y": 0.0,
+          "z": 0.35
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 3.0,
+        "material": "metal_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "plant_01": {
+      "asset_id": "potted_plant",
+      "zone_id": "z_living",
+      "transform": {
+        "position": {
+          "x": 7.6,
+          "y": 0.0,
+          "z": 0.5
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 4.0,
+        "material": "ceramic_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "kitchen_table_01": {
+      "asset_id": "round_wooden_table_02",
+      "zone_id": "z_kitchen",
+      "transform": {
+        "position": {
+          "x": 6.4,
+          "y": 0.0,
+          "z": 4.6
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "static",
+        "mass_kg": 12.0,
+        "material": "wood_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "mug_01": {
+      "asset_id": "mug",
+      "zone_id": "z_kitchen",
+      "transform": {
+        "position": {
+          "x": 6.4,
+          "y": 0.746,
+          "z": 4.6
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "instance",
+        "ref_id": "kitchen_table_01"
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 0.3,
+        "material": "ceramic_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "nav": {
+        "role": "ignored"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    },
+    "trashcan_01": {
+      "asset_id": "trashcan",
+      "zone_id": "z_kitchen",
+      "transform": {
+        "position": {
+          "x": 7.7,
+          "y": 0.0,
+          "z": 4.4
+        },
+        "yaw_deg": 0.0,
+        "uniform_scale": 1.0
+      },
+      "support": {
+        "kind": "floor",
+        "ref_id": null
+      },
+      "physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 1.5,
+        "material": "rubber_v1"
+      },
+      "render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "default"
+      },
+      "nav": {
+        "role": "obstacle_static"
+      },
+      "motion": {
+        "kind": "none",
+        "keyframes": []
+      }
+    }
+  },
+  "robots": {
+    "jackal_0": {
+      "prefab_id": "jackal_ab_v1",
+      "driver": "jackal_skid_steer_v1",
+      "spawn": {
+        "position": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 1.5
+        },
+        "yaw_deg": 70.0
+      },
+      "goal": {
+        "x": 6.4,
+        "y": 0.536,
+        "z": 1.75
+      },
+      "waypoints": [
+        {
+          "x": 2.5,
+          "y": 0.0,
+          "z": 2.0
+        },
+        {
+          "x": 3.5,
+          "y": 0.0,
+          "z": 2.0
+        }
+      ],
+      "max_speed_m_s": 0.8,
+      "payload": {
+        "mass_kg": 2.0,
+        "com_height_m": 0.3
+      },
+      "params": {
+        "base_offset_m": null,
+        "wheel_friction": 1.0
+      },
+      "render": {
+        "cast_shadows": "on"
+      }
+    }
+  },
+  "lighting": {
+    "mode": "realtime_only",
+    "sun": {
+      "azimuth_deg": 250.0,
+      "elevation_deg": 30.0,
+      "intensity": 1.2,
+      "shadows": "soft",
+      "attach_to": "world"
+    },
+    "lights": {
+      "lamp_hall": {
+        "type": "point",
+        "pose": {
+          "position": {
+            "x": 1.5,
+            "y": 2.4,
+            "z": 2.0
+          },
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0,
+          "roll_deg": 0.0
+        },
+        "attach_to": "world",
+        "range_m": 6.0,
+        "intensity": 3.0,
+        "spot_angle_deg": null,
+        "shadows": "hard"
+      },
+      "lamp_living": {
+        "type": "spot",
+        "pose": {
+          "position": {
+            "x": 5.5,
+            "y": 2.5,
+            "z": 2.0
+          },
+          "yaw_deg": 0.0,
+          "pitch_deg": 90.0,
+          "roll_deg": 0.0
+        },
+        "attach_to": "world",
+        "range_m": 8.0,
+        "intensity": 5.0,
+        "spot_angle_deg": 70.0,
+        "shadows": "soft"
+      },
+      "lamp_kitchen": {
+        "type": "point",
+        "pose": {
+          "position": {
+            "x": 5.5,
+            "y": 2.4,
+            "z": 5.0
+          },
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0,
+          "roll_deg": 0.0
+        },
+        "attach_to": "world",
+        "range_m": 5.0,
+        "intensity": 3.0,
+        "spot_angle_deg": null,
+        "shadows": "hard"
+      }
+    },
+    "urp": {
+      "shadow_distance_m": 25.0,
+      "cascade_count": 2
+    },
+    "exposure": {
+      "fixed_ev": 0.0
+    }
+  },
+  "navigation": {
+    "include_layers": [
+      "shell",
+      "floor",
+      "furniture"
+    ]
+  },
+  "motifs": {
+    "living_shelves": {
+      "motif": "AgainstWall",
+      "anchor_ref": "living",
+      "params": {
+        "asset_ids": [
+          "bookcase_open",
+          "bookcase_open"
+        ],
+        "edge": 0,
+        "start_offset_m": 0.5,
+        "gap_m": 1.6,
+        "wall_clearance_m": 0.02
+      }
+    },
+    "kitchen_units": {
+      "motif": "AgainstWall",
+      "anchor_ref": "kitchen",
+      "params": {
+        "asset_ids": [
+          "kitchen_fridge_large",
+          "kitchen_cabinet",
+          "kitchen_sink",
+          "kitchen_stove",
+          "kitchen_cabinet"
+        ],
+        "edge": 2,
+        "start_offset_m": 0.3,
+        "gap_m": 0.0,
+        "wall_clearance_m": 0.02
+      }
+    },
+    "kitchen_chairs": {
+      "motif": "Row",
+      "anchor_ref": "kitchen",
+      "params": {
+        "asset_id": "chair",
+        "count": 2,
+        "start": {
+          "x": 5.55,
+          "y": 0.0,
+          "z": 4.6
+        },
+        "direction_yaw_deg": 90.0,
+        "spacing_m": 1.7,
+        "member_yaw_deg": 90.0
+      }
+    },
+    "store_boxes": {
+      "motif": "TileGrid",
+      "anchor_ref": "store",
+      "params": {
+        "asset_id": "cardboard_box_closed",
+        "origin": {
+          "x": 2.15,
+          "y": 0.0,
+          "z": 5.15
+        },
+        "rows": 2,
+        "cols": 2,
+        "spacing_x_m": 0.5,
+        "spacing_z_m": 0.5,
+        "yaw_deg": 0.0
+      }
+    }
+  },
+  "presentation_camera": {
+    "pose": {
+      "position": {
+        "x": -1.5,
+        "y": 4.5,
+        "z": -1.5
+      },
+      "yaw_deg": 45.0,
+      "pitch_deg": 35.0,
+      "roll_deg": 0.0
+    },
+    "fov_deg": 60.0
+  },
+  "provenance": {
+    "exemplar_ids": [],
+    "asset_ids": []
+  }
+}

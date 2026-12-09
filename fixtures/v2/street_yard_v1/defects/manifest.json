@@ -1,0 +1,303 @@
+{
+  "bound_to": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_id": "street_yard_v1_draft",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9"
+  },
+  "fixtures": {
+    "validation-d12a-yard": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "5c2262d1f3416b48c67df8ef387a31fe19b9ad552fdf25ec36b702939edbd68e",
+      "defect_id": "D12a",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": true,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/shell/features/curb_west/height_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/street_yard_v1/reference/scene.json",
+      "reference_scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+      "seeded_root.json": "cc5a9bf33e3c507cf34f8099a80148b468ee3fa1418f6a323a546c43e7c45a21"
+    },
+    "validation-rr2-yard": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "e428dc76fed97119f9d66c9f0a085b261cec175441d0b53a083e6b38f48242ef",
+      "defect_id": "D11",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_robot_penetration"
+      ],
+      "detecting_metric": "DM2a",
+      "held_out": true,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/objects/lamp_rr2/nav/role",
+      "reference": "lamppost",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/lamppost/scene.json",
+      "reference_scene_sha256": "7350ae38115e8a379bd7097792c41ba725e674863b1ce8691bfbac5e60cf4745",
+      "reserve": "RR2",
+      "seeded_root.json": "00bb8b026ac7dfe33162543a98495f1ddb61bf9b7a6219e5b9086caae7c64cee"
+    },
+    "yard-cal4": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "5c2262d1f3416b48c67df8ef387a31fe19b9ad552fdf25ec36b702939edbd68e",
+      "defect_id": "CAL4",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.exposure_window"
+      ],
+      "detecting_metric": "exposure",
+      "held_out": false,
+      "lint_class": "calibration",
+      "lintability": "ok",
+      "needs_probe_streams": true,
+      "pointer": "/lighting/exposure/fixed_ev",
+      "reference": "reference",
+      "reference_scene": "catalogue/street_yard_v1/reference/scene.json",
+      "reference_scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+      "seeded_root.json": "798cc7f8645792a2b86d058b9ffc5d38b711e39bf5f440c8bb46b126e705d0c4"
+    },
+    "yard-d10a": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "749b10196839866cf909ee7b023d9b04dac1d5f80b495c3fc3ec40ec1f6a496e",
+      "defect_id": "D10a",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_tipover"
+      ],
+      "detecting_metric": "DM5",
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/payload/com_height_m",
+      "reference": "ramp20",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/ramp20/scene.json",
+      "reference_scene_sha256": "a22e9fed3dc1865213f616f7ee0c57113d32181e21d4a95024a63a732d2366d1",
+      "seeded_root.json": "507875de2344c4a33c74eebc1db4a6b7aa5df47a2e9ed42938940f467ad33fc9"
+    },
+    "yard-d10b": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "faa9b59fa2398e216f77338030d52e6d6ee008fd6787d0486ffcbbba270e2668",
+      "defect_id": "D10b",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/params/wheel_friction",
+      "reference": "ramp15",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/ramp15/scene.json",
+      "reference_scene_sha256": "636aa1a9369fa875144512d40d215ee5397ff3f4638ff8cd6867ab65b0a74770",
+      "seeded_root.json": "6ba60464b13f9af7022cd13f02c47256f5725b08b3274a7c7a9c4467360dbd58"
+    },
+    "yard-d14": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "4b83dcaf305a16e0ed990c29ca0bba4a8f6b3df296221643de184ce1331409e5",
+      "defect_id": "D14",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "detecting_metric": "LPI",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/lighting/sun/attach_to",
+      "reference": "pedturn",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/pedturn/scene.json",
+      "reference_scene_sha256": "57c7f7bcfe8024920bc65ac99063d5c91068e151e496ec182970b1308c7e0e46",
+      "seeded_root.json": "f68c5a5f2fcea2eda5fc5261d850183b7ca8b2a9016622ecfd2f1a8d3c1d13fd"
+    },
+    "yard-d16": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "db807323657dda199c6fb343c560eed073b149f074b7224c2e8d26bff57bacce",
+      "defect_id": "D16",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "detecting_metric": "DM1a",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": true,
+      "pointer": "/objects/pedestrian_01/render/cast_shadows",
+      "reference": "pedshade",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/pedshade/scene.json",
+      "reference_scene_sha256": "41119d43f4e44f342e2a42b4c493d7d1dd96a8cf3c11197c28bbb5086bfd4271",
+      "seeded_root.json": "48e0fcef13815447ee56a558279575bfa48f739c07465010063e2394ced4e85f"
+    },
+    "yard-d2": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "541487a259c71039baeadb07d296b4914662035d4c1a72e9c8cc7dd1e2425a6b",
+      "defect_id": "D2",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "detecting_metric": "DM1a",
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": true,
+      "pointer": "/lighting/urp/shadow_distance_m",
+      "reference": "reference",
+      "reference_scene": "catalogue/street_yard_v1/reference/scene.json",
+      "reference_scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+      "seeded_root.json": "a4cbe633807896ce1ce139b12e6743295fca14ad1c67d682c1e06f5e496e4fec"
+    },
+    "yard-d3": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "5c2262d1f3416b48c67df8ef387a31fe19b9ad552fdf25ec36b702939edbd68e",
+      "defect_id": "D3",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "detecting_metric": "LPI",
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/lighting/sun/attach_to",
+      "reference": "reference",
+      "reference_scene": "catalogue/street_yard_v1/reference/scene.json",
+      "reference_scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2",
+      "seeded_root.json": "6d95b623cd5da01d72a9e4d59d509b17276a7c34133f951851c385db370c9f84"
+    },
+    "yard-rr1": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "914bcfd97f0c7af23236586a6822e24a6c3aed0ef6d3dff3886da99284bf1882",
+      "defect_id": "D4",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/objects/gate_rr1/nav/role",
+      "reference": "gate",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/gate/scene.json",
+      "reference_scene_sha256": "94aea1317b5b70eab590038b75a197eda14e78848460fdc381ddf45a1c89b5c8",
+      "reserve": "RR1",
+      "seeded_root.json": "b2ae760c2033844b8712507335702e2f18867de2063e620df287cd283957b2e6"
+    },
+    "yard-rr6": {
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "e5f06c3ba28cfe64dd2be45b58ae2a63f22a11efb17938c37ec1fdb4dfc8c264",
+      "defect_id": "D10b",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "lintability": "ok",
+      "needs_probe_streams": false,
+      "pointer": "/robots/jackal_0/params/wheel_friction",
+      "reference": "ramp10",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/ramp10/scene.json",
+      "reference_scene_sha256": "26241afb0b5ca0d7c5ad0814ee39ec913435242c8226099e36eedc98ad724a56",
+      "reserve": "RR6",
+      "seeded_root.json": "a4fc177c21eb74f73ef5776a12b06e28a81e28d9a43022666b8cfbf7026964ca"
+    },
+    "yard-rr7": {
+      "blocked": "the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change)",
+      "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+      "control.json": "308ac6b9502a965d0169fa6485ed80dc918d512be20acdf2bab26439ce872fba",
+      "defect_id": "D2",
+      "depends_on_the_freeze": [
+        "the layout hash (the reference's spec_sha256) and the catalogue hash (street_yard_v1_draft)",
+        "the kit import scales and the 4 m tile size of catalogue/street_yard_v1/defs.json",
+        "entity ids, poses and routes of the draft reference yard (frozen at G2b)"
+      ],
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "detecting_metric": "DM1a",
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "lintability": "ok",
+      "needs_probe_streams": true,
+      "pointer": "/lighting/urp/shadow_distance_m",
+      "reference": "humanoid",
+      "reference_scene": "fixtures/v2/street_yard_v1/variants/humanoid/scene.json",
+      "reference_scene_sha256": "8363bedf8084b7d802e27d0ceaabb9a0f2c9a51cbff359f5d6f4fc6fd6388887",
+      "reserve": "RR7",
+      "seeded_root.json": "d2b5152cc6e9eb81e80828c8e7aaa34c387b415ee3441d27885129a82cac1962"
+    }
+  },
+  "held_out_classes": [
+    "D11",
+    "D12"
+  ],
+  "schema_version": "2.0"
+}

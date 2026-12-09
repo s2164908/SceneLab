@@ -1,0 +1,164 @@
+{
+  "budget_usd": 0.1,
+  "calls": 4,
+  "dry_run": false,
+  "endpoint": "https://api.deepseek.com/anthropic",
+  "findings": {
+    "DP3": {
+      "output": {
+        "answer": "4",
+        "output_tokens": 44,
+        "thinking_chars": 136
+      },
+      "passback": {
+        "reasoning_input_tokens": 0,
+        "turn1_output_tokens": 287,
+        "turn1_thinking_chars": 450,
+        "turn2_input_passed_back": [
+          641,
+          "ok",
+          200
+        ],
+        "turn2_input_stripped": [
+          641,
+          "ok",
+          200
+        ]
+      }
+    }
+  },
+  "finished_at": "2026-10-15T07:59:20+00:00",
+  "model": "deepseek-flash",
+  "price_table_sha256": "acd63b254528a0294d8246a166766e1a2d1ede7f3d63eefb775abe2f9328bf21",
+  "probe_set": "deepseek-probes-v1",
+  "rates_usd_per_mtok": {
+    "input_cache_hit": 0.006,
+    "input_cache_miss": 0.3,
+    "output": 1.2
+  },
+  "records": [
+    {
+      "body_bytes": 290,
+      "content_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_upper_usd": 7.5e-05,
+      "cost_usd": 7.5e-05,
+      "effort": "high",
+      "est_input_tokens": 253,
+      "http_status": 200,
+      "label": "reasoning billed as output",
+      "latency_s": 1.62,
+      "max_tokens": 2048,
+      "probe": "DP3",
+      "request_id": "d60f3cef-b4a8-493c-9241-efdc8dec1c8f",
+      "reserved_usd": 0.002534,
+      "served_model": "deepseek-flash",
+      "status": "ok",
+      "stop_reason": "end_turn",
+      "text": "4",
+      "thinking_chars": 136,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 75,
+        "output_tokens": 44
+      }
+    },
+    {
+      "body_bytes": 539,
+      "content_types": [
+        "thinking",
+        "tool_use"
+      ],
+      "cost_upper_usd": 0.000445,
+      "cost_usd": 0.000445,
+      "effort": "high",
+      "est_input_tokens": 326,
+      "http_status": 200,
+      "label": "long reasoning: turn 1 (tool call)",
+      "latency_s": 1.701,
+      "max_tokens": 4096,
+      "probe": "DP3",
+      "request_id": "bf18f801-c024-484b-84a3-86f403daafd6",
+      "reserved_usd": 0.005013,
+      "served_model": "deepseek-flash",
+      "status": "ok",
+      "stop_reason": "tool_use",
+      "text": "",
+      "thinking_chars": 450,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 337,
+        "output_tokens": 287
+      }
+    },
+    {
+      "body_bytes": 1357,
+      "content_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_upper_usd": 0.000238,
+      "cost_usd": 0.000163,
+      "effort": "low",
+      "est_input_tokens": 484,
+      "http_status": 200,
+      "label": "long reasoning: turn 2, reasoning passed back",
+      "latency_s": 1.087,
+      "max_tokens": 256,
+      "probe": "DP3",
+      "request_id": "a9c95e7b-8a7b-4952-a480-02e8a20f52b9",
+      "reserved_usd": 0.000452,
+      "served_model": "deepseek-flash",
+      "status": "ok",
+      "stop_reason": "end_turn",
+      "text": "The smallest prime greater than 2000 is **2003**. I called `view_frame` with frame_id **'f2003'** \u2014 the frame shows a blue wall.",
+      "thinking_chars": 0,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 256,
+        "input_tokens": 385,
+        "output_tokens": 38
+      }
+    },
+    {
+      "body_bytes": 815,
+      "content_types": [
+        "thinking",
+        "text"
+      ],
+      "cost_upper_usd": 0.000297,
+      "cost_usd": 0.000148,
+      "effort": "low",
+      "est_input_tokens": 334,
+      "http_status": 200,
+      "label": "long reasoning: turn 2, reasoning stripped",
+      "latency_s": 1.257,
+      "max_tokens": 256,
+      "probe": "DP3",
+      "request_id": "bfb5cb4c-1ece-4970-b752-90989c27a71f",
+      "reserved_usd": 0.000407,
+      "served_model": "deepseek-flash",
+      "status": "ok",
+      "stop_reason": "end_turn",
+      "text": "The smallest prime greater than 2000 is **2003** (2001 is divisible by 3, and 2002 is even).\n\nI called `view_frame` with frame_id `f2003` \u2014 the frame shows a blue wall.",
+      "thinking_chars": 100,
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 507,
+        "input_tokens": 134,
+        "output_tokens": 87
+      }
+    }
+  ],
+  "schema_version": "1.0",
+  "served_models": [
+    "deepseek-flash"
+  ],
+  "spent_upper_usd": 0.001055,
+  "spent_usd": 0.000831,
+  "started_at": "2026-10-15T07:59:14+00:00"
+}

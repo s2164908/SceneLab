@@ -1,0 +1,831 @@
+{
+  "id": "cbb4f33c84765250",
+  "name": "SceneLab Run Control",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scenelab-run",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "c3ac99ef-84c3-5085-8452-33381d14a96c",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "bc771cfc-64f5-5ec1-8927-d5951ca218bc"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56f619c5-2115-510e-81fe-eb5dcd171cba",
+              "name": "api_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "58ec5881-7456-5d56-aecd-f82023d4127d",
+              "name": "callback_id",
+              "value": "n8n_terminal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "42565a67-fdc0-5e68-b777-b0660d0a3b87",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ValidateInput: structural validation only. SceneLab re-validates everything; callers may only\n// LOWER budget limits (the API enforces the operator ceiling) and can never pick a callback URL.\nconst item = $input.first().json;\nconst body = item.body ?? {};\nconst errors = [];\nconst allowed = new Set(['prompt', 'condition', 'seed', 'benchmark_fixture', 'budget', 'request_id']);\nfor (const key of Object.keys(body)) {\n  if (!allowed.has(key)) errors.push(`unknown field: ${key}`);\n}\nif (typeof body.prompt !== 'string' || body.prompt.length < 1 || body.prompt.length > 8000) {\n  errors.push('prompt must be a string of 1..8000 characters');\n}\nif (!['A', 'B', 'C', 'D', 'E', 'F'].includes(body.condition)) errors.push('condition must be one of A..F');\nif (!Number.isInteger(body.seed) || body.seed < 0 || body.seed > 2147483647) {\n  errors.push('seed must be an integer in [0, 2147483647]');\n}\nif (body.benchmark_fixture != null && !/^[a-z0-9_]{1,64}$/.test(String(body.benchmark_fixture))) {\n  errors.push('benchmark_fixture is invalid');\n}\nif (body.budget != null && (typeof body.budget !== 'object' || Array.isArray(body.budget))) {\n  errors.push('budget must be an object');\n}\nconst requestId = typeof body.request_id === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(body.request_id)\n  ? body.request_id\n  : `exec-${$execution.id}`;\nconst cfg = $('Config').first().json;\nconst request = {\n  prompt: body.prompt,\n  condition: body.condition,\n  seed: body.seed,\n  benchmark_fixture: body.benchmark_fixture ?? null,\n  callback_id: cfg.callback_id,\n};\nif (body.budget) request.budget = body.budget;\nreturn [{ json: { valid: errors.length === 0, errors, request, idempotencyKey: requestId, apiBaseUrl: cfg.api_base_url } }];\n"
+      },
+      "id": "7bf08224-bcf7-5b28-a44a-b4450c73eda0",
+      "name": "ValidateInput",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "7a9a9a91-3f28-5c1a-900c-b42307ec4c00",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "64b7961e-8302-51db-9a29-bef2ba1da79a",
+      "name": "IsValid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ code: 'VALIDATION_ERROR', errors: $json.errors }) }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "76f87110-900a-5b77-a62f-fece8cd9263d",
+      "name": "RespondInvalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.apiBaseUrl }}/v1/runs",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotencyKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.request) }}"
+      },
+      "id": "9532c1b3-3203-5bc7-bc66-a40748c30d5f",
+      "name": "CreateRun",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        -80
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "scenelab-api-token",
+          "name": "SceneLab API token (n8n role)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ run_id: $json.run_id, status: $json.status }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "d92993de-34b8-5e68-94b6-b205a10c9086",
+      "name": "RespondAccepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scenelab-terminal",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "2b4e08e9-a575-5304-a611-53bff86f6c80",
+      "name": "WaitForTerminalCallback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        360
+      ],
+      "webhookId": "1c3a17f1-9e13-5af4-a573-ff7c4314e792"
+    },
+    {
+      "parameters": {
+        "jsCode": "// VerifySignature: HMAC-SHA256 over the reproducible signing string\n//   <timestamp>.<delivery_id>.<run_id>.<status>.<terminal_revision>.<manifest_sha256 or ''>\n// Unsigned fields (budget, result_url, ...) are ignored: FetchResult reads the authoritative result\n// from the SceneLab API with n8n's own credential.\nconst crypto = require('crypto');\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst body = item.body || {};\nconst secret = $env.SCENELAB_CALLBACK_SECRET_N8N;\nif (!secret) throw new Error('SCENELAB_CALLBACK_SECRET_N8N is not set');\nconst timestamp = Number(headers['x-scenelab-timestamp']);\nconst signature = String(headers['x-scenelab-signature'] || '');\nconst message = [\n  String(timestamp), body.delivery_id, body.run_id, body.status,\n  String(body.terminal_revision), body.manifest_sha256 || '',\n].join('.');\nconst expected = 'sha256=' + crypto.createHmac('sha256', secret).update(message).digest('hex');\nconst fresh = Number.isFinite(timestamp) && Math.abs(Date.now() / 1000 - timestamp) <= 300;\nconst a = Buffer.from(expected);\nconst b = Buffer.from(signature);\nconst authentic = fresh && a.length === b.length && crypto.timingSafeEqual(a, b);\nif (!authentic) return [{ json: { ok: false, duplicate: false, reason: 'invalid signature or stale timestamp' } }];\n// One terminal presentation per delivery and per (run, revision).\nconst store = $getWorkflowStaticData('global');\nstore.seen = store.seen || {};\nconst key = `${body.run_id}:${body.terminal_revision}`;\nconst duplicate = Boolean(store.seen[body.delivery_id] || store.seen[key]);\nif (!duplicate) {\n  store.seen[body.delivery_id] = Date.now();\n  store.seen[key] = Date.now();\n  const keys = Object.keys(store.seen);\n  if (keys.length > 1000) keys.sort((x, y) => store.seen[x] - store.seen[y]).slice(0, keys.length - 1000).forEach((k) => delete store.seen[k]);\n}\nreturn [{ json: { ok: true, duplicate, run_id: body.run_id, status: body.status, terminal_revision: body.terminal_revision } }];\n"
+      },
+      "id": "9c8f46a1-2f2b-5fb0-9ccf-67943a132313",
+      "name": "VerifySignature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "686b35c6-babe-5ddf-8495-ea97928ba41e",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6d7add05-41ab-588b-a6bf-0de03d39d065",
+      "name": "IsAuthentic",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        440,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "f9b5df5a-01ec-5bfd-8662-8506d4a99c45",
+              "leftValue": "={{ $json.duplicate }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6dd7e738-d422-5eb6-b444-2253052521db",
+      "name": "IsNewDelivery",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4705fab1-5887-5ca7-b6d0-f301ec614152",
+              "name": "api_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "727ca4e2-5ffc-5cb4-b431-978c278d32ee",
+              "name": "callback_id",
+              "value": "n8n_terminal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "1a1d2b2c-ab1a-54a5-a931-ed23707cbcc7",
+      "name": "ConfigCallback",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('ConfigCallback').first().json.api_base_url }}/v1/runs/{{ $('VerifySignature').first().json.run_id }}/result",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "a1a6bd4f-48cf-5831-a5f5-0b330452302e",
+      "name": "FetchResult",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        360
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "scenelab-api-token",
+          "name": "SceneLab API token (n8n role)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "5864167e-ec45-5732-af29-bf87233a36ac",
+              "leftValue": "={{ $json.accepted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "379ab002-9f74-5373-9da2-6b9e5465a962",
+      "name": "IsAccepted",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// PresentArtifacts: only an ACCEPTED result (H and V on every replay) is presented as accepted.\nconst r = $input.first().json;\nif (r.accepted !== true || r.status !== 'ACCEPTED') throw new Error('refusing to present a non-accepted result as accepted');\nconst cfg = $('ConfigCallback').first().json;\nreturn [{ json: {\n  presentation: 'accepted',\n  run_id: r.run_id,\n  selected_candidate_id: r.selected_candidate_id,\n  accepted_manifest_sha256: r.accepted_manifest_sha256,\n  budget_usage: r.budget_usage,\n  limitations: r.limitations,\n  artifact_index: `${cfg.api_base_url}/v1/runs/${r.run_id}/result`,\n} }];\n"
+      },
+      "id": "2b1197ff-ec7f-5552-8ef7-601d39e68986",
+      "name": "PresentArtifacts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "afce656c-7cc9-545f-90e8-d395de793277",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "NEEDS_OPERATOR",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1ed695a6-ba37-572b-9aa9-c244551bf9de",
+      "name": "IsOperatorNeeded",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Human gate: a concrete licence/runtime problem or explicit policy exception. This grants no permission and raises no limit.\nconst r = $input.first().json;\nreturn [{ json: {\n  presentation: 'needs_operator',\n  run_id: r.run_id,\n  status: r.status,\n  accepted: false,\n  terminal_reason: r.terminal_reason,\n  best_effort_candidate_id: r.best_effort_candidate_id,\n  diagnostic_artifact_count: (r.diagnostic_artifact_refs || []).length,\n  limitations: r.limitations,\n} }];\n"
+      },
+      "id": "2b5136ce-2621-59be-afd3-197fcea9f37d",
+      "name": "NeedsOperator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "5936e615-0508-59e7-9f7b-e320b69f298a",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "STOPPED_BUDGET",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "45a6e6c4-6b20-532f-aeb2-a54278b52b8f",
+      "name": "IsStopped",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Budget/wall-time stop: best-effort diagnostics only, never an accepted result.\nconst r = $input.first().json;\nreturn [{ json: {\n  presentation: 'stopped',\n  run_id: r.run_id,\n  status: r.status,\n  accepted: false,\n  terminal_reason: r.terminal_reason,\n  best_effort_candidate_id: r.best_effort_candidate_id,\n  diagnostic_artifact_count: (r.diagnostic_artifact_refs || []).length,\n  limitations: r.limitations,\n} }];\n"
+      },
+      "id": "9bed94b9-2c33-57da-adfb-bc329b1c85df",
+      "name": "PresentStopped",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Failed or cancelled run: diagnostics only, accepted=false.\nconst r = $input.first().json;\nreturn [{ json: {\n  presentation: 'failed',\n  run_id: r.run_id,\n  status: r.status,\n  accepted: false,\n  terminal_reason: r.terminal_reason,\n  best_effort_candidate_id: r.best_effort_candidate_id,\n  diagnostic_artifact_count: (r.diagnostic_artifact_refs || []).length,\n  limitations: r.limitations,\n} }];\n"
+      },
+      "id": "8976b96d-06cc-52bd-b8c7-4415f3926b86",
+      "name": "PresentFailed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        620
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "89938292-e77a-5aa8-add6-aa835f3cb7c9",
+      "name": "IgnoreInvalidCallback",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        520
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "c6eea523-8c99-578d-ba5e-f64e06dcc100",
+      "name": "IgnoreDuplicateDelivery",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        880,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scenelab-cancel",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "fb6fc3a4-4741-50bc-ad12-95cfeff145ad",
+      "name": "CancelWebhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        760
+      ],
+      "webhookId": "7705923a-fcd1-5cd8-9aaa-d521eb8b49a2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fe751ff2-c8cb-540e-9a30-d418d68e0c68",
+              "name": "api_base_url",
+              "value": "http://127.0.0.1:8000",
+              "type": "string"
+            },
+            {
+              "id": "beaae557-195f-5fb8-a862-aae0e181cc67",
+              "name": "callback_id",
+              "value": "n8n_terminal",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c6392de3-1705-5aaf-b16e-58c1bf219ce3",
+      "name": "ConfigCancel",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('ConfigCancel').first().json.api_base_url }}/v1/runs/{{ $('CancelWebhook').first().json.body.run_id }}/cancel",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'cancel-' + $('CancelWebhook').first().json.body.run_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ reason: String($('CancelWebhook').first().json.body.reason || 'cancelled via n8n').slice(0, 500) }) }}"
+      },
+      "id": "f477383b-8a89-585f-9b57-6310c43c80ef",
+      "name": "CancelRun",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        760
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "scenelab-api-token",
+          "name": "SceneLab API token (n8n role)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ run_id: $json.run_id, status: $json.status }) }}",
+        "options": {
+          "responseCode": 202
+        }
+      },
+      "id": "5c379c1f-9d23-5396-bca4-e809d1050c9f",
+      "name": "RespondCancel",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        760
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "ValidateInput",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ValidateInput": {
+      "main": [
+        [
+          {
+            "node": "IsValid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsValid": {
+      "main": [
+        [
+          {
+            "node": "CreateRun",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "RespondInvalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CreateRun": {
+      "main": [
+        [
+          {
+            "node": "RespondAccepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WaitForTerminalCallback": {
+      "main": [
+        [
+          {
+            "node": "VerifySignature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VerifySignature": {
+      "main": [
+        [
+          {
+            "node": "IsAuthentic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsAuthentic": {
+      "main": [
+        [
+          {
+            "node": "IsNewDelivery",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IgnoreInvalidCallback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsNewDelivery": {
+      "main": [
+        [
+          {
+            "node": "ConfigCallback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IgnoreDuplicateDelivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConfigCallback": {
+      "main": [
+        [
+          {
+            "node": "FetchResult",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FetchResult": {
+      "main": [
+        [
+          {
+            "node": "IsAccepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsAccepted": {
+      "main": [
+        [
+          {
+            "node": "PresentArtifacts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IsOperatorNeeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsOperatorNeeded": {
+      "main": [
+        [
+          {
+            "node": "NeedsOperator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IsStopped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IsStopped": {
+      "main": [
+        [
+          {
+            "node": "PresentStopped",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PresentFailed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CancelWebhook": {
+      "main": [
+        [
+          {
+            "node": "ConfigCancel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConfigCancel": {
+      "main": [
+        [
+          {
+            "node": "CancelRun",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CancelRun": {
+      "main": [
+        [
+          {
+            "node": "RespondCancel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "scenelab": {
+      "generated_by": "scripts/make_n8n_workflow.py",
+      "note": "Credential references only; no secrets. See docs/protocol.md for the n8n environment prerequisites.",
+      "verified_in_n8n": false
+    }
+  }
+}

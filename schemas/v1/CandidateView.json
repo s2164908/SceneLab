@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "CandidateKind": {
+      "enum": [
+        "initial",
+        "debug",
+        "refine",
+        "explore"
+      ],
+      "title": "CandidateKind",
+      "type": "string"
+    },
+    "CandidateStatus": {
+      "enum": [
+        "PROPOSED",
+        "VALIDATED",
+        "QUEUED",
+        "EXECUTING",
+        "EVIDENCE_READY",
+        "CRITIQUED",
+        "ELIGIBLE",
+        "INELIGIBLE",
+        "RANKED",
+        "SELECTED",
+        "DISCARDED"
+      ],
+      "title": "CandidateStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/CandidateView.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "hard_gate_status": {
+      "default": "unknown",
+      "enum": [
+        "unknown",
+        "pass",
+        "fail"
+      ],
+      "title": "Hard Gate Status",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/CandidateKind"
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Id"
+    },
+    "rank_score": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rank Score"
+    },
+    "root_id": {
+      "format": "uuid",
+      "title": "Root Id",
+      "type": "string"
+    },
+    "round": {
+      "minimum": 0,
+      "title": "Round",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CandidateStatus"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "run_id",
+    "root_id",
+    "kind",
+    "round",
+    "status",
+    "spec_sha256",
+    "created_at"
+  ],
+  "title": "CandidateView",
+  "type": "object"
+}

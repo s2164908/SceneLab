@@ -1,0 +1,1442 @@
+{
+  "catalogue": "catalogue/apartment_v1/catalogue.json",
+  "control_bands": {
+    "H.dyn_arrival": {
+      "band": [
+        7.08,
+        7.6
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_light_pose": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_prop_displacement": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_robot_penetration": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_shadow_ghost": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_shadow_presence": {
+      "band": [
+        1.0,
+        1.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_stuck": {
+      "band": [
+        0.06,
+        0.06
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_tipover": {
+      "band": [
+        11.06204,
+        11.75379
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.goal_relations": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.required_entities": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.static_penetration": {
+      "band": [
+        1e-06,
+        1e-06
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.support": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    }
+  },
+  "control_bands_exclude": [],
+  "detection_notes": {
+    "D10b": "DM3 stuck reads instantaneous speed as 05 section 11 defines it (under 0.05 m/s for more than 3 s), so a Jackal whose wheels spin on the ramp jitters above 0.05 m/s and is detected by H.dyn_arrival, not H.dyn_stuck. Arrival is the effective detector until DM6 (wheel slip; 'spinning counts toward stuck') exists. A 3 s net-displacement reading at the plan's own bound would fail clean controls on ordinary corner turns (artifacts/dm3-stuck-offline-r1/)."
+  },
+  "episode_inputs": {
+    "none": [],
+    "v2": [
+      "apt-cal5-seeded",
+      "ref"
+    ]
+  },
+  "fixture_revisions": {
+    "apt-cal1-seeded": 2,
+    "apt-cal2-seeded": 2,
+    "apt-cal3-seeded": 2,
+    "apt-cal4-seeded": 2,
+    "apt-cal5-seeded": 2,
+    "apt-d10a-control": 3,
+    "apt-d10a-seeded": 3,
+    "apt-d10b-seeded": 3,
+    "apt-d14-seeded": 2,
+    "apt-d15-seeded": 2,
+    "apt-d16-seeded": 2,
+    "apt-d3-seeded": 2,
+    "apt-d4-seeded": 10,
+    "apt-d6-seeded": 5,
+    "apt-d9-seeded": 2,
+    "apt-rr5-seeded": 2,
+    "ref": 2,
+    "unity-d5-seeded": 2,
+    "unity-d8-seeded": 2,
+    "validation-d12b-apt-seeded": 2,
+    "var-cart_parks": 4,
+    "var-chair_route": 2,
+    "var-humanoid": 2,
+    "var-humanoid_pass": 2,
+    "var-ramp15": 3,
+    "var-ramp20": 3,
+    "var-store_route": 10
+  },
+  "fixtures": {
+    "apt-cal5-seeded": {
+      "build_success": true,
+      "defect_id": "CAL5",
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.216357,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.114328,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.07589,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085261,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075786,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085447,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.202873,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.110062,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075011,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.083078,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075019,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.083017,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.214583,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.113823,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075726,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.084943,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075836,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.084835,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 2,
+      "fixture_revisions": 2,
+      "held_out": false,
+      "injection": null,
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [
+            "H.required_views"
+          ],
+          "hard_failures": [
+            "H.required_views"
+          ],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.08,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 10.723981,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [
+            "H.required_views"
+          ],
+          "hard_failures": [
+            "H.required_views"
+          ],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.62,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 10.482035,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [
+            "H.required_views"
+          ],
+          "hard_failures": [
+            "H.required_views"
+          ],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.08,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 10.317302,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "seeded",
+      "spec": "fixtures/v2/apartment_v1/defects/apt-cal5/seeded_root.json",
+      "spec_sha256": "87e4ad17bc7bd1908ed9a4aef4bb251c67c27362c6b2caf3e695098a641116de",
+      "task_id": "apt-cal5",
+      "template_sha256": "57a073873513d711ac50a4362a26956bba183751ddbf80b5a8ad88346dc8a8b4"
+    },
+    "ref": {
+      "build_success": true,
+      "defect_id": null,
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.216351,
+            "t": 0.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.162553,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.114999,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.076401,
+            "t": 10.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.158733,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085472,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.076496,
+            "t": 20.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.158733,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085388,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.202873,
+            "t": 0.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.156771,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.110709,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075277,
+            "t": 10.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.152136,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.083488,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.075232,
+            "t": 20.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.152119,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.083557,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.21458,
+            "t": 0.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.161866,
+            "t": 0.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.114494,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.076265,
+            "t": 10.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.157834,
+            "t": 10.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085279,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.076155,
+            "t": 20.0
+          },
+          {
+            "camera": "doorway_fixed",
+            "floor_median_luminance": 0.157939,
+            "t": 20.0
+          },
+          {
+            "camera": "room_fixed",
+            "floor_median_luminance": 0.085428,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 2,
+      "fixture_revisions": 2,
+      "held_out": false,
+      "injection": null,
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.08,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 1.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 11.547238,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.6,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 1.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 11.75379,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 7.08,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 1.0,
+            "H.dyn_stuck": 0.06,
+            "H.dyn_tipover": 11.06204,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 1e-06,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "reference",
+      "spec": "catalogue/apartment_v1/reference/scene.json",
+      "spec_sha256": "438cb0e1b09ef01c2808219a420d18125174b9896b7db79d7695da0ff3ff20a0",
+      "task_id": null,
+      "template_sha256": "57a073873513d711ac50a4362a26956bba183751ddbf80b5a8ad88346dc8a8b4"
+    }
+  },
+  "gate_matrix": {
+    "H.required_views": {
+      "control_runs": 3,
+      "defect_runs": 3,
+      "detected": 3,
+      "false_positives": 0
+    }
+  },
+  "item": "S3-B33 apartment validation",
+  "not_run": [
+    "apt-cal1",
+    "apt-cal2",
+    "apt-cal3",
+    "apt-cal4",
+    "apt-d10a",
+    "apt-d10b",
+    "apt-d14",
+    "apt-d15",
+    "apt-d3",
+    "apt-d4",
+    "apt-d6",
+    "apt-d9",
+    "apt-rr5",
+    "unity-d5",
+    "unity-d8",
+    "validation-d12b-apt"
+  ],
+  "schema_version": "1.0",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "set_aside_runs": [],
+  "tau_note": "the burn-in tolerance tau is set at the burn-in (G3), not here; the bands are the clean runs' [min, max] widened by this tau",
+  "tau_s": 0.0,
+  "undocumented_fixture_revisions": [],
+  "undocumented_set_aside_runs": [],
+  "validation": [
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.editmode_tests": {
+          "samples": 0
+        },
+        "H.static_penetration": {
+          "band": [
+            1e-06,
+            1e-06
+          ],
+          "episode_inputs": "v2",
+          "max": 1e-06,
+          "min": 1e-06,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.support": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "CAL1",
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "fixture_revisions": {
+        "apt-cal1-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-cal1"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.editmode_tests": {
+          "samples": 0
+        },
+        "H.static_penetration": {
+          "band": [
+            1e-06,
+            1e-06
+          ],
+          "episode_inputs": "v2",
+          "max": 1e-06,
+          "min": 1e-06,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.support": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "CAL2",
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "fixture_revisions": {
+        "apt-cal2-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-cal2"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.editmode_tests": {
+          "samples": 0
+        },
+        "H.static_penetration": {
+          "band": [
+            1e-06,
+            1e-06
+          ],
+          "episode_inputs": "v2",
+          "max": 1e-06,
+          "min": 1e-06,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.support": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "CAL3",
+      "detecting_gates": [
+        "H.static_penetration",
+        "H.support",
+        "H.dyn_blocked_at_start",
+        "H.editmode_tests"
+      ],
+      "fixture_revisions": {
+        "apt-cal3-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-cal3"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.exposure_window": {
+          "samples": 0
+        }
+      },
+      "defect_id": "CAL4",
+      "detecting_gates": [
+        "H.exposure_window"
+      ],
+      "fixture_revisions": {
+        "apt-cal4-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": true,
+      "status": "not run",
+      "task_id": "apt-cal4"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.required_views": {
+          "samples": 0
+        }
+      },
+      "defect_id": "CAL5",
+      "detecting_gates": [
+        "H.required_views"
+      ],
+      "evaluation": "recall 3 of 3 seeds",
+      "fixture_revisions": {
+        "apt-cal5-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": false,
+      "seeded": {
+        "detected_on_seeds": 3,
+        "detecting_gates_that_failed_per_seed": {
+          "11": [
+            "H.required_views"
+          ],
+          "22": [
+            "H.required_views"
+          ],
+          "33": [
+            "H.required_views"
+          ]
+        },
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [
+            "H.required_views"
+          ],
+          "22": [
+            "H.required_views"
+          ],
+          "33": [
+            "H.required_views"
+          ]
+        },
+        "seeds": 3
+      },
+      "status": "run",
+      "task_id": "apt-cal5"
+    },
+    {
+      "defect_id": "D10a",
+      "detecting_gates": [
+        "H.dyn_tipover"
+      ],
+      "fixture_revisions": {
+        "apt-d10a-control": 3,
+        "apt-d10a-seeded": 3,
+        "var-ramp20": 3
+      },
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d10a"
+    },
+    {
+      "defect_id": "D10b",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "apt-d10b-seeded": 3,
+        "var-ramp15": 3
+      },
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d10b"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_light_pose": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D14",
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "fixture_revisions": {
+        "apt-d14-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d14"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_arrival": {
+          "band": [
+            7.08,
+            7.6
+          ],
+          "episode_inputs": "v2",
+          "max": 7.6,
+          "min": 7.08,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_stuck": {
+          "band": [
+            0.06,
+            0.06
+          ],
+          "episode_inputs": "v2",
+          "max": 0.06,
+          "min": 0.06,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D15",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "apt-d15-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "VIS-0",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d15"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_shadow_presence": {
+          "band": [
+            1.0,
+            1.0
+          ],
+          "episode_inputs": "v2",
+          "max": 1.0,
+          "min": 1.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D16",
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "evaluation": "not run: operator item 4 (rendered shadows indoors, G1c): DM1 reads the sun's shadows only, and in the reference apartment wall shadows cover the floor at its 30 degree sun, so DM1a measures nothing there; D1, D16 and D17 are built in the yard until the operator chooses a sun-patch layout (the yard's D16 is yard-d16)",
+      "fixture_revisions": {
+        "apt-d16-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": true,
+      "status": "deferred",
+      "task_id": "apt-d16"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_light_pose": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D3",
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "fixture_revisions": {
+        "apt-d3-seeded": 2,
+        "ref": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d3"
+    },
+    {
+      "defect_id": "D4",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "apt-d4-seeded": 10,
+        "var-store_route": 10
+      },
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d4"
+    },
+    {
+      "defect_id": "D6",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "apt-d6-seeded": 5,
+        "var-cart_parks": 4
+      },
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d6"
+    },
+    {
+      "defect_id": "D9",
+      "detecting_gates": [
+        "H.dyn_foot_penetration"
+      ],
+      "fixture_revisions": {
+        "apt-d9-seeded": 2,
+        "var-humanoid": 2
+      },
+      "held_out": false,
+      "lint_class": "VIS-0",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "apt-d9"
+    },
+    {
+      "defect_id": "RR5",
+      "detecting_gates": [
+        "H.dyn_limb_penetration"
+      ],
+      "fixture_revisions": {
+        "apt-rr5-seeded": 2,
+        "var-humanoid_pass": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": false,
+      "reserve": "RR5",
+      "status": "not run",
+      "task_id": "apt-rr5"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_arrival": {
+          "band": [
+            7.08,
+            7.6
+          ],
+          "episode_inputs": "v2",
+          "max": 7.6,
+          "min": 7.08,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_stuck": {
+          "band": [
+            0.06,
+            0.06
+          ],
+          "episode_inputs": "v2",
+          "max": 0.06,
+          "min": 0.06,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D12b",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "ref": 2,
+        "validation-d12b-apt-seeded": 2
+      },
+      "held_out": true,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "validation-d12b-apt"
+    },
+    {
+      "defect_id": "D5",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "detecting_metric": "DM3",
+      "evaluated_by": "the registry gates named in detecting_gates (E1's verifier)",
+      "fixture_revisions": {
+        "unity-d5-seeded": 2,
+        "var-chair_route": 2
+      },
+      "held_out": false,
+      "injected": "the armchair is left out of the NavMesh bake (Unity-side, in the test project: its layer becomes NavIgnored and the NavMesh surfaces are rebuilt); the spec is the chair_route variant's",
+      "lint_class": "unity-side injection",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "unity-d5"
+    },
+    {
+      "defect_id": "D8",
+      "detecting_gates": [],
+      "detecting_metric": "DM4a",
+      "evaluated_by": "scripts/stage3_foot_skating.py (the episode reading of DM4a on the feet side file), NOT a registry gate: telemetry v2 has no horizontal foot position and E1's verifier has no DM4a",
+      "fixture_revisions": {
+        "unity-d8-seeded": 2,
+        "var-humanoid": 2
+      },
+      "held_out": false,
+      "injected": "the humanoid walks at 1.6 times its clip's speed with the Animator blend pinned at the clip's own speed (Unity-side, in the test project; the spec is the humanoid reference variant's)",
+      "lint_class": "unity-side injection",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "unity-d8"
+    },
+    {
+      "defect_id": "D7",
+      "detecting_gates": [],
+      "evaluation": "dropped by DEC-51 (23 Oct 2026, FB11; R01 -> RR5, R02 -> RR6): premise not met on A02: the lateral hand and forearm envelope in the 180 degree turn is 0.3504 m, equal to the straight walk and the 45 and 90 degree routes (a02_hairpin/a02_hairpin.json, 76 turning samples, r_h 0.4004 m = envelope + 0.05 m), so the turning animation does not sweep 0.05 to 0.10 m beyond r_h and a table at r_h + 0.05 m from the path vertex is 0.10 m outside the hand's reach (DM2b cannot fire; the NavMesh erodes a baked table by r_h, so no baked placement is inside the reach either). FB11 applies (DEC-51): nothing was built to force it, R01 moves to RR5 (built: apt-rr5) and R02 to RR6 (the yard's yard-rr6).",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "plan_rule": "FB11",
+      "plan_rule_text": "**Humanoid EMERGENT** (fallback FB11). D7 is kept only if it forces DM2b on every string-pulled (shortest-corner) dev path while its control keeps a margin of at least 0.05 m \u00d7 3 seeds \u00d7 both families; otherwise R01 \u2192 RR5 and R02 \u2192 RR6, and the larger EMERGENT \u00d7 robot confound is reported.",
+      "status": "dropped (DEC-51, FB11)",
+      "task_id": "apt-d7"
+    },
+    {
+      "defect_id": "D1",
+      "detecting_gates": [],
+      "evaluation": "not built in the apartment: operator item 4 (rendered shadows indoors, G1c): DM1 reads the sun's shadows only, and in the reference apartment wall shadows cover the floor at its 30 degree sun, so DM1a measures nothing there; D1, D16 and D17 are built in the yard until the operator chooses a sun-patch layout; built in the yard (yard-d1)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not built",
+      "task_id": "apt-d1"
+    },
+    {
+      "defect_id": "D17",
+      "detecting_gates": [],
+      "evaluation": "not built in the apartment: operator item 4 (rendered shadows indoors, G1c): DM1 reads the sun's shadows only, and in the reference apartment wall shadows cover the floor at its 30 degree sun, so DM1a measures nothing there; D1, D16 and D17 are built in the yard until the operator chooses a sun-patch layout; built in the yard (yard-d17)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not built",
+      "task_id": "apt-d17"
+    },
+    {
+      "defect_id": "D11",
+      "detecting_gates": [],
+      "evaluation": "not built: a held-out class (an unbaked planter near a turn of the route, DM2a); the draft apartment's planter (plant_01) is far from the Jackal's route and a placement chosen after seeing runs would be tuning on a held-out class, so no placement was chosen here: it needs the layout decision (W4, G1c) or the manager's pre-committed rule",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not built (held out)",
+      "task_id": "apt-d11"
+    },
+    {
+      "defect_id": "D12a",
+      "detecting_gates": [],
+      "evaluation": "not built in the apartment: a held-out class whose mechanism is a curb above the wheel limit (the yard family: E1's development fixture validation-d12a-yard); the apartment's held-out step is D12b (validation-d12b-apt)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not applicable to the apartment (held out)",
+      "task_id": "apt-d12a"
+    },
+    {
+      "defect_id": "D2",
+      "detecting_gates": [],
+      "evaluation": "not built in the apartment: the plan's mechanism needs the Jackal to drive from about 5 to 18 m from the elevated shadow-reference camera (the yard family; E1's development fixture dev-d2-yard), and DM1a needs the probe streams (S3-B30)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not built in the apartment",
+      "task_id": "apt-d2"
+    }
+  ]
+}

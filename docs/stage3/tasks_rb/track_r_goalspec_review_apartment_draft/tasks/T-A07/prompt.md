@@ -1,0 +1,1 @@
+The Jackal carries a parcel from the hall into the living room, rolling over the threshold of the living-room doorway, in late-afternoon light from the west window. The store-room door swings open early on and a cleaning cart heads from the hall to the store room; the lamps in the hall, living room and kitchen are lit.

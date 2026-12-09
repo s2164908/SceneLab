@@ -1,0 +1,290 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13273,
+      "output_tokens": 11779,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/jackal\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"jackal_0\",\"yard_gate\",\"ramp\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"warehouse\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"warehouse_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard_area\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"ramp\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"truck\",\"collection\":\"objects\",\"asset_ids\":[\"truck\"]},{\"kind\":\"required_entity\",\"id\":\"barrier_near\",\"collection\":\"objects\",\"asset_ids\":[\"construction_barrier\"]},{\"kind\":\"required_entity\",\"id\":\"barrier_far\",\"collection\":\"objects\",\"asset_ids\":[\"construction_barrier\"]},{\"kind\":\"required_entity\",\"id\":\"crate_base\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_top\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\",\"bush_large\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_cone\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]}],\"relations\":[{\"kind\":\"on\",\"a\":\"crate_top\",\"b\":\"crate_base\",\"params\":{}},{\"kind\":\"near\",\"a\":\"barrier_near\",\"b\":\"ramp\",\"params\":{}},{\"kind\":\"near\",\"a\":\"barrier_far\",\"b\":\"ramp\",\"params\":{}}],\"relation_wordings\":[\"one on the other\",\"along\",\"along\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":-1.0,\"min_z\":-10.0,\"max_x\":1.0,\"max_z\":-8.0},\"goal_region\":{\"min_x\":-1.0,\"min_z\":7.0,\"max_x\":1.0,\"max_z\":9.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"yard_gate\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"ramp\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"traffic_cone\",\"barrier_near\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":90,\"elevation_deg\":10}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.007217"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "6963f0d6-a95f-4024-99e6-ea2df7960737",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "yard_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "warehouse",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "warehouse_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "yard_area",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "truck"
+        ],
+        "collection": "objects",
+        "id": "truck",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "construction_barrier"
+        ],
+        "collection": "objects",
+        "id": "barrier_near",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "construction_barrier"
+        ],
+        "collection": "objects",
+        "id": "barrier_far",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_base",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_top",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush",
+          "bush_large"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "traffic_cone",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 1.0,
+            "max_z": 9.0,
+            "min_x": -1.0,
+            "min_z": 7.0
+          },
+          "payload_required": false,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 1.0,
+            "max_z": -8.0,
+            "min_x": -1.0,
+            "min_z": -10.0
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "yard_gate"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "ramp"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "traffic_cone",
+          "barrier_near"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 10.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "8799abd2f4c1438c6596b9ff374a88dfe5c046e7e3939665cbbe3188dc690a71",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "yard_gate",
+      "ramp"
+    ],
+    "relations": [
+      {
+        "a": "crate_top",
+        "b": "crate_base",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "barrier_near",
+        "b": "ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "barrier_far",
+        "b": "ramp",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/jackal"
+  },
+  "input_tokens": 13273,
+  "label": "G-YJ-02",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "sliding gate"
+    }
+  ],
+  "output_tokens": 11779,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "one on the other"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "along"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "along"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Early in the morning, with a low sun rising in the east behind the warehouse, the Jackal drives from the yard gate, up and over a ramp, to the warehouse door. A truck is parked alongside the warehouse, two construction barriers stand along the side of the ramp, two crates are stacked one on the other beyond it, and a bush and a traffic cone mark the turn into the yard. The sliding gate rolls closed behind the robot, and it has to pass close by the traffic cone and the nearer barrier.",
+  "task_prompt_sha256": "8799abd2f4c1438c6596b9ff374a88dfe5c046e7e3939665cbbe3188dc690a71",
+  "usd": "0.007217"
+}

@@ -1,0 +1,10 @@
+# Installed by scripts/install_worker_units.py (S3-B11): every night at 03:30; a missed night runs at boot.
+[Unit]
+Description=SceneLab evidence mirror every night at 03:30
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

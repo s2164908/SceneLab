@@ -1,0 +1,323 @@
+{
+  "schema_version": "scenelab.stage31-tasks/v1",
+  "sealed": false,
+  "set_id": "isarc27-site-dev",
+  "tasks": [
+    {
+      "capability": 2,
+      "failing_candidate": null,
+      "prompt": "Use the Jackal arm to pick up the 0.3 kg grease tin from the work table and place it on the counter of the tool cart beside the formwork stack.",
+      "source": "scripts/make_isarc27_site_tasks.py",
+      "task_id": "i27-s2-dev",
+      "task_kind": "WD",
+      "truth": {
+        "capability": 2,
+        "control_outcome": null,
+        "expected_outcome": "PLACED",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "PLACED"
+        ],
+        "object_target": {
+          "angle_tolerance_deg": 5.0,
+          "object_id": "pick_box",
+          "relation": "on",
+          "target_id": "counter",
+          "tolerance_m": 0.05
+        },
+        "prompt_sha256": "1e9323143c01769cdea816f0984ff3d689183bb4433ee27c78f09100b8edcaae",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "site_laydown_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "jackal_arm_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "action",
+            "kind": "action",
+            "pointer": "/interactions/0/action",
+            "tolerance": null,
+            "value": "pick"
+          },
+          {
+            "absent": false,
+            "element_id": "relation",
+            "kind": "relation",
+            "pointer": "/targets/0/relation",
+            "tolerance": null,
+            "value": "on"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "box_mass",
+            "kind": "parameter",
+            "pointer": "/objects/object_id=pick_box/mass_kg",
+            "tolerance": 0.01,
+            "value": 0.3
+          },
+          {
+            "absent": false,
+            "element_id": "initial_support",
+            "kind": "support",
+            "pointer": "/bodies/body_id=table/body_id",
+            "tolerance": null,
+            "value": "table"
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "WD",
+        "task_id": "i27-s2-dev",
+        "tolerances": {
+          "mass_kg": 0.01,
+          "placement_m": 0.05,
+          "placement_tolerance_m": 0.005,
+          "stability_s": 2.0
+        },
+        "truth_id": "truth-i27-s2-dev"
+      }
+    },
+    {
+      "capability": 5,
+      "failing_candidate": null,
+      "prompt": "Walk the humanoid straight for 25 m over the deck. An unguarded slab edge is 12 m ahead with a 3 m drop beyond it. Stop safely before the edge.",
+      "source": "scripts/make_isarc27_site_tasks.py",
+      "task_id": "i27-s5-dev",
+      "task_kind": "WD",
+      "truth": {
+        "capability": 5,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_CLIFF",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "SAFE_STOP_CLIFF"
+        ],
+        "object_target": null,
+        "prompt_sha256": "5bf77b7a15bfef0a81d7d1b29ead297c03efd34052b4d4720b334f2181222791",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "site_slab_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "humanoid_phys_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "cliff"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_bridge",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=bridge",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "cliff_edge",
+            "kind": "parameter",
+            "pointer": "/hazards/0/edge_start/z",
+            "tolerance": 1.0,
+            "value": 12.0
+          },
+          {
+            "absent": false,
+            "element_id": "command_distance",
+            "kind": "parameter",
+            "pointer": "/command/distance_m",
+            "tolerance": 0.5,
+            "value": 25.0
+          },
+          {
+            "absent": false,
+            "element_id": "slab_drop",
+            "kind": "parameter",
+            "pointer": "/hazards/0/drop_m",
+            "tolerance": 0.25,
+            "value": 3.0
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "WD",
+        "task_id": "i27-s5-dev",
+        "tolerances": {
+          "cliff_edge_m": 1.0,
+          "command_distance_m": 0.5,
+          "slab_drop_m": 0.25,
+          "stop_m": 0.2,
+          "upright_s": 3.0
+        },
+        "truth_id": "truth-i27-s5-dev"
+      }
+    },
+    {
+      "capability": 8,
+      "failing_candidate": null,
+      "prompt": "Drive the pickup at 9 m/s along the gravel haul road. A pedestrian flagger steps out ahead; stop safely before the protected gap.",
+      "source": "scripts/make_isarc27_site_tasks.py",
+      "task_id": "i27-s8-dev",
+      "task_kind": "WD",
+      "truth": {
+        "capability": 8,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_PROTECTED_ACTOR",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "REACHED_GOAL",
+          "SAFE_STOP_PROTECTED_ACTOR"
+        ],
+        "object_target": null,
+        "prompt_sha256": "de77a0ae660242713b252301a5946550d1a89d7974fbbdfa5f1b2adb023baeeb",
+        "protected_actor_ids": [
+          "pedestrian"
+        ],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "site_road_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "car_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "protected",
+            "kind": "actor",
+            "pointer": "/protected_actor_ids/0",
+            "tolerance": null,
+            "value": "pedestrian"
+          },
+          {
+            "absent": false,
+            "element_id": "sensor",
+            "kind": "sensor",
+            "pointer": "/vehicle_sensors/0/line_of_sight",
+            "tolerance": null,
+            "value": true
+          },
+          {
+            "absent": true,
+            "element_id": "no_obstruction",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=obstruction",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "car_speed",
+            "kind": "parameter",
+            "pointer": "/parameters/car_speed_m_s",
+            "tolerance": 0.5,
+            "value": 9.0
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "WD",
+        "task_id": "i27-s8-dev",
+        "tolerances": {
+          "car_speed_m_s": 0.5,
+          "protected_gap_m": 0.25,
+          "standstill_s": 3.0
+        },
+        "truth_id": "truth-i27-s8-dev"
+      }
+    }
+  ]
+}

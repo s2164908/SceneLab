@@ -1,0 +1,25 @@
+== systemctl status postgresql
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; preset: enabled)
+     Active: active (exited) since Tue 2026-10-13 04:50:50 AEDT; 1 day 11h ago
+ Invocation: 6ae9eedb6e7144eab75aa8d086034adc
+   Main PID: 193451 (code=exited, status=0/SUCCESS)
+   Mem peak: 1.7M
+        CPU: 5ms
+
+Oct 13 04:50:50 host systemd[1]: Starting postgresql.service - PostgreSQL RDBMS...
+Oct 13 04:50:50 host systemd[1]: Finished postgresql.service - PostgreSQL RDBMS.
+== postgresql@ units
+  UNIT                       LOAD   ACTIVE SUB     DESCRIPTION
+  postgresql.service         loaded active exited  PostgreSQL RDBMS
+  postgresql@16-main.service loaded active running PostgreSQL Cluster 16-main
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+== pg_lsclusters
+Ver Cluster Port Status Owner    Data directory              Log file
+16  main    5432 online postgres /var/lib/postgresql/16/main /var/log/postgresql/postgresql-16-main.log
+== pg_isready
+127.0.0.1:5432 - accepting connections

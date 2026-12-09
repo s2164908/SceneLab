@@ -1,0 +1,470 @@
+{
+  "item": "S3-B26 A02 as the humanoid's body in builds: the humanoid on the draft apartment (clean variant and D9)",
+  "provenance": "Run on the Linux worker under the worker lock from a scratch merge of this branch (ws-a/a02-build at the step offset named per run) with the S3-B33 validation branch (ws-b/apartment-validation), which holds the apartment's humanoid reference variant (fixtures/v2/apartment_v1/variants/humanoid), the D9 task and the validation runner; those fixtures and the runner land with the S3-B33 PR, and its evidence (artifacts/apartment-validation-r1/) holds the full table. Each run is one Build, one EditMode pass and three fresh PlayMode launches (seeds 11, 22, 33) with A02 staged; the gates are E1's episode check on each seed's first episode, with the suite summary and the Unity mirrors.",
+  "runs": [
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010701,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.01952
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010701,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.01952
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010701,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.01952
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "clean humanoid reference",
+      "run": "val-hum1/var-humanoid",
+      "step_offset_at_the_run": "0.30 m",
+      "template_sha256": "3af664a38b49b3569388ba25b6af8d6d448c3a93c2ec8e999d92e9e341371a5b",
+      "time_local": "2026-10-19 22:06"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030484,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029502
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030484,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029502
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030484,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029502
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "D9 seeded root (feet sunk 5 cm)",
+      "run": "val-hum1/apt-d9-seeded",
+      "step_offset_at_the_run": "0.30 m",
+      "template_sha256": "08dc18d58e86401b86240d81a924ec15f91aa523bb720548ea95398cda66bb35",
+      "time_local": "2026-10-19 22:09"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010023,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010023,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.010023,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "clean humanoid reference",
+      "run": "val-hum2/var-humanoid",
+      "step_offset_at_the_run": "0.30 m (the first Animator rebind fix in)",
+      "template_sha256": "1537f2e57db1610e78b0efce54293140bf71ee72150f1c7291420d858a2e91f4",
+      "time_local": "2026-10-20 01:17"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "D9 seeded root (feet sunk 5 cm)",
+      "run": "val-hum2/apt-d9-seeded",
+      "step_offset_at_the_run": "0.30 m (the first Animator rebind fix in)",
+      "template_sha256": "3cf5e00950d699fc3a07488e1ca72b91b7ec60c3e4e3dbdd65d6912d31e651fe",
+      "time_local": "2026-10-20 01:20"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_robot_penetration"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "clean humanoid reference",
+      "run": "val-hum3/var-humanoid",
+      "step_offset_at_the_run": "0.25 m",
+      "template_sha256": "dc2353c239c72f982b7952608519fd6c8b34f655e5032a776305e94ac2cc9415",
+      "time_local": "2026-10-20 04:20"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.dyn_robot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "D9 seeded root (feet sunk 5 cm)",
+      "run": "val-hum3/apt-d9-seeded",
+      "step_offset_at_the_run": "0.25 m",
+      "template_sha256": "f970c5dc7bc139be7df37dc1c5ac3380a1e6483680444a45a5c6410879c43d43",
+      "time_local": "2026-10-20 04:23"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "22": {
+          "failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        },
+        "33": {
+          "failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": -0.008574,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.019527
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "clean humanoid reference",
+      "run": "val-hum4/var-humanoid",
+      "step_offset_at_the_run": "0.20 m",
+      "template_sha256": "72abfab24d9616a490f78b4165c1519a8ea2bc2fd92bcbf5e06d0ff6f5b09c24",
+      "time_local": "2026-10-20 07:24"
+    },
+    {
+      "editmode_passed": true,
+      "per_seed": {
+        "11": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "22": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        },
+        "33": {
+          "failing_gates": [
+            "H.dyn_foot_penetration",
+            "H.foot_floor_contact"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 2.94,
+            "H.dyn_foot_penetration": 0.030477,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_stuck": 0.02,
+            "H.foot_floor_contact": 0.029542
+          }
+        }
+      },
+      "replays": {
+        "hum_0": {
+          "first_divergent_step": null,
+          "identical": true,
+          "rows": 1601
+        }
+      },
+      "role": "D9 seeded root (feet sunk 5 cm)",
+      "run": "val-hum4/apt-d9-seeded",
+      "step_offset_at_the_run": "0.20 m",
+      "template_sha256": "dc5abd769396107b2ca9a8faaf8d7df680da3a21244d036a4e7e18a67483d5db",
+      "time_local": "2026-10-20 07:27"
+    }
+  ],
+  "schema_version": "1.0"
+}

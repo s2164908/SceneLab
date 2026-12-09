@@ -1,0 +1,237 @@
+{
+ "schedule_sha256": "1d12800a6326d339c9d9e346f100e9ac67cef3db54e962e6f1396140b92af54e",
+ "slots_by_kind": {
+  "precompute": 2,
+  "run": 30,
+  "derived": 14
+ },
+ "assumptions": {
+  "job_s": 152.0,
+  "replay_shared_s": 85.0,
+  "replay_seed_s": 67.0,
+  "precompute_s": 175.0,
+  "held_factor": {
+   "model": 1.55,
+   "chain": 1.15,
+   "replay": 1.05
+  },
+  "executions_typical": {
+   "MA": 4,
+   "MA-static": 4,
+   "MA-verdict": 4,
+   "S*": 4,
+   "S*-struct": 4,
+   "A": 1,
+   "B3": 7
+  },
+  "executions_cap": {
+   "MA": 8,
+   "MA-static": 8,
+   "MA-verdict": 8,
+   "S*": 8,
+   "S*-struct": 8,
+   "A": 3,
+   "B3": 8
+  },
+  "calls_typical": {
+   "MA": 15,
+   "MA-static": 15,
+   "MA-verdict": 15,
+   "S*": 30,
+   "S*-struct": 30,
+   "A": 2,
+   "B3": 10
+  },
+  "usd_per_call": 0.0055,
+  "bytes_per_job": 51000000,
+  "hang_per_test_launch": [
+   0.0022,
+   0.005
+  ],
+  "flake_per_launch": 0.0039,
+  "outage_per_call": 0.0125
+ },
+ "typical": {
+  "slots": 46,
+  "jobs": 326,
+  "worker_h": 10.0,
+  "lock_held_h": 14.5,
+  "model_calls": 594,
+  "usd": 3.27,
+  "disk_gb": 16.6,
+  "reruns": {
+   "low": {
+    "expected_reruns": 13.6,
+    "extra_held_h": 6.1
+   },
+   "high": {
+    "expected_reruns": 15.6,
+    "extra_held_h": 7.0
+   }
+  },
+  "by_cell": {
+   "MA": {
+    "slots": 6,
+    "jobs": 60,
+    "held_h": 2.82,
+    "p_rerun": 0.29
+   },
+   "MA-static": {
+    "slots": 6,
+    "jobs": 60,
+    "held_h": 2.82,
+    "p_rerun": 0.29
+   },
+   "S*": {
+    "slots": 6,
+    "jobs": 60,
+    "held_h": 2.82,
+    "p_rerun": 0.412
+   },
+   "S*-struct": {
+    "slots": 6,
+    "jobs": 60,
+    "held_h": 2.82,
+    "p_rerun": 0.412
+   },
+   "MA-1shot": {
+    "slots": 6,
+    "jobs": 18,
+    "held_h": 0.48,
+    "p_rerun": 0.039
+   },
+   "C1-exec-matched": {
+    "slots": 6,
+    "jobs": 18,
+    "held_h": 0.48,
+    "p_rerun": 0.039
+   },
+   "precompute": {
+    "slots": 2,
+    "jobs": 2,
+    "held_h": 0.1,
+    "p_rerun": 0.022
+   },
+   "MA-verdict": {
+    "slots": 2,
+    "jobs": 14,
+    "held_h": 0.76,
+    "p_rerun": 0.27
+   },
+   "B3": {
+    "slots": 2,
+    "jobs": 20,
+    "held_h": 0.86,
+    "p_rerun": 0.272
+   },
+   "A": {
+    "slots": 2,
+    "jobs": 8,
+    "held_h": 0.28,
+    "p_rerun": 0.083
+   },
+   "B-k1": {
+    "slots": 2,
+    "jobs": 6,
+    "held_h": 0.16,
+    "p_rerun": 0.039
+   }
+  },
+  "calendar_days": {
+   "50%_of_the_worker": 1.8,
+   "90%_of_the_worker": 1.0
+  }
+ },
+ "cap_bound": {
+  "slots": 46,
+  "jobs": 436,
+  "worker_h": 14.6,
+  "lock_held_h": 21.6,
+  "model_calls": 1402,
+  "usd": 7.71,
+  "disk_gb": 22.2,
+  "reruns": {
+   "low": {
+    "expected_reruns": 35.5,
+    "extra_held_h": 25.1
+   },
+   "high": {
+    "expected_reruns": 39.9,
+    "extra_held_h": 28.1
+   }
+  },
+  "by_cell": {
+   "MA": {
+    "slots": 6,
+    "jobs": 84,
+    "held_h": 4.38,
+    "p_rerun": 0.554
+   },
+   "MA-static": {
+    "slots": 6,
+    "jobs": 84,
+    "held_h": 4.38,
+    "p_rerun": 0.554
+   },
+   "S*": {
+    "slots": 6,
+    "jobs": 84,
+    "held_h": 4.38,
+    "p_rerun": 0.63
+   },
+   "S*-struct": {
+    "slots": 6,
+    "jobs": 84,
+    "held_h": 4.38,
+    "p_rerun": 0.63
+   },
+   "MA-1shot": {
+    "slots": 6,
+    "jobs": 18,
+    "held_h": 0.48,
+    "p_rerun": 0.039
+   },
+   "C1-exec-matched": {
+    "slots": 6,
+    "jobs": 18,
+    "held_h": 0.48,
+    "p_rerun": 0.039
+   },
+   "precompute": {
+    "slots": 2,
+    "jobs": 2,
+    "held_h": 0.1,
+    "p_rerun": 0.022
+   },
+   "MA-verdict": {
+    "slots": 2,
+    "jobs": 22,
+    "held_h": 1.3,
+    "p_rerun": 0.541
+   },
+   "B3": {
+    "slots": 2,
+    "jobs": 22,
+    "held_h": 0.96,
+    "p_rerun": 0.356
+   },
+   "A": {
+    "slots": 2,
+    "jobs": 12,
+    "held_h": 0.48,
+    "p_rerun": 0.186
+   },
+   "B-k1": {
+    "slots": 2,
+    "jobs": 6,
+    "held_h": 0.16,
+    "p_rerun": 0.039
+   }
+  },
+  "calendar_days": {
+   "50%_of_the_worker": 4.1,
+   "90%_of_the_worker": 2.3
+  }
+ },
+ "harness_projected_jobs": 436
+}

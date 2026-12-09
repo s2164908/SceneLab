@@ -1,0 +1,28 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+    "goal": "catalogue/apartment_v1/reference/goal.json",
+    "goal_sha256": "db39a8a200985f097a52414b4e69d06512e92278430ff0fa5955b1a196298003",
+    "scene": "catalogue/apartment_v1/reference/scene.json",
+    "scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f"
+  },
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/objects/armchair_01/transform/position",
+      "target": "scene",
+      "value": {
+        "x": 5.0,
+        "y": 0.0,
+        "z": 2.5
+      },
+      "why": "the armchair's box (0.848 x 0.766 m) is 0.292 m from the straight line from the doorway (3.5, 2.0) to the goal (6.5, 1.5): clear of the pre-check's corridor (half-width 0.26 m, so the variant is a valid root) and inside the Jackal agent's erosion (radius 0.36 m, voxel 0.025 m), so baking it moves the path and leaving it out does not"
+    }
+  ],
+  "purpose": "D5 (Unity-side: the chair is left out of the NavMesh bake): the armchair stands 0.29 m from the Jackal's straight run through the living room, outside the pre-check's 0.26 m corridor and inside the agent's 0.36 m radius; baked, the NavMesh bends the path around it (the clean control), left out of the bake the planned path stays within the chair's footprint inflated by (agent radius - voxel size) = 0.335 m, which DM3's blocked(0) reports",
+  "scene_sha256": "0b9897e6523ab12e1c13564ac710eab763ae4984d66e0005b5c9e08bfee3a585",
+  "schema_version": "1.0",
+  "variant": "chair_route"
+}

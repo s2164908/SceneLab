@@ -1,0 +1,208 @@
+# Continuous integration: the standing checks of CONTRIBUTING.md on Linux (docs/roadmap.md, WS6 item 1).
+#
+# - It runs for every pull request and by hand (workflow_dispatch), never on a push or a schedule. It
+#   uses no secret, and its token can only read the repository.
+# - DEC-12 (2026-10-13) turned it on: branch protection on main requires the job named "Standing checks
+#   (Linux)" to pass before a pull request merges, so renaming the job breaks that requirement until the
+#   protection is updated to the new name.
+# - Full history: `scenelab verify-release` resolves the manifest's source_revision with `git cat-file`.
+# - Node runs the n8n Code-node tests (tests/n8n/), and the .NET 8 SDK runs the Roslyn extension validator
+#   test (tests/workers/test_extensions.py). Without Node those tests skip; without the SDK the Roslyn
+#   test passes with the validator "unavailable", so the workflow builds the validator first.
+# - x86_64 only: pgserver, the embedded PostgreSQL behind the database tests, has no Linux arm64 wheel.
+# - Linux skips the Windows-only tests (Job Objects, NTFS junctions, the Win32 ABI sizes) and, as on the
+#   worker, the two-worker isolation case and the live-model calibration. Every skip states its reason,
+#   and the job summary lists them with the totals for comparison with the worker's baseline.
+# - Each check runs even when an earlier one failed, so one run reports every failing check.
+# - Docs fast path (scripts/ci_scope.py): a pull request that changes only documents and committed
+#   evidence that no code reads keeps ruff, export-schemas --check, verify-release and the targeted
+#   tests (docs integrity, determinism, release, this workflow, the scope rules and every test that names
+#   a changed file), and skips mypy, Node, .NET and the full suite. It is the same required job, so
+#   branch protection is unchanged. Every skip condition is "scope != 'docs'", so a scope step that
+#   fails or prints nothing runs the full suite, never less.
+# - pytest prints its slowest tests (--durations); the job summary lists them with the totals.
+
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # An explicit bash runs with -eo pipefail, so `pytest | tee` fails when pytest fails.
+    shell: bash
+
+jobs:
+  checks:
+    name: Standing checks (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # The worker runs uv's managed CPython 3.12 (.python-version), never a system Python.
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.12.23" # pinned; the worker runs a newer uv (docs/linux_setup.md step 4)
+
+      - name: uv sync --frozen
+        id: sync
+        run: uv sync --frozen
+
+      - name: Decide the scope (docs fast path or full suite)
+        id: scope
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: uv run --frozen python scripts/ci_scope.py --base "$BASE_SHA" --head HEAD --github-output "$GITHUB_OUTPUT"
+
+      - name: ruff check
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen ruff check src tests scripts migrations
+
+      - name: ruff format --check
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen ruff format --check src tests scripts migrations
+
+      - name: mypy (win32 view)
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope != 'docs' }}
+        run: uv run --frozen mypy --platform win32 src
+
+      - name: mypy (linux view)
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope != 'docs' }}
+        run: uv run --frozen mypy --platform linux src
+
+      - name: mypy (darwin view)
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope != 'docs' }}
+        run: uv run --frozen mypy --platform darwin src
+
+      - name: export-schemas --check
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen scenelab export-schemas --check
+
+      - name: Stage 3.1 task sets are current
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/make_stage31_tasks.py --check
+
+      - name: Stage 3.1 scene jobs are current
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/make_stage31_scene_jobs.py --check
+
+      - name: Stage 3.1 references are current
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/make_stage31_references.py --check
+
+      - name: Stage 3.1 lock is current
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        # DEC-111: CI cannot see the sealed sets or the memory freeze; a frozen lock lists them as unverified
+        run: uv run --frozen python scripts/stage31_lock.py --check --allow-unverified
+
+      - name: Stage 3.1 model lock is current
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/write_stage31_model_lock.py --check
+
+      - name: Stage 3.1 grammar has not narrowed
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/write_grammar_snapshot.py --check
+
+      - name: Stage 3.1 offline suites
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen pytest tests/contracts_v3 tests/stage31 tests/verify_v3 tests/memory tests/unity_v3 -q
+
+      - name: shared modules byte-identity (S3-B21)
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        run: uv run --frozen python scripts/study_shared_modules.py --check
+
+      - name: verify-release
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        # A demonstration published as a release asset (DEC-13) is fetched with the job's own
+        # read-only token and checked against its pinned sha256 before it is verified.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --frozen scenelab verify-release --fetch-assets
+
+      - name: Install Node 24 for the n8n Code-node tests
+        if: ${{ !cancelled() && steps.scope.outputs.scope != 'docs' }}
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Put the .NET SDK where scripts/dotnet.sh looks for it
+        if: ${{ !cancelled() && steps.scope.outputs.scope != 'docs' }}
+        run: |
+          echo "SCENELAB_TOOLS=$RUNNER_TEMP/scenelab-tools" >> "$GITHUB_ENV"
+          echo "DOTNET_INSTALL_DIR=$RUNNER_TEMP/scenelab-tools/dotnet" >> "$GITHUB_ENV"
+
+      - name: Install the .NET 8 SDK for the Roslyn validator test
+        if: ${{ !cancelled() && steps.scope.outputs.scope != 'docs' }}
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          # Pinned to the worker's SDK (scripts/setup_linux.sh). "8.0.x" took each new patch as it shipped, and
+          # 8.0.427's download returned HTTP 409 on 25-26 Oct 2026, failing every run.
+          dotnet-version: "8.0.425"
+
+      - name: Build the Roslyn extension validator through scripts/dotnet.sh
+        if: ${{ !cancelled() && steps.scope.outputs.scope != 'docs' }}
+        run: scripts/dotnet.sh build tools/ExtensionValidator --nologo
+
+      - name: pytest (docs fast path)
+        id: pytest_docs
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope == 'docs' }}
+        env:
+          TESTS: ${{ steps.scope.outputs.tests }}
+        # $TESTS is unquoted on purpose: one argument per test module (repository paths, no spaces).
+        run: uv run --frozen pytest $TESTS -q --durations=15 2>&1 | tee "$RUNNER_TEMP/pytest-docs.txt"
+
+      - name: pytest (fast)
+        id: pytest_fast
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope != 'docs' }}
+        run: uv run --frozen pytest tests -q -m "not slow" --durations=25 --durations-min=1 2>&1 | tee "$RUNNER_TEMP/pytest-fast.txt"
+
+      - name: pytest (slow)
+        id: pytest_slow
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' && steps.scope.outputs.scope != 'docs' }}
+        run: uv run --frozen pytest tests -q -m "slow" --durations=25 --durations-min=1 2>&1 | tee "$RUNNER_TEMP/pytest-slow.txt"
+
+      - name: List skips, failures, totals and the slowest tests in the job summary
+        if: ${{ !cancelled() && steps.sync.outcome == 'success' }}
+        env:
+          SCOPE: ${{ steps.scope.outputs.scope }}
+          REASON: ${{ steps.scope.outputs.reason }}
+        run: |
+          echo "**Scope:** ${SCOPE:-full (no scope was decided)}: ${REASON:-}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SCOPE" = docs ]; then parts="docs"; else parts="fast slow"; fi
+          for part in $parts; do
+            report="$RUNNER_TEMP/pytest-$part.txt"
+            {
+              echo "### pytest on Linux ($part)"
+              echo
+              echo '```text'
+              if [ ! -f "$report" ]; then
+                echo "No report was produced; inspect the pytest step."
+              else
+                sed -n '/slowest .*durations/,/^=/p' "$report" | sed '$d'
+                if grep -q "short test summary info" "$report"; then
+                  sed -n '/short test summary info/,$p' "$report"
+                else
+                  tail -n 1 "$report"
+                fi
+              fi
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done

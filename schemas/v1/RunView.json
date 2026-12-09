@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "BudgetUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "binding_cap": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Binding Cap"
+        },
+        "candidates": {
+          "$ref": "#/$defs/CapUsage"
+        },
+        "exploration_rounds": {
+          "$ref": "#/$defs/CapUsage"
+        },
+        "inference_usd": {
+          "$ref": "#/$defs/CapUsage"
+        },
+        "unity_worker_s": {
+          "$ref": "#/$defs/CapUsage"
+        },
+        "wall_time_s": {
+          "$ref": "#/$defs/CapUsage"
+        }
+      },
+      "required": [
+        "candidates",
+        "inference_usd",
+        "unity_worker_s",
+        "wall_time_s",
+        "exploration_rounds"
+      ],
+      "title": "BudgetUsage",
+      "type": "object"
+    },
+    "CapUsage": {
+      "additionalProperties": false,
+      "properties": {
+        "cap": {
+          "title": "Cap",
+          "type": "number"
+        },
+        "reserved": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Reserved",
+          "type": "number"
+        },
+        "spent": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Spent",
+          "type": "number"
+        }
+      },
+      "required": [
+        "cap"
+      ],
+      "title": "CapUsage",
+      "type": "object"
+    },
+    "ReplaySummary": {
+      "additionalProperties": false,
+      "properties": {
+        "all_h_passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All H Passed"
+        },
+        "all_v_passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All V Passed"
+        },
+        "jobs_failed": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Jobs Failed",
+          "type": "integer"
+        },
+        "jobs_succeeded": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Jobs Succeeded",
+          "type": "integer"
+        },
+        "jobs_total": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Jobs Total",
+          "type": "integer"
+        },
+        "seeds": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "title": "Seeds",
+          "type": "array"
+        },
+        "status": {
+          "default": "not_started",
+          "enum": [
+            "not_started",
+            "reserved",
+            "running",
+            "passed",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "title": "ReplaySummary",
+      "type": "object"
+    },
+    "RunStatus": {
+      "enum": [
+        "CREATED",
+        "PLANNING",
+        "EXPLORING",
+        "REPLAYING",
+        "ACCEPTED",
+        "FAILED",
+        "STOPPED_BUDGET",
+        "CANCELLED",
+        "NEEDS_OPERATOR"
+      ],
+      "title": "RunStatus",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/RunView.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "active_job_count": {
+      "minimum": 0,
+      "title": "Active Job Count",
+      "type": "integer"
+    },
+    "budget_usage": {
+      "$ref": "#/$defs/BudgetUsage"
+    },
+    "cancel_requested": {
+      "default": false,
+      "title": "Cancel Requested",
+      "type": "boolean"
+    },
+    "candidate_count": {
+      "minimum": 0,
+      "title": "Candidate Count",
+      "type": "integer"
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Condition"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "deadline_at": {
+      "format": "date-time",
+      "title": "Deadline At",
+      "type": "string"
+    },
+    "manifest_links": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Manifest Links",
+      "type": "array"
+    },
+    "replay_summary": {
+      "$ref": "#/$defs/ReplaySummary"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/RunStatus"
+    },
+    "terminal_reason": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Terminal Reason"
+    },
+    "winner_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Winner Id"
+    }
+  },
+  "required": [
+    "run_id",
+    "status",
+    "revision",
+    "created_at",
+    "deadline_at",
+    "budget_usage",
+    "candidate_count",
+    "active_job_count"
+  ],
+  "title": "RunView",
+  "type": "object"
+}

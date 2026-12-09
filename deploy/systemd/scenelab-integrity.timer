@@ -1,0 +1,10 @@
+# Installed by scripts/install_worker_units.py (S3-B06): the report is ready before the 10:00 check.
+[Unit]
+Description=SceneLab integrity report every morning at 07:30
+
+[Timer]
+OnCalendar=*-*-* 07:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

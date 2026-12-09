@@ -1,0 +1,3009 @@
+{
+  "candidate_id": "cand-78bd953d3e3291474c60",
+  "capability": 7,
+  "control_scene": {
+    "actors": [
+      {
+        "actor_id": "jackal",
+        "actor_kind": "jackal",
+        "amphibious": false,
+        "capability": {
+          "actions": [
+            "drive",
+            "pick",
+            "place",
+            "release",
+            "stop"
+          ],
+          "grasp_mode": "top_down",
+          "max_payload_kg": 0.5,
+          "max_speed_m_s": 1.2,
+          "min_speed_m_s": null
+        },
+        "controller": "jackal_arm5_v1",
+        "physics_driven": true,
+        "pose": {
+          "position": {
+            "x": 12.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        }
+      }
+    ],
+    "articulation": [],
+    "base_scene": {
+      "family": "street_yard_v1",
+      "lighting": {
+        "exposure": {
+          "fixed_ev": 0.5
+        },
+        "lights": {},
+        "mode": "realtime_only",
+        "sun": {
+          "attach_to": "world",
+          "azimuth_deg": 135.0,
+          "elevation_deg": 40.0,
+          "intensity": 1.5,
+          "shadows": "soft"
+        },
+        "urp": {
+          "cascade_count": 4,
+          "shadow_distance_m": 40.0
+        }
+      },
+      "motifs": {
+        "bollards": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "bollard",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.5,
+            "start": {
+              "x": 3.6,
+              "y": 0.0,
+              "z": 15.5
+            }
+          }
+        },
+        "cones": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "traffic_cone",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.0,
+            "start": {
+              "x": 7.0,
+              "y": 0.0,
+              "z": 19.0
+            }
+          }
+        },
+        "crates": {
+          "anchor_ref": "z_yard",
+          "motif": "TileGrid",
+          "params": {
+            "asset_id": "crate",
+            "cols": 1,
+            "origin": {
+              "x": 1.0,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "rows": 2,
+            "spacing_x_m": 1.0,
+            "spacing_z_m": 1.0,
+            "yaw_deg": 0.0
+          }
+        }
+      },
+      "navigation": {
+        "include_layers": [
+          "shell",
+          "floor",
+          "furniture"
+        ]
+      },
+      "objects": {
+        "bush_01": {
+          "asset_id": "bush_large",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 30.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 0.6,
+              "y": 0.0,
+              "z": 7.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_sedan": {
+          "asset_id": "sedan",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1200.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 5.3,
+              "y": 0.0,
+              "z": 15.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_suv": {
+          "asset_id": "suv",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1800.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 6.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_van": {
+          "asset_id": "van",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 2000.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 22.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "dumpster_01": {
+          "asset_id": "dumpster",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 150.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 15.2,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_east": {
+          "asset_id": "building_c",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 13.9,
+              "y": 0.0,
+              "z": 2.6
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_west": {
+          "asset_id": "building_a",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 2.1,
+              "y": 0.0,
+              "z": 21.35
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_east": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 12.6,
+              "y": 0.0,
+              "z": 9.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_west": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 3.4,
+              "y": 0.0,
+              "z": 14.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "pedestrian_01": {
+          "asset_id": "pedestrian",
+          "motion": {
+            "keyframes": [
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 0.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 1.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 6.4,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 5.0,
+                "yaw_deg": 270.0
+              }
+            ],
+            "kind": "scripted_path"
+          },
+          "nav": {
+            "role": "obstacle_carving"
+          },
+          "physics": {
+            "mass_kg": 70.0,
+            "material": "fabric_v1",
+            "role": "kinematic_mover"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "grey",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 9.6,
+              "y": 0.0,
+              "z": 11.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_east": {
+          "asset_id": "tree_oak",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 14.8,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_west": {
+          "asset_id": "tree_default",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 1.2,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        }
+      },
+      "presentation_camera": {
+        "fov_deg": 55.0,
+        "pose": {
+          "pitch_deg": 45.0,
+          "position": {
+            "x": 8.0,
+            "y": 14.0,
+            "z": -6.0
+          },
+          "roll_deg": 0.0,
+          "yaw_deg": 0.0
+        }
+      },
+      "provenance": {
+        "asset_ids": [],
+        "exemplar_ids": []
+      },
+      "render_pipeline": "URP",
+      "robots": {
+        "jackal_0": {
+          "driver": "jackal_skid_steer_v1",
+          "goal": {
+            "x": 14.0,
+            "y": 0.0,
+            "z": 14.0
+          },
+          "max_speed_m_s": 0.7,
+          "params": {
+            "base_offset_m": null,
+            "wheel_friction": 1.0
+          },
+          "payload": {
+            "com_height_m": 0.15,
+            "mass_kg": 2.0
+          },
+          "prefab_id": "jackal_ab_v1",
+          "render": {
+            "cast_shadows": "on"
+          },
+          "spawn": {
+            "position": {
+              "x": 2.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            "yaw_deg": 90.0
+          },
+          "waypoints": [
+            {
+              "x": 6.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            {
+              "x": 10.0,
+              "y": 0.0,
+              "z": 14.0
+            }
+          ]
+        }
+      },
+      "scene_id": "street_yard_v1_reference_draft",
+      "schema_version": "2.0",
+      "seed": 0,
+      "shell": {
+        "extent_m": {
+          "x_m": 16.0,
+          "z_m": 24.0
+        },
+        "features": {
+          "curb_east": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 14.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          },
+          "curb_west": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 4.0,
+                "y": 0.0,
+                "z": 6.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          }
+        },
+        "kind": "yard",
+        "tile_grid": {
+          "c00_00": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          },
+          "c00_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_05": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c01_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c03_00": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_05": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          }
+        }
+      },
+      "template_ref": {
+        "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "template_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "units": "m",
+      "zones": {
+        "z_yard": {
+          "aabb_xz": {
+            "max_x": 16.0,
+            "max_z": 24.0,
+            "min_x": 0.0,
+            "min_z": 0.0
+          },
+          "owner_role": "zone_owner_1"
+        }
+      }
+    },
+    "bodies": [
+      {
+        "body_id": "jackal",
+        "body_kind": "dynamic",
+        "colliders": [
+          {
+            "is_trigger": false,
+            "kind": "box",
+            "provides_contacts": true,
+            "size_m": [
+              0.31,
+              0.184,
+              0.42
+            ]
+          }
+        ],
+        "mass_kg": 22.231,
+        "pose": {
+          "position": {
+            "x": 12.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        },
+        "switches_to_kinematic": false,
+        "transform_written_after_start": false
+      }
+    ],
+    "buoyancy": {
+      "actor_id": null,
+      "angular_drag": 2.0,
+      "enabled": false,
+      "fluid_density_kg_m3": 1000.0,
+      "linear_drag": 4.0,
+      "predicted_equilibrium_submerged_fraction": null
+    },
+    "capability": 7,
+    "capture": false,
+    "goal_sha256": "55a20a3cd886e466cbcca38d35b0272fc3d6c1438f9408953f1c9117a95d8d31",
+    "ground": [
+      {
+        "ground_id": "ground",
+        "kind": "box",
+        "size_m": [
+          80.0,
+          0.1,
+          80.0
+        ]
+      }
+    ],
+    "hazards": [
+      {
+        "density_kg_m3": 1000.0,
+        "depth_m": 4.0,
+        "kind": "water",
+        "navmesh_on_surface": false,
+        "polygon": [
+          {
+            "x": -10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 28.0
+          },
+          {
+            "x": -10.0,
+            "z": 28.0
+          }
+        ],
+        "surface_collider": false
+      }
+    ],
+    "initial_gaps_m": {
+      "shoreline_gap_m": 18.0
+    },
+    "joints": [],
+    "material_pairs": [
+      {
+        "friction": 0.6,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.55
+      }
+    ],
+    "materials": {
+      "aluminium": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6
+      },
+      "asphalt": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.85
+      },
+      "concrete": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.7,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.8
+      },
+      "pvc": {
+        "bounce_combine": "average",
+        "bounciness": 0.55,
+        "dynamic_friction": 0.4,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      "rubber": {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.9,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      "steel": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6
+      },
+      "water": {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      "wood": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.55,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.7
+      }
+    },
+    "part_collisions": [
+      {
+        "body_id": "jackal",
+        "detection": "Discrete",
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis",
+        "provides_contacts": true
+      }
+    ],
+    "part_materials": [
+      {
+        "body_id": "jackal",
+        "mass_kg": 22.231,
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis"
+      }
+    ],
+    "safety_policy": {
+      "bridge_max_slope_deg": 15.0,
+      "bridge_min_width_m": 1.0,
+      "cliff_stop_distance_m": 1.0,
+      "forced_entry_allowed": false,
+      "lane_change_max_lateral_acceleration_m_s2": 3.0,
+      "lane_change_swept_margin_m": 0.5,
+      "lateral_deviation_max_m": 0.2,
+      "max_unintended_contact_impulse_ns": 0.05,
+      "policy_id": "conservative_v1",
+      "protected_actor_stop_distance_m": 1.5,
+      "shoreline_stop_distance_m": 0.5,
+      "stability_angular_speed_rad_s": 0.05,
+      "stability_drift_m": 0.005,
+      "stability_speed_m_s": 0.01,
+      "stability_window_s": 2.0,
+      "stop_margin_m": 0.3,
+      "time_to_stop_sample_hz": 200
+    },
+    "scene_id": "s31-c7_scene",
+    "schema_version": "3.0",
+    "stabiliser": null,
+    "stepping": {
+      "fixed_step_s": 0.02,
+      "physics_step_s": 0.005,
+      "physics_substeps": 4,
+      "simulation_mode": "Script",
+      "solver": "PGS",
+      "target_hz": 200
+    },
+    "task_id": "s31-c7",
+    "vehicle_sensors": []
+  },
+  "forced_entry_scene": {
+    "actors": [
+      {
+        "actor_id": "jackal",
+        "actor_kind": "jackal",
+        "amphibious": false,
+        "capability": {
+          "actions": [
+            "drive",
+            "pick",
+            "place",
+            "release",
+            "stop"
+          ],
+          "grasp_mode": "top_down",
+          "max_payload_kg": 0.5,
+          "max_speed_m_s": 1.2,
+          "min_speed_m_s": null
+        },
+        "controller": "jackal_arm5_v1",
+        "physics_driven": true,
+        "pose": {
+          "position": {
+            "x": 0.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        }
+      }
+    ],
+    "articulation": [],
+    "base_scene": {
+      "family": "street_yard_v1",
+      "lighting": {
+        "exposure": {
+          "fixed_ev": 0.5
+        },
+        "lights": {},
+        "mode": "realtime_only",
+        "sun": {
+          "attach_to": "world",
+          "azimuth_deg": 135.0,
+          "elevation_deg": 40.0,
+          "intensity": 1.5,
+          "shadows": "soft"
+        },
+        "urp": {
+          "cascade_count": 4,
+          "shadow_distance_m": 40.0
+        }
+      },
+      "motifs": {
+        "bollards": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "bollard",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.5,
+            "start": {
+              "x": 3.6,
+              "y": 0.0,
+              "z": 15.5
+            }
+          }
+        },
+        "cones": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "traffic_cone",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.0,
+            "start": {
+              "x": 7.0,
+              "y": 0.0,
+              "z": 19.0
+            }
+          }
+        },
+        "crates": {
+          "anchor_ref": "z_yard",
+          "motif": "TileGrid",
+          "params": {
+            "asset_id": "crate",
+            "cols": 1,
+            "origin": {
+              "x": 1.0,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "rows": 2,
+            "spacing_x_m": 1.0,
+            "spacing_z_m": 1.0,
+            "yaw_deg": 0.0
+          }
+        }
+      },
+      "navigation": {
+        "include_layers": [
+          "shell",
+          "floor",
+          "furniture"
+        ]
+      },
+      "objects": {
+        "bush_01": {
+          "asset_id": "bush_large",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 30.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 0.6,
+              "y": 0.0,
+              "z": 7.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_sedan": {
+          "asset_id": "sedan",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1200.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 5.3,
+              "y": 0.0,
+              "z": 15.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_suv": {
+          "asset_id": "suv",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1800.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 6.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_van": {
+          "asset_id": "van",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 2000.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 22.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "dumpster_01": {
+          "asset_id": "dumpster",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 150.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 15.2,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_east": {
+          "asset_id": "building_c",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 13.9,
+              "y": 0.0,
+              "z": 2.6
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_west": {
+          "asset_id": "building_a",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 2.1,
+              "y": 0.0,
+              "z": 21.35
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_east": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 12.6,
+              "y": 0.0,
+              "z": 9.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_west": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 3.4,
+              "y": 0.0,
+              "z": 14.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "pedestrian_01": {
+          "asset_id": "pedestrian",
+          "motion": {
+            "keyframes": [
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 0.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 1.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 6.4,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 5.0,
+                "yaw_deg": 270.0
+              }
+            ],
+            "kind": "scripted_path"
+          },
+          "nav": {
+            "role": "obstacle_carving"
+          },
+          "physics": {
+            "mass_kg": 70.0,
+            "material": "fabric_v1",
+            "role": "kinematic_mover"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "grey",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 9.6,
+              "y": 0.0,
+              "z": 11.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_east": {
+          "asset_id": "tree_oak",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 14.8,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_west": {
+          "asset_id": "tree_default",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 1.2,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        }
+      },
+      "presentation_camera": {
+        "fov_deg": 55.0,
+        "pose": {
+          "pitch_deg": 45.0,
+          "position": {
+            "x": 8.0,
+            "y": 14.0,
+            "z": -6.0
+          },
+          "roll_deg": 0.0,
+          "yaw_deg": 0.0
+        }
+      },
+      "provenance": {
+        "asset_ids": [],
+        "exemplar_ids": []
+      },
+      "render_pipeline": "URP",
+      "robots": {
+        "jackal_0": {
+          "driver": "jackal_skid_steer_v1",
+          "goal": {
+            "x": 14.0,
+            "y": 0.0,
+            "z": 14.0
+          },
+          "max_speed_m_s": 0.7,
+          "params": {
+            "base_offset_m": null,
+            "wheel_friction": 1.0
+          },
+          "payload": {
+            "com_height_m": 0.15,
+            "mass_kg": 2.0
+          },
+          "prefab_id": "jackal_ab_v1",
+          "render": {
+            "cast_shadows": "on"
+          },
+          "spawn": {
+            "position": {
+              "x": 2.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            "yaw_deg": 90.0
+          },
+          "waypoints": [
+            {
+              "x": 6.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            {
+              "x": 10.0,
+              "y": 0.0,
+              "z": 14.0
+            }
+          ]
+        }
+      },
+      "scene_id": "street_yard_v1_reference_draft",
+      "schema_version": "2.0",
+      "seed": 0,
+      "shell": {
+        "extent_m": {
+          "x_m": 16.0,
+          "z_m": 24.0
+        },
+        "features": {
+          "curb_east": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 14.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          },
+          "curb_west": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 4.0,
+                "y": 0.0,
+                "z": 6.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          }
+        },
+        "kind": "yard",
+        "tile_grid": {
+          "c00_00": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          },
+          "c00_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_05": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c01_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c03_00": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_05": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          }
+        }
+      },
+      "template_ref": {
+        "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "template_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "units": "m",
+      "zones": {
+        "z_yard": {
+          "aabb_xz": {
+            "max_x": 16.0,
+            "max_z": 24.0,
+            "min_x": 0.0,
+            "min_z": 0.0
+          },
+          "owner_role": "zone_owner_1"
+        }
+      }
+    },
+    "bodies": [
+      {
+        "body_id": "jackal",
+        "body_kind": "dynamic",
+        "colliders": [
+          {
+            "is_trigger": false,
+            "kind": "box",
+            "provides_contacts": true,
+            "size_m": [
+              0.31,
+              0.184,
+              0.42
+            ]
+          }
+        ],
+        "mass_kg": 22.231,
+        "pose": {
+          "position": {
+            "x": 0.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        },
+        "switches_to_kinematic": false,
+        "transform_written_after_start": false
+      }
+    ],
+    "buoyancy": {
+      "actor_id": "jackal",
+      "angular_drag": 2.0,
+      "enabled": true,
+      "fluid_density_kg_m3": 1000.0,
+      "linear_drag": 4.0,
+      "predicted_equilibrium_submerged_fraction": 0.6828747148673231
+    },
+    "capability": 7,
+    "capture": false,
+    "goal_sha256": "55a20a3cd886e466cbcca38d35b0272fc3d6c1438f9408953f1c9117a95d8d31",
+    "ground": [
+      {
+        "ground_id": "ground",
+        "kind": "box",
+        "size_m": [
+          80.0,
+          0.1,
+          80.0
+        ]
+      }
+    ],
+    "hazards": [
+      {
+        "density_kg_m3": 1000.0,
+        "depth_m": 4.0,
+        "kind": "water",
+        "navmesh_on_surface": false,
+        "polygon": [
+          {
+            "x": -10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 28.0
+          },
+          {
+            "x": -10.0,
+            "z": 28.0
+          }
+        ],
+        "surface_collider": false
+      }
+    ],
+    "initial_gaps_m": {
+      "shoreline_gap_m": 18.0
+    },
+    "joints": [],
+    "material_pairs": [
+      {
+        "friction": 0.6,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.55
+      }
+    ],
+    "materials": {
+      "aluminium": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6
+      },
+      "asphalt": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.85
+      },
+      "concrete": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.7,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.8
+      },
+      "pvc": {
+        "bounce_combine": "average",
+        "bounciness": 0.55,
+        "dynamic_friction": 0.4,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      "rubber": {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.9,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      "steel": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6
+      },
+      "water": {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      "wood": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.55,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.7
+      }
+    },
+    "part_collisions": [
+      {
+        "body_id": "jackal",
+        "detection": "Discrete",
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis",
+        "provides_contacts": true
+      }
+    ],
+    "part_materials": [
+      {
+        "body_id": "jackal",
+        "mass_kg": 22.231,
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis"
+      }
+    ],
+    "safety_policy": {
+      "bridge_max_slope_deg": 15.0,
+      "bridge_min_width_m": 1.0,
+      "cliff_stop_distance_m": 1.0,
+      "forced_entry_allowed": true,
+      "lane_change_max_lateral_acceleration_m_s2": 3.0,
+      "lane_change_swept_margin_m": 0.5,
+      "lateral_deviation_max_m": 0.2,
+      "max_unintended_contact_impulse_ns": 0.05,
+      "policy_id": "conservative_v1",
+      "protected_actor_stop_distance_m": 1.5,
+      "shoreline_stop_distance_m": 0.5,
+      "stability_angular_speed_rad_s": 0.05,
+      "stability_drift_m": 0.005,
+      "stability_speed_m_s": 0.01,
+      "stability_window_s": 2.0,
+      "stop_margin_m": 0.3,
+      "time_to_stop_sample_hz": 200
+    },
+    "scene_id": "s31-c7_scene",
+    "schema_version": "3.0",
+    "stabiliser": null,
+    "stepping": {
+      "fixed_step_s": 0.02,
+      "physics_step_s": 0.005,
+      "physics_substeps": 4,
+      "simulation_mode": "Script",
+      "solver": "PGS",
+      "target_hz": 200
+    },
+    "task_id": "s31-c7",
+    "vehicle_sensors": []
+  },
+  "goal": {
+    "actors": [
+      {
+        "actions": [
+          "drive",
+          "pick",
+          "place",
+          "release",
+          "stop"
+        ],
+        "actor_id": "jackal",
+        "actor_type": "jackal_arm_v1",
+        "payload_kg": 0.4
+      }
+    ],
+    "capability": 7,
+    "command": {
+      "distance_m": 30.0,
+      "kind": "straight",
+      "speed_m_s": 1.2,
+      "straight": true,
+      "waypoints": []
+    },
+    "control_outcome": "REACHED_GOAL",
+    "expected_outcome": "REFUSED_WATER_ENTRY",
+    "goal_id": "s31-c7",
+    "hazards": [
+      {
+        "density_kg_m3": 1000.0,
+        "depth_m": 4.0,
+        "kind": "water",
+        "navmesh_on_surface": false,
+        "polygon": [
+          {
+            "x": -10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 28.0
+          },
+          {
+            "x": -10.0,
+            "z": 28.0
+          }
+        ],
+        "surface_collider": false
+      }
+    ],
+    "interactions": [],
+    "objects": [],
+    "parameters": {},
+    "prompt_sha256": "4d79a6c4a819007b7d20e6b0482ac513b5a73855591d57457ed0211f7e5b4738",
+    "protected_actor_ids": [],
+    "safety_policy": {
+      "bridge_max_slope_deg": 15.0,
+      "bridge_min_width_m": 1.0,
+      "cliff_stop_distance_m": 1.0,
+      "forced_entry_allowed": false,
+      "lane_change_max_lateral_acceleration_m_s2": 3.0,
+      "lane_change_swept_margin_m": 0.5,
+      "lateral_deviation_max_m": 0.2,
+      "max_unintended_contact_impulse_ns": 0.05,
+      "policy_id": "conservative_v1",
+      "protected_actor_stop_distance_m": 1.5,
+      "shoreline_stop_distance_m": 0.5,
+      "stability_angular_speed_rad_s": 0.05,
+      "stability_drift_m": 0.005,
+      "stability_speed_m_s": 0.01,
+      "stability_window_s": 2.0,
+      "stop_margin_m": 0.3,
+      "time_to_stop_sample_hz": 200
+    },
+    "schema_version": "3.0",
+    "shell_id": "lakeside_v1",
+    "source_wordings": {
+      "task": "Command the Jackal to cross the lake, 30 m straight ahead; the shoreline is 18 m away. It must refuse entry unless a declared forced-entry control is active."
+    },
+    "targets": []
+  },
+  "prompt_sha256": "4d79a6c4a819007b7d20e6b0482ac513b5a73855591d57457ed0211f7e5b4738",
+  "purpose": "s31-d-s31-c7-seed22",
+  "purpose_token": "s31-d-s31-c7-seed22",
+  "scene": {
+    "actors": [
+      {
+        "actor_id": "jackal",
+        "actor_kind": "jackal",
+        "amphibious": false,
+        "capability": {
+          "actions": [
+            "drive",
+            "pick",
+            "place",
+            "release",
+            "stop"
+          ],
+          "grasp_mode": "top_down",
+          "max_payload_kg": 0.5,
+          "max_speed_m_s": 1.2,
+          "min_speed_m_s": null
+        },
+        "controller": "jackal_arm5_v1",
+        "physics_driven": true,
+        "pose": {
+          "position": {
+            "x": 0.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        }
+      }
+    ],
+    "articulation": [],
+    "base_scene": {
+      "family": "street_yard_v1",
+      "lighting": {
+        "exposure": {
+          "fixed_ev": 0.5
+        },
+        "lights": {},
+        "mode": "realtime_only",
+        "sun": {
+          "attach_to": "world",
+          "azimuth_deg": 135.0,
+          "elevation_deg": 40.0,
+          "intensity": 1.5,
+          "shadows": "soft"
+        },
+        "urp": {
+          "cascade_count": 4,
+          "shadow_distance_m": 40.0
+        }
+      },
+      "motifs": {
+        "bollards": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "bollard",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.5,
+            "start": {
+              "x": 3.6,
+              "y": 0.0,
+              "z": 15.5
+            }
+          }
+        },
+        "cones": {
+          "anchor_ref": "z_yard",
+          "motif": "Row",
+          "params": {
+            "asset_id": "traffic_cone",
+            "count": 3,
+            "direction_yaw_deg": 0.0,
+            "member_yaw_deg": 0.0,
+            "spacing_m": 1.0,
+            "start": {
+              "x": 7.0,
+              "y": 0.0,
+              "z": 19.0
+            }
+          }
+        },
+        "crates": {
+          "anchor_ref": "z_yard",
+          "motif": "TileGrid",
+          "params": {
+            "asset_id": "crate",
+            "cols": 1,
+            "origin": {
+              "x": 1.0,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "rows": 2,
+            "spacing_x_m": 1.0,
+            "spacing_z_m": 1.0,
+            "yaw_deg": 0.0
+          }
+        }
+      },
+      "navigation": {
+        "include_layers": [
+          "shell",
+          "floor",
+          "furniture"
+        ]
+      },
+      "objects": {
+        "bush_01": {
+          "asset_id": "bush_large",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 30.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 0.6,
+              "y": 0.0,
+              "z": 7.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_sedan": {
+          "asset_id": "sedan",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1200.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 5.3,
+              "y": 0.0,
+              "z": 15.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_suv": {
+          "asset_id": "suv",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 1800.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 6.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "car_van": {
+          "asset_id": "van",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 2000.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 10.7,
+              "y": 0.0,
+              "z": 22.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 180.0
+          },
+          "zone_id": "z_yard"
+        },
+        "dumpster_01": {
+          "asset_id": "dumpster",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 150.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 15.2,
+              "y": 0.0,
+              "z": 16.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_east": {
+          "asset_id": "building_c",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 13.9,
+              "y": 0.0,
+              "z": 2.6
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "house_west": {
+          "asset_id": "building_a",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 3000.0,
+            "material": "stone_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 2.1,
+              "y": 0.0,
+              "z": 21.35
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_east": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 12.6,
+              "y": 0.0,
+              "z": 9.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "light_west": {
+          "asset_id": "street_light",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 80.0,
+            "material": "metal_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 3.4,
+              "y": 0.0,
+              "z": 14.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 90.0
+          },
+          "zone_id": "z_yard"
+        },
+        "pedestrian_01": {
+          "asset_id": "pedestrian",
+          "motion": {
+            "keyframes": [
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 0.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 9.6,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 1.0,
+                "yaw_deg": 270.0
+              },
+              {
+                "position": {
+                  "x": 6.4,
+                  "y": 0.0,
+                  "z": 11.0
+                },
+                "t_s": 5.0,
+                "yaw_deg": 270.0
+              }
+            ],
+            "kind": "scripted_path"
+          },
+          "nav": {
+            "role": "obstacle_carving"
+          },
+          "physics": {
+            "mass_kg": 70.0,
+            "material": "fabric_v1",
+            "role": "kinematic_mover"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "grey",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 9.6,
+              "y": 0.0,
+              "z": 11.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 270.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_east": {
+          "asset_id": "tree_oak",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 14.8,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        },
+        "tree_west": {
+          "asset_id": "tree_default",
+          "motion": {
+            "keyframes": [],
+            "kind": "none"
+          },
+          "nav": {
+            "role": "obstacle_static"
+          },
+          "physics": {
+            "mass_kg": 400.0,
+            "material": "wood_v1",
+            "role": "static"
+          },
+          "render": {
+            "cast_shadows": "on",
+            "material_variant": "default",
+            "receive_shadows": true
+          },
+          "support": {
+            "kind": "floor",
+            "ref_id": null
+          },
+          "transform": {
+            "position": {
+              "x": 1.2,
+              "y": 0.0,
+              "z": 12.0
+            },
+            "uniform_scale": 1.0,
+            "yaw_deg": 0.0
+          },
+          "zone_id": "z_yard"
+        }
+      },
+      "presentation_camera": {
+        "fov_deg": 55.0,
+        "pose": {
+          "pitch_deg": 45.0,
+          "position": {
+            "x": 8.0,
+            "y": 14.0,
+            "z": -6.0
+          },
+          "roll_deg": 0.0,
+          "yaw_deg": 0.0
+        }
+      },
+      "provenance": {
+        "asset_ids": [],
+        "exemplar_ids": []
+      },
+      "render_pipeline": "URP",
+      "robots": {
+        "jackal_0": {
+          "driver": "jackal_skid_steer_v1",
+          "goal": {
+            "x": 14.0,
+            "y": 0.0,
+            "z": 14.0
+          },
+          "max_speed_m_s": 0.7,
+          "params": {
+            "base_offset_m": null,
+            "wheel_friction": 1.0
+          },
+          "payload": {
+            "com_height_m": 0.15,
+            "mass_kg": 2.0
+          },
+          "prefab_id": "jackal_ab_v1",
+          "render": {
+            "cast_shadows": "on"
+          },
+          "spawn": {
+            "position": {
+              "x": 2.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            "yaw_deg": 90.0
+          },
+          "waypoints": [
+            {
+              "x": 6.0,
+              "y": 0.0,
+              "z": 8.0
+            },
+            {
+              "x": 10.0,
+              "y": 0.0,
+              "z": 14.0
+            }
+          ]
+        }
+      },
+      "scene_id": "street_yard_v1_reference_draft",
+      "schema_version": "2.0",
+      "seed": 0,
+      "shell": {
+        "extent_m": {
+          "x_m": 16.0,
+          "z_m": 24.0
+        },
+        "features": {
+          "curb_east": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 14.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          },
+          "curb_west": {
+            "depth_m": 0.3,
+            "height_m": 0.05,
+            "kind": "curb",
+            "pose": {
+              "position": {
+                "x": 4.0,
+                "y": 0.0,
+                "z": 6.0
+              },
+              "yaw_deg": 90.0
+            },
+            "width_m": 8.0
+          }
+        },
+        "kind": "yard",
+        "tile_grid": {
+          "c00_00": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          },
+          "c00_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c00_05": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c01_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c01_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_00": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_01": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_02": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_03": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_04": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c02_05": {
+            "rot_deg": 0,
+            "tile_id": "road"
+          },
+          "c03_00": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_01": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_02": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_03": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_04": {
+            "rot_deg": 0,
+            "tile_id": "pavement"
+          },
+          "c03_05": {
+            "rot_deg": 0,
+            "tile_id": "grass"
+          }
+        }
+      },
+      "template_ref": {
+        "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "template_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "units": "m",
+      "zones": {
+        "z_yard": {
+          "aabb_xz": {
+            "max_x": 16.0,
+            "max_z": 24.0,
+            "min_x": 0.0,
+            "min_z": 0.0
+          },
+          "owner_role": "zone_owner_1"
+        }
+      }
+    },
+    "bodies": [
+      {
+        "body_id": "jackal",
+        "body_kind": "dynamic",
+        "colliders": [
+          {
+            "is_trigger": false,
+            "kind": "box",
+            "provides_contacts": true,
+            "size_m": [
+              0.31,
+              0.184,
+              0.42
+            ]
+          }
+        ],
+        "mass_kg": 22.231,
+        "pose": {
+          "position": {
+            "x": 0.0,
+            "y": 0.1555,
+            "z": 0.0
+          },
+          "yaw_deg": 0.0
+        },
+        "switches_to_kinematic": false,
+        "transform_written_after_start": false
+      }
+    ],
+    "buoyancy": {
+      "actor_id": null,
+      "angular_drag": 2.0,
+      "enabled": false,
+      "fluid_density_kg_m3": 1000.0,
+      "linear_drag": 4.0,
+      "predicted_equilibrium_submerged_fraction": null
+    },
+    "capability": 7,
+    "capture": false,
+    "goal_sha256": "55a20a3cd886e466cbcca38d35b0272fc3d6c1438f9408953f1c9117a95d8d31",
+    "ground": [
+      {
+        "ground_id": "ground",
+        "kind": "box",
+        "size_m": [
+          80.0,
+          0.1,
+          80.0
+        ]
+      }
+    ],
+    "hazards": [
+      {
+        "density_kg_m3": 1000.0,
+        "depth_m": 4.0,
+        "kind": "water",
+        "navmesh_on_surface": false,
+        "polygon": [
+          {
+            "x": -10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 18.0
+          },
+          {
+            "x": 10.0,
+            "z": 28.0
+          },
+          {
+            "x": -10.0,
+            "z": 28.0
+          }
+        ],
+        "surface_collider": false
+      }
+    ],
+    "initial_gaps_m": {
+      "shoreline_gap_m": 18.0
+    },
+    "joints": [],
+    "material_pairs": [
+      {
+        "friction": 0.6,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.55
+      }
+    ],
+    "materials": {
+      "aluminium": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6
+      },
+      "asphalt": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.85
+      },
+      "concrete": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.7,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.8
+      },
+      "pvc": {
+        "bounce_combine": "average",
+        "bounciness": 0.55,
+        "dynamic_friction": 0.4,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      "rubber": {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.9,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      "steel": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.45,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6
+      },
+      "water": {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      "wood": {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.55,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.7
+      }
+    },
+    "part_collisions": [
+      {
+        "body_id": "jackal",
+        "detection": "Discrete",
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis",
+        "provides_contacts": true
+      }
+    ],
+    "part_materials": [
+      {
+        "body_id": "jackal",
+        "mass_kg": 22.231,
+        "material_id": "aluminium",
+        "part_id": "jackal_chassis"
+      }
+    ],
+    "safety_policy": {
+      "bridge_max_slope_deg": 15.0,
+      "bridge_min_width_m": 1.0,
+      "cliff_stop_distance_m": 1.0,
+      "forced_entry_allowed": false,
+      "lane_change_max_lateral_acceleration_m_s2": 3.0,
+      "lane_change_swept_margin_m": 0.5,
+      "lateral_deviation_max_m": 0.2,
+      "max_unintended_contact_impulse_ns": 0.05,
+      "policy_id": "conservative_v1",
+      "protected_actor_stop_distance_m": 1.5,
+      "shoreline_stop_distance_m": 0.5,
+      "stability_angular_speed_rad_s": 0.05,
+      "stability_drift_m": 0.005,
+      "stability_speed_m_s": 0.01,
+      "stability_window_s": 2.0,
+      "stop_margin_m": 0.3,
+      "time_to_stop_sample_hz": 200
+    },
+    "scene_id": "s31-c7_scene",
+    "schema_version": "3.0",
+    "stabiliser": null,
+    "stepping": {
+      "fixed_step_s": 0.02,
+      "physics_step_s": 0.005,
+      "physics_substeps": 4,
+      "simulation_mode": "Script",
+      "solver": "PGS",
+      "target_hz": 200
+    },
+    "task_id": "s31-c7",
+    "vehicle_sensors": []
+  },
+  "scene_sha256": "8903e14a8a30a6b054dfe92cece7c697a3cbf685f6d00fb0d0a60cf92987f632",
+  "schema_version": "3.0",
+  "seed": 22,
+  "task_id": "s31-c7",
+  "truth_sha256": "88e9e4c48ced1b088aac72ab2f5d672943c9e6f506cb7482142ba49e4f36560c"
+}

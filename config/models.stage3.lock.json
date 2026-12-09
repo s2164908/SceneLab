@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0",
+  "table_id": "models_stage3_v1",
+  "decisions": [
+    "DEC-32",
+    "DEC-36",
+    "DEC-38",
+    "DEC-43"
+  ],
+  "price_sources": {
+    "anthropic": {
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "retrieved_at": "2026-10-21",
+      "provenance": "Fetched from Anthropic's pricing page on 2026-10-15 by the E1 agent lane (S3-B19) and re-read on 2026-10-21 (unchanged): Claude Haiku 5.5 rows for prompts up to 100,000 tokens and over 100,000 tokens (base input, 5-minute and 1-hour cache writes, cache hits, output), global routing (no inference_geo multiplier). The visual-token rule (28-pixel patches; Claude 4.7 and later models: 2576 px long edge, 4784 visual tokens) is from the vision guide. Verified by the operator on 2026-10-15 (DEC-36). DEC-38 had withdrawn the model; DEC-43 (2026-10-21, the operator's Anthropic key replaces the DeepSeek key) approves it again and makes it every stage 3 role's model.",
+      "verified_by_operator": true
+    },
+    "deepseek": {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "retrieved_at": "2026-10-05",
+      "provenance": "The rates of deepseek-flash (DeepSeek-V4.1-Flash) are config/models.lock.json's, operator-verified on 2026-10-05 at the peak rates; they are repeated here only so stage 3 roles that use the model (the single-agent cells) price their calls from one table. tests check the two locks agree. Version note (2026-10-19): DeepSeek announced on 2026-10-17 that the name `deepseek-flash` is now served by DeepSeek-V4.1-Flash-1017 (api-docs.deepseek.com/news/news1017); the rates, context and output limits above were re-read on the pricing page on 2026-10-19 and are unchanged. The API echoes the alias and gives no per-call version, so a call's version is known only by its date (DEC-41). Retired by DEC-43 (2026-10-21): no stage 3 role runs on DeepSeek; the entry stays so the held-out pilot and the DEC-9 re-run, which ran on it, keep their rates on record.",
+      "verified_by_operator": true
+    }
+  },
+  "models": [
+    {
+      "model_id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "price_source": "anthropic",
+      "tiers": [
+        {
+          "max_prompt_tokens": 100000,
+          "input": 0.1,
+          "cache_write_5m": 0.125,
+          "cache_write_1h": 0.2,
+          "cache_read": 0.01,
+          "output": 0.5
+        },
+        {
+          "max_prompt_tokens": null,
+          "input": 0.5,
+          "cache_write_5m": 0.625,
+          "cache_write_1h": 1.0,
+          "cache_read": 0.05,
+          "output": 2.5
+        }
+      ],
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "image_tokens": {
+        "rule": "patch_grid",
+        "patch_px": 28,
+        "max_long_edge_px": 2576,
+        "max_visual_tokens": 4784
+      },
+      "sampling_params_settable": false,
+      "default_effort": "medium"
+    },
+    {
+      "model_id": "deepseek-flash",
+      "provider": "deepseek",
+      "approved": false,
+      "price_source": "deepseek",
+      "tiers": [
+        {
+          "max_prompt_tokens": null,
+          "input": 0.3,
+          "cache_write_5m": 0.3,
+          "cache_write_1h": 0.3,
+          "cache_read": 0.006,
+          "output": 1.2
+        }
+      ],
+      "context_tokens": 1048576,
+      "max_output_tokens": 393216,
+      "vision": true,
+      "image_tokens": null,
+      "sampling_params_settable": true,
+      "default_effort": "high"
+    }
+  ],
+  "roles": {
+    "offline_judge": {
+      "purpose": "offline study O3 and the judge swap: pairwise and rubric judgements of finished bundles (06 \u00a79.3)",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 100000,
+      "max_output_tokens": 16384
+    },
+    "fm_annotator": {
+      "purpose": "failure-mode (FM, MAST) pre-annotation of run transcripts before agent-rater coding (04 \u00a74, 06 \u00a79)",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 100000,
+      "max_output_tokens": 16384
+    },
+    "single_agent": {
+      "purpose": "S*: one free tool-using context with MA's evidence through 9 tools (03 \u00a76.2); input capped at 256k tokens per request (OD-17, DEC-32)",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 256000,
+      "max_output_tokens": 32768
+    },
+    "single_agent_struct": {
+      "purpose": "S*-struct: S*'s tools, prompt and caps with MA's workflow imposed and critic bundles pushed (03 \u00a76.2); the C2 comparator",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 256000,
+      "max_output_tokens": 32768
+    },
+    "asset_scout": {
+      "purpose": "Study 3a: the Asset Scout (the grounded arm, with the source tools) and the two tool-free arms (none, told to cite); the same settings in every arm (03 \u00a76.1, 06 \u00a711)",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 100000,
+      "max_output_tokens": 16384
+    },
+    "asset_surveyor": {
+      "purpose": "Study 3a: the Asset Surveyor, which re-checks the grounded Scout's drafts with the same source tools (03 \u00a711.3)",
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "max_input_tokens": 100000,
+      "max_output_tokens": 16384
+    }
+  },
+  "context_policy": {
+    "mask_above_tokens": 200000,
+    "mask_above_bytes": 41943040,
+    "hard_input_tokens": 256000,
+    "rule": "old tool outputs and images are masked deterministically, oldest first, only when the next request would exceed mask_above_tokens or mask_above_bytes; the pinned prefix and reasoning are never masked; every masking event is logged; nothing is model-summarised (03 \u00a76.2)"
+  },
+  "caps": {
+    "in_loop_executions": 8,
+    "replay_executions": 3,
+    "job_overhead_s": 15,
+    "planning_job_timeout_s": 230,
+    "worker_seconds_rule": "(in_loop_executions + replay_executions) x (job_timeout_s + job_overhead_s); the timeout is the burn-in p99 x 1.15 (KD7, 06 \u00a73)",
+    "min_in_loop_wall_s": 6000,
+    "usd": 10,
+    "turns": 60
+  }
+}

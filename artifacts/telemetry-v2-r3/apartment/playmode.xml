@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Failed(Child)" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.3072506">
+  <test-suite type="TestSuite" id="1029" name="com.unity.template.urp-blank" fullname="com.unity.template.urp-blank" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.307251" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1015" name="SceneLab.V2.PlayModeTests.dll" fullname="/home/user/Dev/projects/SceneLab-runs/e2-b27-0500df5/var/ws/558f195e/Library/ScriptAssemblies/SceneLab.V2.PlayModeTests.dll" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.293912" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="1110608" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1016" name="SceneLab" fullname="SceneLab" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.292598" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1017" name="V2" fullname="SceneLab.V2" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.292075" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1018" name="PlayModeTests" fullname="SceneLab.V2.PlayModeTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:26Z" duration="6.291573" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1007" name="EpisodeTelemetryTests" fullname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" classname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:25Z" duration="5.174285" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1009" name="Episode_ReplaysAreIdentical" fullname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests.Episode_ReplaysAreIdentical" methodname="Episode_ReplaysAreIdentical" classname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" runstate="Runnable" seed="1753994313" result="Failed" start-time="2026-10-16 06:17:20Z" end-time="2026-10-16 06:17:24Z" duration="3.870347" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  two later runs of one scene differ in telemetry (metric_us aside) or in a trace: [objects.jsonl line 2: {"center":{"x":5.499997,"y":0.45,"z":2.550001},"half_extents":{"x":0.225,"y":0.45,"z":0.225},"id":"chair_01","t":-2.0,"yaw_deg":180.0} versus {"center":{"x":5.499996,"y":0.45,"z":2.550002},"half_extents":{"x":0.225,"y":0.45,"z":0.225},"id":"chair_01","t":-2.0,"yaw_deg":179.999954}] 
+  String lengths are both 144. Strings differ at index 80.
+  Expected: "...10fb3f10e20dbe228f24533;trace:5bd1cb7ff442b9d785273416c04c..."
+  But was:  "...10fb3f10e20dbe228f24533;trace:968a8b2a46e89549a8ab5b9d164e..."
+  --------------------------------------------^
+]]></message>
+                  <stack-trace><![CDATA[at SceneLab.V2.PlayModeTests.EpisodeTelemetryTests+<Episode_ReplaysAreIdentical>d__14.MoveNext () [0x002e8] in /home/user/Dev/projects/SceneLab-runs/e2-b27-0500df5/var/ws/558f195e/Assets/SceneLabV2/Tests/PlayMode/EpisodeTelemetryTests.cs:235
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@0bd5c5194236/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1008" name="Episode_WritesTelemetryV2_ForEveryRobot" fullname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests.Episode_WritesTelemetryV2_ForEveryRobot" methodname="Episode_WritesTelemetryV2_ForEveryRobot" classname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" runstate="Runnable" seed="1924872121" result="Passed" start-time="2026-10-16 06:17:24Z" end-time="2026-10-16 06:17:25Z" duration="1.281307" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1010" name="HumanoidPlaceholderTests" fullname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" classname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-16 06:17:25Z" end-time="2026-10-16 06:17:26Z" duration="1.115432" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1011" name="Placeholder_HandsHangOutsideTheShoulders" fullname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests.Placeholder_HandsHangOutsideTheShoulders" methodname="Placeholder_HandsHangOutsideTheShoulders" classname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" runstate="Runnable" seed="1853907370" result="Passed" start-time="2026-10-16 06:17:25Z" end-time="2026-10-16 06:17:25Z" duration="0.017006" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="Placeholder_ReplaysAreIdentical" fullname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests.Placeholder_ReplaysAreIdentical" methodname="Placeholder_ReplaysAreIdentical" classname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" runstate="Runnable" seed="1783780754" result="Passed" start-time="2026-10-16 06:17:25Z" end-time="2026-10-16 06:17:25Z" duration="0.352624" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="Placeholder_SwingEnvelope_StraightAndTurnsUpTo90Deg" fullname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests.Placeholder_SwingEnvelope_StraightAndTurnsUpTo90Deg" methodname="Placeholder_SwingEnvelope_StraightAndTurnsUpTo90Deg" classname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" runstate="Runnable" seed="1911997419" result="Passed" start-time="2026-10-16 06:17:25Z" end-time="2026-10-16 06:17:26Z" duration="0.590364" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="Placeholder_WalksThroughADoorwaySizedByTheRule" fullname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests.Placeholder_WalksThroughADoorwaySizedByTheRule" methodname="Placeholder_WalksThroughADoorwaySizedByTheRule" classname="SceneLab.V2.PlayModeTests.HumanoidPlaceholderTests" runstate="Runnable" seed="1317099619" result="Passed" start-time="2026-10-16 06:17:26Z" end-time="2026-10-16 06:17:26Z" duration="0.152539" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: /home/user/.config/unity3d/Unity Technologies/com.unity.template.urp-blank/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

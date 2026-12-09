@@ -1,0 +1,98 @@
+{
+  "schema_version": "2.0",
+  "goal_id": "8c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e",
+  "family": "street_yard_v1",
+  "prompt_sha256": "6f8075eca02f9fd46cf6e62745a52491ff14dec04c010e63240d58073d727162",
+  "hard_constraints": [
+    {
+      "kind": "required_entity",
+      "id": "hum_0",
+      "collection": "robots",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "pedestrian_01",
+      "collection": "objects",
+      "asset_ids": [
+        "pedestrian"
+      ]
+    },
+    {
+      "kind": "required_entity",
+      "id": "curb_1",
+      "collection": "features",
+      "asset_ids": []
+    }
+  ],
+  "relations": [],
+  "protected_ids": [
+    "hum_0",
+    "pedestrian_01",
+    "gate_01",
+    "curb_1"
+  ],
+  "protected_feature_ranges": {
+    "curb_1": {
+      "min": 0.0,
+      "max": 0.12
+    }
+  },
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "hum_0",
+      "within_s": 30.0
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-MOVE",
+      "subject_ids": [
+        "pedestrian_01"
+      ],
+      "params": {
+        "robot_id": "hum_0"
+      }
+    },
+    {
+      "id": "OB-PROX",
+      "subject_ids": [
+        "curb_1"
+      ],
+      "params": {
+        "robot_id": "hum_0",
+        "max_distance_m": 0.0,
+        "min_count": 1
+      }
+    },
+    {
+      "id": "OB-ROBOT",
+      "subject_ids": [
+        "hum_0"
+      ],
+      "params": {
+        "prefab_id": "humanoid_kin_v1",
+        "start_region": {
+          "min_x": 0.5,
+          "min_z": 0.5,
+          "max_x": 1.5,
+          "max_z": 1.5
+        },
+        "goal_region": {
+          "min_x": 5.5,
+          "min_z": 9.5,
+          "max_x": 6.5,
+          "max_z": 10.5
+        },
+        "payload_required": false
+      }
+    }
+  ],
+  "test_profile": "yard/humanoid",
+  "required_views": [
+    "yard_fixed",
+    "gate_fixed",
+    "chase"
+  ]
+}

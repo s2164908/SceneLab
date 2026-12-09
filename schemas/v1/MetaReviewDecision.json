@@ -1,0 +1,75 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/MetaReviewDecision.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "continue",
+        "redirect",
+        "stop",
+        "replay"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "maxLength": 170,
+        "pattern": "^(frame|metric|artifact|finding|gate|search|log):[A-Za-z0-9_.:@\\-]{1,150}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "next_focus": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Next Focus"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "round": {
+      "maximum": 16,
+      "minimum": 0,
+      "title": "Round",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "unresolved_disagreements": {
+      "items": {
+        "maxLength": 500,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Unresolved Disagreements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "round",
+    "action",
+    "reason"
+  ],
+  "title": "MetaReviewDecision",
+  "type": "object"
+}

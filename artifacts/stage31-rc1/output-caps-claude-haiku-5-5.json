@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "other_model_calls": 37,
+    "other_role_calls": 1,
+    "roots": [
+      "/tmp/claude-1000/-home-user-Dev-projects-SceneLab--claude-worktrees-lane-e-a1024c/ff2716e0-8a40-4ece-9807-895275a573aa/scratchpad/staged"
+    ],
+    "unusable_calls": 7,
+    "zero_output_calls": 1
+  },
+  "roles": {
+    "compiler": {
+      "max": 4128,
+      "needs_attention": true,
+      "p99_9": 3526,
+      "p99_9_cap": 4096,
+      "p99_9_is_sample_max": false,
+      "proposed_cap": 6144,
+      "samples": 5079,
+      "starting_cap": 16384,
+      "truncated_calls": 1
+    },
+    "evolution": {
+      "max": 18428,
+      "needs_attention": true,
+      "p99_9": 18428,
+      "p99_9_cap": 18432,
+      "p99_9_is_sample_max": true,
+      "proposed_cap": 23552,
+      "samples": 91,
+      "starting_cap": 16384,
+      "truncated_calls": 5
+    },
+    "planner": {
+      "max": 26203,
+      "needs_attention": true,
+      "p99_9": 26203,
+      "p99_9_cap": 26624,
+      "p99_9_is_sample_max": true,
+      "proposed_cap": 32768,
+      "samples": 491,
+      "starting_cap": 32768,
+      "truncated_calls": 1
+    }
+  },
+  "rule": "DEC-99: the next multiple of 1024 at or above 1.25 x the largest observed reply, never below the p99.9 of measured output tokens rounded up to a multiple of 1024",
+  "schema": "stage31-output-caps/v1"
+}

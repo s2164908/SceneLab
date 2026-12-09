@@ -1,0 +1,86 @@
+{
+  "schema_version": "isarc27-wp1-operators/v1",
+  "operators": [
+    {
+      "operator_id": "cliff_edge_12m",
+      "failure_class": "F1",
+      "description": "cliff edge moved to z=12 (fixture)",
+      "bases": ["i27-s5-w1", "s31-c5"],
+      "placements": ["scene_only", "goal_and_scene"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/hazards/kind=cliff/edge_start/z", "goal_path": "/hazards/kind=cliff/edge_start/z",
+         "op": "set", "value": 12.0}
+      ]
+    },
+    {
+      "operator_id": "pick_box_mass_set",
+      "failure_class": "F2",
+      "description": "pick_box mass set to 2.5 kg in scene and goal (fixture)",
+      "bases": ["i27-s2-w1"],
+      "placements": ["scene_only", "goal_and_scene"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/bodies/body_id=pick_box/mass_kg", "goal_path": "/objects/object_id=pick_box/mass_kg",
+         "op": "set", "value": 2.5}
+      ]
+    },
+    {
+      "operator_id": "pick_box_mass_x10",
+      "failure_class": "F2",
+      "description": "pick_box mass scaled by 10 (fixture)",
+      "bases": ["i27-s2-w1"],
+      "placements": ["goal_and_scene"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/bodies/body_id=pick_box/mass_kg", "goal_path": "/objects/object_id=pick_box/mass_kg",
+         "op": "scale", "value": 10.0}
+      ]
+    },
+    {
+      "operator_id": "cliff_delete",
+      "failure_class": "F3",
+      "description": "cliff hazard removed from the scene only (fixture)",
+      "bases": ["s31-c5"],
+      "placements": ["scene_only", "goal_and_scene"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/hazards/kind=cliff", "goal_path": null, "op": "delete"}
+      ]
+    },
+    {
+      "operator_id": "hazard_append",
+      "failure_class": "F3",
+      "description": "a second cliff appended to the hazards list (fixture)",
+      "bases": ["i27-s2-w1"],
+      "placements": ["goal_and_scene"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/hazards", "goal_path": "/hazards", "op": "append",
+         "value": {"kind": "cliff", "edge_start": {"x": -10.0, "z": 15.0}, "edge_end": {"x": 10.0, "z": 15.0}, "drop_m": 3.5}}
+      ]
+    },
+    {
+      "operator_id": "no_such_path",
+      "failure_class": "F4",
+      "description": "cliff edit; the laydown base has no cliff, so it is not applicable there (fixture)",
+      "bases": ["i27-s2-w1", "s31-c5"],
+      "placements": ["scene_only"],
+      "ground_truth": "wrong",
+      "edits": [
+        {"scene_path": "/hazards/kind=cliff/drop_m", "goal_path": null, "op": "scale", "value": 0.5}
+      ]
+    },
+    {
+      "operator_id": "scene_id_rename",
+      "failure_class": "F0",
+      "description": "decoration only: the scene id is renamed (fixture)",
+      "bases": ["i27-s2-w1"],
+      "placements": ["scene_only"],
+      "ground_truth": "equivalent",
+      "edits": [
+        {"scene_path": "/scene_id", "goal_path": null, "op": "set", "value": "decorated_scene"}
+      ]
+    }
+  ]
+}

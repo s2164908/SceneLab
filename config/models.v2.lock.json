@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "table_id": "models_v2",
+  "price_source": {
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "retrieved_at": "2026-10-21",
+    "provenance": "Fetched from Anthropic's pricing page on 2026-10-21 (DEC-43): Claude Haiku 5.5 at $0.10 input, $0.50 output and $0.01 cache hits per million tokens for prompts up to 100,000 tokens, and $0.50, $2.50 and $0.05 for prompts over 100,000 tokens (the prompt counts input, cache reads and cache writes); global routing, no inference_geo multiplier. The same rates were operator-verified in the stage 3 lock on 2026-10-15 (DEC-36). The operator replaced the DeepSeek key with an Anthropic key on 2026-10-21 and left the choice of models and efforts to the manager session, which chose Claude Haiku 5.5 for every role so the campaign fits the US$100 monthly cap. The Opus and Sonnet rows are kept from models_v1 for reference (Sonnet 5.5 cache hits corrected to $0.10, as the page lists).",
+    "verified_by_operator": true
+  },
+  "models": [
+    {
+      "model_id": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "input_usd_per_mtok": 0.1,
+      "output_usd_per_mtok": 0.5,
+      "cache_read_usd_per_mtok": 0.01,
+      "long_context": {
+        "above_prompt_tokens": 100000,
+        "input_usd_per_mtok": 0.5,
+        "output_usd_per_mtok": 2.5,
+        "cache_read_usd_per_mtok": 0.05
+      },
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "medium"
+    },
+    {
+      "model_id": "deepseek-flash",
+      "provider": "deepseek",
+      "approved": false,
+      "input_usd_per_mtok": 0.3,
+      "output_usd_per_mtok": 1.2,
+      "cache_read_usd_per_mtok": 0.006,
+      "context_tokens": 1048576,
+      "max_output_tokens": 393216,
+      "vision": true,
+      "sampling_params_settable": true,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "input_usd_per_mtok": 4.0,
+      "output_usd_per_mtok": 20.0,
+      "cache_read_usd_per_mtok": 0.2,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "medium"
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "input_usd_per_mtok": 2.0,
+      "output_usd_per_mtok": 10.0,
+      "cache_read_usd_per_mtok": 0.1,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "claude-fable-5-1",
+      "provider": "anthropic",
+      "approved": false,
+      "input_usd_per_mtok": 10.0,
+      "output_usd_per_mtok": 50.0,
+      "cache_read_usd_per_mtok": 0.25,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "mock-model-v1",
+      "provider": "mock",
+      "approved": true,
+      "input_usd_per_mtok": 1.0,
+      "output_usd_per_mtok": 2.0,
+      "cache_read_usd_per_mtok": null,
+      "context_tokens": 200000,
+      "max_output_tokens": 16384,
+      "vision": true,
+      "sampling_params_settable": true,
+      "default_effort": null
+    }
+  ],
+  "roles": {
+    "goal_compiler": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 16384
+    },
+    "planner": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 16384
+    },
+    "implementation": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 16384
+    },
+    "functional_critic": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 16384
+    },
+    "vision_critic": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 160000,
+      "max_output_tokens": 16384
+    },
+    "search": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 16384
+    },
+    "evolution": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 16384
+    },
+    "ranker": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 160000,
+      "max_output_tokens": 16384
+    },
+    "meta_review": {
+      "model_id": "claude-haiku-5-5",
+      "effort": "high",
+      "temperature": null,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 16384
+    }
+  },
+  "image_billing": {
+    "rule": "pixels_div_750",
+    "pixels_per_token": 750,
+    "safety_factor": 1.35,
+    "max_long_edge_px": 2576,
+    "max_pixels": 3750000,
+    "max_images_per_call": 18
+  },
+  "text_bytes_per_token_floor": 2.0,
+  "tokenizer_safety_factor": 1.35,
+  "repair_instruction_tokens": 400,
+  "server_side_fallback": false,
+  "notes": [
+    "DEC-43 (2026-10-21): the live pipeline lock. Every role runs on claude-haiku-5-5 at effort=high through Anthropic's own API (ANTHROPIC_API_KEY); config/models.lock.json (models_v1, every role on deepseek-flash) stays byte for byte as the held-out pilot's pinned lock and is never used for a new run.",
+    "A request whose prompt is over long_context.above_prompt_tokens pays the long_context rates for every token, as Anthropic bills Claude Haiku 5.5; the gateway's bounds and costs follow the same rule.",
+    "Sampling stays at the provider default (temperature=null): Claude Haiku 5.5 rejects non-default sampling parameters. Thinking stays at the model default (adaptive) and counts toward each role's output cap, so every role gets a 16384-token cap (live calls on 2026-10-21: the goal compiler used 4.6k to 5.8k output tokens, the planner 3.4k to 7.5k); the per-role caps of models_v1 were calibrated on DeepSeek (see that lock's notes) and are recalibrated on Haiku by the live canary and smoke runs.",
+    "The image rule (pixels / 750 x 1.35) over-counts Claude Haiku 5.5's 28-pixel patch rule (a 1280x720 frame bounds at 1,659 tokens against 1,196), so reservations stay conservative.",
+    "deepseek-flash is no longer approved (retired by DEC-43); its rates stay for the record. server_side_fallback stays false: a fallback would run another model at another price.",
+    "Every live call also passes the monthly spend guard (scenelab.models.monthly_budget): all API spend together stays within SCENELAB_MONTHLY_BUDGET_USD (US$100) per calendar month."
+  ]
+}

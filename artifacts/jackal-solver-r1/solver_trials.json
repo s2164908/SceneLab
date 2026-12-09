@@ -1,0 +1,590 @@
+{
+ "description": "The Jackal's solver iteration counts (ArticulationBody solverIterations and solverVelocityIterations both set to N; the head uses 20), apartment, fresh launches of ws-b/jackal-solver (commit c5a8ac6: the Jackal head plus the -sceneLabJackalSolver trial option, unmerged); first episode of each launch",
+ "settings": {
+  "4": {
+   "runs": [
+    {
+     "run": "s4-r1",
+     "passed": false,
+     "playmode_failed": [
+      "Follower_WalksADoorway_StopsToRotate_KeepsTheMargin_AndReplaysAreIdentical",
+      "T4_Drives5m_At0_5MPerSecond_ThenTurns90Degrees_AndReplaysAreIdentical"
+     ],
+     "robot_x_row_0": 1.000112,
+     "arrival_s": 7.6
+    },
+    {
+     "run": "s4-r2",
+     "passed": false,
+     "playmode_failed": [
+      "Follower_WalksADoorway_StopsToRotate_KeepsTheMargin_AndReplaysAreIdentical",
+      "T4_Drives5m_At0_5MPerSecond_ThenTurns90Degrees_AndReplaysAreIdentical"
+     ],
+     "robot_x_row_0": 1.000418,
+     "arrival_s": null
+    }
+   ],
+   "pairs": [
+    {
+     "a": "s4-r1",
+     "b": "s4-r2",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 2.258578,
+     "max_planar_difference_in_pre_roll_m": 0.007638,
+     "max_yaw_difference_deg": 6.2666,
+     "arrival_s": [
+      7.6,
+      null
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 2.19087,
+      "robot_y": 0.00678,
+      "robot_z": 0.548876,
+      "robot_yaw_deg": 6.266561,
+      "up_y": 0.002908,
+      "v_long": 0.828108,
+      "v_lat": 0.117062,
+      "remaining_distance_m": 2.86341,
+      "speed_m_s": 0.788911
+     }
+    }
+   ],
+   "max_planar_difference_m": 2.258578,
+   "max_pre_roll_difference_m": 0.007638,
+   "max_yaw_difference_deg": 6.2666,
+   "max_abs_difference_per_column_over_pairs": {
+    "robot_x": 2.19087,
+    "robot_y": 0.00678,
+    "robot_z": 0.548876,
+    "robot_yaw_deg": 6.266561,
+    "up_y": 0.002908,
+    "v_long": 0.828108,
+    "v_lat": 0.117062,
+    "remaining_distance_m": 2.86341,
+    "speed_m_s": 0.788911
+   },
+   "identical_pairs": []
+  },
+  "60": {
+   "runs": [
+    {
+     "run": "s60-r1",
+     "passed": false,
+     "playmode_failed": [
+      "T4_Drives5m_At0_5MPerSecond_ThenTurns90Degrees_AndReplaysAreIdentical"
+     ],
+     "robot_x_row_0": 0.99992,
+     "arrival_s": 6.64
+    },
+    {
+     "run": "s60-r2",
+     "passed": false,
+     "playmode_failed": [
+      "T4_Drives5m_At0_5MPerSecond_ThenTurns90Degrees_AndReplaysAreIdentical"
+     ],
+     "robot_x_row_0": 1.000106,
+     "arrival_s": 6.62
+    }
+   ],
+   "pairs": [
+    {
+     "a": "s60-r1",
+     "b": "s60-r2",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.024622,
+     "max_planar_difference_in_pre_roll_m": 0.001809,
+     "max_yaw_difference_deg": 1.6254,
+     "arrival_s": [
+      6.64,
+      6.62
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.024157,
+      "robot_y": 0.00765,
+      "robot_z": 0.013235,
+      "robot_yaw_deg": 1.625424,
+      "up_y": 0.005711,
+      "v_long": 0.128321,
+      "v_lat": 0.14998,
+      "remaining_distance_m": 0.149644,
+      "speed_m_s": 0.12767
+     }
+    }
+   ],
+   "max_planar_difference_m": 0.024622,
+   "max_pre_roll_difference_m": 0.001809,
+   "max_yaw_difference_deg": 1.6254,
+   "max_abs_difference_per_column_over_pairs": {
+    "robot_x": 0.024157,
+    "robot_y": 0.00765,
+    "robot_z": 0.013235,
+    "robot_yaw_deg": 1.625424,
+    "up_y": 0.005711,
+    "v_long": 0.128321,
+    "v_lat": 0.14998,
+    "remaining_distance_m": 0.149644,
+    "speed_m_s": 0.12767
+   },
+   "identical_pairs": []
+  },
+  "150": {
+   "runs": [
+    {
+     "run": "s150-r1",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 1.000021,
+     "arrival_s": 6.6
+    },
+    {
+     "run": "s150-r2",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 0.999999,
+     "arrival_s": 6.6
+    },
+    {
+     "run": "s150-r3",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 1.000021,
+     "arrival_s": 6.6
+    },
+    {
+     "run": "s150-r4",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 1.000072,
+     "arrival_s": 6.6
+    },
+    {
+     "run": "s150-r5",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 0.999937,
+     "arrival_s": 6.6
+    }
+   ],
+   "pairs": [
+    {
+     "a": "s150-r1",
+     "b": "s150-r2",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.015828,
+     "max_planar_difference_in_pre_roll_m": 2.9e-05,
+     "max_yaw_difference_deg": 1.9178,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.01416,
+      "robot_y": 0.014982,
+      "robot_z": 0.010248,
+      "robot_yaw_deg": 1.917777,
+      "up_y": 0.009503,
+      "v_long": 0.09625,
+      "v_lat": 0.15526,
+      "remaining_distance_m": 0.01718,
+      "speed_m_s": 0.098622
+     }
+    },
+    {
+     "a": "s150-r1",
+     "b": "s150-r3",
+     "rows_equal_of_1601": 1601,
+     "max_planar_difference_m": 0.0,
+     "max_planar_difference_in_pre_roll_m": 0.0,
+     "max_yaw_difference_deg": 0.0,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": null,
+     "max_abs_difference_per_column": {
+      "robot_x": 0.0,
+      "robot_y": 0.0,
+      "robot_z": 0.0,
+      "robot_yaw_deg": 0.0,
+      "up_y": 0.0,
+      "v_long": 0.0,
+      "v_lat": 0.0,
+      "remaining_distance_m": 0.0,
+      "speed_m_s": 0.0
+     }
+    },
+    {
+     "a": "s150-r1",
+     "b": "s150-r4",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.012846,
+     "max_planar_difference_in_pre_roll_m": 7.7e-05,
+     "max_yaw_difference_deg": 1.9705,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.008812,
+      "robot_y": 0.013603,
+      "robot_z": 0.011709,
+      "robot_yaw_deg": 1.970505,
+      "up_y": 0.007838,
+      "v_long": 0.117522,
+      "v_lat": 0.165101,
+      "remaining_distance_m": 0.012735,
+      "speed_m_s": 0.117592
+     }
+    },
+    {
+     "a": "s150-r1",
+     "b": "s150-r5",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.009655,
+     "max_planar_difference_in_pre_roll_m": 0.000122,
+     "max_yaw_difference_deg": 1.2549,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.007174,
+      "robot_y": 0.007632,
+      "robot_z": 0.007881,
+      "robot_yaw_deg": 1.254937,
+      "up_y": 0.005129,
+      "v_long": 0.108974,
+      "v_lat": 0.165297,
+      "remaining_distance_m": 0.011095,
+      "speed_m_s": 0.108987
+     }
+    },
+    {
+     "a": "s150-r2",
+     "b": "s150-r3",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.015828,
+     "max_planar_difference_in_pre_roll_m": 2.9e-05,
+     "max_yaw_difference_deg": 1.9178,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.01416,
+      "robot_y": 0.014982,
+      "robot_z": 0.010248,
+      "robot_yaw_deg": 1.917777,
+      "up_y": 0.009503,
+      "v_long": 0.09625,
+      "v_lat": 0.15526,
+      "remaining_distance_m": 0.01718,
+      "speed_m_s": 0.098622
+     }
+    },
+    {
+     "a": "s150-r2",
+     "b": "s150-r4",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.024297,
+     "max_planar_difference_in_pre_roll_m": 0.000106,
+     "max_yaw_difference_deg": 3.5608,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.019835,
+      "robot_y": 0.022684,
+      "robot_z": 0.019882,
+      "robot_yaw_deg": 3.560836,
+      "up_y": 0.014997,
+      "v_long": 0.146724,
+      "v_lat": 0.162082,
+      "remaining_distance_m": 0.025892,
+      "speed_m_s": 0.146745
+     }
+    },
+    {
+     "a": "s150-r2",
+     "b": "s150-r5",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.013392,
+     "max_planar_difference_in_pre_roll_m": 9.4e-05,
+     "max_yaw_difference_deg": 2.1186,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.00813,
+      "robot_y": 0.009522,
+      "robot_z": 0.011398,
+      "robot_yaw_deg": 2.118557,
+      "up_y": 0.005599,
+      "v_long": 0.101867,
+      "v_lat": 0.158699,
+      "remaining_distance_m": 0.014092,
+      "speed_m_s": 0.101853
+     }
+    },
+    {
+     "a": "s150-r3",
+     "b": "s150-r4",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.012846,
+     "max_planar_difference_in_pre_roll_m": 7.7e-05,
+     "max_yaw_difference_deg": 1.9705,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.008812,
+      "robot_y": 0.013603,
+      "robot_z": 0.011709,
+      "robot_yaw_deg": 1.970505,
+      "up_y": 0.007838,
+      "v_long": 0.117522,
+      "v_lat": 0.165101,
+      "remaining_distance_m": 0.012735,
+      "speed_m_s": 0.117592
+     }
+    },
+    {
+     "a": "s150-r3",
+     "b": "s150-r5",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.009655,
+     "max_planar_difference_in_pre_roll_m": 0.000122,
+     "max_yaw_difference_deg": 1.2549,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.007174,
+      "robot_y": 0.007632,
+      "robot_z": 0.007881,
+      "robot_yaw_deg": 1.254937,
+      "up_y": 0.005129,
+      "v_long": 0.108974,
+      "v_lat": 0.165297,
+      "remaining_distance_m": 0.011095,
+      "speed_m_s": 0.108987
+     }
+    },
+    {
+     "a": "s150-r4",
+     "b": "s150-r5",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.01353,
+     "max_planar_difference_in_pre_roll_m": 0.0002,
+     "max_yaw_difference_deg": 1.5478,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.013404,
+      "robot_y": 0.018631,
+      "robot_z": 0.008798,
+      "robot_yaw_deg": 1.547844,
+      "up_y": 0.012324,
+      "v_long": 0.13918,
+      "v_lat": 0.172119,
+      "remaining_distance_m": 0.018698,
+      "speed_m_s": 0.138919
+     }
+    }
+   ],
+   "max_planar_difference_m": 0.024297,
+   "max_pre_roll_difference_m": 0.0002,
+   "max_yaw_difference_deg": 3.5608,
+   "max_abs_difference_per_column_over_pairs": {
+    "robot_x": 0.019835,
+    "robot_y": 0.022684,
+    "robot_z": 0.019882,
+    "robot_yaw_deg": 3.560836,
+    "up_y": 0.014997,
+    "v_long": 0.146724,
+    "v_lat": 0.172119,
+    "remaining_distance_m": 0.025892,
+    "speed_m_s": 0.146745
+   },
+   "identical_pairs": [
+    [
+     "s150-r1",
+     "s150-r3"
+    ]
+   ]
+  },
+  "400": {
+   "runs": [
+    {
+     "run": "s400-r1",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 1.000012,
+     "arrival_s": 6.6
+    },
+    {
+     "run": "s400-r2",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 1.000069,
+     "arrival_s": 6.62
+    },
+    {
+     "run": "s400-r3",
+     "passed": true,
+     "playmode_failed": [],
+     "robot_x_row_0": 0.999934,
+     "arrival_s": 6.6
+    }
+   ],
+   "pairs": [
+    {
+     "a": "s400-r1",
+     "b": "s400-r2",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.004665,
+     "max_planar_difference_in_pre_roll_m": 8.6e-05,
+     "max_yaw_difference_deg": 0.784,
+     "arrival_s": [
+      6.6,
+      6.62
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.003449,
+      "robot_y": 0.004599,
+      "robot_z": 0.003622,
+      "robot_yaw_deg": 0.784002,
+      "up_y": 0.001453,
+      "v_long": 0.208147,
+      "v_lat": 0.13656,
+      "remaining_distance_m": 0.138342,
+      "speed_m_s": 0.208116
+     }
+    },
+    {
+     "a": "s400-r1",
+     "b": "s400-r3",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.006337,
+     "max_planar_difference_in_pre_roll_m": 0.000118,
+     "max_yaw_difference_deg": 0.9643,
+     "arrival_s": [
+      6.6,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.006066,
+      "robot_y": 0.003046,
+      "robot_z": 0.00626,
+      "robot_yaw_deg": 0.96433,
+      "up_y": 0.001942,
+      "v_long": 0.08271,
+      "v_lat": 0.15504,
+      "remaining_distance_m": 0.005276,
+      "speed_m_s": 0.083093
+     }
+    },
+    {
+     "a": "s400-r2",
+     "b": "s400-r3",
+     "rows_equal_of_1601": 0,
+     "max_planar_difference_m": 0.007629,
+     "max_planar_difference_in_pre_roll_m": 0.000204,
+     "max_yaw_difference_deg": 1.1362,
+     "arrival_s": [
+      6.62,
+      6.6
+     ],
+     "first_divergent_step_and_column": [
+      -100,
+      "robot_x"
+     ],
+     "max_abs_difference_per_column": {
+      "robot_x": 0.003622,
+      "robot_y": 0.005269,
+      "robot_z": 0.007512,
+      "robot_yaw_deg": 1.136224,
+      "up_y": 0.003321,
+      "v_long": 0.125437,
+      "v_lat": 0.153012,
+      "remaining_distance_m": 0.138342,
+      "speed_m_s": 0.125023
+     }
+    }
+   ],
+   "max_planar_difference_m": 0.007629,
+   "max_pre_roll_difference_m": 0.000204,
+   "max_yaw_difference_deg": 1.1362,
+   "max_abs_difference_per_column_over_pairs": {
+    "robot_x": 0.006066,
+    "robot_y": 0.005269,
+    "robot_z": 0.007512,
+    "robot_yaw_deg": 1.136224,
+    "up_y": 0.003321,
+    "v_long": 0.208147,
+    "v_lat": 0.15504,
+    "remaining_distance_m": 0.138342,
+    "speed_m_s": 0.208116
+   },
+   "identical_pairs": []
+  }
+ }
+}

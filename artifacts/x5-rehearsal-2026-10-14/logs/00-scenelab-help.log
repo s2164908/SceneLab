@@ -1,0 +1,66 @@
+usage: scenelab [-h] [--version] COMMAND ...
+
+SceneLab research prototype operator commands.
+
+positional arguments:
+  COMMAND
+    benchmark           Schedule, run (resumably) and report the A-F
+                        evaluation harness; the engineering comparison is a
+                        sanity check, not an A-F result (T19).
+    bundle-summary      Summarise a bundle from its own files: candidates,
+                        jobs, visual-gate numbers, spend (T16).
+    calibrate-vision    Run the vision critic over the calibration captures
+                        and compare it with the raters; writes a report, never
+                        a frozen V (T11).
+    capture-calibration
+                        Capture the twelve calibration scenes on the executor,
+                        resumably (T11).
+    defect-repair       Run the seeded geometry/lighting/motion defect demo
+                        and record every before/after outcome (T18).
+    execute-fixture     Execute the reference spec and verify the captured
+                        evidence (T04).
+    export-bundle       Write a run's reproducible bundle: winner spec, graph,
+                        jobs, manifests, critiques, usage, locks and raw
+                        evidence (T16).
+    export-schemas      Write schemas/v1/*.json from the Pydantic contracts.
+    isolation-check     Record worker capability and isolation state; the two-
+                        worker experiment is reported incomplete on a single
+                        host (T17).
+    model-canary        Run a budgeted live text/vision model canary (blocked
+                        without a verified price table and credential).
+    plan                Compile the benchmark goal and propose a validated
+                        typed scene (T07).
+    rating-package      Build the blinded rating package for the human raters
+                        and a separate answer key (T11).
+    recover-run         Re-drive a run from PostgreSQL after a restart: re-
+                        lease, reap expired jobs, recover SENT invocations and
+                        rebuild hints (T17).
+    reference           Run the reference spec through the shared pipeline,
+                        replay it on the three locked seeds and export a
+                        verified bundle (T16).
+    run                 Take one prompt through goal, planner variants,
+                        execution, critics, exploration and replay, and export
+                        a verified bundle (T13).
+    runtime-lock        Probe the worker and write an exact, verified runtime
+                        lock (T00 W5).
+    search-canary       Retrieve at most three cited primary sources for one
+                        question (T12).
+    unity-tests         Build the reference scene in a disposable workspace
+                        and run the Unity suites (T03).
+    verify-bundle       Recheck a bundle offline: file hashes, replay identity
+                        and, with raw evidence, the hard gates recomputed from
+                        the bytes (T16).
+    verify-evidence     Build an EvidenceManifest from a capture directory and
+                        verify it independently (T05).
+    verify-release      Verify a release manifest: hashes resolve, bundles
+                        verify, no credential is exported, the limitations and
+                        procedures are documented; unexecuted checks stay
+                        listed as incomplete (T20).
+    verify-result       Verify the three-seed H+V replay bundle of a run
+                        (T16).
+    watchdog            Run bounded recovery, abandoned-workspace cleanup and
+                        raw evidence retention (T17).
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit

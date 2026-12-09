@@ -1,0 +1,150 @@
+{
+  "configurations": [
+    {
+      "configuration_id": "opus-reference-v1",
+      "model": {
+        "approved": true,
+        "context_tokens": 1000000,
+        "default_effort": "high",
+        "image_tokens": {
+          "max_long_edge_px": 2576,
+          "max_visual_tokens": 4784,
+          "patch_px": 28,
+          "rule": "patch_grid"
+        },
+        "max_output_tokens": 128000,
+        "model_id": "claude-opus-5-5",
+        "price_source": "anthropic",
+        "provider": "anthropic",
+        "sampling_params_settable": false,
+        "tiers": [
+          {
+            "cache_read": 0.2,
+            "cache_write_1h": 8.0,
+            "cache_write_5m": 5.0,
+            "input": 4.0,
+            "max_prompt_tokens": null,
+            "output": 20.0
+          }
+        ],
+        "vision": true
+      },
+      "model_id": "claude-opus-5-5",
+      "operator_verified": true,
+      "per_run_usd_cap": 5.0,
+      "reference_only": true,
+      "roles": {
+        "compiler": {
+          "effort": "high",
+          "max_output_tokens": 16384
+        },
+        "evolution": {
+          "effort": "high",
+          "max_output_tokens": 32768
+        },
+        "planner": {
+          "effort": "high",
+          "max_output_tokens": 32768
+        }
+      }
+    },
+    {
+      "configuration_id": "haiku-benchmark-v1",
+      "model": {
+        "approved": true,
+        "context_tokens": 1000000,
+        "default_effort": "medium",
+        "image_tokens": {
+          "max_long_edge_px": 2576,
+          "max_visual_tokens": 4784,
+          "patch_px": 28,
+          "rule": "patch_grid"
+        },
+        "max_output_tokens": 128000,
+        "model_id": "claude-haiku-5-5",
+        "price_source": "anthropic",
+        "provider": "anthropic",
+        "sampling_params_settable": false,
+        "tiers": [
+          {
+            "cache_read": 0.01,
+            "cache_write_1h": 0.2,
+            "cache_write_5m": 0.125,
+            "input": 0.1,
+            "max_prompt_tokens": 100000,
+            "output": 0.5
+          },
+          {
+            "cache_read": 0.05,
+            "cache_write_1h": 1.0,
+            "cache_write_5m": 0.625,
+            "input": 0.5,
+            "max_prompt_tokens": null,
+            "output": 2.5
+          }
+        ],
+        "vision": true
+      },
+      "model_id": "claude-haiku-5-5",
+      "operator_verified": true,
+      "per_run_usd_cap": 2.0,
+      "reference_only": false,
+      "roles": {
+        "compiler": {
+          "effort": "high",
+          "max_output_tokens": 6144
+        },
+        "evolution": {
+          "effort": "high",
+          "max_output_tokens": 32768
+        },
+        "planner": {
+          "effort": "high",
+          "max_output_tokens": 32768
+        }
+      }
+    }
+  ],
+  "fallback_allowed": false,
+  "price_sources": {
+    "anthropic": {
+      "provenance": "Haiku rates are the operator-verified Stage 3 rows (DEC-36/DEC-43). Opus 5.5 (USD per MTok: input 4, 5-minute cache write 5, 1-hour cache write 8, cache read 0.20, output 20, no tiers) was drafted by lane A (an AI agent) from this page on 2026-10-28 and verified by the operator on 2026-10-28 at about 10:00 AEDT, as relayed by the manager: 'Verified, matches'.",
+      "retrieved_at": "2026-10-28",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verified_by_operator": true
+    }
+  },
+  "prompt_hashes": {
+    "compiler": "2c55192a8a30b0b2ceb646bace0cd92443c9c2961c9e31610efcf74f0c69a2fb",
+    "evolution": "781494254a401299d47191e1d9b725f74f46673a706b1dd85442cbbcecc028b4",
+    "planner": "59a049ae16389e1b02d8404a6721d5ca9c3877a3ae40378157f7f2cc04538e4b"
+  },
+  "reply_format": {
+    "reply_parser": {
+      "accepts": "whitespace, a closing code fence or prose after the first complete object",
+      "heals": "DEC-98: a root object that closed one '}' early (a surplus brace in the closing run, then ',\"key\":' and the rest of the same object) is accepted when removing exactly that one brace leaves ONE object that is the whole reply; the object still goes through the schema validator and the grammar. Anything else stays PrematureClose / AmbiguousReply (repair turn).",
+      "module": "scenelab.models.reply_parse",
+      "recorded_in_call_record": [
+        "trailing_text_chars",
+        "trailing_text_sha256",
+        "reply_healed_at",
+        "reply_healed_braces"
+      ],
+      "refuses": "a second JSON object or a code fence holding JSON after the first object (repair turn)",
+      "rule": "first_complete_top_level_json_object"
+    },
+    "structured_outputs": {
+      "accepted_for_models": [
+        "claude-haiku-5-5",
+        "claude-opus-5-5"
+      ],
+      "api_parameter": "output_config.format (json_schema)",
+      "probe": "artifacts/stage31-structured-probe-r1/probe.jsonl",
+      "probed_on": "2026-10-28",
+      "reason": "Both models accept the parameter, but the API refused every role schema as a compiled grammar that is too large: the GoalSpecV3 reply schema (12 KB after the SDK's transform_schema) and the SceneSpecV3 schema (50 KB) both returned 400; only a reduced goal schema without safety_policy and hazards (5.7 KB) was accepted. Using it would mean a second, hand-reduced schema per role validated again by the contracts, so the parser rule below is used instead. Revisit if the grammar limit rises.",
+      "used": false
+    }
+  },
+  "schema_version": "models-stage31/v1",
+  "table_id": "models_stage31_v1"
+}

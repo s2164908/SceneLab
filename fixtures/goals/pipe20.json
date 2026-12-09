@@ -1,0 +1,34 @@
+{
+  "fixture_id": "pipe20",
+  "prompt": "Build a Unity URP scene containing a straight, dark metallic pipe that is 20 metres long with a 1 metre inner radius, open at both ends. The pipe interior is dark and lit only by the weak headlights of a small inspection robot, while the outside is a bright maintenance yard in daylight. The robot starts one metre inside the entrance and autonomously drives the full length of the pipe and out of the far opening within 30 seconds, without touching the pipe walls and with at least 5 cm of clearance. Provide three views: a chase camera following the robot, a fixed interior camera near the entrance looking down the pipe, and a fixed exterior camera looking back at the far opening. The daylight at the far opening should be clearly brighter than the pipe interior, and the scene must be executable and testable in Unity.",
+  "test_profile": "pipe_v1",
+  "approval_policy_id": "approval_v1",
+  "hard_constraints": [
+    {"constraint_id": "hc_compile", "metric": "compile_ok", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_no_missing_scripts", "metric": "missing_script_count", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_required_objects", "metric": "required_objects_present", "phrase": "Provide three views"},
+    {"constraint_id": "hc_editmode_tests", "metric": "editmode_tests_passed", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_playmode_tests", "metric": "playmode_tests_passed", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_pipe_length", "metric": "pipe_length_m", "phrase": "20 metres long"},
+    {"constraint_id": "hc_robot_reaches_exit", "metric": "robot_max_z_m", "phrase": "out of the far opening"},
+    {"constraint_id": "hc_goal_time", "metric": "goal_reached_time_s", "phrase": "within 30 seconds"},
+    {"constraint_id": "hc_no_wall_contact", "metric": "wall_contact_count", "phrase": "without touching the pipe walls"},
+    {"constraint_id": "hc_wall_penetration", "metric": "max_wall_penetration_m", "phrase": "without touching the pipe walls"},
+    {"constraint_id": "hc_clearance", "metric": "min_envelope_clearance_m", "phrase": "at least 5 cm of clearance"},
+    {"constraint_id": "hc_no_exceptions", "metric": "unhandled_exception_count", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_fixed_timestep", "metric": "fixed_timestep_s", "phrase": "executable and testable in Unity"},
+    {"constraint_id": "hc_evidence_complete", "metric": "evidence_complete", "phrase": "Provide three views"}
+  ],
+  "soft_preferences": [
+    {"preference_id": "sp_prompt_adherence", "description": "The scene matches the described robot-in-pipe task.", "metric": "prompt_adherence", "target": 1.0, "phrase": "Build a Unity URP scene"},
+    {"preference_id": "sp_lighting_contrast", "description": "The far opening is clearly brighter than the pipe interior.", "metric": "lighting_contrast", "target": 1.0, "phrase": "clearly brighter than the pipe interior"},
+    {"preference_id": "sp_robot_visibility", "description": "The robot is visible in the expected views.", "metric": "expected_view_robot_visibility", "target": 1.0, "phrase": "a chase camera following the robot"},
+    {"preference_id": "sp_composition", "description": "The three required views are well composed.", "metric": "composition", "target": 1.0, "phrase": "Provide three views"},
+    {"preference_id": "sp_material", "description": "The pipe reads as dark metal.", "metric": "material_plausibility", "target": 1.0, "phrase": "dark metallic pipe"}
+  ],
+  "deferred_scope": [
+    {"question_id": "q_ros_deferred", "pattern": "\\bROS ?2?\\b", "text": "ROS integration is outside the six-week commitment and is retained as deferred scope."},
+    {"question_id": "q_hdrp_deferred", "pattern": "\\bHDRP\\b", "text": "HDRP is outside the six-week commitment; the scene is built with URP."},
+    {"question_id": "q_third_party_assets", "pattern": "third[- ]party (assets?|packages?|models?)", "text": "Arbitrary third-party assets are outside the six-week commitment; only owned primitives are used."}
+  ]
+}

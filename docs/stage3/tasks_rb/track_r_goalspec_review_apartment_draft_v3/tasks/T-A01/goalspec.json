@@ -1,0 +1,176 @@
+{
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "jackal_0",
+      "within_s": 30.0
+    },
+    {
+      "kind": "light_fixed",
+      "light_ids": [
+        "sun",
+        "lamp_hall",
+        "lamp_living",
+        "lamp_kitchen"
+      ]
+    }
+  ],
+  "family": "apartment_v1",
+  "goal_id": "45d6b661-1f7b-4d3d-bde3-6ad789ec1b5a",
+  "hard_constraints": [
+    {
+      "asset_ids": [],
+      "collection": "robots",
+      "id": "jackal_0",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "cleaning_cart"
+      ],
+      "collection": "objects",
+      "id": "cart_01",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "hall",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "living",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "store",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "kitchen",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "openings",
+      "id": "west_window",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "lights",
+      "id": "lamp_hall",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "lights",
+      "id": "lamp_living",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "lights",
+      "id": "lamp_kitchen",
+      "kind": "required_entity"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-ROBOT",
+      "params": {
+        "goal_region": {
+          "max_x": 6.75,
+          "max_z": 1.75,
+          "min_x": 6.25,
+          "min_z": 1.25
+        },
+        "payload_required": true,
+        "prefab_id": "jackal_ab_v1",
+        "start_region": {
+          "max_x": 1.5,
+          "max_z": 2.0,
+          "min_x": 0.5,
+          "min_z": 1.0
+        }
+      },
+      "subject_ids": [
+        "jackal_0"
+      ]
+    },
+    {
+      "id": "OB-MOVE",
+      "params": {
+        "robot_id": "jackal_0"
+      },
+      "subject_ids": [
+        "cart_01"
+      ]
+    },
+    {
+      "id": "OB-LIGHT",
+      "params": {
+        "light_poses": {
+          "lamp_hall": {
+            "pitch_deg": 0.0,
+            "position": {
+              "x": 1.5,
+              "y": 2.4,
+              "z": 2.0
+            },
+            "roll_deg": 0.0,
+            "yaw_deg": 0.0
+          },
+          "lamp_kitchen": {
+            "pitch_deg": 0.0,
+            "position": {
+              "x": 5.5,
+              "y": 2.4,
+              "z": 5.0
+            },
+            "roll_deg": 0.0,
+            "yaw_deg": 0.0
+          },
+          "lamp_living": {
+            "pitch_deg": 90.0,
+            "position": {
+              "x": 5.5,
+              "y": 2.5,
+              "z": 2.0
+            },
+            "roll_deg": 0.0,
+            "yaw_deg": 0.0
+          }
+        },
+        "sun": {
+          "azimuth_deg": 250.0,
+          "elevation_deg": 30.0
+        }
+      },
+      "subject_ids": [
+        "sun",
+        "lamp_hall",
+        "lamp_living",
+        "lamp_kitchen"
+      ]
+    }
+  ],
+  "prompt_sha256": "df88c9e0ca7518ae7da956cb548889bfe7dfa4a8607ef547a2a0248d2c1609cb",
+  "protected_feature_ranges": {},
+  "protected_ids": [
+    "jackal_0",
+    "cart_01"
+  ],
+  "relations": [],
+  "required_views": [
+    "room_fixed"
+  ],
+  "schema_version": "2.0",
+  "test_profile": "room/jackal"
+}

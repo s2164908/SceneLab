@@ -1,0 +1,103 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+# Repo-local toolchains (e.g. the .NET SDK used for the Roslyn validator)
+.tools/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local runtime state (artifact store, job workspaces, embedded databases)
+/var/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Unity generated folders (the project is regenerated per disposable workspace)
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Logs/
+UnityProject/UserSettings/
+UnityProject/MemoryCaptures/
+UnityProject/Recordings/
+UnityProject/*.csproj
+UnityProject/*.sln
+UnityProject/*.slnx
+UnityProject/*.suo
+UnityProject/*.user
+UnityProject/Assets/SceneLab/Generated/
+UnityProjectV2/Library/
+UnityProjectV2/Temp/
+UnityProjectV2/Logs/
+UnityProjectV2/UserSettings/
+UnityProjectV2/MemoryCaptures/
+UnityProjectV2/Recordings/
+UnityProjectV2/*.csproj
+UnityProjectV2/*.sln
+UnityProjectV2/*.slnx
+UnityProjectV2/*.suo
+UnityProjectV2/*.user
+UnityProjectV2/Assets/SceneLabV2/Scenes/
+UnityProjectV2/Assets/SceneLabV2/Scenes.meta
+UnityProjectV3/Library/
+UnityProjectV3/Temp/
+UnityProjectV3/Logs/
+UnityProjectV3/UserSettings/
+UnityProjectV3/.vscode/
+UnityProjectV3/MemoryCaptures/
+UnityProjectV3/Recordings/
+UnityProjectV3/*.csproj
+UnityProjectV3/*.sln
+UnityProjectV3/*.slnx
+UnityProjectV3/*.suo
+UnityProjectV3/*.user
+UnityProjectV3/Assets/SceneLabV2/Scenes/
+UnityProjectV3/Assets/SceneLabV2/Scenes.meta
+UnityProjectV3/Assets/SceneLabV3/Scenes/
+UnityProjectV3/Assets/SceneLabV3/Scenes.meta
+
+# Large evidence binaries are kept in the artifact store, not in git
+artifacts/**/*.exr
+artifacts/**/workspaces/
+artifacts/**/workspace/
+artifacts/**/store/
+
+# Live defect-demo evidence (frames, logs, telemetry copies) stays on disk; the summary is committed
+artifacts/mvp-demo/*
+!artifacts/mvp-demo/mvp-demo.json
+
+# Claude Code session state and agent worktrees (never part of the repository)
+.claude/
+# Raw evidence copies: the content-addressed artifact store (ignored above) and the evidence inside
+# exported bundles
+artifacts/**/evidence/
+artifacts/**/bundles/
+artifacts/**/bundle/
+# Demonstration archives packed for a GitHub release (DEC-13); the release holds them, Git does not
+artifacts/release-assets/
+
+# Discarded first attempts kept on the worker as diagnostics
+artifacts/*-attempt*/
+
+# Calibration captures and the rating package stay on the worker; the index, manifests, answer key and
+# report are committed
+artifacts/**/captures/
+artifacts/**/rating-package/
+artifacts/**/rating-package.zip

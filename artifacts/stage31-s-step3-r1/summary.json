@@ -1,0 +1,51 @@
+{
+  "schema_version": "stage31-s-step3/v1",
+  "spike": "S-STEP3",
+  "observed_at": "2026-10-27T20:58:37+11:00",
+  "unity_version": "6000.3.25f1",
+  "job": "fixtures/stage31/minimal_v3_job.json",
+  "pass_criterion": "4 x Physics.Simulate(0.005) per 0.02 s frame; exactly 6,000 episode steps in 30 s on three launches",
+  "launches": [
+    {
+      "launch": 1,
+      "exit_code": 0,
+      "worker_seconds": 144.811,
+      "episode_physics_steps": 6000,
+      "pre_roll_physics_steps": 400,
+      "total_physics_steps": 6400,
+      "telemetry_rows": 1600,
+      "actors_csv_sha256": "84b24481d8c0ffd1dc2534227cfee61bfc672690d56a6b8029b1a3f33f77ed3a"
+    },
+    {
+      "launch": 2,
+      "exit_code": 0,
+      "worker_seconds": 139.074,
+      "episode_physics_steps": 6000,
+      "pre_roll_physics_steps": 400,
+      "total_physics_steps": 6400,
+      "telemetry_rows": 1600,
+      "actors_csv_sha256": "84b24481d8c0ffd1dc2534227cfee61bfc672690d56a6b8029b1a3f33f77ed3a"
+    },
+    {
+      "launch": 3,
+      "exit_code": 0,
+      "worker_seconds": 139.412,
+      "episode_physics_steps": 6000,
+      "pre_roll_physics_steps": 400,
+      "total_physics_steps": 6400,
+      "telemetry_rows": 1600,
+      "actors_csv_sha256": "84b24481d8c0ffd1dc2534227cfee61bfc672690d56a6b8029b1a3f33f77ed3a"
+    }
+  ],
+  "live_checks": [
+    "V3 Unity import: pass",
+    "V3 EditMode: 4 passed, 0 failed",
+    "V3 PlayMode manual-step: 1 passed, 1 live-only test ignored without a job",
+    "all three full build -> EditMode -> PlayMode suites: exit 0"
+  ],
+  "limitations": [
+    "This proves exact stepping, deterministic placeholder telemetry and the suite boundary; it is not a capability or safety-benchmark result.",
+    "The minimal probe scene uses a placeholder physical actor and does not qualify the humanoid, Jackal arm, vehicle, materials or hazards.",
+    "The three runs used the same seed by design for fresh-launch determinism; the Stage 3.1 matrix seeds remain 11, 22 and 33."
+  ]
+}

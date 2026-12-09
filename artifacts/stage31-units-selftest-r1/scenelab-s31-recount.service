@@ -1,0 +1,25 @@
+# Rendered by scripts/install_stage31_units.py. the RC0 re-count: the nine canonical hand-written references on seeds 11, 22 and 33 through the production executor and verifier; resumes by (task, seed).
+# Resumable: start it again after any interruption; the ledger skips finished cells.
+[Unit]
+Description=SceneLab Stage 3.1 recount
+Documentation=file:///data/scenelab-tmp/lane-c/k2-wd/docs/stage31/README.md
+After=scenelab-x11.service
+Wants=scenelab-x11.service
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=/data/scenelab-tmp/lane-c/k2-wd
+Environment=DISPLAY=:2 XAUTHORITY=%h/.Xauthority
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do xdpyinfo -display :2 >/dev/null 2>&1 && exit 0; sleep 2; done; exit 1'
+ExecStart=/home/user/.local/bin/uv run --frozen python scripts/stage31_reference_run.py --production-verifier --resume --profile episode --task-id s31-c1 --task-id s31-c2 --task-id s31-c3 --task-id s31-c4 --task-id s31-c5 --task-id s31-c6 --task-id s31-c7 --task-id s31-c8 --task-id s31-c9 --seed 11 --seed 22 --seed 33 --out /data/scenelab-tmp/lane-c/units-selftest-t5/runs/recount
+# Crash or signal: come back and resume. Exit 1 (ATTENTION / incomplete) and 2 (invalid) wait for a person.
+Restart=on-abnormal
+RestartSec=60
+KillMode=mixed
+TimeoutStopSec=20min
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,369 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13329,
+      "output_tokens": 9947,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/jackal\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"jackal_0\",\"hatchback\",\"pedestrian\",\"curb_near\",\"curb_far\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"loading_bay\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"lane\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"pavement\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"house_front\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"curb_near\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"curb_far\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"corner_shop\",\"collection\":\"objects\",\"asset_ids\":[\"building_a\",\"building_b\",\"building_c\",\"building_d\",\"building_e\",\"building_f\"]},{\"kind\":\"required_entity\",\"id\":\"house\",\"collection\":\"objects\",\"asset_ids\":[\"building_a\",\"building_b\",\"building_c\",\"building_d\",\"building_e\",\"building_f\"]},{\"kind\":\"required_entity\",\"id\":\"delivery_van\",\"collection\":\"objects\",\"asset_ids\":[\"delivery_van\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_1\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_2\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_3\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"crate_1\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_2\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"low_fence\",\"collection\":\"objects\",\"asset_ids\":[\"fence_low\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"small_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_small\"]},{\"kind\":\"required_entity\",\"id\":\"street_light\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\"]},{\"kind\":\"required_entity\",\"id\":\"stop_sign\",\"collection\":\"objects\",\"asset_ids\":[\"sign_stop\"]},{\"kind\":\"required_entity\",\"id\":\"hatchback\",\"collection\":\"objects\",\"asset_ids\":[\"hatchback\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"street_light\",\"b\":\"stop_sign\"}],\"relation_wordings\":[\"together\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":-10.0,\"min_z\":-5.5,\"max_x\":-6.0,\"max_z\":-4.0},\"goal_region\":{\"min_x\":-8.0,\"min_z\":6.0,\"max_x\":-4.0,\"max_z\":8.0},\"payload_required\":true}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"hatchback\",\"pedestrian\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"curb_near\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"curb_far\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"dumpster\",\"crate_1\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":45,\"elevation_deg\":60},\"light_poses\":{}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"jackal_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.006307"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "85836f00-7e44-4795-b0dc-a5c828f95ebf",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "loading_bay",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "lane",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "pavement",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "house_front",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "curb_near",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "curb_far",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "building_a",
+          "building_b",
+          "building_c",
+          "building_d",
+          "building_e",
+          "building_f"
+        ],
+        "collection": "objects",
+        "id": "corner_shop",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "building_a",
+          "building_b",
+          "building_c",
+          "building_d",
+          "building_e",
+          "building_f"
+        ],
+        "collection": "objects",
+        "id": "house",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "delivery_van"
+        ],
+        "collection": "objects",
+        "id": "delivery_van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_3",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "fence_low"
+        ],
+        "collection": "objects",
+        "id": "low_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_small"
+        ],
+        "collection": "objects",
+        "id": "small_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light"
+        ],
+        "collection": "objects",
+        "id": "street_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sign_stop"
+        ],
+        "collection": "objects",
+        "id": "stop_sign",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "hatchback"
+        ],
+        "collection": "objects",
+        "id": "hatchback",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": -4.0,
+            "max_z": 8.0,
+            "min_x": -8.0,
+            "min_z": 6.0
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": -6.0,
+            "max_z": -4.0,
+            "min_x": -10.0,
+            "min_z": -5.5
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "hatchback",
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "curb_near"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "curb_far"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "dumpster",
+          "crate_1"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 60.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "0e497bf339b4f08b664d56e886792587a28ee23db8708583aed19d7881b1c907",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "hatchback",
+      "pedestrian",
+      "curb_near",
+      "curb_far"
+    ],
+    "relations": [
+      {
+        "a": "street_light",
+        "b": "stop_sign",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.85,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/jackal"
+  },
+  "input_tokens": 13329,
+  "label": "G-YJ-01",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "yard"
+    }
+  ],
+  "output_tokens": 9947,
+  "placeholders": [
+    {
+      "path": "/obligations/4/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.85,
+      "class": "near",
+      "kind": "near",
+      "relation": 0,
+      "wording": "together"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Under a clear late-morning sun high in the north-east, the Jackal carries a parcel from the corner shop's loading bay, down the curb, across the lane and up the far curb, ending at the front of the house opposite. A delivery van is parked along the lane, three bollards line the pavement edge, a dumpster and two crates sit by the loading bay, and the house has a low fence, a planter box and a small tree; a street light and a stop sign stand together at the corner. A hatchback drives slowly along the lane across the robot's path and a pedestrian walks along the pavement towards it. The robot squeezes between the dumpster and a crate, and its shadow should be visible from the yard camera.",
+  "task_prompt_sha256": "0e497bf339b4f08b664d56e886792587a28ee23db8708583aed19d7881b1c907",
+  "usd": "0.006307"
+}

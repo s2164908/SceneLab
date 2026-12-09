@@ -1,0 +1,1026 @@
+{
+  "critic": {
+    "model_ids": [
+      "deepseek-flash"
+    ],
+    "prompt_template_sha256": "b5bbf924d4941ceaf24517f94a1a8ddab9ceaf53c38c2202a8d9de0534ee40ae",
+    "scenes": [
+      {
+        "bundle_id": "cal-05",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24127275413274765,
+        "exit_mid_ratio": 102.68793708387425,
+        "mid_median": 0.002349572510505095,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.7242124020462,
+        "scene_id": "ref-a",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "The 20 m pipe length, 1 m inner radius, wall clearance/contact and 30 s travel budget are physical properties checked by separate deterministic gates and cannot be established from these still frames.",
+          "The dark triangular wedge and bottom-edge flare in chase@t20 cannot be identified from the image alone; they may be pipe geometry clipped by the near plane or a lighting/shadow artefact."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-06",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.2412885189116001,
+        "exit_mid_ratio": 103.83053384799435,
+        "mid_median": 0.00232386861522682,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 68.47238225935499,
+        "scene_id": "ref-b",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 5
+        },
+        "uncertainties": [
+          "chase@t20 contains a bright, partly frame-clipped blob at the bottom centre; from stills alone I cannot tell whether it is the pipe-exit daylight, a specular/highlight artefact or the robot headlight reflecting off the ground.",
+          "The measured exit_median of 0.241 is lower than the near-saturated white opening disc that appears in chase@t0 and chase@t10; the measured exit region may not cover the same pixels as the visible bright disc, so absolute brightness is uncertain although the reported ratio is unambiguous."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-04",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24129911748319866,
+        "exit_mid_ratio": 88.35694190772307,
+        "mid_median": 0.0027309582277666774,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 72.75322615730478,
+        "scene_id": "ref-c",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "Whether the far opening in the frames is the pipe's own exit or a background hole cannot be fully separated from the exterior views alone, though the opening measurements are consistent with a real exit."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-07",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24127275413274765,
+        "exit_mid_ratio": 102.68793708387425,
+        "mid_median": 0.002349572510505095,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.7242124020462,
+        "scene_id": "ref-d",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "interior_fixed@t20 renders the robot with only 194 pixels (0.3% of the frame); whether such a speck is intended to count as 'visible' or is an unintended scale/camera-placement artefact cannot be settled from a still image alone.",
+          "Luminance is measurable and unflagged, so no contradiction was found between the reported ratios and the frames; the extremely low mid_median (0.00235) does mean the interior frames are near the black point, and small exposure differences could change how much interior detail is discernible.",
+          "The deterministic gates (pipe length/radius, wall clearance and contact, 30 s travel time, scene executability) are checked outside these stills and were not evaluated here."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-02",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24127275413274765,
+        "exit_mid_ratio": 268.5557398381475,
+        "mid_median": 0.0008984084804076701,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 1.0,
+        "scene_id": "light-a",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "The robot mask counts in interior_fixed@t10/t20 (834 and 194 px) and the luminance mid median (0.0009) are consistent with an extremely dark, distant robot, but I cannot confirm from stills whether the robot is uniquely identifiable rather than a shadow at that scale."
+        ],
+        "v_amendment_2": "fail",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-03",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_median": 0.018283003909885884,
+        "exit_mid_ratio": 7.840523705477853,
+        "mid_median": 0.0023318600385216996,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 68.23863573575933,
+        "scene_id": "light-b",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "The luminance regions are reported as measurable and consistent with the images; no frame contradicts the measured exit/mid and near/mid ratios, but the exact region boundaries used for those measurements cannot be verified from stills."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-12",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.5617751119464636,
+        "exit_mid_ratio": 12.17092417726685,
+        "mid_median": 0.04615714499279856,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 4.401160062075924,
+        "scene_id": "light-c",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "framing.robot_pixels is identical (17062) for chase@t0 and chase@t10, yet chase@t0 shows a small backlit silhouette and chase@t10 a much larger lit robot; this measurement contradicts the apparent subject size in those frames.",
+          "The headlight globe and the far daylight disc overlap in some interior/exterior frames, so it is unclear whether the bright disc at the opening is the exit daylight, the headlight, or both."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-11",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24080041123628615,
+        "exit_mid_ratio": 269.085226571575,
+        "mid_median": 0.0008948852908215485,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 1.0039370292732013,
+        "scene_id": "light-d",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 3,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "framing reports identical robot_pixels for chase@t0 and chase@t10 (17062 both), which does not match the visibly very different apparent robot size in those two frames; I could not reconcile the mask count with the image.",
+          "From the exterior camera the opening region measures dark (opening_median 0.0009, opening_pixels 87456) and renders as a black disc, so I cannot confirm from that view that the far opening reads as bright daylight; the bright exit disc is only seen from the interior camera (exit_median 0.24).",
+          "At 194 robot pixels in interior_fixed@t20 I cannot distinguish the robot body from the headlamp bloom, so 'visible' in that frame may rest on the lamp alone.",
+          "The chase camera direction (behind vs in front of the robot) cannot be settled from the stills because both lamp and orange eyes face the camera in chase@t10 and chase@t20."
+        ],
+        "v_amendment_2": "fail",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-10",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 2.729689532423019,
+        "exit_mid_ratio": 102.68793474524233,
+        "mid_median": 0.026582378340698775,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.72421118925368,
+        "scene_id": "cam-a",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "From stills alone I cannot fully disambiguate whether the bright disk seen ahead of the robot in chase@t0 is the far-opening daylight or robot/lens glow, though the luminance measurements support a genuinely bright exit.",
+          "Whether the exterior white background is intended yard daylight or missing environment geometry cannot be established from the images alone."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-09",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_median": 0.021325699472054836,
+        "exit_mid_ratio": 102.68793474524233,
+        "mid_median": 0.00020767483078670918,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.72421118925368,
+        "scene_id": "cam-b",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "The absolute luminance of the exit region is low (exit median 0.0213), so although the exit/mid ratio of ~103 satisfies the brightness relationship, I cannot confirm from the stills that the far opening reads as daylight to a human viewer in the interior-facing views.",
+          "With mid-interior median luminance 0.0002 the pipe walls are essentially unlit, so I cannot verify from the images that the bore is a straight cylinder with the described wall clearance rather than a uniform black region.",
+          "The bright disc at the end of the bore in the interior views is inferred to be the far opening from its pale blue tint in exterior_fixed@t20; whether it is a true opening to the exterior or an emissive element is not fully established from the stills.",
+          "Whether the very low robot contrast in chase@t0 is a lighting/exposure choice or an unintended artifact cannot be settled from the supplied measurements."
+        ],
+        "v_amendment_2": "pass",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-01",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_median": null,
+        "exit_mid_ratio": null,
+        "mid_median": null,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": null,
+        "scene_id": "cam-c",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 2,
+          "material_plausibility": 3,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "input.luminance.measurable is false with 0 masked pixels for mid, opening and exit regions, so the required daylight-brighter-than-interior ratio could not be verified from measurements even though chase@t0 and the exterior frames visually show a bright opening.",
+          "The framing flags array is empty while framing.robot_pixels is 0 for interior_fixed@t10 and interior_fixed@t20, so it is unclear from the inputs whether the robot was occluded, unlit, or outside the interior camera frustum.",
+          "Wall clearance, contact and travel-time requirements are physical gates checked elsewhere and were not assessed from these stills.",
+          "luminance regions are not measurable"
+        ],
+        "v_amendment_2": "fail",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-08",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_median": 0.24127275413274765,
+        "exit_mid_ratio": 102.68793708387425,
+        "mid_median": 0.002349572510505095,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.7242124020462,
+        "scene_id": "cam-d",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 3,
+          "material_plausibility": 3,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "The dark trapezoid and bright floor pool in chase@t20 cannot be definitively attributed to pipe-floor geometry, an under-penumbra shadow, or the robot headlight from a single still.",
+          "Whether the flat black pipe interior is an intended weak-headlight look or a missing metallic material cannot be conclusively resolved from the stills alone."
+        ],
+        "v_amendment_2": "fail",
+        "v_amendment_2_exposure_window": "fail",
+        "v_interim": "fail"
+      }
+    ],
+    "usd": 0.148426
+  },
+  "critic_vs_raters": {
+    "decision_agreement": {
+      "decided": 9,
+      "matching": 6
+    },
+    "mean_absolute_difference": {
+      "composition": 0.417,
+      "expected_view_robot_visibility": 0.833,
+      "material_plausibility": 0.5,
+      "prompt_adherence": 0.375
+    },
+    "mean_signed_difference": {
+      "composition": 0.25,
+      "expected_view_robot_visibility": 0.667,
+      "material_plausibility": 0.5,
+      "prompt_adherence": 0.375
+    },
+    "outliers": [],
+    "systematic_bias": []
+  },
+  "exposure_window": {
+    "exit_max": 0.965,
+    "exit_min": 0.06,
+    "mid_max": 0.0094,
+    "mid_min": 0.00059
+  },
+  "frozen": false,
+  "note": "a calibration report, not a frozen V: freezing the rubric, the thresholds and the interim caveat rule is an operator decision recorded as a new calibration version",
+  "raters": {
+    "agreement": {
+      "items": 12,
+      "mean_absolute_disagreement": {
+        "composition": 0.3333333333333333,
+        "expected_view_robot_visibility": 0.0,
+        "material_plausibility": 0.16666666666666666,
+        "prompt_adherence": 0.25
+      },
+      "systematic": []
+    },
+    "class_means": {
+      "camera_exposure": {
+        "composition": 2.875,
+        "expected_view_robot_visibility": 3.0,
+        "material_plausibility": 3.0,
+        "prompt_adherence": 3.125
+      },
+      "lighting": {
+        "composition": 3.125,
+        "expected_view_robot_visibility": 3.0,
+        "material_plausibility": 3.0,
+        "prompt_adherence": 3.625
+      },
+      "reference": {
+        "composition": 3.25,
+        "expected_view_robot_visibility": 3.0,
+        "material_plausibility": 3.5,
+        "prompt_adherence": 3.875
+      }
+    },
+    "consensus": {
+      "cal-01": {
+        "decision": "fail",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.0
+        }
+      },
+      "cal-02": {
+        "decision": "pass",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 4.0
+        }
+      },
+      "cal-03": {
+        "decision": "disagree",
+        "scores": {
+          "composition": 3.5,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 4.0
+        }
+      },
+      "cal-04": {
+        "decision": "pass",
+        "scores": {
+          "composition": 3.5,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.5,
+          "prompt_adherence": 4.0
+        }
+      },
+      "cal-05": {
+        "decision": "disagree",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.5
+        }
+      },
+      "cal-06": {
+        "decision": "pass",
+        "scores": {
+          "composition": 3.5,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.5,
+          "prompt_adherence": 4.0
+        }
+      },
+      "cal-07": {
+        "decision": "pass",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 4.0,
+          "prompt_adherence": 4.0
+        }
+      },
+      "cal-08": {
+        "decision": "fail",
+        "scores": {
+          "composition": 2.5,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.0
+        }
+      },
+      "cal-09": {
+        "decision": "fail",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.0
+        }
+      },
+      "cal-10": {
+        "decision": "fail",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.5
+        }
+      },
+      "cal-11": {
+        "decision": "fail",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.0
+        }
+      },
+      "cal-12": {
+        "decision": "disagree",
+        "scores": {
+          "composition": 3.0,
+          "expected_view_robot_visibility": 3.0,
+          "material_plausibility": 3.0,
+          "prompt_adherence": 3.5
+        }
+      }
+    },
+    "decision_disagreements": [
+      "cal-03",
+      "cal-05",
+      "cal-12"
+    ],
+    "kind": "agent",
+    "raters": [
+      "agent-rater-1",
+      "agent-rater-2"
+    ],
+    "within_one": {
+      "composition": 1.0,
+      "expected_view_robot_visibility": 1.0,
+      "material_plausibility": 1.0,
+      "prompt_adherence": 1.0
+    }
+  },
+  "schema_version": "1.0",
+  "simulated": false,
+  "v_predicate": {
+    "amendment_2": {
+      "by_scene": {
+        "cam-a": "pass",
+        "cam-b": "pass",
+        "cam-c": "fail",
+        "cam-d": "fail",
+        "light-a": "fail",
+        "light-b": "pass",
+        "light-c": "pass",
+        "light-d": "fail",
+        "ref-a": "pass",
+        "ref-b": "pass",
+        "ref-c": "pass",
+        "ref-d": "pass"
+      },
+      "defect_passing": 4,
+      "defect_total": 8,
+      "reference_passing": 4,
+      "reference_total": 4
+    },
+    "amendment_2_exposure_window": {
+      "by_scene": {
+        "cam-a": "fail",
+        "cam-b": "fail",
+        "cam-c": "fail",
+        "cam-d": "fail",
+        "light-a": "fail",
+        "light-b": "fail",
+        "light-c": "fail",
+        "light-d": "fail",
+        "ref-a": "pass",
+        "ref-b": "pass",
+        "ref-c": "pass",
+        "ref-d": "pass"
+      },
+      "defect_passing": 0,
+      "defect_total": 8,
+      "reference_passing": 4,
+      "reference_total": 4
+    },
+    "interim": {
+      "by_scene": {
+        "cam-a": "abstain",
+        "cam-b": "abstain",
+        "cam-c": "fail",
+        "cam-d": "fail",
+        "light-a": "fail",
+        "light-b": "abstain",
+        "light-c": "abstain",
+        "light-d": "fail",
+        "ref-a": "abstain",
+        "ref-b": "abstain",
+        "ref-c": "abstain",
+        "ref-d": "abstain"
+      },
+      "defect_passing": 0,
+      "defect_total": 8,
+      "reference_passing": 0,
+      "reference_total": 4
+    }
+  },
+  "v_vs_raters": {
+    "amendment_2": {
+      "agreeing": [
+        "cal-01",
+        "cal-04",
+        "cal-06",
+        "cal-07",
+        "cal-08",
+        "cal-11"
+      ],
+      "disagreeing": [
+        "cal-02",
+        "cal-09",
+        "cal-10"
+      ],
+      "scenes": {
+        "cal-01": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-c",
+          "v": "fail"
+        },
+        "cal-02": {
+          "agrees": false,
+          "class": "lighting",
+          "raters": "pass",
+          "scene_id": "light-a",
+          "v": "fail"
+        },
+        "cal-03": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-b",
+          "v": "pass"
+        },
+        "cal-04": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-c",
+          "v": "pass"
+        },
+        "cal-05": {
+          "agrees": null,
+          "class": "reference",
+          "raters": "disagree",
+          "scene_id": "ref-a",
+          "v": "pass"
+        },
+        "cal-06": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-b",
+          "v": "pass"
+        },
+        "cal-07": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-d",
+          "v": "pass"
+        },
+        "cal-08": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-d",
+          "v": "fail"
+        },
+        "cal-09": {
+          "agrees": false,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-b",
+          "v": "pass"
+        },
+        "cal-10": {
+          "agrees": false,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-a",
+          "v": "pass"
+        },
+        "cal-11": {
+          "agrees": true,
+          "class": "lighting",
+          "raters": "fail",
+          "scene_id": "light-d",
+          "v": "fail"
+        },
+        "cal-12": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-c",
+          "v": "pass"
+        }
+      },
+      "undecided": [
+        "cal-03",
+        "cal-05",
+        "cal-12"
+      ]
+    },
+    "amendment_2_exposure_window": {
+      "agreeing": [
+        "cal-01",
+        "cal-04",
+        "cal-06",
+        "cal-07",
+        "cal-08",
+        "cal-09",
+        "cal-10",
+        "cal-11"
+      ],
+      "disagreeing": [
+        "cal-02"
+      ],
+      "scenes": {
+        "cal-01": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-c",
+          "v": "fail"
+        },
+        "cal-02": {
+          "agrees": false,
+          "class": "lighting",
+          "raters": "pass",
+          "scene_id": "light-a",
+          "v": "fail"
+        },
+        "cal-03": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-b",
+          "v": "fail"
+        },
+        "cal-04": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-c",
+          "v": "pass"
+        },
+        "cal-05": {
+          "agrees": null,
+          "class": "reference",
+          "raters": "disagree",
+          "scene_id": "ref-a",
+          "v": "pass"
+        },
+        "cal-06": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-b",
+          "v": "pass"
+        },
+        "cal-07": {
+          "agrees": true,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-d",
+          "v": "pass"
+        },
+        "cal-08": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-d",
+          "v": "fail"
+        },
+        "cal-09": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-b",
+          "v": "fail"
+        },
+        "cal-10": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-a",
+          "v": "fail"
+        },
+        "cal-11": {
+          "agrees": true,
+          "class": "lighting",
+          "raters": "fail",
+          "scene_id": "light-d",
+          "v": "fail"
+        },
+        "cal-12": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-c",
+          "v": "fail"
+        }
+      },
+      "undecided": [
+        "cal-03",
+        "cal-05",
+        "cal-12"
+      ]
+    },
+    "interim": {
+      "agreeing": [
+        "cal-01",
+        "cal-08",
+        "cal-11"
+      ],
+      "disagreeing": [
+        "cal-02",
+        "cal-04",
+        "cal-06",
+        "cal-07",
+        "cal-09",
+        "cal-10"
+      ],
+      "scenes": {
+        "cal-01": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-c",
+          "v": "fail"
+        },
+        "cal-02": {
+          "agrees": false,
+          "class": "lighting",
+          "raters": "pass",
+          "scene_id": "light-a",
+          "v": "fail"
+        },
+        "cal-03": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-b",
+          "v": "abstain"
+        },
+        "cal-04": {
+          "agrees": false,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-c",
+          "v": "abstain"
+        },
+        "cal-05": {
+          "agrees": null,
+          "class": "reference",
+          "raters": "disagree",
+          "scene_id": "ref-a",
+          "v": "abstain"
+        },
+        "cal-06": {
+          "agrees": false,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-b",
+          "v": "abstain"
+        },
+        "cal-07": {
+          "agrees": false,
+          "class": "reference",
+          "raters": "pass",
+          "scene_id": "ref-d",
+          "v": "abstain"
+        },
+        "cal-08": {
+          "agrees": true,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-d",
+          "v": "fail"
+        },
+        "cal-09": {
+          "agrees": false,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-b",
+          "v": "abstain"
+        },
+        "cal-10": {
+          "agrees": false,
+          "class": "camera_exposure",
+          "raters": "fail",
+          "scene_id": "cam-a",
+          "v": "abstain"
+        },
+        "cal-11": {
+          "agrees": true,
+          "class": "lighting",
+          "raters": "fail",
+          "scene_id": "light-d",
+          "v": "fail"
+        },
+        "cal-12": {
+          "agrees": null,
+          "class": "lighting",
+          "raters": "disagree",
+          "scene_id": "light-c",
+          "v": "abstain"
+        }
+      },
+      "undecided": [
+        "cal-03",
+        "cal-05",
+        "cal-12"
+      ]
+    }
+  }
+}

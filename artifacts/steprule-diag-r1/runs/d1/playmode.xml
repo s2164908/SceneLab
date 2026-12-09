@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.1804132">
+  <test-suite type="TestSuite" id="1066" name="com.unity.template.urp-blank" fullname="com.unity.template.urp-blank" runstate="Runnable" testcasecount="40" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.180413" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1052" name="SceneLab.V2.PlayModeTests.dll" fullname="/home/user/Dev/projects/SceneLab-runs/steprule-run/var/ws/8e0f7792/Library/ScriptAssemblies/SceneLab.V2.PlayModeTests.dll" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.164387" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2855834" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1053" name="SceneLab" fullname="SceneLab" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.162697" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1054" name="V2" fullname="SceneLab.V2" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.161773" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1055" name="PlayModeTests" fullname="SceneLab.V2.PlayModeTests" runstate="Runnable" testcasecount="23" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.160903" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1043" name="JackalDriveTests" fullname="SceneLab.V2.PlayModeTests.JackalDriveTests" classname="SceneLab.V2.PlayModeTests.JackalDriveTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.158612" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1051" name="StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst" fullname="SceneLab.V2.PlayModeTests.JackalDriveTests.StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst" methodname="StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst" classname="SceneLab.V2.PlayModeTests.JackalDriveTests" runstate="Runnable" seed="1632746031" result="Failed" start-time="2026-10-25 03:19:06Z" end-time="2026-10-25 03:19:07Z" duration="1.135819" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the Jackal turned in place with a wheel over the step
+  Expected: 0
+  But was:  26
+]]></message>
+                  <stack-trace><![CDATA[at SceneLab.V2.PlayModeTests.JackalDriveTests+<StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst>d__42.MoveNext () [0x001af] in /home/user/Dev/projects/SceneLab-runs/steprule-run/var/ws/8e0f7792/Assets/SceneLabV2/Tests/PlayMode/JackalDriveTests.cs:846
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@0bd5c5194236/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[[step-rule] robot:jackal_test: rotation deferred at t=6.58 s, (3.071, 0.001), error -89.9 deg: driving off the step
+Saving results to: /home/user/.config/unity3d/Unity Technologies/com.unity.template.urp-blank/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

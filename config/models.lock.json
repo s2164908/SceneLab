@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "table_id": "models_v1",
+  "price_source": {
+    "url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "retrieved_at": "2026-10-05",
+    "provenance": "Fetched from the official DeepSeek pricing page on 2026-10-05 and recorded at the PEAK rates (input cache-miss $0.30/M, output $1.20/M, cache-read $0.006/M) so reservations never under-count the off-peak discount. The model id 'deepseek-flash' (DeepSeek-V4.1-Flash) and its Anthropic-format endpoint https://api.deepseek.com/anthropic were confirmed against GET https://api.deepseek.com/models on the same date. The operator (s2164908) instructed the project-wide switch to DeepSeek V4 Flash on 2026-10-05.",
+    "verified_by_operator": true
+  },
+  "models": [
+    {
+      "model_id": "deepseek-flash",
+      "provider": "deepseek",
+      "approved": true,
+      "input_usd_per_mtok": 0.3,
+      "output_usd_per_mtok": 1.2,
+      "cache_read_usd_per_mtok": 0.006,
+      "context_tokens": 1048576,
+      "max_output_tokens": 393216,
+      "vision": true,
+      "sampling_params_settable": true,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "claude-opus-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "input_usd_per_mtok": 4.0,
+      "output_usd_per_mtok": 20.0,
+      "cache_read_usd_per_mtok": 0.2,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "medium"
+    },
+    {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "approved": true,
+      "input_usd_per_mtok": 2.0,
+      "output_usd_per_mtok": 10.0,
+      "cache_read_usd_per_mtok": 0.2,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "claude-fable-5-1",
+      "provider": "anthropic",
+      "approved": false,
+      "input_usd_per_mtok": 10.0,
+      "output_usd_per_mtok": 50.0,
+      "cache_read_usd_per_mtok": 0.25,
+      "context_tokens": 1000000,
+      "max_output_tokens": 128000,
+      "vision": true,
+      "sampling_params_settable": false,
+      "default_effort": "high"
+    },
+    {
+      "model_id": "mock-model-v1",
+      "provider": "mock",
+      "approved": true,
+      "input_usd_per_mtok": 1.0,
+      "output_usd_per_mtok": 2.0,
+      "cache_read_usd_per_mtok": null,
+      "context_tokens": 200000,
+      "max_output_tokens": 8192,
+      "vision": true,
+      "sampling_params_settable": true,
+      "default_effort": null
+    }
+  ],
+  "roles": {
+    "goal_compiler": {"model_id": "deepseek-flash", "effort": "high", "temperature": null, "max_input_tokens": 60000, "max_output_tokens": 8192},
+    "planner": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 120000, "max_output_tokens": 8192},
+    "implementation": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 120000, "max_output_tokens": 4096},
+    "functional_critic": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 120000, "max_output_tokens": 4096},
+    "vision_critic": {"model_id": "deepseek-flash", "effort": "high", "temperature": null, "max_input_tokens": 160000, "max_output_tokens": 8192},
+    "search": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 60000, "max_output_tokens": 1024},
+    "evolution": {"model_id": "deepseek-flash", "effort": "high", "temperature": null, "max_input_tokens": 120000, "max_output_tokens": 8192},
+    "ranker": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 160000, "max_output_tokens": 1024},
+    "meta_review": {"model_id": "deepseek-flash", "effort": "max", "temperature": null, "max_input_tokens": 120000, "max_output_tokens": 2048}
+  },
+  "image_billing": {
+    "rule": "pixels_div_750",
+    "pixels_per_token": 750,
+    "safety_factor": 1.35,
+    "max_long_edge_px": 2576,
+    "max_pixels": 3750000,
+    "max_images_per_call": 18
+  },
+  "text_bytes_per_token_floor": 2.0,
+  "tokenizer_safety_factor": 1.35,
+  "repair_instruction_tokens": 400,
+  "server_side_fallback": false,
+  "notes": [
+    "Every role runs on deepseek-flash (DeepSeek-V4.1-Flash) at effort=max through the Anthropic-compatible endpoint; sampling stays at the provider default (temperature=null) so the frozen-temperature convention still holds.",
+    "The claude-* entries are retained for reference/rollback only: no role references them and no Anthropic credential is configured on this host.",
+    "Peak DeepSeek rates are locked; off-peak requests are cheaper, and pricing at peak keeps every reservation conservative.",
+    "server_side_fallback stays false: a fallback would run a different model at a different price and break the locked-model-ID and budget-reservation guarantees.",
+    "DEC-3 live calibration 2026-10-05: a 4096-token goal-compiler cap truncated a real call at effort=max. The cap was raised to 8192 (planner too) and the goal_compiler effort lowered to high, because at max its thinking exceeded even 8192 tokens on some prompts; the gateway enforces min(lock cap, model cap).",
+    "T18 live calibration 2026-10-05: the first real functional-critic call (error-evidence prompt, effort=max) was truncated at the 2048-token cap after one repair, so functional_critic was raised to 4096 (verified by a subsequent real run). The vision critic then truncated at 4096 tokens on nine real 1280x720 frames at effort=max, so vision_critic runs at effort=high with an 8192-token cap.",
+    "T13/T18 live calibration 2026-10-05 (real motion-defect critique, 8 evolution calls, 8 ranker calls, 3 meta-review calls, US$0.070): a real motion run lost its repair because the evolution reply was cut off at the 4096-token cap after one repair. At effort=max a 4096 cap needed a repair on both samples (about 7.7k tokens across two attempts) and 8192 used up to 7.1k; at effort=high 4096 still needed a repair (about 5.3k across two attempts) while 8192 answered in one attempt in 1.5k and 5.4k tokens, so evolution runs at effort=high with an 8192-token cap. The ranker at effort=max with the 1024-token cap answered in 215-454 tokens (8 samples across caps) and meta-review at effort=max with 2048 in 365-553, so those two keep their caps (this settles the open 1024-token ranker cap check)."
+  ]
+}

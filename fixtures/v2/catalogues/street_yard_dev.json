@@ -1,0 +1,189 @@
+{
+  "schema_version": "2.0",
+  "catalogue_id": "street_yard_dev_v0",
+  "family": "street_yard_v1",
+  "placeholder": true,
+  "assets": {
+    "parked_car": {
+      "size_m": {
+        "x": 1.8,
+        "y": 1.5,
+        "z": 4.2
+      },
+      "material_variants": [
+        "red",
+        "blue"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 1200.0,
+        "material": "metal_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "red"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "pedestrian": {
+      "size_m": {
+        "x": 0.5,
+        "y": 1.8,
+        "z": 0.4
+      },
+      "material_variants": [
+        "casual"
+      ],
+      "default_physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 70.0,
+        "material": "rubber_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "casual"
+      },
+      "default_nav": {
+        "role": "obstacle_carving"
+      },
+      "licence_tier": "ucl",
+      "hinge_offset_x_m": null
+    },
+    "bollard": {
+      "size_m": {
+        "x": 0.2,
+        "y": 1.0,
+        "z": 0.2
+      },
+      "material_variants": [
+        "grey"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 40.0,
+        "material": "metal_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "grey"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "gate_leaf": {
+      "size_m": {
+        "x": 1.5,
+        "y": 1.2,
+        "z": 0.05
+      },
+      "material_variants": [
+        "green"
+      ],
+      "default_physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 30.0,
+        "material": "metal_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "green"
+      },
+      "default_nav": {
+        "role": "obstacle_carving"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": -0.75
+    },
+    "crate": {
+      "size_m": {
+        "x": 0.6,
+        "y": 0.6,
+        "z": 0.6
+      },
+      "material_variants": [
+        "wood"
+      ],
+      "default_physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 8.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "wood"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    }
+  },
+  "physics_materials": {
+    "wood_v1": {
+      "dynamic_friction": 0.5,
+      "static_friction": 0.6,
+      "bounciness": 0.0
+    },
+    "metal_v1": {
+      "dynamic_friction": 0.4,
+      "static_friction": 0.5,
+      "bounciness": 0.0
+    },
+    "ceramic_v1": {
+      "dynamic_friction": 0.5,
+      "static_friction": 0.6,
+      "bounciness": 0.1
+    },
+    "rubber_v1": {
+      "dynamic_friction": 0.9,
+      "static_friction": 1.0,
+      "bounciness": 0.2
+    }
+  },
+  "tiles": [
+    "pavement",
+    "road_straight",
+    "road_corner",
+    "grass"
+  ],
+  "tile_size_m": 2.0,
+  "pipe_materials": [],
+  "robot_prefabs": {
+    "jackal_ab_v1": {
+      "half_width_m": 0.21,
+      "length_m": 0.51,
+      "height_m": 0.25,
+      "drivers": [
+        "jackal_skid_steer_v1",
+        "jackal_wheelcollider_v1",
+        "jackal_kinematic_v1"
+      ]
+    },
+    "humanoid_kin_v1": {
+      "half_width_m": 0.25,
+      "length_m": 0.3,
+      "height_m": 1.8,
+      "drivers": [
+        "humanoid_navmesh_cc_v1"
+      ]
+    }
+  },
+  "layers": [
+    "shell",
+    "floor",
+    "furniture"
+  ]
+}

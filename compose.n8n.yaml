@@ -1,0 +1,39 @@
+# n8n for the SceneLab workflow on the Linux worker, as a container that restarts with Docker.
+#
+#   docker compose -f compose.n8n.yaml up -d            # start (or apply a changed .env)
+#   docker compose -f compose.n8n.yaml logs -f n8n      # follow its log
+#   docker compose -f compose.n8n.yaml exec n8n n8n list:workflow     # any n8n CLI command
+#   docker compose -f compose.n8n.yaml down             # stop; the data in ~/.n8n stays
+#
+# n8n keeps its database, its encryption key and the credentials you create in ~/.n8n on the host
+# (the container's user, node, is uid 1000). Host networking lets it reach the SceneLab API at
+# http://127.0.0.1:8000 and SearXNG at :8888 as a native n8n would, and lets the API's callback reach
+# its webhook at http://127.0.0.1:5678; N8N_LISTEN_ADDRESS keeps the UI and the webhooks on loopback
+# only (DEC-20). Only the variables named below enter the container: with $env open to Code nodes, no
+# model key, database URL or API token may reach a workflow (the API token belongs in an n8n
+# credential). The image is pinned by digest in the git-ignored .env, like the other services.
+name: scenelab-n8n
+
+services:
+  n8n:
+    image: ${SCENELAB_N8N_IMAGE:?Set SCENELAB_N8N_IMAGE in .env to an exact n8nio/n8n@sha256 digest}
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${HOME}/.n8n:/home/node/.n8n
+    environment:
+      N8N_PORT: "5678"
+      N8N_LISTEN_ADDRESS: 127.0.0.1
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_SECURE_COOKIE: "false"
+      # From .env when set (docs/protocol.md "n8n prerequisites"; operator_guide.md section 2).
+      SCENELAB_CALLBACK_SECRET_N8N: ${SCENELAB_CALLBACK_SECRET_N8N:-}
+      N8N_INSTANCE_AI_SEARXNG_URL: ${N8N_INSTANCE_AI_SEARXNG_URL:-}
+      # The Assistant's code sandbox (compose.sandbox.yaml), off unless .env turns it on.
+      N8N_INSTANCE_AI_SANDBOX_ENABLED: ${N8N_INSTANCE_AI_SANDBOX_ENABLED:-false}
+      N8N_INSTANCE_AI_SANDBOX_PROVIDER: ${N8N_INSTANCE_AI_SANDBOX_PROVIDER:-n8n-sandbox}
+      N8N_SANDBOX_SERVICE_URL: ${N8N_SANDBOX_SERVICE_URL:-http://127.0.0.1:3200}
+      N8N_SANDBOX_SERVICE_API_KEY: ${N8N_SANDBOX_SERVICE_API_KEY:-}

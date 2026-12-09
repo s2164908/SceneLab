@@ -1,0 +1,155 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 3.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "d69c6154960577a048dd0198717fcf9d8e3d31c236d42e999c20040cca6781c1",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "pass",
+      "id": "a8ef5ed4-07b2-4286-bd95-8e436dce3f59",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.7458333333333333,
+      "spec_sha256": "164a4c8037d0988f8e687e297bcdc39150fdc3dfd1b212963ec775217bd3ae59",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "2010eb14-e934-485b-8254-682a63fecfdb",
+      "kind": "refine",
+      "parent_id": "a8ef5ed4-07b2-4286-bd95-8e436dce3f59",
+      "rank_score": 0.7625000000000001,
+      "spec_sha256": "6c181747dd84f62c2c1e2104c6fb1fbb990dc2e203932a09e0e1175636d4ea11",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": null,
+      "id": "f3ba81de-c113-5a84-855c-636bae2293f2",
+      "kind": "reference",
+      "seconds": 156.1,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "d72ccdb7-75ce-53ae-a89c-e826b72e8eed",
+      "kind": "reference",
+      "seconds": 153.4,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "e8ad845b-dfac-4c5c-89fb-6469bb33c4b9",
+      "kind": "final_replay",
+      "seconds": 151.7,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "a4cd0ac1-4df7-444f-b213-26dd41d4510d",
+      "kind": "final_replay",
+      "seconds": 152.6,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "34f7ed8c-0e35-41da-af5d-52acb6533963",
+      "kind": "final_replay",
+      "seconds": 152.0,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 2,
+        "usd": 0.011853
+      },
+      "functional_critic": {
+        "calls": 2,
+        "usd": 0.003022
+      },
+      "meta_review": {
+        "calls": 2,
+        "usd": 0.002281
+      },
+      "ranker": {
+        "calls": 2,
+        "usd": 0.001348
+      },
+      "vision_critic": {
+        "calls": 9,
+        "usd": 0.108132
+      }
+    },
+    "calls": 17,
+    "input_tokens": 121905,
+    "output_tokens": 75046,
+    "usd": 0.126636
+  },
+  "run_id": "3f029554-75d7-4a41-bd4e-8329820f91cf",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 68.11603329640793,
+      "expected_view_robot_visibility": 3,
+      "near_mid_ratio": 89.56724628774764,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the small silhouette in interior_fixed@t10 and @t20 is the robot or a lighting element could not be fully resolved at this scale; it is inferred from the frame manifest."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 68.42441852504572,
+      "expected_view_robot_visibility": 5,
+      "near_mid_ratio": 89.95836802818651,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the faceted wedge seen in the bore in exterior_fixed@t0/t10 is real inserted geometry or low-poly interior shading with a specular highlight cannot be settled from stills alone.",
+        "The exact time the robot leaves the far opening cannot be pinned down from stills, because interior_fixed@t10/t20 and exterior_fixed@t20 show differing positions near the opening while chase@t20 shows it outside.",
+        "Whether the near-total darkness of chase@t10 reflects the intended 'lit only by weak headlights' look or an unintended loss of fill light cannot be fully determined from one frame."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 68.16322480509571,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 89.62957892582064,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The same orange emissive spots appear in the chase views (robot seen from behind) and in exterior_fixed@t20 (robot seen from outside the far opening); from the stills I cannot tell whether these are one front-facing eye pair duplicated or a consistent pair of front and rear lights.",
+        "I cannot confirm from the stills whether the chase camera at t=20 s is still inside the pipe or has already passed the far opening, since only a dark vignette and a clipped highlight remain.",
+        "Whether the tiny pale shape at the centre of interior_fixed@t20 is the robot, its top marker only, or a specular artefact cannot be established from that frame alone."
+      ]
+    }
+  ]
+}

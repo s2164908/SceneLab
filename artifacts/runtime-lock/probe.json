@@ -1,0 +1,117 @@
+{
+  "capture": {
+    "editor_version": "6000.3.25f1",
+    "gpu_driver_version": "546.30",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "graphics_device_type": "Direct3D11",
+    "host_os": "Windows",
+    "linear_color_space": true,
+    "render_mode": "gpu",
+    "render_pipeline": "UniversalRenderPipeline",
+    "schema_version": "1.0"
+  },
+  "observation": {
+    "driver_version": "546.30",
+    "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "raw_driver_version": "546.30",
+    "schema_version": "1.0",
+    "source": "nvidia-smi"
+  },
+  "probe_dir": "E:\\SceneLabRuntime\\var\\ws\\rtl-g0wzfrl_",
+  "runtime_lock_sha256": "7252a9a99717141d2a2e4f477f8b7633428716cfbf87ccb123a8c563069de392",
+  "schema_version": "1.0",
+  "verification": {
+    "checks": [
+      {
+        "expected": "Windows",
+        "message": "Worker OS must match its lock.",
+        "name": "host_os",
+        "observed": "Windows",
+        "passed": true
+      },
+      {
+        "expected": true,
+        "message": "Execution requires verified process-tree containment (POSIX process group or Windows Job Object): a probe child was contained in a job, terminated, and the job emptied.",
+        "name": "process_containment",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "expected": true,
+        "message": "Pinned editor must be an executable file.",
+        "name": "editor_executable",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "expected": "965ab62887592a460e83ad68f73ed0eb6885a02adc7c5cf16b06dfd83679d97f",
+        "message": "Editor bytes must match the executable pin.",
+        "name": "editor_sha256",
+        "observed": "965ab62887592a460e83ad68f73ed0eb6885a02adc7c5cf16b06dfd83679d97f",
+        "passed": true
+      },
+      {
+        "expected": 0,
+        "message": "Editor version probe must exit successfully.",
+        "name": "editor_version_exit",
+        "observed": 0,
+        "passed": true
+      },
+      {
+        "expected": "6000.3.25f1",
+        "message": "Reported editor version must match exactly.",
+        "name": "editor_version",
+        "observed": "6000.3.25f1",
+        "passed": true
+      },
+      {
+        "expected": "965ab62887592a460e83ad68f73ed0eb6885a02adc7c5cf16b06dfd83679d97f",
+        "message": "Executable must remain unchanged during its version probe.",
+        "name": "editor_sha256_after_probe",
+        "observed": "965ab62887592a460e83ad68f73ed0eb6885a02adc7c5cf16b06dfd83679d97f",
+        "passed": true
+      },
+      {
+        "expected": [
+          "6000.3.25f1"
+        ],
+        "message": "ProjectVersion must contain exactly one matching editor pin.",
+        "name": "project_version",
+        "observed": [
+          "6000.3.25f1"
+        ],
+        "passed": true
+      },
+      {
+        "expected": "43403638c3545800405bbda1aef0f8c2065eb8e1c7617cb454df5320ccf930d6",
+        "message": "Package lock content must match the pin.",
+        "name": "packages_lock_sha256",
+        "observed": "43403638c3545800405bbda1aef0f8c2065eb8e1c7617cb454df5320ccf930d6",
+        "passed": true
+      },
+      {
+        "expected": {
+          "com.unity.render-pipelines.universal": "17.3.0",
+          "com.unity.test-framework": "1.6.0"
+        },
+        "message": "URP/Test Framework versions agree with manifest and package lock.",
+        "name": "package_versions",
+        "observed": {
+          "com.unity.render-pipelines.universal": "17.3.0",
+          "com.unity.test-framework": "1.6.0"
+        },
+        "passed": true
+      },
+      {
+        "expected": "057f24d7c5695307333bfcf2b7bf57f509348d0327917da3a27f79c9cc3ad26a",
+        "message": "Owned template source must match its pin.",
+        "name": "template_sha256",
+        "observed": "057f24d7c5695307333bfcf2b7bf57f509348d0327917da3a27f79c9cc3ad26a",
+        "passed": true
+      }
+    ],
+    "runtime_lock_sha256": "7252a9a99717141d2a2e4f477f8b7633428716cfbf87ccb123a8c563069de392",
+    "schema_version": "1.0",
+    "valid": true
+  }
+}

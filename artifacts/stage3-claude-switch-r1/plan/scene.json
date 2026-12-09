@@ -1,0 +1,464 @@
+{
+  "fallback": false,
+  "fixture_id": "pipe20",
+  "goal": {
+    "approval_policy_id": "approval_v1",
+    "goal_id": "df91a9df-cc22-55f2-8433-f5c9bf800aa8",
+    "hard_constraints": [
+      {
+        "constraint_id": "hc_compile_ok",
+        "metric": "compile_ok",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 768
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_missing_script_count",
+        "metric": "missing_script_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_required_objects_present",
+        "metric": "required_objects_present",
+        "operator": "eq",
+        "source_span": {
+          "end": 46,
+          "start": 0
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_editmode_tests_passed",
+        "metric": "editmode_tests_passed",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 768
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_playmode_tests_passed",
+        "metric": "playmode_tests_passed",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 768
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_pipe_length",
+        "metric": "pipe_length_m",
+        "operator": "approx",
+        "source_span": {
+          "end": 117,
+          "start": 47
+        },
+        "target": 20.0,
+        "tolerance": 0.05,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_robot_max_z",
+        "metric": "robot_max_z_m",
+        "operator": "gte",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 20.5,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_goal_reached_time",
+        "metric": "goal_reached_time_s",
+        "operator": "lte",
+        "source_span": {
+          "end": 432,
+          "start": 288
+        },
+        "target": 30.0,
+        "tolerance": 0.0,
+        "unit": "s"
+      },
+      {
+        "constraint_id": "hc_wall_contact_count",
+        "metric": "wall_contact_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 501,
+          "start": 433
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_max_wall_penetration",
+        "metric": "max_wall_penetration_m",
+        "operator": "lte",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 0.01,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_min_envelope_clearance",
+        "metric": "min_envelope_clearance_m",
+        "operator": "gte",
+        "source_span": {
+          "end": 501,
+          "start": 433
+        },
+        "target": 0.05,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_unhandled_exception_count",
+        "metric": "unhandled_exception_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_fixed_timestep",
+        "metric": "fixed_timestep_s",
+        "operator": "approx",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 0.02,
+        "tolerance": 1e-06,
+        "unit": "s"
+      },
+      {
+        "constraint_id": "hc_evidence_complete",
+        "metric": "evidence_complete",
+        "operator": "eq",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      }
+    ],
+    "prompt_sha256": "b449fe22e49692d54dc05cccece28a74e2d952f7ed10e4dee7d1164ab483bcf1",
+    "required_views": [
+      "chase",
+      "interior_fixed",
+      "exterior_fixed"
+    ],
+    "schema_version": "1.0",
+    "soft_preferences": [
+      {
+        "description": "The scene as a whole should follow the requested pipe, lighting, robot run and three-view description.",
+        "metric": "prompt_adherence",
+        "preference_id": "sp_prompt_adherence",
+        "source_span": {
+          "end": 823,
+          "start": 0
+        },
+        "target": 1.0,
+        "weight": 0.35
+      },
+      {
+        "description": "Dark pipe interior lit only by robot headlights, with a clearly brighter daylight yard at the far opening.",
+        "metric": "lighting_contrast",
+        "preference_id": "sp_lighting_contrast",
+        "source_span": {
+          "end": 767,
+          "start": 685
+        },
+        "target": 1.0,
+        "weight": 0.25
+      },
+      {
+        "description": "The robot should stay visible in the expected chase camera view while it follows the robot.",
+        "metric": "expected_view_robot_visibility",
+        "preference_id": "sp_robot_visibility",
+        "source_span": {
+          "end": 558,
+          "start": 523
+        },
+        "target": 1.0,
+        "weight": 0.2
+      },
+      {
+        "description": "The pipe should look like a dark metallic material.",
+        "metric": "material_plausibility",
+        "preference_id": "sp_material_plausibility",
+        "source_span": {
+          "end": 117,
+          "start": 47
+        },
+        "target": 1.0,
+        "weight": 0.1
+      }
+    ],
+    "test_profile": "pipe_v1",
+    "uncertainties": [
+      {
+        "kind": "clarification",
+        "question_id": "q_robot_z_axis",
+        "source_span": {
+          "end": 117,
+          "start": 47
+        },
+        "text": "The robot_max_z_m gate requires at least 20.5 m, but the pipe is 20 m long. If the pipe runs along the z axis, this gate may be unreachable. Confirm the axis convention."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_missing_scripts",
+        "source_span": null,
+        "text": "The prompt does not state the missing_script_count gate; the system gate of 0 is applied."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_robot_z",
+        "source_span": null,
+        "text": "The prompt does not state the robot_max_z_m gate; the system gate of at least 20.5 m is applied."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_wall_penetration",
+        "source_span": null,
+        "text": "The prompt does not state the max_wall_penetration_m gate; the system gate of at most 0.01 m is applied."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_exceptions",
+        "source_span": null,
+        "text": "The prompt does not state the unhandled_exception_count gate; the system gate of 0 is applied."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_timestep",
+        "source_span": null,
+        "text": "The prompt does not state the fixed_timestep_s gate; the system gate of 0.02 s is applied."
+      },
+      {
+        "kind": "assumption",
+        "question_id": "q_assume_evidence",
+        "source_span": null,
+        "text": "The prompt does not state the evidence_complete gate; the system gate requiring complete evidence is applied."
+      }
+    ]
+  },
+  "goal_provenance": {
+    "fallback": false,
+    "fallback_reason": null,
+    "idempotency_key": "cli-plan-pipe20-goal",
+    "model": {
+      "actual_cost_usd": 0.003371,
+      "input_tokens": 4461,
+      "latency_ms": 22815.951670998402,
+      "model_id": "claude-haiku-5-5",
+      "output_tokens": 5849,
+      "provider_request_id": "req_011CgEhwbNHFWwdATsSY9i7t"
+    },
+    "output_sha256": "1c834ed4bc74e34c82592f6783b976d61a1a591270b3fc17129b5c5185585502",
+    "prompt_template_sha256": "b5ad2eb75d9eb4c6f03ba8d75ea428ef18e4a6c8331865a869571d08cd220429",
+    "reference_fixture": null,
+    "role": "goal_compiler",
+    "system_adjustments": [],
+    "warnings": []
+  },
+  "goal_sha256": "1c834ed4bc74e34c82592f6783b976d61a1a591270b3fc17129b5c5185585502",
+  "mode": "live",
+  "policy_sha256": "e8c181da69427c02f4e3d635c22699065b2c96da1046c457dfd78a7b1d242648",
+  "policy_version": "policy_v1",
+  "prompt_sha256": "b449fe22e49692d54dc05cccece28a74e2d952f7ed10e4dee7d1164ab483bcf1",
+  "scene": {
+    "cameras": [
+      {
+        "camera_id": "chase",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": "robot",
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 5.0,
+          "roll_deg": 0.0,
+          "x": 0.0,
+          "y": 0.6,
+          "yaw_deg": 0.0,
+          "z": -2.0
+        },
+        "width": 1280
+      },
+      {
+        "camera_id": "interior_fixed",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": null,
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 0.0,
+          "roll_deg": 0.0,
+          "x": 0.0,
+          "y": 0.0,
+          "yaw_deg": 0.0,
+          "z": 0.5
+        },
+        "width": 1280
+      },
+      {
+        "camera_id": "exterior_fixed",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": null,
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 6.0,
+          "roll_deg": 0.0,
+          "x": 0.0,
+          "y": 0.5,
+          "yaw_deg": 180.0,
+          "z": 25.0
+        },
+        "width": 1280
+      }
+    ],
+    "environment": {
+      "ground_material_id": "concrete_v1",
+      "outside_sun_intensity": 1.0,
+      "owned_asset_ids": [],
+      "preset": "maintenance_yard_v1"
+    },
+    "extension": null,
+    "lighting": {
+      "ambient_intensity": 0.02,
+      "approximation_notes": [
+        "The URP entry-light proxy approximates daylight spill at the pipe mouth and is not physically accurate global illumination."
+      ],
+      "auto_exposure": false,
+      "entry_proxy_enabled": true,
+      "entry_proxy_intensity": 800.0,
+      "fixed_exposure_ev": 0.0
+    },
+    "pipe": {
+      "axial_segments": 80,
+      "centreline": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 20.0
+        }
+      ],
+      "collider_mode": "segmented_convex",
+      "inner_radius_m": 1.0,
+      "material_id": "dark_steel_v1",
+      "radial_segments": 32,
+      "wall_thickness_m": 0.05
+    },
+    "render_pipeline": "URP",
+    "robot": {
+      "controller": "waypoint_v1",
+      "envelope_radius_m": 0.25,
+      "headlight_intensity": 120.0,
+      "intensity_unit": "unity_urp_light",
+      "max_speed_m_s": 1.0,
+      "prefab_id": "inspection_robot_v1",
+      "spawn": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_deg": 0.0,
+        "z": 1.0
+      },
+      "waypoints": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 21.0
+        }
+      ]
+    },
+    "scene_id": "pipe_v1_inspection_run",
+    "schema_version": "1.0",
+    "seed": 11,
+    "units": "m"
+  },
+  "scene_provenance": {
+    "fallback": false,
+    "fallback_reason": null,
+    "idempotency_key": "cli-plan-pipe20-scene",
+    "model": {
+      "actual_cost_usd": 0.004432,
+      "input_tokens": 7039,
+      "latency_ms": 35816.99254200066,
+      "model_id": "claude-haiku-5-5",
+      "output_tokens": 7455,
+      "provider_request_id": "req_011CgEhyGo88mixPYm9eYso4"
+    },
+    "output_sha256": "01d854d108c7ba444033f8fc583543ccd210079b9b145fd1930e52c6200bb290",
+    "prompt_template_sha256": "818c207b2e0ba4c7011bfd4973d0fb84b7c0f4f69a285f5336ac65cae08bd4f1",
+    "reference_fixture": null,
+    "role": "planner",
+    "system_adjustments": [],
+    "warnings": []
+  },
+  "scene_sha256": "01d854d108c7ba444033f8fc583543ccd210079b9b145fd1930e52c6200bb290",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,323 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13296,
+      "output_tokens": 12343,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"yard_gate\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":0.5,\"min_z\":-4.5,\"max_x\":2.5,\"max_z\":-2.5},\"goal_region\":{\"min_x\":0.5,\"min_z\":9.5,\"max_x\":2.5,\"max_z\":11.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"yard_gate\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"hatchback\",\"dumpster\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\",\"yard_floodlight\"],\"params\":{\"light_poses\":{\"yard_floodlight\":{\"position\":{\"x\":1.5,\"y\":4.0,\"z\":11.5},\"yaw_deg\":180,\"pitch_deg\":60,\"roll_deg\":0}},\"sun\":{\"azimuth_deg\":270,\"elevation_deg\":3}}}],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"house\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"back_of_house\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"side_yard\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"street\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"plank_fence\",\"collection\":\"objects\",\"asset_ids\":[\"fence_planks\"]},{\"kind\":\"required_entity\",\"id\":\"hatchback\",\"collection\":\"objects\",\"asset_ids\":[\"hatchback\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"crate_a\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_b\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"log\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\"]},{\"kind\":\"required_entity\",\"id\":\"small_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_small\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_cone\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"yard_floodlight\",\"collection\":\"lights\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"near\",\"a\":\"hatchback\",\"b\":\"plank_fence\"},{\"kind\":\"near\",\"a\":\"crate_a\",\"b\":\"dumpster\"},{\"kind\":\"near\",\"a\":\"crate_b\",\"b\":\"dumpster\"}],\"relation_wordings\":[\"along\",\"beside\",\"beside\"],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\",\"yard_floodlight\"]}]}",
+      "usd": "0.007502"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "yard_floodlight"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "e8a77052-c142-4dba-a1e4-5c6a4d94b53b",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "house",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "back_of_house",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "side_yard",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "street",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "yard_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "fence_planks"
+        ],
+        "collection": "objects",
+        "id": "plank_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "hatchback"
+        ],
+        "collection": "objects",
+        "id": "hatchback",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_small"
+        ],
+        "collection": "objects",
+        "id": "small_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "traffic_cone",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "yard_floodlight",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 2.5,
+            "max_z": 11.0,
+            "min_x": 0.5,
+            "min_z": 9.5
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 2.5,
+            "max_z": -2.5,
+            "min_x": 0.5,
+            "min_z": -4.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "yard_gate"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "hatchback",
+          "dumpster"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "yard_floodlight": {
+              "pitch_deg": 60.0,
+              "position": {
+                "x": 1.5,
+                "y": 4.0,
+                "z": 11.5
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 180.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 270.0,
+            "elevation_deg": 3.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "yard_floodlight"
+        ]
+      }
+    ],
+    "prompt_sha256": "5cbe31ed15797c723f8cbfdd9908a12cd98939830187ea33b1a84add67d78363",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "yard_gate"
+    ],
+    "relations": [
+      {
+        "a": "hatchback",
+        "b": "plank_fence",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "crate_a",
+        "b": "dumpster",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "crate_b",
+        "b": "dumpster",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13296,
+  "label": "G-YH-09",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 12343,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "along"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "beside"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Late in the evening, with only a sliver of sun left in the west and the floodlight over the yard gate switched on, the humanoid walks from the back of the house, along the side yard, to the gate onto the street. The side yard is narrow and busy: a hatchback parked along the fence, a dumpster with two crates beside it, a log, a stump, a bush, a small tree, a planter box and a traffic cone, with a plank fence on the other side. The yard gate slides open ahead of it while it is still behind the house, and the humanoid has to pass close between the hatchback and the dumpster.",
+  "task_prompt_sha256": "5cbe31ed15797c723f8cbfdd9908a12cd98939830187ea33b1a84add67d78363",
+  "usd": "0.007502"
+}

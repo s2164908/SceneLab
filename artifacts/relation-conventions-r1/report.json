@@ -1,0 +1,2938 @@
+{
+ "status": "PROPOSED: operator bundle item 19, with the close-pass distance; unused until approved (the audit lane wires it into the goal compiler)",
+ "derivation": {
+  "raw": {
+   "apartment_v1": {
+    "adjacent": [
+     0.304,
+     "lamp_round_floor"
+    ],
+    "near": [
+     0.6048,
+     "median of 32"
+    ],
+    "robot_adjacent": [
+     0.275,
+     "max over robots and headings"
+    ]
+   },
+   "street_yard_v1": {
+    "adjacent": [
+     0.2,
+     "bollard"
+    ],
+    "near": [
+     0.858,
+     "median of 33"
+    ],
+    "vehicles_side": [
+     1.56,
+     "hatchback"
+    ],
+    "vehicles_nose_to_tail": [
+     3.06,
+     "sedan"
+    ],
+    "robot_adjacent": [
+     0.275,
+     "max over robots and headings"
+    ]
+   }
+  },
+  "bounds": {
+   "adjacent": {
+    "apartment_v1": 0.3,
+    "street_yard_v1": 0.2
+   },
+   "near": {
+    "apartment_v1": 0.5,
+    "street_yard_v1": 0.85
+   },
+   "robot_adjacent": {
+    "apartment_v1": 0.3,
+    "street_yard_v1": 0.3
+   },
+   "facing": {
+    "apartment_v1": 22.5,
+    "street_yard_v1": 22.5
+   },
+   "vehicles_side": {
+    "street_yard_v1": 1.55
+   },
+   "vehicles_nose_to_tail": {
+    "street_yard_v1": 3.05
+   },
+   "clear_path": {
+    "jackal": 0.43,
+    "humanoid": 0.425
+   }
+  },
+  "table_matches": true
+ },
+ "close_pass_m": {
+  "jackal": 0.68,
+  "humanoid": 0.675
+ },
+ "leakage_hits": [
+  {
+   "class": "adjacent",
+   "where": "apartment_v1",
+   "bound": 0.3,
+   "constant": "H.dyn_blocked_at_start.height_jackal_m",
+   "value": 0.3,
+   "defect_value": false
+  },
+  {
+   "class": "near",
+   "where": "apartment_v1",
+   "bound": 0.5,
+   "constant": "H.dyn_blocked_at_start.radius_jackal_m",
+   "value": 0.455,
+   "defect_value": false
+  },
+  {
+   "class": "robot_adjacent",
+   "where": "apartment_v1",
+   "bound": 0.3,
+   "constant": "H.dyn_blocked_at_start.height_jackal_m",
+   "value": 0.3,
+   "defect_value": false
+  },
+  {
+   "class": "robot_adjacent",
+   "where": "street_yard_v1",
+   "bound": 0.3,
+   "constant": "H.dyn_blocked_at_start.height_jackal_m",
+   "value": 0.3,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "dev-d15-apartment/shell/openings/door_kitchen/width_m=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "library:CAL1=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "library:D15=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "H.dyn_blocked_at_start.radius_humanoid_m",
+   "value": 0.45,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "H.dyn_blocked_at_start.radius_jackal_m",
+   "value": 0.455,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "NavMesh clearance of the jackal (radius - voxel)",
+   "value": 0.43,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "jackal",
+   "bound": 0.43,
+   "constant": "NavMesh clearance of the humanoid (radius - voxel)",
+   "value": 0.425,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "dev-d15-apartment/shell/openings/door_kitchen/width_m=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "library:CAL1=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "library:D15=defect",
+   "value": 0.4,
+   "defect_value": true
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "H.dyn_blocked_at_start.radius_humanoid_m",
+   "value": 0.45,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "H.dyn_blocked_at_start.radius_jackal_m",
+   "value": 0.455,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "NavMesh clearance of the jackal (radius - voxel)",
+   "value": 0.43,
+   "defect_value": false
+  },
+  {
+   "class": "clear_path",
+   "where": "humanoid",
+   "bound": 0.425,
+   "constant": "NavMesh clearance of the humanoid (radius - voxel)",
+   "value": 0.425,
+   "defect_value": false
+  }
+ ],
+ "feasibility": {
+  "robot_floor_m": 0.275,
+  "below_robot_floor": [
+   "adjacent street_yard_v1 0.2"
+  ],
+  "passage_m": {
+   "jackal": 0.86,
+   "humanoid": 0.85
+  },
+  "pairs_a_robot_could_pass_between": [
+   "near street_yard_v1 0.85"
+  ],
+  "close_pass_window_m": {
+   "jackal": [
+    0.43,
+    0.68
+   ],
+   "humanoid": [
+    0.425,
+    0.675
+   ]
+  }
+ },
+ "references": {
+  "catalogue/apartment_v1/reference/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": [
+    {
+     "wording": "coffee table in front of the sofa",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.099,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "armchair beside the coffee table",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.215,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "chairs around the kitchen table",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.252,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "chairs around the kitchen table",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.252,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "floor lamp beside the shelves",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.048,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "cabinet next to the sink",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.0,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "sink next to the stove",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.0,
+     "bound": 0.3,
+     "passes": true
+    },
+    {
+     "wording": "television on its cabinet",
+     "class": "support",
+     "kind": "on",
+     "measured": 0.0,
+     "bound": 0.01,
+     "passes": true
+    },
+    {
+     "wording": "mug on the table",
+     "class": "support",
+     "kind": "on",
+     "measured": 0.0,
+     "bound": 0.01,
+     "passes": true
+    },
+    {
+     "wording": "armchair facing the television",
+     "class": "facing",
+     "kind": "facing",
+     "measured": 0.0,
+     "bound": 22.5,
+     "passes": true
+    },
+    {
+     "wording": "sofa facing the coffee table",
+     "class": "facing",
+     "kind": "facing",
+     "measured": 9.7,
+     "bound": 22.5,
+     "passes": true
+    },
+    {
+     "wording": "sofa facing the television",
+     "class": "facing",
+     "kind": "facing",
+     "measured": 47.862,
+     "bound": 22.5,
+     "passes": false
+    }
+   ]
+  },
+  "catalogue/street_yard_v1/reference/scene.json": {
+   "own_relations": [],
+   "arrangements": [
+    {
+     "wording": "two crates side by side",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.142,
+     "bound": 0.2,
+     "passes": true
+    },
+    {
+     "wording": "bollard beside the house",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.15,
+     "bound": 0.2,
+     "passes": true
+    },
+    {
+     "wording": "SUV parked next to the house",
+     "class": "adjacent",
+     "kind": "near",
+     "measured": 0.244,
+     "bound": 0.2,
+     "passes": false
+    },
+    {
+     "wording": "cones in a row",
+     "class": null,
+     "reading": "no relation by the table"
+    },
+    {
+     "wording": "bollards in a row",
+     "class": null,
+     "reading": "no relation by the table"
+    }
+   ]
+  },
+  "fixtures/v2/apartment_v1/variants/cart_parks/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/chair_route/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/humanoid/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/ramp15/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/ramp20/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/store_route/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/apartment_v1/variants/store_route_nothr/scene.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, kitchen_table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "on(tv_01, tv_cabinet_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/scenes/apartment_canonical.json": {
+   "own_relations": [
+    {
+     "relation": "on(mug_01, table_01)",
+     "measured": 0.0,
+     "goal_limit": 0.01,
+     "passes_goal": true,
+     "table": {}
+    },
+    {
+     "relation": "near(chair_01, table_01)",
+     "measured": 0.025,
+     "goal_limit": 1.0,
+     "passes_goal": true,
+     "table": {
+      "adjacent": {
+       "bound": 0.3,
+       "passes": true
+      },
+      "near": {
+       "bound": 0.5,
+       "passes": true
+      }
+     }
+    }
+   ],
+   "arrangements": []
+  },
+  "fixtures/v2/scenes/street_yard_canonical.json": {
+   "own_relations": [],
+   "arrangements": []
+  }
+ },
+ "recovery": {
+  "relations": 173,
+  "recovered": 153,
+  "share": 0.8844,
+  "by_kind": {
+   "facing": {
+    "recovered": 8
+   },
+   "on": {
+    "recovered": 39
+   },
+   "near": {
+    "recovered": 102,
+    "refused": 14,
+    "no table wording": 6
+   },
+   "between": {
+    "recovered": 4
+   }
+  },
+  "ra_numbers_against_the_table": {
+   "adjacent apartment_v1 (table 0.3)": {
+    "1.0": 43,
+    "1.5": 2
+   },
+   "adjacent street_yard_v1 (table 0.2)": {
+    "2.0": 13,
+    "1.5": 17,
+    "3.0": 1,
+    "1.0": 18
+   },
+   "facing apartment_v1 (table 22.5)": {
+    "25.0": 8
+   },
+   "near street_yard_v1 (table 0.85)": {
+    "2.0": 4,
+    "1.0": 2
+   },
+   "vehicles_nose_to_tail street_yard_v1 (table 3.05)": {
+    "5.0": 1
+   },
+   "vehicles_side street_yard_v1 (table 1.55)": {
+    "3.0": 1
+   }
+  },
+  "rows": [
+   {
+    "record": "G-AJ-01",
+    "family": "apartment_v1",
+    "anchor": "sofa faces the television",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-01",
+    "family": "apartment_v1",
+    "anchor": "television on its low cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-01",
+    "family": "apartment_v1",
+    "anchor": "coffee table stands on a rectangular rug",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-01",
+    "family": "apartment_v1",
+    "anchor": "floor lamp sits beside the sofa",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-02",
+    "family": "apartment_v1",
+    "anchor": "sink is set between two base cabinets",
+    "ra_kind": "between",
+    "class": "between",
+    "kind": "between",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-02",
+    "family": "apartment_v1",
+    "anchor": "stove beside them",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-02",
+    "family": "apartment_v1",
+    "anchor": "kitchen bar facing the stove",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-03",
+    "family": "apartment_v1",
+    "anchor": "round rug lies between the long sofa and a lounge chair",
+    "ra_kind": "between",
+    "class": "between",
+    "kind": "between",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-03",
+    "family": "apartment_v1",
+    "anchor": "side table carries a small lit table lamp",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-03",
+    "family": "apartment_v1",
+    "anchor": "television stands on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-03",
+    "family": "apartment_v1",
+    "anchor": "stack of two closed cardboard boxes",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-04",
+    "family": "apartment_v1",
+    "anchor": "chair stands at each end of the table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-04",
+    "family": "apartment_v1",
+    "anchor": "chair stands at each end of the table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-04",
+    "family": "apartment_v1",
+    "anchor": "which has a mug resting on it",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-04",
+    "family": "apartment_v1",
+    "anchor": "trash can next to it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-05",
+    "family": "apartment_v1",
+    "anchor": "stove next to a kitchen cabinet with drawers",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-05",
+    "family": "apartment_v1",
+    "anchor": "small plant on top",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-05",
+    "family": "apartment_v1",
+    "anchor": "sit side by side",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-06",
+    "family": "apartment_v1",
+    "anchor": "two lounge chairs face a television",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-06",
+    "family": "apartment_v1",
+    "anchor": "two lounge chairs face a television",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-06",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-06",
+    "family": "apartment_v1",
+    "anchor": "coffee table sits on the round rug",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-06",
+    "family": "apartment_v1",
+    "anchor": "an armchair and a side table stand by the wall",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: a wall is not a relation subject"
+   },
+   {
+    "record": "G-AJ-07",
+    "family": "apartment_v1",
+    "anchor": "desk with its chair",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-07",
+    "family": "apartment_v1",
+    "anchor": "lamp on the desk",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-07",
+    "family": "apartment_v1",
+    "anchor": "planter box stands on one side of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-07",
+    "family": "apartment_v1",
+    "anchor": "potted plant on the other",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-08",
+    "family": "apartment_v1",
+    "anchor": "upper cabinet above them",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-08",
+    "family": "apartment_v1",
+    "anchor": "round table with three chairs around it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-08",
+    "family": "apartment_v1",
+    "anchor": "round table with three chairs around it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-08",
+    "family": "apartment_v1",
+    "anchor": "round table with three chairs around it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-08",
+    "family": "apartment_v1",
+    "anchor": "coffee table in front of a long sofa",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-09",
+    "family": "apartment_v1",
+    "anchor": "armchair beside a round wooden table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-09",
+    "family": "apartment_v1",
+    "anchor": "round wooden table with a mug on it",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-09",
+    "family": "apartment_v1",
+    "anchor": "lounge sofa with a rectangular rug in front of it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-09",
+    "family": "apartment_v1",
+    "anchor": "potted plant beside the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-10",
+    "family": "apartment_v1",
+    "anchor": "single bed with a side table beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-10",
+    "family": "apartment_v1",
+    "anchor": "lamp on the side table",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-10",
+    "family": "apartment_v1",
+    "anchor": "pile of three closed cardboard boxes",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-10",
+    "family": "apartment_v1",
+    "anchor": "pile of three closed cardboard boxes",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AJ-10",
+    "family": "apartment_v1",
+    "anchor": "desk chair pulled up to it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-01",
+    "family": "apartment_v1",
+    "anchor": "four chairs stand around the long table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-01",
+    "family": "apartment_v1",
+    "anchor": "four chairs stand around the long table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-01",
+    "family": "apartment_v1",
+    "anchor": "four chairs stand around the long table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-01",
+    "family": "apartment_v1",
+    "anchor": "four chairs stand around the long table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-02",
+    "family": "apartment_v1",
+    "anchor": "bedside table with a lamp",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-02",
+    "family": "apartment_v1",
+    "anchor": "sofa facing the television",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-02",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-02",
+    "family": "apartment_v1",
+    "anchor": "coffee table on the rectangular rug",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-03",
+    "family": "apartment_v1",
+    "anchor": "small bench next to a coat rack",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-03",
+    "family": "apartment_v1",
+    "anchor": "desk with its chair",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-03",
+    "family": "apartment_v1",
+    "anchor": "lamp on the desk",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-04",
+    "family": "apartment_v1",
+    "anchor": "sink between two base cabinets",
+    "ra_kind": "between",
+    "class": "between",
+    "kind": "between",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-04",
+    "family": "apartment_v1",
+    "anchor": "two lounge chairs facing it",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-04",
+    "family": "apartment_v1",
+    "anchor": "two lounge chairs facing it",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-04",
+    "family": "apartment_v1",
+    "anchor": "pile of two cardboard boxes",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-05",
+    "family": "apartment_v1",
+    "anchor": "round table with two chairs",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-05",
+    "family": "apartment_v1",
+    "anchor": "round table with two chairs",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-05",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-05",
+    "family": "apartment_v1",
+    "anchor": "desk with a desk chair and a lamp",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-05",
+    "family": "apartment_v1",
+    "anchor": "planter box beside the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-06",
+    "family": "apartment_v1",
+    "anchor": "long sofa and an armchair around a coffee table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-06",
+    "family": "apartment_v1",
+    "anchor": "long sofa and an armchair around a coffee table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-06",
+    "family": "apartment_v1",
+    "anchor": "coffee table on the round rug",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-06",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-06",
+    "family": "apartment_v1",
+    "anchor": "side table with a mug on it",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-07",
+    "family": "apartment_v1",
+    "anchor": "round wooden table with two chairs",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-07",
+    "family": "apartment_v1",
+    "anchor": "round wooden table with two chairs",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-07",
+    "family": "apartment_v1",
+    "anchor": "stove next to a kitchen cabinet with drawers",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-08",
+    "family": "apartment_v1",
+    "anchor": "potted plant stands beside the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-08",
+    "family": "apartment_v1",
+    "anchor": "armchair beside the reading lamp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-08",
+    "family": "apartment_v1",
+    "anchor": "coffee table in front of it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-09",
+    "family": "apartment_v1",
+    "anchor": "desk with a desk chair",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-09",
+    "family": "apartment_v1",
+    "anchor": "worn bookshelf next to a wide closed bookcase",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-09",
+    "family": "apartment_v1",
+    "anchor": "side table with a lamp on it",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-09",
+    "family": "apartment_v1",
+    "anchor": "two open cardboard boxes side by side",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-10",
+    "family": "apartment_v1",
+    "anchor": "sofa facing the television",
+    "ra_kind": "facing",
+    "class": "facing",
+    "kind": "facing",
+    "bound": 22.5,
+    "ra_bound": 25.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-10",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-AH-10",
+    "family": "apartment_v1",
+    "anchor": "floor lamp beside the sofa",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-01",
+    "family": "street_yard_v1",
+    "anchor": "three bollards line the pavement edge",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: as 'in a row' (a line of objects along an edge)"
+   },
+   {
+    "record": "G-YJ-01",
+    "family": "street_yard_v1",
+    "anchor": "dumpster and two crates sit by the loading bay",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-01",
+    "family": "street_yard_v1",
+    "anchor": "dumpster and two crates sit by the loading bay",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-01",
+    "family": "street_yard_v1",
+    "anchor": "stand together at the corner",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-02",
+    "family": "street_yard_v1",
+    "anchor": "truck is parked alongside the warehouse",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 3.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-02",
+    "family": "street_yard_v1",
+    "anchor": "two construction barriers stand along the side of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-02",
+    "family": "street_yard_v1",
+    "anchor": "two construction barriers stand along the side of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-02",
+    "family": "street_yard_v1",
+    "anchor": "stacked one on the other",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-03",
+    "family": "street_yard_v1",
+    "anchor": "a tree in each",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-03",
+    "family": "street_yard_v1",
+    "anchor": "a tree in each",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-03",
+    "family": "street_yard_v1",
+    "anchor": "small rock beside a stump",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-03",
+    "family": "street_yard_v1",
+    "anchor": "parked nose to tail",
+    "ra_kind": "near",
+    "class": "vehicles_nose_to_tail",
+    "kind": "near",
+    "bound": 3.05,
+    "ra_bound": 5.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-04",
+    "family": "street_yard_v1",
+    "anchor": "dumpster and a crate stand by the back door",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-04",
+    "family": "street_yard_v1",
+    "anchor": "dumpster and a crate stand by the back door",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-04",
+    "family": "street_yard_v1",
+    "anchor": "small tree by the gate",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-04",
+    "family": "street_yard_v1",
+    "anchor": "stop sign and a traffic cone mark the crossing",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.5,
+    "status": "no table wording"
+   },
+   {
+    "record": "G-YJ-05",
+    "family": "street_yard_v1",
+    "anchor": "SUV is parked next to the curb",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-05",
+    "family": "street_yard_v1",
+    "anchor": "gate in the fence",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "no table wording"
+   },
+   {
+    "record": "G-YJ-05",
+    "family": "street_yard_v1",
+    "anchor": "block off a work area beside the gate",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-05",
+    "family": "street_yard_v1",
+    "anchor": "construction barrier and a cone",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "no table wording"
+   },
+   {
+    "record": "G-YJ-06",
+    "family": "street_yard_v1",
+    "anchor": "parked side by side",
+    "ra_kind": "near",
+    "class": "vehicles_side",
+    "kind": "near",
+    "bound": 1.55,
+    "ra_bound": 3.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-06",
+    "family": "street_yard_v1",
+    "anchor": "two construction barriers along the edge of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-06",
+    "family": "street_yard_v1",
+    "anchor": "two construction barriers along the edge of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-06",
+    "family": "street_yard_v1",
+    "anchor": "tall tree and a bush by the long fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-06",
+    "family": "street_yard_v1",
+    "anchor": "tall tree and a bush by the long fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-07",
+    "family": "street_yard_v1",
+    "anchor": "oak tree with a stump beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-07",
+    "family": "street_yard_v1",
+    "anchor": "planter box beside the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-07",
+    "family": "street_yard_v1",
+    "anchor": "warning sign next to a street light",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-08",
+    "family": "street_yard_v1",
+    "anchor": "hatchback parked across the pavement",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: spanning, not a gap"
+   },
+   {
+    "record": "G-YJ-08",
+    "family": "street_yard_v1",
+    "anchor": "planter in front of it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-08",
+    "family": "street_yard_v1",
+    "anchor": "pair of traffic cones",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: a count, not a placement"
+   },
+   {
+    "record": "G-YJ-09",
+    "family": "street_yard_v1",
+    "anchor": "two planter boxes side by side",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-09",
+    "family": "street_yard_v1",
+    "anchor": "small tree with a bush at its foot",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-09",
+    "family": "street_yard_v1",
+    "anchor": "bollards at its gateway",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-09",
+    "family": "street_yard_v1",
+    "anchor": "bollards at its gateway",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-10",
+    "family": "street_yard_v1",
+    "anchor": "stack of two crates",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-10",
+    "family": "street_yard_v1",
+    "anchor": "three construction cones in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: a row is alignment and spacing, the scene's choice (a Row motif); H.goal_relations measures neither"
+   },
+   {
+    "record": "G-YJ-10",
+    "family": "street_yard_v1",
+    "anchor": "three construction cones in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "refused: a row is alignment and spacing, the scene's choice (a Row motif); H.goal_relations measures neither"
+   },
+   {
+    "record": "G-YJ-10",
+    "family": "street_yard_v1",
+    "anchor": "planter box by its door",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YJ-10",
+    "family": "street_yard_v1",
+    "anchor": "sedan is parked along the far curb",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-01",
+    "family": "street_yard_v1",
+    "anchor": "log seat under the oak tree",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-01",
+    "family": "street_yard_v1",
+    "anchor": "dumpster with two crates beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-01",
+    "family": "street_yard_v1",
+    "anchor": "dumpster with two crates beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-01",
+    "family": "street_yard_v1",
+    "anchor": "planter box next to a bush",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-01",
+    "family": "street_yard_v1",
+    "anchor": "large rock lies by the log seat",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-02",
+    "family": "street_yard_v1",
+    "anchor": "Outside the caf\u00e9 are two planter boxes",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-02",
+    "family": "street_yard_v1",
+    "anchor": "Outside the caf\u00e9 are two planter boxes",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-02",
+    "family": "street_yard_v1",
+    "anchor": "two bollards beside the traffic light",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-02",
+    "family": "street_yard_v1",
+    "anchor": "two bollards beside the traffic light",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-03",
+    "family": "street_yard_v1",
+    "anchor": "stack of two crates",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-03",
+    "family": "street_yard_v1",
+    "anchor": "planter box with a bush beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-03",
+    "family": "street_yard_v1",
+    "anchor": "construction barrier set out in front of the gate",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-04",
+    "family": "street_yard_v1",
+    "anchor": "parked in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 3.0,
+    "status": "refused: as 'in a row'"
+   },
+   {
+    "record": "G-YH-04",
+    "family": "street_yard_v1",
+    "anchor": "parked in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 3.0,
+    "status": "refused: as 'in a row'"
+   },
+   {
+    "record": "G-YH-04",
+    "family": "street_yard_v1",
+    "anchor": "parked in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 3.0,
+    "status": "refused: as 'in a row'"
+   },
+   {
+    "record": "G-YH-04",
+    "family": "street_yard_v1",
+    "anchor": "tall tree in a planter",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-05",
+    "family": "street_yard_v1",
+    "anchor": "three planter boxes in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.5,
+    "status": "refused: a row is alignment and spacing, the scene's choice (a Row motif); H.goal_relations measures neither"
+   },
+   {
+    "record": "G-YH-05",
+    "family": "street_yard_v1",
+    "anchor": "three planter boxes in a row",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.5,
+    "status": "refused: a row is alignment and spacing, the scene's choice (a Row motif); H.goal_relations measures neither"
+   },
+   {
+    "record": "G-YH-05",
+    "family": "street_yard_v1",
+    "anchor": "two logs laid out as seats",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 2.0,
+    "status": "no table wording"
+   },
+   {
+    "record": "G-YH-05",
+    "family": "street_yard_v1",
+    "anchor": "warning sign beside the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-06",
+    "family": "street_yard_v1",
+    "anchor": "two of them stacked",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-06",
+    "family": "street_yard_v1",
+    "anchor": "two construction barriers side by side",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-06",
+    "family": "street_yard_v1",
+    "anchor": "traffic cone in front of the barriers",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-07",
+    "family": "street_yard_v1",
+    "anchor": "small rock beside a stump",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-07",
+    "family": "street_yard_v1",
+    "anchor": "pair of bollards",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 2.0,
+    "status": "refused: a count, not a placement"
+   },
+   {
+    "record": "G-YH-07",
+    "family": "street_yard_v1",
+    "anchor": "planter box by the house's suburban fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-08",
+    "family": "street_yard_v1",
+    "anchor": "construction barriers line the sides of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-08",
+    "family": "street_yard_v1",
+    "anchor": "construction barriers line the sides of the ramp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-08",
+    "family": "street_yard_v1",
+    "anchor": "stack of crates",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-08",
+    "family": "street_yard_v1",
+    "anchor": "dumpster by the back fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-09",
+    "family": "street_yard_v1",
+    "anchor": "hatchback parked along the fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-09",
+    "family": "street_yard_v1",
+    "anchor": "dumpster with two crates beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-09",
+    "family": "street_yard_v1",
+    "anchor": "dumpster with two crates beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-10",
+    "family": "street_yard_v1",
+    "anchor": "open gate in the low fence",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.0,
+    "status": "no table wording"
+   },
+   {
+    "record": "G-YH-10",
+    "family": "street_yard_v1",
+    "anchor": "log with a stump beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.5,
+    "status": "recovered"
+   },
+   {
+    "record": "G-YH-10",
+    "family": "street_yard_v1",
+    "anchor": "pair of bushes",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 2.0,
+    "status": "refused: a count, not a placement"
+   },
+   {
+    "record": "DEV-AJ-1",
+    "family": "apartment_v1",
+    "anchor": "bench under a coat rack",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AJ-1",
+    "family": "apartment_v1",
+    "anchor": "sink between two base cabinets",
+    "ra_kind": "between",
+    "class": "between",
+    "kind": "between",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AJ-1",
+    "family": "apartment_v1",
+    "anchor": "trash can beside it",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AJ-2",
+    "family": "apartment_v1",
+    "anchor": "lamp on the desk",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AJ-2",
+    "family": "apartment_v1",
+    "anchor": "coffee table on the round rug",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AJ-2",
+    "family": "apartment_v1",
+    "anchor": "television on its cabinet",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AH-1",
+    "family": "apartment_v1",
+    "anchor": "single bed with a side table",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AH-1",
+    "family": "apartment_v1",
+    "anchor": "side table and a lamp on it",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-AH-1",
+    "family": "apartment_v1",
+    "anchor": "armchair beside a floor lamp",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.3,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YJ-1",
+    "family": "street_yard_v1",
+    "anchor": "Outside the shop are a planter box",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YJ-1",
+    "family": "street_yard_v1",
+    "anchor": "planter box, a stop sign",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 3.0,
+    "status": "no table wording"
+   },
+   {
+    "record": "DEV-YJ-1",
+    "family": "street_yard_v1",
+    "anchor": "bush along its suburban fence",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YH-1",
+    "family": "street_yard_v1",
+    "anchor": "two of them stacked",
+    "ra_kind": "on",
+    "class": "support",
+    "kind": "on",
+    "bound": null,
+    "ra_bound": null,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YH-1",
+    "family": "street_yard_v1",
+    "anchor": "pair of traffic cones",
+    "ra_kind": "near",
+    "class": null,
+    "kind": null,
+    "bound": null,
+    "ra_bound": 1.5,
+    "status": "refused: a count, not a placement"
+   },
+   {
+    "record": "DEV-YH-1",
+    "family": "street_yard_v1",
+    "anchor": "planter box by the workshop",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YH-2",
+    "family": "street_yard_v1",
+    "anchor": "planter boxes stand just past the ramp",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YH-2",
+    "family": "street_yard_v1",
+    "anchor": "planter boxes stand just past the ramp",
+    "ra_kind": "near",
+    "class": "near",
+    "kind": "near",
+    "bound": 0.85,
+    "ra_bound": 1.0,
+    "status": "recovered"
+   },
+   {
+    "record": "DEV-YH-2",
+    "family": "street_yard_v1",
+    "anchor": "warning sign next to a street light",
+    "ra_kind": "near",
+    "class": "adjacent",
+    "kind": "near",
+    "bound": 0.2,
+    "ra_bound": 2.0,
+    "status": "recovered"
+   }
+  ]
+ },
+ "inventory": {
+  "note": "raw text counts (a wording may also describe the route, a goal or a wall: the compiler reads it in context; 'on' and 'with' count every use)",
+  "phrases": {
+   "a row of": {
+    "class": "refused",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "above": {
+    "class": "table: adjacent",
+    "ra_46": 4,
+    "prevalence_16": 0
+   },
+   "across": {
+    "class": "refused",
+    "ra_46": 44,
+    "prevalence_16": 4
+   },
+   "against": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 2
+   },
+   "along": {
+    "class": "table: adjacent",
+    "ra_46": 27,
+    "prevalence_16": 9
+   },
+   "along one wall": {
+    "class": "refused",
+    "ra_46": 0,
+    "prevalence_16": 2
+   },
+   "alongside": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "around": {
+    "class": "table: adjacent",
+    "ra_46": 7,
+    "prevalence_16": 4
+   },
+   "at each end of": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "at its": {
+    "class": "table: adjacent",
+    "ra_46": 2,
+    "prevalence_16": 0
+   },
+   "at its foot": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "at the end of": {
+    "class": "table: adjacent",
+    "ra_46": 2,
+    "prevalence_16": 1
+   },
+   "at the side of": {
+    "class": "table: adjacent",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "behind": {
+    "class": "table: adjacent",
+    "ra_46": 10,
+    "prevalence_16": 1
+   },
+   "below": {
+    "class": "table: adjacent",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "beside": {
+    "class": "table: adjacent",
+    "ra_46": 33,
+    "prevalence_16": 3
+   },
+   "between": {
+    "class": "table: between",
+    "ra_46": 12,
+    "prevalence_16": 1
+   },
+   "bumper to bumper": {
+    "class": "table: vehicles_nose_to_tail",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "by": {
+    "class": "table: adjacent",
+    "ra_46": 44,
+    "prevalence_16": 6
+   },
+   "by the wall": {
+    "class": "refused",
+    "ra_46": 2,
+    "prevalence_16": 1
+   },
+   "carries": {
+    "class": "table: with",
+    "ra_46": 9,
+    "prevalence_16": 1
+   },
+   "clear path": {
+    "class": "table: clear_path",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "clear way": {
+    "class": "table: clear_path",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "close to": {
+    "class": "table: near",
+    "ra_46": 4,
+    "prevalence_16": 0
+   },
+   "face": {
+    "class": "table: facing",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "faces": {
+    "class": "table: facing",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "facing": {
+    "class": "table: facing",
+    "ra_46": 4,
+    "prevalence_16": 0
+   },
+   "flanked by": {
+    "class": "table: adjacent",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "in a planter": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "in a row": {
+    "class": "refused",
+    "ra_46": 3,
+    "prevalence_16": 0
+   },
+   "in each": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "in front of": {
+    "class": "table: adjacent",
+    "ra_46": 23,
+    "prevalence_16": 0
+   },
+   "in the corner": {
+    "class": "refused",
+    "ra_46": 3,
+    "prevalence_16": 1
+   },
+   "just past": {
+    "class": "table: near",
+    "ra_46": 2,
+    "prevalence_16": 0
+   },
+   "kept clear": {
+    "class": "table: clear_path",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "lies on": {
+    "class": "table: support",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "line the": {
+    "class": "refused",
+    "ra_46": 2,
+    "prevalence_16": 0
+   },
+   "line the sides of": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "lines the": {
+    "class": "refused",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "looking at": {
+    "class": "table: facing",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "looks at": {
+    "class": "table: facing",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "near": {
+    "class": "table: near",
+    "ra_46": 5,
+    "prevalence_16": 0
+   },
+   "near the window": {
+    "class": "refused",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "nearby": {
+    "class": "table: near",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "next to": {
+    "class": "table: adjacent",
+    "ra_46": 9,
+    "prevalence_16": 2
+   },
+   "nose to tail": {
+    "class": "table: vehicles_nose_to_tail",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "on": {
+    "class": "table: support",
+    "ra_46": 60,
+    "prevalence_16": 13
+   },
+   "on either side of": {
+    "class": "table: adjacent",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "on it": {
+    "class": "table: support",
+    "ra_46": 5,
+    "prevalence_16": 1
+   },
+   "on one side of": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "on the other": {
+    "class": "table: adjacent",
+    "ra_46": 3,
+    "prevalence_16": 0
+   },
+   "on top": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "on top of": {
+    "class": "table: support",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "one on the other": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "opposite": {
+    "class": "refused",
+    "ra_46": 3,
+    "prevalence_16": 1
+   },
+   "outside": {
+    "class": "table: near",
+    "ra_46": 2,
+    "prevalence_16": 2
+   },
+   "pair of": {
+    "class": "refused",
+    "ra_46": 6,
+    "prevalence_16": 0
+   },
+   "parked alongside": {
+    "class": "table: vehicles_side",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "parked beside": {
+    "class": "table: vehicles_side",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "parked in a row": {
+    "class": "refused",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "parked next to": {
+    "class": "table: vehicles_side",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "parked side by side": {
+    "class": "table: vehicles_side",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "past": {
+    "class": "refused",
+    "ra_46": 19,
+    "prevalence_16": 0
+   },
+   "pile of": {
+    "class": "table: support",
+    "ra_46": 2,
+    "prevalence_16": 0
+   },
+   "piled": {
+    "class": "table: support",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "pointing at": {
+    "class": "table: facing",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "pulled up to": {
+    "class": "table: adjacent",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "resting on": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "rests on": {
+    "class": "table: support",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "room to pass": {
+    "class": "table: clear_path",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "side by side": {
+    "class": "table: adjacent",
+    "ra_46": 5,
+    "prevalence_16": 0
+   },
+   "sits on": {
+    "class": "table: support",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "stack of": {
+    "class": "table: support",
+    "ra_46": 5,
+    "prevalence_16": 0
+   },
+   "stacked": {
+    "class": "table: support",
+    "ra_46": 3,
+    "prevalence_16": 1
+   },
+   "stands on": {
+    "class": "table: support",
+    "ra_46": 3,
+    "prevalence_16": 0
+   },
+   "stopping next to": {
+    "class": "refused",
+    "ra_46": 0,
+    "prevalence_16": 1
+   },
+   "stops by": {
+    "class": "refused",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "together": {
+    "class": "table: near",
+    "ra_46": 1,
+    "prevalence_16": 0
+   },
+   "turned toward": {
+    "class": "table: facing",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "turned towards": {
+    "class": "table: facing",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "under": {
+    "class": "table: adjacent",
+    "ra_46": 8,
+    "prevalence_16": 1
+   },
+   "up against": {
+    "class": "table: adjacent",
+    "ra_46": 0,
+    "prevalence_16": 0
+   },
+   "with": {
+    "class": "table: with",
+    "ra_46": 66,
+    "prevalence_16": 11
+   }
+  }
+ }
+}

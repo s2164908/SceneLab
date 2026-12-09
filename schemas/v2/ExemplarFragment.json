@@ -1,0 +1,1218 @@
+{
+  "$defs": {
+    "AabbXZ": {
+      "additionalProperties": false,
+      "description": "An axis-aligned rectangle on the floor plane (zones, GoalSpec regions).",
+      "properties": {
+        "max_x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Max X",
+          "type": "number"
+        },
+        "max_z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Max Z",
+          "type": "number"
+        },
+        "min_x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Min X",
+          "type": "number"
+        },
+        "min_z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Min Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_x",
+        "min_z",
+        "max_x",
+        "max_z"
+      ],
+      "title": "AabbXZ",
+      "type": "object"
+    },
+    "AgainstWallMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "AgainstWall",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/AgainstWallParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "AgainstWallMotif",
+      "type": "object"
+    },
+    "AgainstWallParams": {
+      "additionalProperties": false,
+      "description": "Assets side by side along edge ``edge`` of the anchor room, backs to the wall: member k's\ncentre is ``start_offset_m`` + the widths of the earlier members + k ``gap_m`` + half its own\nwidth along the edge, and ``wall_clearance_m`` + half its depth in from the wall.",
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "edge": {
+          "maximum": 31,
+          "minimum": 0,
+          "title": "Edge",
+          "type": "integer"
+        },
+        "gap_m": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Gap M",
+          "type": "number"
+        },
+        "start_offset_m": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Start Offset M",
+          "type": "number"
+        },
+        "wall_clearance_m": {
+          "maximum": 0.5,
+          "minimum": 0.01,
+          "title": "Wall Clearance M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_ids",
+        "edge",
+        "start_offset_m",
+        "gap_m",
+        "wall_clearance_m"
+      ],
+      "title": "AgainstWallParams",
+      "type": "object"
+    },
+    "CurbFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_m": {
+          "maximum": 10.0,
+          "minimum": 0.02,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "height_m": {
+          "maximum": 0.25,
+          "minimum": 0,
+          "title": "Height M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "curb",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/PlanarPose"
+        },
+        "width_m": {
+          "maximum": 40.0,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose",
+        "width_m",
+        "depth_m",
+        "kind",
+        "height_m"
+      ],
+      "title": "CurbFeature",
+      "type": "object"
+    },
+    "Keyframe": {
+      "additionalProperties": false,
+      "description": "A mover keyframe.  ``scripted_path``: world position and yaw at ``t_s``.  ``hinge``: the\nleaf's yaw at ``t_s`` about the object's own pivot (``position`` is null).  Before the first\nkeyframe the object holds its transform; poses are interpolated linearly between keyframes and\nheld after the last one.",
+      "properties": {
+        "position": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t_s": {
+          "maximum": 30.0,
+          "minimum": 0,
+          "title": "T S",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "t_s",
+        "position",
+        "yaw_deg"
+      ],
+      "title": "Keyframe",
+      "type": "object"
+    },
+    "LightSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "attach_to": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Attach To",
+          "type": "string"
+        },
+        "intensity": {
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "range_m": {
+          "maximum": 50,
+          "minimum": 0.1,
+          "title": "Range M",
+          "type": "number"
+        },
+        "shadows": {
+          "enum": [
+            "none",
+            "hard",
+            "soft"
+          ],
+          "title": "Shadows",
+          "type": "string"
+        },
+        "spot_angle_deg": {
+          "anyOf": [
+            {
+              "maximum": 179,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spot Angle Deg"
+        },
+        "type": {
+          "enum": [
+            "point",
+            "spot"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "pose",
+        "attach_to",
+        "range_m",
+        "intensity",
+        "spot_angle_deg",
+        "shadows"
+      ],
+      "title": "LightSpec",
+      "type": "object"
+    },
+    "MotionSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "keyframes": {
+          "items": {
+            "$ref": "#/$defs/Keyframe"
+          },
+          "maxItems": 64,
+          "title": "Keyframes",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "none",
+            "scripted_path",
+            "hinge"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "keyframes"
+      ],
+      "title": "MotionSpec",
+      "type": "object"
+    },
+    "NavSpec": {
+      "additionalProperties": false,
+      "description": "How the object enters navigation; the builder derives layers, bake membership and\n``NavMeshObstacle`` carving from this role alone (03 §8.1).",
+      "properties": {
+        "role": {
+          "enum": [
+            "obstacle_static",
+            "obstacle_carving",
+            "ignored"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "NavSpec",
+      "type": "object"
+    },
+    "ObjectSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "motion": {
+          "$ref": "#/$defs/MotionSpec"
+        },
+        "nav": {
+          "$ref": "#/$defs/NavSpec"
+        },
+        "physics": {
+          "$ref": "#/$defs/PhysicsSpec"
+        },
+        "render": {
+          "$ref": "#/$defs/RenderSpec"
+        },
+        "support": {
+          "$ref": "#/$defs/SupportSpec"
+        },
+        "transform": {
+          "$ref": "#/$defs/ObjectTransform"
+        },
+        "zone_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Zone Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset_id",
+        "zone_id",
+        "transform",
+        "support",
+        "physics",
+        "render",
+        "nav",
+        "motion"
+      ],
+      "title": "ObjectSpec",
+      "type": "object"
+    },
+    "ObjectTransform": {
+      "additionalProperties": false,
+      "description": "World pose at t = 0.  Catalogue assets have their pivot at the bottom centre of their box.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "uniform_scale": {
+          "maximum": 1.25,
+          "minimum": 0.8,
+          "title": "Uniform Scale",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg",
+        "uniform_scale"
+      ],
+      "title": "ObjectTransform",
+      "type": "object"
+    },
+    "OpeningSpec": {
+      "additionalProperties": false,
+      "description": "A doorway or window gap cut through the wall at ``wall_ref`` (and through a coincident wall\nof the neighbouring room).  ``sill_m`` is 0 for a door.",
+      "properties": {
+        "height_m": {
+          "maximum": 3.0,
+          "minimum": 0.3,
+          "title": "Height M",
+          "type": "number"
+        },
+        "sill_m": {
+          "maximum": 2.0,
+          "minimum": 0,
+          "title": "Sill M",
+          "type": "number"
+        },
+        "wall_ref": {
+          "$ref": "#/$defs/WallRef"
+        },
+        "width_m": {
+          "maximum": 4.0,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "wall_ref",
+        "width_m",
+        "height_m",
+        "sill_m"
+      ],
+      "title": "OpeningSpec",
+      "type": "object"
+    },
+    "PhysicsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": {
+          "maximum": 3000,
+          "minimum": 0.01,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "material": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "static",
+            "kinematic_mover",
+            "dynamic_prop"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "mass_kg",
+        "material"
+      ],
+      "title": "PhysicsSpec",
+      "type": "object"
+    },
+    "PlanarPose": {
+      "additionalProperties": false,
+      "description": "Position plus a heading about +y: robots, shell features, mover keyframes.",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg"
+      ],
+      "title": "PlanarPose",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "description": "Position plus Unity Euler angles (``Quaternion.Euler(pitch, yaw, roll)``): lights, cameras.",
+      "properties": {
+        "pitch_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "roll_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "RampFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_m": {
+          "maximum": 10.0,
+          "minimum": 0.02,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "ramp",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/PlanarPose"
+        },
+        "slope_deg": {
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Slope Deg",
+          "type": "number"
+        },
+        "width_m": {
+          "maximum": 40.0,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose",
+        "width_m",
+        "depth_m",
+        "kind",
+        "slope_deg"
+      ],
+      "title": "RampFeature",
+      "type": "object"
+    },
+    "RenderSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cast_shadows": {
+          "enum": [
+            "on",
+            "off"
+          ],
+          "title": "Cast Shadows",
+          "type": "string"
+        },
+        "material_variant": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material Variant",
+          "type": "string"
+        },
+        "receive_shadows": {
+          "title": "Receive Shadows",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cast_shadows",
+        "receive_shadows",
+        "material_variant"
+      ],
+      "title": "RenderSpec",
+      "type": "object"
+    },
+    "RoomShellSpec": {
+      "additionalProperties": false,
+      "description": "``apartment_v1``: rooms, openings on wall references, thresholds and ramps (05 §4.2).",
+      "properties": {
+        "features": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "discriminator": {
+                "mapping": {
+                  "ramp": "#/$defs/RampFeature",
+                  "threshold": "#/$defs/ThresholdFeature"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ThresholdFeature"
+                },
+                {
+                  "$ref": "#/$defs/RampFeature"
+                }
+              ]
+            }
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "kind": {
+          "const": "room",
+          "title": "Kind",
+          "type": "string"
+        },
+        "openings": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "$ref": "#/$defs/OpeningSpec"
+            }
+          },
+          "title": "Openings",
+          "type": "object"
+        },
+        "rooms": {
+          "maxProperties": 8,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "$ref": "#/$defs/RoomSpec"
+            }
+          },
+          "title": "Rooms",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "rooms"
+      ],
+      "title": "RoomShellSpec",
+      "type": "object"
+    },
+    "RoomSpec": {
+      "additionalProperties": false,
+      "description": "A room's floor polygon (vertices on the 0.1 m grid, either winding) and ceiling height.",
+      "properties": {
+        "height_m": {
+          "maximum": 4.0,
+          "minimum": 2.2,
+          "title": "Height M",
+          "type": "number"
+        },
+        "polygon": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 32,
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        }
+      },
+      "required": [
+        "polygon",
+        "height_m"
+      ],
+      "title": "RoomSpec",
+      "type": "object"
+    },
+    "RowMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "Row",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/RowParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "RowMotif",
+      "type": "object"
+    },
+    "RowParams": {
+      "additionalProperties": false,
+      "description": "``count`` copies of one asset in a line: member k sits at ``start`` + k ``spacing_m`` along\nthe bearing ``direction_yaw_deg``, each turned to ``member_yaw_deg``.",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 16,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "direction_yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Direction Yaw Deg",
+          "type": "number"
+        },
+        "member_yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Member Yaw Deg",
+          "type": "number"
+        },
+        "spacing_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing M",
+          "type": "number"
+        },
+        "start": {
+          "$ref": "#/$defs/Vec3"
+        }
+      },
+      "required": [
+        "asset_id",
+        "count",
+        "start",
+        "direction_yaw_deg",
+        "spacing_m",
+        "member_yaw_deg"
+      ],
+      "title": "RowParams",
+      "type": "object"
+    },
+    "SupportSpec": {
+      "additionalProperties": false,
+      "description": "What the object rests on: the floor (``ref_id`` = a room id, or null in a yard), another\nobject (``instance``, ``ref_id`` = that object) or a wall (``ref_id`` = the room).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "floor",
+            "instance",
+            "wall"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref Id"
+        }
+      },
+      "required": [
+        "kind",
+        "ref_id"
+      ],
+      "title": "SupportSpec",
+      "type": "object"
+    },
+    "ThresholdFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_m": {
+          "maximum": 10.0,
+          "minimum": 0.02,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "height_m": {
+          "maximum": 0.2,
+          "minimum": 0,
+          "title": "Height M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "threshold",
+          "title": "Kind",
+          "type": "string"
+        },
+        "pose": {
+          "$ref": "#/$defs/PlanarPose"
+        },
+        "width_m": {
+          "maximum": 40.0,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pose",
+        "width_m",
+        "depth_m",
+        "kind",
+        "height_m"
+      ],
+      "title": "ThresholdFeature",
+      "type": "object"
+    },
+    "TileCell": {
+      "additionalProperties": false,
+      "properties": {
+        "rot_deg": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "title": "Rot Deg",
+          "type": "integer"
+        },
+        "tile_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Tile Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tile_id",
+        "rot_deg"
+      ],
+      "title": "TileCell",
+      "type": "object"
+    },
+    "TileGridMotif": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor_ref": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Anchor Ref",
+          "type": "string"
+        },
+        "motif": {
+          "const": "TileGrid",
+          "title": "Motif",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/TileGridParams"
+        }
+      },
+      "required": [
+        "motif",
+        "anchor_ref",
+        "params"
+      ],
+      "title": "TileGridMotif",
+      "type": "object"
+    },
+    "TileGridParams": {
+      "additionalProperties": false,
+      "description": "``rows`` x ``cols`` copies of one asset: member (r, c), k = r cols + c, sits at ``origin``\n+ c ``spacing_x_m`` along the grid's local x and + r ``spacing_z_m`` along its local z, both\nturned by ``yaw_deg``.",
+      "properties": {
+        "asset_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "cols": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Cols",
+          "type": "integer"
+        },
+        "origin": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "rows": {
+          "maximum": 12,
+          "minimum": 1,
+          "title": "Rows",
+          "type": "integer"
+        },
+        "spacing_x_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing X M",
+          "type": "number"
+        },
+        "spacing_z_m": {
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Spacing Z M",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "origin",
+        "rows",
+        "cols",
+        "spacing_x_m",
+        "spacing_z_m",
+        "yaw_deg"
+      ],
+      "title": "TileGridParams",
+      "type": "object"
+    },
+    "Vec2": {
+      "additionalProperties": false,
+      "description": "A point in the horizontal x-z plane (floor plans, regions).",
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "title": "Vec2",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    },
+    "WallRef": {
+      "additionalProperties": false,
+      "description": "A point on a room wall: edge ``edge`` runs from ``polygon[edge]`` to the next vertex, and\n``offset_m`` is measured along it from its start vertex (to an opening's centre).",
+      "properties": {
+        "edge": {
+          "maximum": 31,
+          "minimum": 0,
+          "title": "Edge",
+          "type": "integer"
+        },
+        "offset_m": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Offset M",
+          "type": "number"
+        },
+        "room_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Room Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "room_id",
+        "edge",
+        "offset_m"
+      ],
+      "title": "WallRef",
+      "type": "object"
+    },
+    "YardExtent": {
+      "additionalProperties": false,
+      "description": "The yard spans x in [0, x_m] and z in [0, z_m].",
+      "properties": {
+        "x_m": {
+          "maximum": 80,
+          "minimum": 4,
+          "title": "X M",
+          "type": "number"
+        },
+        "z_m": {
+          "maximum": 80,
+          "minimum": 4,
+          "title": "Z M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "z_m"
+      ],
+      "title": "YardExtent",
+      "type": "object"
+    },
+    "YardShellSpec": {
+      "additionalProperties": false,
+      "description": "``street_yard_v1``: a flat tile grid with owned curbs and ramps (05 §4.3).",
+      "properties": {
+        "extent_m": {
+          "$ref": "#/$defs/YardExtent"
+        },
+        "features": {
+          "maxProperties": 16,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "discriminator": {
+                "mapping": {
+                  "curb": "#/$defs/CurbFeature",
+                  "ramp": "#/$defs/RampFeature"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/CurbFeature"
+                },
+                {
+                  "$ref": "#/$defs/RampFeature"
+                }
+              ]
+            }
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "kind": {
+          "const": "yard",
+          "title": "Kind",
+          "type": "string"
+        },
+        "tile_grid": {
+          "maxProperties": 1024,
+          "patternProperties": {
+            "^c[0-9]{2}_[0-9]{2}$": {
+              "$ref": "#/$defs/TileCell"
+            }
+          },
+          "title": "Tile Grid",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "extent_m"
+      ],
+      "title": "YardShellSpec",
+      "type": "object"
+    },
+    "ZoneSpec": {
+      "additionalProperties": false,
+      "description": "A floor region and the role that owns the objects in it (Study 2 Hi and Hy, 03 §7.4).",
+      "properties": {
+        "aabb_xz": {
+          "$ref": "#/$defs/AabbXZ"
+        },
+        "owner_role": {
+          "pattern": "^[a-z][a-z0-9_]{0,31}$",
+          "title": "Owner Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "aabb_xz",
+        "owner_role"
+      ],
+      "title": "ZoneSpec",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/ExemplarFragment.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The typed part of a template a Study 3b planner is shown (SceneSpec v2 types; 03 §12).\n\n``room_types`` and ``floor_area_m2`` are what EX-ret reads; the shell, objects and lights are\nSceneSpec v2 values (objects on admitted catalogue ids with the catalogue's defaults, one zone per\nroom).  Ids are renamed with letters only (``room_a``, ``obj_ab``, ``door_a``, ``win_a``,\n``lamp_a``, ``zone_a``): they carry no source name and no digit the leakage scan would read.",
+  "properties": {
+    "exemplar_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Exemplar Id",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "floor_area_m2": {
+      "exclusiveMinimum": 0,
+      "maximum": 10000,
+      "title": "Floor Area M2",
+      "type": "number"
+    },
+    "kind": {
+      "const": "layout",
+      "title": "Kind",
+      "type": "string"
+    },
+    "lights": {
+      "maxProperties": 8,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "$ref": "#/$defs/LightSpec"
+        }
+      },
+      "title": "Lights",
+      "type": "object"
+    },
+    "motifs": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "discriminator": {
+            "mapping": {
+              "AgainstWall": "#/$defs/AgainstWallMotif",
+              "Row": "#/$defs/RowMotif",
+              "TileGrid": "#/$defs/TileGridMotif"
+            },
+            "propertyName": "motif"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/RowMotif"
+            },
+            {
+              "$ref": "#/$defs/AgainstWallMotif"
+            },
+            {
+              "$ref": "#/$defs/TileGridMotif"
+            }
+          ]
+        }
+      },
+      "title": "Motifs",
+      "type": "object"
+    },
+    "objects": {
+      "maxProperties": 64,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "$ref": "#/$defs/ObjectSpec"
+        }
+      },
+      "title": "Objects",
+      "type": "object"
+    },
+    "room_types": {
+      "items": {
+        "enum": [
+          "living",
+          "kitchen",
+          "bedroom",
+          "bathroom",
+          "hall",
+          "store"
+        ],
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Room Types",
+      "type": "array"
+    },
+    "shell": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RoomShellSpec"
+        },
+        {
+          "$ref": "#/$defs/YardShellSpec"
+        }
+      ],
+      "title": "Shell"
+    },
+    "zones": {
+      "maxProperties": 8,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "$ref": "#/$defs/ZoneSpec"
+        }
+      },
+      "title": "Zones",
+      "type": "object"
+    }
+  },
+  "required": [
+    "exemplar_id",
+    "family",
+    "kind",
+    "room_types",
+    "floor_area_m2",
+    "shell"
+  ],
+  "title": "ExemplarFragment",
+  "type": "object"
+}

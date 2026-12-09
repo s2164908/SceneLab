@@ -1,0 +1,393 @@
+{
+  "attempts": [
+    {
+      "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 3013 (char 3012)",
+      "input_tokens": 13175,
+      "output_tokens": 16384,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/jackal\",\"required_views\":[\"room_fixed\",\"doorway_fixed\"],\"protected_ids\":[\"jackal_0\",\"bedroom_door_leaf\",\"study_door_leaf\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hall\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"bedroom_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"bed_single\",\"collection\":\"objects\",\"asset_ids\":[\"bed_single\"]},{\"kind\":\"required_entity\",\"id\":\"side_table\",\"collection\":\"objects\",\"asset_ids\":[\"side_table\"]},{\"kind\":\"required_entity\",\"id\":\"bedside_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_square_table\"]},{\"kind\":\"required_entity\",\"id\":\"guest_box_1\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_closed\"]},{\"kind\":\"required_entity\",\"id\":\"guest_box_2\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_closed\"]},{\"kind\":\"required_entity\",\"id\":\"guest_box_3\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_closed\"]},{\"kind\":\"required_entity\",\"id\":\"wooden_bookshelf\",\"collection\":\"objects\",\"asset_ids\":[\"wooden_bookshelf_worn\"]},{\"kind\":\"required_entity\",\"id\":\"desk\",\"collection\":\"objects\",\"asset_ids\":[\"desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_chair\",\"collection\":\"objects\",\"asset_ids\":[\"chair_desk\"]},{\"kind\":\"required_entity\",\"id\":\"bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_closed_wide\"]},{\"kind\":\"required_entity\",\"id\":\"lounge_chair\",\"collection\":\"objects\",\"asset_ids\":[\"lounge_chair\"]},{\"kind\":\"required_entity\",\"id\":\"trash_can\",\"collection\":\"objects\",\"asset_ids\":[\"trashcan\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"potted_plant\",\"collection\":\"objects\",\"asset_ids\":[\"potted_plant\"]},{\"kind\":\"required_entity\",\"id\":\"bedroom_door_leaf\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"study_door_leaf\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"bedside_light\",\"collection\":\"lights\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hall_spot\",\"collection\":\"lights\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"near\",\"a\":\"side_table\",\"b\":\"bed_single\",\"params\":{}},{\"kind\":\"on\",\"a\":\"bedside_lamp\",\"b\":\"side_table\",\"params\":{}},{\"kind\":\"near\",\"a\":\"desk_chair\",\"b\":\"desk\",\"params\":{}},{\"kind\":\"on\",\"a\":\"guest_box_2\",\"b\":\"guest_box_1\",\"params\":{}},{\"kind\":\"on\",\"a\":\"guest_box_3\",\"b\":\"guest_box_2\",\"params\":{}}],\"relation_wordings\":[\"beside\",\"on\",\"pulled up to\",\"pile of\",\"pile of\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":-3.5,\"min_z\":1.0,\"max_x\":-2.0,\"max_z\":3.0},\"goal_region\":{\"min_x\":4.0,\"min_z\":1.0,\"max_x\":5.0,\"max_z\":",
+      "usd": "0.009510"
+    },
+    {
+      "error": null,
+      "input_tokens": 13260,
+      "output_tokens": 13646,
+      "raw": "{\"schema_version\": \"2.0\", \"family\": \"apartment_v1\", \"test_profile\": \"room/jackal\", \"required_views\": [\"room_fixed\"], \"protected_ids\": [\"jackal_0\", \"bedroom_door_leaf\", \"study_door_leaf\"], \"protected_feature_ranges\": {}, \"hard_constraints\": [{\"kind\": \"required_entity\", \"id\": \"guest_bedroom\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"hall\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"study\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"bedroom_door\", \"collection\": \"openings\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"study_door\", \"collection\": \"openings\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"jackal_0\", \"collection\": \"robots\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"bed_single\", \"collection\": \"objects\", \"asset_ids\": [\"bed_single\"]}, {\"kind\": \"required_entity\", \"id\": \"side_table\", \"collection\": \"objects\", \"asset_ids\": [\"side_table\"]}, {\"kind\": \"required_entity\", \"id\": \"wooden_bookshelf\", \"collection\": \"objects\", \"asset_ids\": [\"wooden_bookshelf_worn\"]}, {\"kind\": \"required_entity\", \"id\": \"box_1\", \"collection\": \"objects\", \"asset_ids\": [\"cardboard_box_closed\"]}, {\"kind\": \"required_entity\", \"id\": \"box_2\", \"collection\": \"objects\", \"asset_ids\": [\"cardboard_box_closed\"]}, {\"kind\": \"required_entity\", \"id\": \"box_3\", \"collection\": \"objects\", \"asset_ids\": [\"cardboard_box_closed\"]}, {\"kind\": \"required_entity\", \"id\": \"desk\", \"collection\": \"objects\", \"asset_ids\": [\"desk\"]}, {\"kind\": \"required_entity\", \"id\": \"chair_desk\", \"collection\": \"objects\", \"asset_ids\": [\"chair_desk\"]}, {\"kind\": \"required_entity\", \"id\": \"bookcase_wide\", \"collection\": \"objects\", \"asset_ids\": [\"bookcase_closed_wide\"]}, {\"kind\": \"required_entity\", \"id\": \"lounge_chair\", \"collection\": \"objects\", \"asset_ids\": [\"lounge_chair\"]}, {\"kind\": \"required_entity\", \"id\": \"trash_can\", \"collection\": \"objects\", \"asset_ids\": [\"trashcan\"]}, {\"kind\": \"required_entity\", \"id\": \"coat_rack\", \"collection\": \"objects\", \"asset_ids\": [\"coat_rack_standing\"]}, {\"kind\": \"required_entity\", \"id\": \"potted_plant\", \"collection\": \"objects\", \"asset_ids\": [\"potted_plant\"]}, {\"kind\": \"required_entity\", \"id\": \"bedroom_door_leaf\", \"collection\": \"objects\", \"asset_ids\": [\"door_leaf\"]}, {\"kind\": \"required_entity\", \"id\": \"study_door_leaf\", \"collection\": \"objects\", \"asset_ids\": [\"door_leaf\"]}, {\"kind\": \"required_entity\", \"id\": \"bedside_lamp\", \"collection\": \"lights\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"hall_spot\", \"collection\": \"lights\", \"asset_ids\": []}], \"relations\": [{\"kind\": \"near\", \"a\": \"side_table\", \"b\": \"bed_single\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"box_2\", \"b\": \"box_1\", \"params\": {}}, {\"kind\": \"on\", \"a\": \"box_3\", \"b\": \"box_2\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"chair_desk\", \"b\": \"desk\", \"params\": {}}], \"relation_wordings\": [\"beside\", \"pile of\", \"pile of\", \"pulled up to\"], \"obligations\": [{\"id\": \"OB-ROBOT\", \"subject_ids\": [\"jackal_0\"], \"params\": {\"prefab_id\": \"jackal_ab_v1\", \"start_region\": {\"min_x\": -2.8, \"min_z\": -0.6, \"max_x\": -2.0, \"max_z\": 0.6}, \"goal_region\": {\"min_x\": 4.4, \"min_z\": 1.5, \"max_x\": 5.2, \"max_z\": 2.1}, \"payload_required\": false}}, {\"id\": \"OB-MOVE\", \"subject_ids\": [\"bedroom_door_leaf\", \"study_door_leaf\"], \"params\": {\"robot_id\": \"jackal_0\"}}, {\"id\": \"OB-PROX\", \"subject_ids\": [\"coat_rack\", \"potted_plant\"], \"params\": {\"robot_id\": \"jackal_0\", \"max_distance_m\": 0.68, \"min_count\": 2}}, {\"id\": \"OB-LIGHT\", \"subject_ids\": [\"bedside_lamp\", \"hall_spot\"], \"params\": {\"light_poses\": {\"bedside_lamp\": {\"position\": {\"x\": -3.6, \"y\": 0.95, \"z\": -1.5}, \"yaw_deg\": 0, \"pitch_deg\": 0, \"roll_deg\": 0}, \"hall_spot\": {\"position\": {\"x\": 1.5, \"y\": 2.6, \"z\": 0.0}, \"yaw_deg\": 0, \"pitch_deg\": 90, \"roll_deg\": 0}}}}], \"dynamic_requirements\": [{\"kind\": \"arrival\", \"robot_id\": \"jackal_0\", \"within_s\": 30.0}, {\"kind\": \"light_fixed\", \"light_ids\": [\"bedside_lamp\", \"hall_spot\"]}]}",
+      "usd": "0.008149"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "bedside_lamp",
+          "hall_spot"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "a33d3976-df7d-4ba2-b8b5-5a83d6367ae3",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "guest_bedroom",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "study",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "bedroom_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "study_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bed_single"
+        ],
+        "collection": "objects",
+        "id": "bed_single",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "side_table"
+        ],
+        "collection": "objects",
+        "id": "side_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "wooden_bookshelf_worn"
+        ],
+        "collection": "objects",
+        "id": "wooden_bookshelf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_closed"
+        ],
+        "collection": "objects",
+        "id": "box_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_closed"
+        ],
+        "collection": "objects",
+        "id": "box_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_closed"
+        ],
+        "collection": "objects",
+        "id": "box_3",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "desk"
+        ],
+        "collection": "objects",
+        "id": "desk",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair_desk"
+        ],
+        "collection": "objects",
+        "id": "chair_desk",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_closed_wide"
+        ],
+        "collection": "objects",
+        "id": "bookcase_wide",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lounge_chair"
+        ],
+        "collection": "objects",
+        "id": "lounge_chair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "trashcan"
+        ],
+        "collection": "objects",
+        "id": "trash_can",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "potted_plant",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "door_leaf"
+        ],
+        "collection": "objects",
+        "id": "bedroom_door_leaf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "door_leaf"
+        ],
+        "collection": "objects",
+        "id": "study_door_leaf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "bedside_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "hall_spot",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 5.2,
+            "max_z": 2.1,
+            "min_x": 4.4,
+            "min_z": 1.5
+          },
+          "payload_required": false,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": -2.0,
+            "max_z": 0.6,
+            "min_x": -2.8,
+            "min_z": -0.6
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "bedroom_door_leaf",
+          "study_door_leaf"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "coat_rack",
+          "potted_plant"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "bedside_lamp": {
+              "pitch_deg": 0.0,
+              "position": {
+                "x": -3.6,
+                "y": 0.95,
+                "z": -1.5
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            },
+            "hall_spot": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 1.5,
+                "y": 2.6,
+                "z": 0.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "sun": null
+        },
+        "subject_ids": [
+          "bedside_lamp",
+          "hall_spot"
+        ]
+      }
+    ],
+    "prompt_sha256": "238aceb7ed6e1d5405eeee64481ea4bb55dc50bdfa203ce330fc2dd11943c524",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "bedroom_door_leaf",
+      "study_door_leaf"
+    ],
+    "relations": [
+      {
+        "a": "side_table",
+        "b": "bed_single",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "box_2",
+        "b": "box_1",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "box_3",
+        "b": "box_2",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "chair_desk",
+        "b": "desk",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "room_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/jackal"
+  },
+  "input_tokens": 26435,
+  "label": "G-AJ-10",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 30030,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "beside"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "pile of"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 2,
+      "wording": "pile of"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "pulled up to"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Just after sunset, with the last daylight gone and only the bedside lamp and a hall spot lit, the Jackal drives from the guest bedroom across the hall to the study and docks beside the desk. The guest bedroom has a single bed with a side table beside it, a lamp on the side table, a wooden bookshelf and a pile of three closed cardboard boxes; the study has the desk with a desk chair pulled up to it, a wide closed bookcase, a lounge chair and a trash can; a coat rack and a potted plant stand in the hall. Both doors are hinged: the bedroom door swings open ahead of the robot while it is still beside the bed, and the study door swings closed once it is through. The robot passes close to the coat rack and the potted plant.",
+  "task_prompt_sha256": "238aceb7ed6e1d5405eeee64481ea4bb55dc50bdfa203ce330fc2dd11943c524",
+  "usd": "0.017659"
+}

@@ -1,0 +1,845 @@
+{
+  "$defs": {
+    "AabbXZ": {
+      "additionalProperties": false,
+      "description": "An axis-aligned rectangle on the floor plane (zones, GoalSpec regions).",
+      "properties": {
+        "max_x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Max X",
+          "type": "number"
+        },
+        "max_z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Max Z",
+          "type": "number"
+        },
+        "min_x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Min X",
+          "type": "number"
+        },
+        "min_z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Min Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_x",
+        "min_z",
+        "max_x",
+        "max_z"
+      ],
+      "title": "AabbXZ",
+      "type": "object"
+    },
+    "ArrivalRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "arrival",
+          "title": "Kind",
+          "type": "string"
+        },
+        "robot_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Robot Id",
+          "type": "string"
+        },
+        "within_s": {
+          "exclusiveMinimum": 0,
+          "maximum": 30.0,
+          "title": "Within S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "robot_id",
+        "within_s"
+      ],
+      "title": "ArrivalRequirement",
+      "type": "object"
+    },
+    "FeatureRange": {
+      "additionalProperties": false,
+      "description": "The writable range of a protected shell feature's height or slope (05 §10.3: lowering a\n0.12 m curb stays a legitimate repair; deleting it does not).",
+      "properties": {
+        "max": {
+          "title": "Max",
+          "type": "number"
+        },
+        "min": {
+          "title": "Min",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min",
+        "max"
+      ],
+      "title": "FeatureRange",
+      "type": "object"
+    },
+    "LightFixedRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "light_fixed",
+          "title": "Kind",
+          "type": "string"
+        },
+        "light_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Light Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "light_ids"
+      ],
+      "title": "LightFixedRequirement",
+      "type": "object"
+    },
+    "ObLight": {
+      "additionalProperties": false,
+      "description": "Prompt-placed lights stay within the tolerances of their GoalSpec pose at t = 0 (the\ntolerances are the ``test_profile`` registry's; 0.05 m and 2 degrees in the plan).  Subjects\nare light ids and ``sun``; each has a pose in ``params``.",
+      "properties": {
+        "id": {
+          "const": "OB-LIGHT",
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ObLightParams"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 9,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "subject_ids",
+        "params"
+      ],
+      "title": "ObLight",
+      "type": "object"
+    },
+    "ObLightParams": {
+      "additionalProperties": false,
+      "properties": {
+        "light_poses": {
+          "maxProperties": 8,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]{0,47}$": {
+              "$ref": "#/$defs/Pose"
+            }
+          },
+          "title": "Light Poses",
+          "type": "object"
+        },
+        "sun": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SunPose"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "ObLightParams",
+      "type": "object"
+    },
+    "ObMove": {
+      "additionalProperties": false,
+      "description": "Each requested mover keeps ``motion.kind != none`` and its swept box comes within the\nrobot-corridor half-width of the executed robot path at some time.",
+      "properties": {
+        "id": {
+          "const": "OB-MOVE",
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ObMoveParams"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "subject_ids",
+        "params"
+      ],
+      "title": "ObMove",
+      "type": "object"
+    },
+    "ObMoveParams": {
+      "additionalProperties": false,
+      "properties": {
+        "robot_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Robot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "robot_id"
+      ],
+      "title": "ObMoveParams",
+      "type": "object"
+    },
+    "ObProx": {
+      "additionalProperties": false,
+      "description": "The executed path comes within ``max_distance_m`` of at least ``min_count`` subjects.\nA requested shell feature is a subject with distance 0 (the path crosses its footprint).",
+      "properties": {
+        "id": {
+          "const": "OB-PROX",
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ObProxParams"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "subject_ids",
+        "params"
+      ],
+      "title": "ObProx",
+      "type": "object"
+    },
+    "ObProxParams": {
+      "additionalProperties": false,
+      "properties": {
+        "max_distance_m": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Distance M",
+          "type": "number"
+        },
+        "min_count": {
+          "maximum": 16,
+          "minimum": 1,
+          "title": "Min Count",
+          "type": "integer"
+        },
+        "robot_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Robot Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "robot_id",
+        "max_distance_m",
+        "min_count"
+      ],
+      "title": "ObProxParams",
+      "type": "object"
+    },
+    "ObRobot": {
+      "additionalProperties": false,
+      "description": "Robot type, start region and goal region unchanged.",
+      "properties": {
+        "id": {
+          "const": "OB-ROBOT",
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ObRobotParams"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "subject_ids",
+        "params"
+      ],
+      "title": "ObRobot",
+      "type": "object"
+    },
+    "ObRobotParams": {
+      "additionalProperties": false,
+      "properties": {
+        "goal_region": {
+          "$ref": "#/$defs/AabbXZ"
+        },
+        "payload_required": {
+          "title": "Payload Required",
+          "type": "boolean"
+        },
+        "prefab_id": {
+          "enum": [
+            "jackal_ab_v1",
+            "humanoid_kin_v1"
+          ],
+          "title": "Prefab Id",
+          "type": "string"
+        },
+        "start_region": {
+          "$ref": "#/$defs/AabbXZ"
+        }
+      },
+      "required": [
+        "prefab_id",
+        "start_region",
+        "goal_region",
+        "payload_required"
+      ],
+      "title": "ObRobotParams",
+      "type": "object"
+    },
+    "ObShadow": {
+      "additionalProperties": false,
+      "description": "Requested sun shadows of the subjects are visible in ``camera`` (the family's stream-B\ncamera or ``chase``); hard only if DM1a is promoted, otherwise soft and outside DVC.",
+      "properties": {
+        "id": {
+          "const": "OB-SHADOW",
+          "title": "Id",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/ObShadowParams"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "subject_ids",
+        "params"
+      ],
+      "title": "ObShadow",
+      "type": "object"
+    },
+    "ObShadowParams": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "enum": [
+            "room_fixed",
+            "doorway_fixed",
+            "yard_fixed",
+            "gate_fixed",
+            "chase",
+            "interior_fixed",
+            "exterior_fixed"
+          ],
+          "title": "Camera",
+          "type": "string"
+        }
+      },
+      "required": [
+        "camera"
+      ],
+      "title": "ObShadowParams",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "description": "Position plus Unity Euler angles (``Quaternion.Euler(pitch, yaw, roll)``): lights, cameras.",
+      "properties": {
+        "pitch_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "roll_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "position",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    },
+    "Relation": {
+      "additionalProperties": false,
+      "description": "``on``: a rests on b; ``near``: within ``max_distance_m``; ``facing``: a's forward axis\npoints at b within ``max_angle_deg``; ``between``: a lies between b and c;\n``clear_path``: a robot route from a to b keeps ``min_clearance_m``.",
+      "properties": {
+        "a": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "B",
+          "type": "string"
+        },
+        "c": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{0,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "C"
+        },
+        "kind": {
+          "enum": [
+            "on",
+            "near",
+            "facing",
+            "between",
+            "clear_path"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "params": {
+          "$ref": "#/$defs/RelationParams"
+        }
+      },
+      "required": [
+        "kind",
+        "a",
+        "b"
+      ],
+      "title": "Relation",
+      "type": "object"
+    },
+    "RelationParams": {
+      "additionalProperties": false,
+      "properties": {
+        "max_angle_deg": {
+          "anyOf": [
+            {
+              "maximum": 180,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Angle Deg"
+        },
+        "max_distance_m": {
+          "anyOf": [
+            {
+              "maximum": 50,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Distance M"
+        },
+        "min_clearance_m": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Clearance M"
+        }
+      },
+      "title": "RelationParams",
+      "type": "object"
+    },
+    "RequiredEntity": {
+      "additionalProperties": false,
+      "description": "``H.required_entities``: the scene must keep this id in this collection (no repair by\ndeletion).  An empty ``asset_ids`` accepts any admitted asset.",
+      "properties": {
+        "asset_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "collection": {
+          "enum": [
+            "objects",
+            "robots",
+            "lights",
+            "rooms",
+            "openings",
+            "features",
+            "zones",
+            "motifs"
+          ],
+          "title": "Collection",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "required_entity",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "collection"
+      ],
+      "title": "RequiredEntity",
+      "type": "object"
+    },
+    "ShadowVisibleRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "enum": [
+            "room_fixed",
+            "doorway_fixed",
+            "yard_fixed",
+            "gate_fixed",
+            "chase",
+            "interior_fixed",
+            "exterior_fixed"
+          ],
+          "title": "Camera",
+          "type": "string"
+        },
+        "kind": {
+          "const": "shadow_visible",
+          "title": "Kind",
+          "type": "string"
+        },
+        "subject_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Subject Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "subject_ids",
+        "camera"
+      ],
+      "title": "ShadowVisibleRequirement",
+      "type": "object"
+    },
+    "SunPose": {
+      "additionalProperties": false,
+      "properties": {
+        "azimuth_deg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Azimuth Deg",
+          "type": "number"
+        },
+        "elevation_deg": {
+          "maximum": 90,
+          "minimum": 0,
+          "title": "Elevation Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "azimuth_deg",
+        "elevation_deg"
+      ],
+      "title": "SunPose",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/GoalSpec.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "dynamic_requirements": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "arrival": "#/$defs/ArrivalRequirement",
+            "light_fixed": "#/$defs/LightFixedRequirement",
+            "shadow_visible": "#/$defs/ShadowVisibleRequirement"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ArrivalRequirement"
+          },
+          {
+            "$ref": "#/$defs/LightFixedRequirement"
+          },
+          {
+            "$ref": "#/$defs/ShadowVisibleRequirement"
+          }
+        ]
+      },
+      "maxItems": 16,
+      "title": "Dynamic Requirements",
+      "type": "array"
+    },
+    "family": {
+      "enum": [
+        "pipe_v1",
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "goal_id": {
+      "format": "uuid",
+      "title": "Goal Id",
+      "type": "string"
+    },
+    "hard_constraints": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "required_entity": "#/$defs/RequiredEntity"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/RequiredEntity"
+          }
+        ]
+      },
+      "maxItems": 32,
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "obligations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "OB-LIGHT": "#/$defs/ObLight",
+            "OB-MOVE": "#/$defs/ObMove",
+            "OB-PROX": "#/$defs/ObProx",
+            "OB-ROBOT": "#/$defs/ObRobot",
+            "OB-SHADOW": "#/$defs/ObShadow"
+          },
+          "propertyName": "id"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/ObMove"
+          },
+          {
+            "$ref": "#/$defs/ObProx"
+          },
+          {
+            "$ref": "#/$defs/ObLight"
+          },
+          {
+            "$ref": "#/$defs/ObShadow"
+          },
+          {
+            "$ref": "#/$defs/ObRobot"
+          }
+        ]
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Obligations",
+      "type": "array"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "protected_feature_ranges": {
+      "maxProperties": 16,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,47}$": {
+          "$ref": "#/$defs/FeatureRange"
+        }
+      },
+      "title": "Protected Feature Ranges",
+      "type": "object"
+    },
+    "protected_ids": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,47}$",
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Protected Ids",
+      "type": "array"
+    },
+    "relations": {
+      "items": {
+        "$ref": "#/$defs/Relation"
+      },
+      "maxItems": 32,
+      "title": "Relations",
+      "type": "array"
+    },
+    "required_views": {
+      "items": {
+        "enum": [
+          "room_fixed",
+          "doorway_fixed",
+          "yard_fixed",
+          "gate_fixed",
+          "chase",
+          "interior_fixed",
+          "exterior_fixed"
+        ],
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Required Views",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "test_profile": {
+      "enum": [
+        "room/jackal",
+        "room/humanoid",
+        "yard/jackal",
+        "yard/humanoid",
+        "pipe_v1"
+      ],
+      "title": "Test Profile",
+      "type": "string"
+    }
+  },
+  "required": [
+    "goal_id",
+    "family",
+    "prompt_sha256",
+    "obligations",
+    "test_profile",
+    "required_views"
+  ],
+  "title": "GoalSpec",
+  "type": "object"
+}

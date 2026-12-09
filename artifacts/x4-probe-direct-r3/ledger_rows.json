@@ -1,0 +1,56 @@
+{
+ "what": "the ledger's rows after the probe, outcome-free fields only; the killed attempt's aborted directory as recovery left it (the run directories and seeded roots stay on the worker)",
+ "ledger_sha256": "5c5410cc9263c2557a4fbc0ae2138aae9182250cc38cdfe87173f4ce27632b6f",
+ "rows": [
+  {
+   "type": "attempt",
+   "slot": "S1/R00-x4/precompute",
+   "attempt": 1,
+   "run_id": "830b845c-c09b-4b9f-9957-381031f961f3",
+   "status": "completed",
+   "started_at": "2026-10-25T22:00:01+00:00",
+   "worker_seconds": 156.9,
+   "evidence_bytes": 46891725
+  },
+  {
+   "type": "attempt",
+   "slot": "S1/R01-x4/precompute",
+   "attempt": 1,
+   "run_id": "f0b17e28-0013-4983-b989-250b1863280d",
+   "status": "infra_failed",
+   "reason": "worker_fault",
+   "detail": "the attempt was interrupted before it was recorded",
+   "workspaces_reclaimed": [
+    "ca3cf963"
+   ],
+   "evidence_bytes": 6663
+  },
+  {
+   "type": "attempt",
+   "slot": "S1/R01-x4/precompute",
+   "attempt": 2,
+   "run_id": "112be4b6-39f5-4c09-a698-864509712b26",
+   "status": "completed",
+   "started_at": "2026-10-25T22:02:50+00:00",
+   "worker_seconds": 156.5,
+   "evidence_bytes": 47016480
+  }
+ ],
+ "killed_attempt_aborted_files": {
+  "slot.json": 66,
+  "workspaces/ca3cf963/.scenelab-workspace.json": 226,
+  "workspaces/ca3cf963/out/build.process.log": 0,
+  "workspaces/ca3cf963/out/editor.log": 6371
+ },
+ "reclaimed_workspace_marker": {
+  "attempt": "f0b17e28-0013-4983-b989-250b1863280d",
+  "job_id": null,
+  "owner": "scenelab",
+  "pid": 103227,
+  "schema_version": "1.0",
+  "state": "active",
+  "updated_at": "2026-10-25T22:02:46.884300+00:00",
+  "workspace_id": "ca3cf963"
+ },
+ "var_ws_after_probe": []
+}

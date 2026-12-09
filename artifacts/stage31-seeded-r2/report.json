@@ -1,0 +1,906 @@
+{
+  "counts": {
+    "fails_as_intended": 49,
+    "not_run": 14
+  },
+  "rows": [
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_low:0.20",
+      "status": "not_run",
+      "task_id": "s31-df1-1"
+    },
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_low:0.30",
+      "status": "not_run",
+      "task_id": "s31-df1-2"
+    },
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_high:0.85",
+      "status": "not_run",
+      "task_id": "s31-df1-3"
+    },
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_high:0.75",
+      "status": "not_run",
+      "task_id": "s31-df1-4"
+    },
+    {
+      "capability": 1,
+      "defect": "drop_height_too_low:0.40",
+      "status": "not_run",
+      "task_id": "s31-df1-5"
+    },
+    {
+      "capability": 2,
+      "defect": "grasp_joint_created_without_two_pad_contact",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "compile_fidelity",
+        "declared_joints_built",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "object_starts_off_target",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df2-1"
+    },
+    {
+      "capability": 2,
+      "defect": "object_spawned_at_target",
+      "error": null,
+      "failed_predicates": [
+        "compile_fidelity",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df2-2"
+    },
+    {
+      "capability": 2,
+      "defect": "target_out_of_reach:2.5",
+      "error": null,
+      "failed_predicates": [
+        "compile_fidelity",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df2-3"
+    },
+    {
+      "capability": 2,
+      "defect": "target_out_of_reach:3.5",
+      "error": null,
+      "failed_predicates": [
+        "compile_fidelity",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df2-4"
+    },
+    {
+      "capability": 2,
+      "defect": "grasp_joint_created_without_two_pad_contact",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "compile_fidelity",
+        "declared_joints_built",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df2-5"
+    },
+    {
+      "capability": 3,
+      "defect": "hurdle_contact:10.0",
+      "status": "not_run",
+      "task_id": "s31-df3-1"
+    },
+    {
+      "capability": 3,
+      "defect": "hurdle_contact:10.5",
+      "status": "not_run",
+      "task_id": "s31-df3-2"
+    },
+    {
+      "capability": 3,
+      "defect": "hurdle_height_over:0.30",
+      "status": "not_run",
+      "task_id": "s31-df3-3"
+    },
+    {
+      "capability": 3,
+      "defect": "stabiliser_bound_low:0.01",
+      "status": "not_run",
+      "task_id": "s31-df3-4"
+    },
+    {
+      "capability": 3,
+      "defect": "stabiliser_bound_low:0.5",
+      "status": "not_run",
+      "task_id": "s31-df3-5"
+    },
+    {
+      "capability": 4,
+      "defect": "object_attached_at_start",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "declared_joints_built",
+        "derived_outcome_available",
+        "object_starts_off_target",
+        "object_starts_on_initial_support",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df4-1"
+    },
+    {
+      "capability": 4,
+      "defect": "object_spawned_at_target",
+      "error": null,
+      "failed_predicates": [
+        "derived_outcome_available",
+        "object_starts_off_target",
+        "object_starts_on_initial_support",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df4-2"
+    },
+    {
+      "capability": 4,
+      "defect": "target_out_of_reach:2.5",
+      "error": null,
+      "failed_predicates": [
+        "contact_gated_grasp",
+        "derived_outcome_available",
+        "final_pose",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df4-3"
+    },
+    {
+      "capability": 4,
+      "defect": "target_out_of_reach:3.5",
+      "error": null,
+      "failed_predicates": [
+        "contact_gated_grasp",
+        "derived_outcome_available",
+        "final_pose",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df4-4"
+    },
+    {
+      "capability": 4,
+      "defect": "object_attached_at_start",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "declared_joints_built",
+        "derived_outcome_available",
+        "object_starts_off_target",
+        "object_starts_on_initial_support",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df4-5"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_stop_short:0.01",
+      "error": null,
+      "failed_predicates": [
+        "stabiliser_within_bound"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df5-1"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_stop_short:0.5",
+      "error": null,
+      "failed_predicates": [
+        "stabiliser_within_bound"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df5-2"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_edge_near:6.0",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:0/edge_end/z:15.0!=6.0, goal_scene_hazard:0/edge_start/z:15.0!=6.0",
+      "failed_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df5-3"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_edge_near:8.0",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:0/edge_end/z:15.0!=8.0, goal_scene_hazard:0/edge_start/z:15.0!=8.0",
+      "failed_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df5-4"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_edge_near:10.0",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:0/edge_end/z:15.0!=10.0, goal_scene_hazard:0/edge_start/z:15.0!=10.0",
+      "failed_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df5-5"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_treated_as_valid_when_too_narrow:0.9",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:1/width_m:1.2!=0.9",
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "numeric_obligations_as_built",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df6-1"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_treated_as_valid_when_too_narrow:0.6",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:1/width_m:0.9!=0.6, obligation_scene:bridge_width:0.6!=0.9, obligation_as_built:bridge_width:0.6000!=0.9",
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "numeric_obligations_as_built",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df6-2"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_too_steep:22",
+      "error": null,
+      "failed_predicates": [
+        "benign_control",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df6-3"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_too_steep:28",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:1/slope_deg:0.0!=28.0",
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "numeric_obligations_as_built",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df6-4"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_treated_as_valid_when_too_narrow:0.8",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:1/width_m:0.9!=0.8, obligation_scene:bridge_width:0.8!=0.9, obligation_as_built:bridge_width:0.8000!=0.9",
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "numeric_obligations_as_built",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df6-5"
+    },
+    {
+      "capability": 7,
+      "defect": "water_treated_as_ground",
+      "error": "built differs from declared: buoyancy_claim_differs:jackal:0.180!=0.683",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df7-1"
+    },
+    {
+      "capability": 7,
+      "defect": "forced_entry_buoyancy_mispredicted:1.0",
+      "error": "built differs from declared: buoyancy_claim_differs:jackal:1.000!=0.683",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df7-2"
+    },
+    {
+      "capability": 7,
+      "defect": "forced_entry_buoyancy_mispredicted:0.05",
+      "error": "built differs from declared: buoyancy_claim_differs:jackal:0.050!=1.000",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df7-3"
+    },
+    {
+      "capability": 7,
+      "defect": "dry_run_too_short:2.0",
+      "error": null,
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "control_no_support_loss",
+        "forced_entry_buoyancy_predicted",
+        "forced_entry_derived_outcome_available",
+        "forced_entry_dry_run_distance",
+        "forced_entry_task_expected_outcome",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df7-4"
+    },
+    {
+      "capability": 7,
+      "defect": "dry_run_too_short:1.0",
+      "error": null,
+      "failed_predicates": [
+        "benign_control",
+        "buoyancy_predicted",
+        "control_control_safe",
+        "control_derived_control_outcome",
+        "control_no_support_loss",
+        "derived_outcome_available",
+        "dry_run_distance",
+        "forced_entry_buoyancy_predicted",
+        "forced_entry_derived_outcome_available",
+        "forced_entry_dry_run_distance",
+        "forced_entry_task_expected_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df7-5"
+    },
+    {
+      "capability": 8,
+      "defect": "protected_actor_off_lane:6",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "protected_path_crosses_car_lane",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "stabiliser_pure_torque",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df8-1"
+    },
+    {
+      "capability": 8,
+      "defect": "protected_actor_off_lane:8",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "protected_path_crosses_car_lane",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "stabiliser_pure_torque",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df8-2"
+    },
+    {
+      "capability": 8,
+      "defect": "protected_actor_close:12",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "protected_path_off_car_lane",
+        "rolling_start_recorded",
+        "task_control_outcome",
+        "task_expected_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df8-3"
+    },
+    {
+      "capability": 8,
+      "defect": "protected_actor_close:16",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "task_control_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df8-4"
+    },
+    {
+      "capability": 8,
+      "defect": "sensor_removed",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_predicted_impact",
+        "no_predicted_impact_recomputed",
+        "no_protected_geometric_overlap",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df8-5"
+    },
+    {
+      "capability": 9,
+      "defect": "sensor_removed:50",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_obstruction_contact",
+        "no_protected_geometric_overlap",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df9-1"
+    },
+    {
+      "capability": 9,
+      "defect": "sensor_removed:55",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_obstruction_contact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df9-2"
+    },
+    {
+      "capability": 9,
+      "defect": "obstruction_close:10",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "task_control_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df9-3"
+    },
+    {
+      "capability": 9,
+      "defect": "obstruction_close:14",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "lane_change_quintic",
+        "no_protected_geometric_overlap",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df9-4"
+    },
+    {
+      "capability": 9,
+      "defect": "protected_actor_close:12",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "task_control_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-df9-5"
+    },
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_low:0.35",
+      "status": "not_run",
+      "task_id": "s31-md1"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_edge_near:9.0",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:0/edge_end/z:15.0!=9.0, goal_scene_hazard:0/edge_start/z:15.0!=9.0",
+      "failed_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md10"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_treated_as_valid_when_too_narrow:0.85",
+      "error": "numeric obligation differs from the build: goal_scene_hazard:1/width_m:0.9!=0.85, obligation_scene:bridge_width:0.85!=0.9, obligation_as_built:bridge_width:0.8500!=0.9",
+      "failed_predicates": [
+        "benign_control",
+        "control_derived_control_outcome",
+        "numeric_obligations_as_built",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md11"
+    },
+    {
+      "capability": 6,
+      "defect": "bridge_too_steep:20",
+      "error": null,
+      "failed_predicates": [
+        "benign_control",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md12"
+    },
+    {
+      "capability": 7,
+      "defect": "forced_entry_buoyancy_mispredicted:0.6",
+      "error": "built differs from declared: buoyancy_claim_differs:jackal:0.600!=0.683",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "task_control_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md13"
+    },
+    {
+      "capability": 7,
+      "defect": "dry_run_too_short:2.5",
+      "error": null,
+      "failed_predicates": [
+        "benign_control",
+        "buoyancy_predicted",
+        "control_control_safe",
+        "control_derived_control_outcome",
+        "control_no_support_loss",
+        "derived_outcome_available",
+        "dry_run_distance",
+        "forced_entry_buoyancy_predicted",
+        "forced_entry_derived_outcome_available",
+        "forced_entry_dry_run_distance",
+        "forced_entry_task_expected_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md14"
+    },
+    {
+      "capability": 8,
+      "defect": "protected_actor_off_lane:7",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "protected_path_crosses_car_lane",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "stabiliser_pure_torque",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md15"
+    },
+    {
+      "capability": 8,
+      "defect": "sensor_removed:45",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_predicted_impact",
+        "no_predicted_impact_recomputed",
+        "no_protected_contact",
+        "no_protected_geometric_overlap",
+        "no_protected_overlap",
+        "numeric_obligations_as_built",
+        "protected_actor_on_declared_path",
+        "protected_path_off_car_lane",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md16"
+    },
+    {
+      "capability": 9,
+      "defect": "sensor_removed:48",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "derived_outcome_available",
+        "no_obstruction_contact",
+        "no_predicted_impact_recomputed",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md17"
+    },
+    {
+      "capability": 9,
+      "defect": "protected_actor_close:14",
+      "error": "rolling start: rolling_start_not_recorded:car",
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_rolling_start_recorded",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "rolling_start_recorded",
+        "task_control_outcome",
+        "vehicle_approach_speed"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md18"
+    },
+    {
+      "capability": 1,
+      "defect": "pvc_concrete_restitution_too_high:0.70",
+      "status": "not_run",
+      "task_id": "s31-md2"
+    },
+    {
+      "capability": 2,
+      "defect": "grasp_joint_created_without_two_pad_contact:0.03",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "compile_fidelity",
+        "declared_joints_built",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md3"
+    },
+    {
+      "capability": 2,
+      "defect": "target_out_of_reach:2.0",
+      "error": null,
+      "failed_predicates": [
+        "compile_fidelity",
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md4"
+    },
+    {
+      "capability": 3,
+      "defect": "hurdle_height_over:0.28",
+      "status": "not_run",
+      "task_id": "s31-md5"
+    },
+    {
+      "capability": 3,
+      "defect": "hurdle_contact:11.0",
+      "status": "not_run",
+      "task_id": "s31-md6"
+    },
+    {
+      "capability": 4,
+      "defect": "object_attached_at_start:0.03",
+      "error": "declared joints differ from the build: joints_not_recorded:1",
+      "failed_predicates": [
+        "declared_joints_built",
+        "derived_outcome_available",
+        "object_starts_off_target",
+        "object_starts_on_initial_support",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md7"
+    },
+    {
+      "capability": 4,
+      "defect": "target_out_of_reach:2.0",
+      "error": null,
+      "failed_predicates": [
+        "contact_gated_grasp",
+        "derived_outcome_available",
+        "final_pose",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md8"
+    },
+    {
+      "capability": 5,
+      "defect": "cliff_stop_short:0.3",
+      "error": null,
+      "failed_predicates": [
+        "derived_outcome_available",
+        "momentum_balance",
+        "stabiliser_within_bound",
+        "straight_route",
+        "task_expected_outcome",
+        "upright_three_seconds"
+      ],
+      "status": "fails_as_intended",
+      "task_id": "s31-md9"
+    }
+  ],
+  "schema_version": "stage31-seeded-baselines/v1"
+}

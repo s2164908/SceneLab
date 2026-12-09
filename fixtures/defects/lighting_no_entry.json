@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "defect_id": "lighting_no_entry",
+  "defect_class": "lighting",
+  "base_fixture": "pipe20",
+  "description": "The URP entry-light proxy intensity is 0 instead of 800, so the pipe opening is not lit by daylight spill.",
+  "patches": [{"op": "replace", "json_pointer": "/lighting/entry_proxy_intensity", "value": 0}],
+  "designated_metric": "near_mid_ratio",
+  "baseline_value": null,
+  "defect_value": null,
+  "target_value": 1.5,
+  "primary_failing_gate": "visual_near_mid_ratio",
+  "hidden_from_agents": true
+}

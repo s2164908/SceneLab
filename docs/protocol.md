@@ -1,0 +1,107 @@
+# Control protocol: n8n ↔ SceneLab
+
+n8n is the *outer* control plane. It requests a run, reacts to a signed terminal callback and presents
+the outcome. It owns no candidate search and no run state; PostgreSQL behind the SceneLab API is
+authoritative.
+
+```
+caller ──POST /webhook/scenelab-run──▶ n8n: Webhook → Config → ValidateInput → IsValid
+                                          └─ CreateRun (POST /v1/runs, Idempotency-Key) → RespondAccepted (202 {run_id})
+SceneLab scheduler … run reaches a terminal state … outbox → CallbackDispatcher
+SceneLab ──POST /webhook/scenelab-terminal (signed)──▶ n8n: WaitForTerminalCallback → VerifySignature
+        → IsAuthentic → IsNewDelivery → ConfigCallback → FetchResult (GET /v1/runs/{id}/result)
+        → IsAccepted ─ yes → PresentArtifacts
+                     └ no  → IsOperatorNeeded → NeedsOperator | IsStopped → PresentStopped | PresentFailed
+caller ──POST /webhook/scenelab-cancel {run_id, reason}──▶ n8n: CancelWebhook → CancelRun (POST /v1/runs/{id}/cancel)
+```
+
+## Rules
+
+* A run request carries only a `callback_id` that the operator registered in `config/callbacks.yaml`
+  (URL + the *name* of an environment variable holding the signing secret). The workflow pins
+  `callback_id` itself; a caller-supplied callback is rejected as an unknown field. Requests never carry
+  URLs, file paths, shell commands or Unity flags.
+* **Signature.** `X-SceneLab-Signature: sha256=<hex>` is an HMAC-SHA256 over the signing string
+  `<timestamp>.<delivery_id>.<run_id>.<status>.<terminal_revision>.<manifest_sha256 or ''>` with
+  `X-SceneLab-Timestamp` (UNIX seconds, accepted within ±300 s). The signing string contains only
+  strings and integers so the n8n JavaScript reproduces it exactly (a re-serialised JSON body would not:
+  JavaScript and Python print floats differently). Unsigned fields (`budget_usage`, `result_url`) are
+  hints only: n8n fetches the authoritative result over its own authenticated API channel and never
+  follows `result_url`.
+* **At-least-once delivery, exactly-once presentation.** The dispatcher is idempotent per
+  `(run_id, callback_id, terminal_revision)`; failed deliveries retry after 5, 30 and 120 s and are then
+  recorded as `failed` (a separately retryable operation). n8n deduplicates by `delivery_id` and by
+  `(run_id, terminal_revision)`. A callback failure never changes the run outcome: an accepted result stays
+  accepted and is still available from `GET /v1/runs/{id}/result`.
+* **Only ACCEPTED is presented as accepted** (H and the frozen V on every replay). Failed, stopped and
+  cancelled runs present diagnostics with `accepted=false`. `NEEDS_OPERATOR` is a human gate for a concrete
+  licence/runtime problem or an explicit policy exception; it grants no permission and raises no limit.
+  Routine refinements run autonomously under the preset budget.
+* **Cancel** stops scheduling and kills the active Unity process group, then the terminal `CANCELLED`
+  status is delivered through the same callback.
+
+## n8n prerequisites (operator setup)
+
+On the Linux worker n8n runs as a container: `docker compose -f compose.n8n.yaml up -d` starts n8n 2.41.6
+(pinned by digest in `.env` as `SCENELAB_N8N_IMAGE`) on `127.0.0.1:5678` only, keeps its data in
+`~/.n8n`, allows the Code-node built-in `crypto` and `$env` access, and passes it no other `.env` value
+than the ones it names. The first visit to `http://127.0.0.1:5678` asks for the owner account. Run n8n
+CLI commands inside it, for example `docker compose -f compose.n8n.yaml exec n8n n8n list:workflow`.
+
+1. Create an HTTP Header Auth credential named `SceneLab API token (n8n role)` (id `scenelab-api-token`)
+   whose header is `Authorization: Bearer <token for the n8n API role>`. A credential made in the UI gets
+   a new id, so select it in the workflow's three HTTP nodes (`CreateRun`, `FetchResult`, `CancelRun`).
+2. Set `SCENELAB_CALLBACK_SECRET_N8N` in `.env` (the same value the SceneLab process reads) and apply it
+   with `docker compose -f compose.n8n.yaml up -d`; the compose file already allows the Code-node
+   built-in (`NODE_FUNCTION_ALLOW_BUILTIN=crypto`) and `$env` access in nodes.
+3. Edit the `Config` nodes' `api_base_url` if the API is not on `http://127.0.0.1:8000`, and the registered
+   URL in `config/callbacks.yaml` to the workflow's production webhook URL.
+4. Import `n8n/scenelab.workflow.json` (the file carries a stable id; it imports with `active: false`):
+   `docker compose -f compose.n8n.yaml cp n8n/scenelab.workflow.json n8n:/tmp/` and then
+   `docker compose -f compose.n8n.yaml exec n8n n8n import:workflow --input=/tmp/scenelab.workflow.json`.
+   Create the `httpHeaderAuth` credential `SceneLab API token (n8n role)` with header
+   `Authorization: Bearer <SCENELAB_N8N_TOKEN>`, then activate the workflow in the UI or with
+   `docker compose -f compose.n8n.yaml exec n8n n8n publish:workflow --id=<id>`.
+
+## Verification status
+
+The workflow JSON is generated by `scripts/make_n8n_workflow.py`. **2026-10-06: it is imported and active
+on the local n8n 2.41.6** (workflow `cbb4f33c84765250`, `n8n/scenelab.workflow.json` with a stable id and
+the `Config` set node keeping the webhook body), with the `httpHeaderAuth` credential created from the
+operator `.env` token. A full mock loop has run: the scene-creation webhook created run
+`47f35a09-d5fb-4d8f-9d2c-a0d1b780407a` through the API, `scenelab run --resume` drove it with the
+offline model and simulated executor to `ACCEPTED`, `finalize_result` delivered the signed terminal
+callback (delivery row `n8n_terminal`, revision 7, one attempt), and n8n verified the signature, fetched
+the authoritative result with its own credential and presented `presentation: accepted`
+(`artifacts/callbacks/n8n-mock-run.json`). The import also found and fixed a real wiring defect the
+offline tests could not: the `Config` set node dropped the webhook body before `ValidateInput`. The same
+loop then ran on the real Unity executor (run `97eb0dd5-5bbd-43d5-b28f-e47d11deb477`: four real jobs,
+delivered on the first attempt, `presentation: accepted`; the critiques came from the offline model, so
+this is a pipeline outcome with `v_calibrated=false`, `artifacts/callbacks/n8n-unity-run.json`).
+
+Limits of that evidence (audit, 2026-10-07): only the **accepted** branch has run in the live
+workflow. The failed, stopped and operator branches are checked statically and under Node (for example
+`test_present_artifacts_refuses_anything_not_accepted`), but no FAILED run has been delivered to the
+live n8n. A delivery that arrives while n8n is restarting can be recorded as delivered (2xx, one
+attempt) with no n8n execution saved: this happened to the first mock run (`13fae932`, recorded as
+`known_limit` in `n8n-mock-run.json`), and the callback has no acknowledgement beyond the HTTP status,
+so `GET /v1/runs/{id}/result` stays the authoritative source. **Offline correction 2026-10-08
+(A2-002):** finalization makes one initial delivery attempt, with the existing 10 s request timeout
+and no retry sleeps. Missing `SCENELAB_API_BASE_URL` warns and records a failed, retryable delivery.
+An operator can run `scenelab watchdog --retry-callback <run_id>` after restoring the API base and
+registered signing secret. It calls `CallbackDispatcher.retry_failed` outside finalization, using
+the same delivery id and 5, 30 and 120 s retry delays; delivered callbacks are not sent again.
+The existing HTTP 2xx acknowledgement and imported workflow remain unchanged. The larger receiver
+acknowledgement design and migration `0006` were reverted pending E-15; no n8n execution-durability
+claim follows from this correction. Checked offline as well: graph/credential/secret
+hygiene, the Code-node JavaScript under Node against Python-signed samples (`tests/n8n`), the dispatcher,
+retry and signing behaviour (`tests/api/test_callbacks.py`), the authoritative `result` endpoint and the
+PostgreSQL-backed delivery store (`tests/api/test_delivery_wiring.py`), and the finalization hook
+(`tests/orchestration/test_replay.py`).
+
+Operator diagnostics and recovery are separate from n8n's control flow: the operator token can call
+`POST /v1/runs/{id}/recover`, `GET /v1/workers/{id}/capabilities` and
+`GET /v1/workers/isolation?workers=unity-01,unity-02`. Recovery respects the scheduler lease, acts only
+on the requested run and does not invoke Unity or model calls. A run that `scenelab run` is driving holds
+that lease until its driver stops, so recovering it returns `409 STALE_LEASE`. See the operator guide
+for the explicitly started, bounded `scenelab watchdog` service and its retention options.

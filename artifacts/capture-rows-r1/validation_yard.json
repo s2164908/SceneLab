@@ -1,0 +1,1836 @@
+{
+  "catalogue": "catalogue/street_yard_v1/catalogue.json",
+  "control_bands": {
+    "H.dyn_arrival": {
+      "band": [
+        24.9,
+        24.98
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_blocked_at_start": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_light_pose": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_prop_displacement": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_robot_penetration": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_shadow_ghost": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_shadow_presence": {
+      "band": [
+        0.901961,
+        0.947368
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_stuck": {
+      "band": [
+        0.96,
+        1.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.dyn_tipover": {
+      "band": [
+        11.795906,
+        12.111539
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.goal_relations": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.required_entities": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.static_penetration": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    },
+    "H.support": {
+      "band": [
+        0.0,
+        0.0
+      ],
+      "samples": 3,
+      "tau": 0.0
+    }
+  },
+  "control_bands_exclude": [],
+  "detection_notes": {
+    "D10b": "DM3 stuck reads instantaneous speed as 05 section 11 defines it (under 0.05 m/s for more than 3 s), so a Jackal whose wheels spin on the ramp jitters above 0.05 m/s and is detected by H.dyn_arrival, not H.dyn_stuck. Arrival is the effective detector until DM6 (wheel slip; 'spinning counts toward stuck') exists. A 3 s net-displacement reading at the plan's own bound would fail clean controls on ordinary corner turns (artifacts/dm3-stuck-offline-r1/)."
+  },
+  "episode_inputs": {
+    "none": [],
+    "v2": [
+      "ref",
+      "yard-cal4-seeded",
+      "yard-d1-seeded",
+      "yard-d17-seeded"
+    ]
+  },
+  "fixture_revisions": {
+    "ref": 1,
+    "validation-d12a-yard-seeded": 1,
+    "validation-rr2-yard-seeded": 1,
+    "var-gate": 2,
+    "var-humanoid": 1,
+    "var-lamppost": 1,
+    "var-pedshade": 1,
+    "var-pedturn": 1,
+    "var-ramp10": 1,
+    "var-ramp15": 1,
+    "var-ramp20": 1,
+    "yard-cal4-seeded": 1,
+    "yard-d1-seeded": 1,
+    "yard-d10a-seeded": 1,
+    "yard-d10b-seeded": 1,
+    "yard-d14-seeded": 2,
+    "yard-d16-seeded": 1,
+    "yard-d17-seeded": 1,
+    "yard-d2-control": 1,
+    "yard-d2-seeded": 1,
+    "yard-d3-seeded": 1,
+    "yard-rr1-seeded": 2,
+    "yard-rr6-seeded": 1,
+    "yard-rr7-control": 1,
+    "yard-rr7-seeded": 1
+  },
+  "fixtures": {
+    "ref": {
+      "build_success": true,
+      "defect_id": null,
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.462242,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.521125,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.193643,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.20998,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.427077,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.491743,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.179751,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.193645,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.459093,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.517686,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.191942,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.207847,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 1,
+      "fixture_revisions": 1,
+      "held_out": false,
+      "injection": null,
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.98,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.947368,
+            "H.dyn_stuck": 0.96,
+            "H.dyn_tipover": 11.795906,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.9,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.930041,
+            "H.dyn_stuck": 1.0,
+            "H.dyn_tipover": 11.945479,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.98,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.901961,
+            "H.dyn_stuck": 0.98,
+            "H.dyn_tipover": 12.111539,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "reference",
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "spec_sha256": "15ce927f8dd2ea82e1d07f02c243ec0e72c37222783d2297922ad0d568ded15d",
+      "task_id": null,
+      "template_sha256": "387673dda58901c43445dc65514c5bca2885bf6eb9767f58c830d8850a3fd150"
+    },
+    "yard-cal4-seeded": {
+      "build_success": true,
+      "defect_id": "CAL4",
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 5.229961,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.895746,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.7035,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.190157,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.810247,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.7035,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.372087,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.810247,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.7035,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 4.831902,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.562761,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.54394,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.036069,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.485056,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.54394,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.200444,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.485056,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.54394,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 5.193541,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.856491,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.686058,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.171113,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.7719,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.686058,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 2.348273,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 5.7719,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 2.686058,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 1,
+      "fixture_revisions": 1,
+      "held_out": false,
+      "injection": null,
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.98,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.900383,
+            "H.dyn_stuck": 1.0,
+            "H.dyn_tipover": 12.36962,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.94,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.950617,
+            "H.dyn_stuck": 0.96,
+            "H.dyn_tipover": 11.614879,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.96,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.909091,
+            "H.dyn_stuck": 0.9,
+            "H.dyn_tipover": 12.145082,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "seeded",
+      "spec": "fixtures/v2/street_yard_v1/defects/yard-cal4/seeded_root.json",
+      "spec_sha256": "daae863bd355f0d79c41b875890d7588b8a1d46d2bdae9d7a07268d3fe282c6b",
+      "task_id": "yard-cal4",
+      "template_sha256": "387673dda58901c43445dc65514c5bca2885bf6eb9767f58c830d8850a3fd150"
+    },
+    "yard-d1-seeded": {
+      "build_success": true,
+      "defect_id": "D1",
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.465714,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.525063,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.195135,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.212709,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.430632,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.494733,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.181279,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.196586,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.46236,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.521216,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.193507,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.209134,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 1,
+      "fixture_revisions": 1,
+      "held_out": false,
+      "injection": "d1",
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.98,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.0,
+            "H.dyn_stuck": 1.04,
+            "H.dyn_tipover": 11.549528,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.94,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.0,
+            "H.dyn_stuck": 0.98,
+            "H.dyn_tipover": 12.033464,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_presence"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.84,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.0,
+            "H.dyn_shadow_presence": 0.0,
+            "H.dyn_stuck": 0.94,
+            "H.dyn_tipover": 11.990517,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "seeded",
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "spec_sha256": "15ce927f8dd2ea82e1d07f02c243ec0e72c37222783d2297922ad0d568ded15d",
+      "task_id": "yard-d1",
+      "template_sha256": "387673dda58901c43445dc65514c5bca2885bf6eb9767f58c830d8850a3fd150"
+    },
+    "yard-d17-seeded": {
+      "build_success": true,
+      "defect_id": "D17",
+      "dm4a": {},
+      "editmode_failed": [],
+      "editmode_passed": true,
+      "episode_inputs": "v2",
+      "exposure": {
+        "11": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.462265,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.521125,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.193548,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.209384,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.513571,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.238988,
+            "t": 20.0
+          }
+        ],
+        "22": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.427081,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.491743,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.179973,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.194733,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.484792,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.224869,
+            "t": 20.0
+          }
+        ],
+        "33": [
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.459102,
+            "t": 0.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.51773,
+            "t": 0.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 0.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.191979,
+            "t": 10.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 10.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 10.0
+          },
+          {
+            "camera": "chase",
+            "floor_median_luminance": 0.20723,
+            "t": 20.0
+          },
+          {
+            "camera": "gate_fixed",
+            "floor_median_luminance": 0.510084,
+            "t": 20.0
+          },
+          {
+            "camera": "yard_fixed",
+            "floor_median_luminance": 0.237407,
+            "t": 20.0
+          }
+        ]
+      },
+      "fixture_revision": 1,
+      "fixture_revisions": 1,
+      "held_out": false,
+      "injection": "d17:10,17",
+      "per_seed": {
+        "11": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.96,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.059807,
+            "H.dyn_shadow_presence": 0.924,
+            "H.dyn_stuck": 0.94,
+            "H.dyn_tipover": 11.754071,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "22": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.98,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.058013,
+            "H.dyn_shadow_presence": 0.920635,
+            "H.dyn_stuck": 0.98,
+            "H.dyn_tipover": 11.829771,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        },
+        "33": {
+          "error": null,
+          "failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "hard_failures": [],
+          "light_pose": {
+            "sun": {
+              "worst_deg": 0.0,
+              "worst_m": 0.0
+            }
+          },
+          "playmode_seed": true,
+          "problems": [],
+          "soft_failing_gates": [
+            "H.dyn_shadow_ghost"
+          ],
+          "unity_gate_disagreements": [],
+          "values": {
+            "H.dyn_arrival": 24.92,
+            "H.dyn_blocked_at_start": 0.0,
+            "H.dyn_light_pose": 0.0,
+            "H.dyn_prop_displacement": 0.0,
+            "H.dyn_robot_penetration": 0.0,
+            "H.dyn_shadow_ghost": 0.058672,
+            "H.dyn_shadow_presence": 0.913725,
+            "H.dyn_stuck": 0.96,
+            "H.dyn_tipover": 11.871064,
+            "H.goal_relations": 0.0,
+            "H.required_entities": 0.0,
+            "H.static_penetration": 0.0,
+            "H.support": 0.0
+          }
+        }
+      },
+      "replays": {
+        "jackal_0": {
+          "applicable": false,
+          "reason": "not applicable: with the whole EpisodeInputsV2 the seeds are three perturbed episodes, not replays; determinism is the in-session replay test's (EpisodeTelemetryTests.Episode_ReplaysAreIdentical, the standing suite)"
+        }
+      },
+      "role": "seeded",
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "spec_sha256": "15ce927f8dd2ea82e1d07f02c243ec0e72c37222783d2297922ad0d568ded15d",
+      "task_id": "yard-d17",
+      "template_sha256": "387673dda58901c43445dc65514c5bca2885bf6eb9767f58c830d8850a3fd150"
+    }
+  },
+  "gate_matrix": {},
+  "item": "S3-B33 apartment validation",
+  "not_run": [
+    "validation-d12a-yard",
+    "validation-rr2-yard",
+    "yard-d10a",
+    "yard-d10b",
+    "yard-d14",
+    "yard-d16",
+    "yard-d2",
+    "yard-d3",
+    "yard-rr1",
+    "yard-rr6",
+    "yard-rr7"
+  ],
+  "schema_version": "1.0",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "set_aside_runs": [],
+  "tau_note": "the burn-in tolerance tau is set at the burn-in (G3), not here; the bands are the clean runs' [min, max] widened by this tau",
+  "tau_s": 0.0,
+  "undocumented_fixture_revisions": [],
+  "undocumented_set_aside_runs": [],
+  "validation": [
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_arrival": {
+          "band": [
+            24.9,
+            24.98
+          ],
+          "episode_inputs": "v2",
+          "max": 24.98,
+          "min": 24.9,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_blocked_at_start": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        },
+        "H.dyn_stuck": {
+          "band": [
+            0.96,
+            1.0
+          ],
+          "episode_inputs": "v2",
+          "max": 1.0,
+          "min": 0.96,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D12a",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "ref": 1,
+        "validation-d12a-yard-seeded": 1
+      },
+      "held_out": true,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "validation-d12a-yard"
+    },
+    {
+      "defect_id": "D11",
+      "detecting_gates": [
+        "H.dyn_robot_penetration"
+      ],
+      "fixture_revisions": {
+        "validation-rr2-yard-seeded": 1,
+        "var-lamppost": 1
+      },
+      "held_out": true,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": false,
+      "reserve": "RR2",
+      "status": "not run",
+      "task_id": "validation-rr2-yard"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.exposure_window": {
+          "samples": 0
+        }
+      },
+      "defect_id": "CAL4",
+      "detecting_gates": [
+        "H.exposure_window"
+      ],
+      "evaluation": "not evaluated: H.exposure_window has no window until its calibration (05 section 11.3; G2a apartment, G2b yard); the canonical medians separate on every required view (chase: seeded at least 3.292 EV from the control's median, the control within 1.153 EV; gate_fixed: seeded at least 3.427 EV from the control's median, the control within 0.073 EV; yard_fixed: seeded at least 3.422 EV from the control's median, the control within 0.078 EV)",
+      "exposure": {
+        "separates_on_every_view": true,
+        "views": {
+          "chase": {
+            "control_frames": 9,
+            "control_max_abs_ev": 1.153,
+            "control_median_luminance": 0.207847,
+            "measured": true,
+            "seeded_ev_range": [
+              3.292,
+              4.653
+            ],
+            "seeded_frames": 9,
+            "seeded_min_abs_ev": 3.292,
+            "separates": true
+          },
+          "gate_fixed": {
+            "control_frames": 9,
+            "control_max_abs_ev": 0.073,
+            "control_median_luminance": 0.510084,
+            "measured": true,
+            "seeded_ev_range": [
+              3.427,
+              3.531
+            ],
+            "seeded_frames": 9,
+            "seeded_min_abs_ev": 3.427,
+            "separates": true
+          },
+          "yard_fixed": {
+            "control_frames": 9,
+            "control_max_abs_ev": 0.078,
+            "control_median_luminance": 0.237407,
+            "measured": true,
+            "seeded_ev_range": [
+              3.422,
+              3.509
+            ],
+            "seeded_frames": 9,
+            "seeded_min_abs_ev": 3.422,
+            "separates": true
+          }
+        }
+      },
+      "fixture_revisions": {
+        "ref": 1,
+        "yard-cal4-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "calibration",
+      "needs_probe_streams": true,
+      "seeded": {
+        "detected_on_seeds": 0,
+        "detecting_gates_that_failed_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "seeds": 3
+      },
+      "status": "run",
+      "task_id": "yard-cal4"
+    },
+    {
+      "defect_id": "D10a",
+      "detecting_gates": [
+        "H.dyn_tipover"
+      ],
+      "fixture_revisions": {
+        "var-ramp20": 1,
+        "yard-d10a-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "yard-d10a"
+    },
+    {
+      "defect_id": "D10b",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "var-ramp15": 1,
+        "yard-d10b-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "yard-d10b"
+    },
+    {
+      "defect_id": "D14",
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "fixture_revisions": {
+        "var-pedturn": 1,
+        "yard-d14-seeded": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "yard-d14"
+    },
+    {
+      "defect_id": "D16",
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "fixture_revisions": {
+        "var-pedshade": 1,
+        "yard-d16-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": true,
+      "status": "not run",
+      "task_id": "yard-d16"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_shadow_presence": {
+          "band": [
+            0.901961,
+            0.947368
+          ],
+          "episode_inputs": "v2",
+          "max": 0.947368,
+          "min": 0.901961,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D2",
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "fixture_revisions": {
+        "ref": 1,
+        "yard-d2-control": 1,
+        "yard-d2-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": true,
+      "status": "not run",
+      "task_id": "yard-d2"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_light_pose": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D3",
+      "detecting_gates": [
+        "H.dyn_light_pose"
+      ],
+      "fixture_revisions": {
+        "ref": 1,
+        "yard-d3-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "LINT-spec",
+      "needs_probe_streams": false,
+      "status": "not run",
+      "task_id": "yard-d3"
+    },
+    {
+      "defect_id": "D4",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "var-gate": 2,
+        "yard-rr1-seeded": 2
+      },
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": false,
+      "reserve": "RR1",
+      "status": "not run",
+      "task_id": "yard-rr1"
+    },
+    {
+      "defect_id": "D10b",
+      "detecting_gates": [
+        "H.dyn_blocked_at_start",
+        "H.dyn_stuck",
+        "H.dyn_arrival"
+      ],
+      "fixture_revisions": {
+        "var-ramp10": 1,
+        "yard-rr6-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "EMERGENT",
+      "needs_probe_streams": false,
+      "reserve": "RR6",
+      "status": "not run",
+      "task_id": "yard-rr6"
+    },
+    {
+      "defect_id": "D2",
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "fixture_revisions": {
+        "var-humanoid": 1,
+        "yard-rr7-control": 1,
+        "yard-rr7-seeded": 1
+      },
+      "held_out": false,
+      "lint_class": "LINT-geom",
+      "needs_probe_streams": true,
+      "reserve": "RR7",
+      "status": "not run",
+      "task_id": "yard-rr7"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_shadow_presence": {
+          "band": [
+            0.901961,
+            0.947368
+          ],
+          "episode_inputs": "v2",
+          "max": 0.947368,
+          "min": 0.901961,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D1",
+      "detected_on_seeds": 3,
+      "detecting_gates": [
+        "H.dyn_shadow_presence"
+      ],
+      "detecting_metric": "DM1a",
+      "detecting_values_per_seed": {
+        "control": {
+          "11": {
+            "H.dyn_shadow_presence": 0.947368
+          },
+          "22": {
+            "H.dyn_shadow_presence": 0.930041
+          },
+          "33": {
+            "H.dyn_shadow_presence": 0.901961
+          }
+        },
+        "seeded": {
+          "11": {
+            "H.dyn_shadow_presence": 0.0
+          },
+          "22": {
+            "H.dyn_shadow_presence": 0.0
+          },
+          "33": {
+            "H.dyn_shadow_presence": 0.0
+          }
+        }
+      },
+      "evaluated_by": "the registry gates named in detecting_gates (E1's verifier)",
+      "evaluation": "not evaluated: DM1a is soft until its promotion (05 section 9.6)",
+      "fixture_revisions": {
+        "ref": 1,
+        "yard-d1-seeded": 1
+      },
+      "held_out": false,
+      "injected": "every renderer of the robot casts no shadow (ShadowCastingMode.Off; Unity-side, in the test project); the spec is the reference yard's",
+      "lint_class": "unity-side injection",
+      "needs_probe_streams": false,
+      "seeded": {
+        "detected_on_seeds": 3,
+        "detecting_gates_that_failed_per_seed": {
+          "11": [
+            "H.dyn_shadow_presence"
+          ],
+          "22": [
+            "H.dyn_shadow_presence"
+          ],
+          "33": [
+            "H.dyn_shadow_presence"
+          ]
+        },
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [
+            "H.dyn_shadow_presence"
+          ],
+          "22": [
+            "H.dyn_shadow_presence"
+          ],
+          "33": [
+            "H.dyn_shadow_presence"
+          ]
+        },
+        "seeds": 3
+      },
+      "seeds": 3,
+      "status": "run",
+      "task_id": "yard-d1"
+    },
+    {
+      "control": {
+        "clean_on_seeds": 3,
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        },
+        "run": "ref",
+        "soft_failing_gates_per_seed": {
+          "11": [],
+          "22": [],
+          "33": []
+        }
+      },
+      "control_bands": {
+        "H.dyn_shadow_ghost": {
+          "band": [
+            0.0,
+            0.0
+          ],
+          "episode_inputs": "v2",
+          "max": 0.0,
+          "min": 0.0,
+          "samples": 3,
+          "tau": 0.0
+        }
+      },
+      "defect_id": "D17",
+      "detected_on_seeds": 3,
+      "detecting_gates": [
+        "H.dyn_shadow_ghost"
+      ],
+      "detecting_metric": "DM1b",
+      "detecting_values_per_seed": {
+        "control": {
+          "11": {
+            "H.dyn_shadow_ghost": 0.0
+          },
+          "22": {
+            "H.dyn_shadow_ghost": 0.0
+          },
+          "33": {
+            "H.dyn_shadow_ghost": 0.0
+          }
+        },
+        "seeded": {
+          "11": {
+            "H.dyn_shadow_ghost": 0.059807
+          },
+          "22": {
+            "H.dyn_shadow_ghost": 0.058013
+          },
+          "33": {
+            "H.dyn_shadow_ghost": 0.058672
+          }
+        }
+      },
+      "evaluated_by": "the registry gates named in detecting_gates (E1's verifier)",
+      "evaluation": "not evaluated: DM1b is soft until its promotion (05 section 9.6)",
+      "fixture_revisions": {
+        "ref": 1,
+        "yard-d17-seeded": 1
+      },
+      "held_out": false,
+      "injected": "an invisible shadows-only box (1.0 x 1.5 x 1.0 m) at (10, 17), 3 m off the route, as S3-B30's r1 (Unity-side, in the test project); the spec is the reference yard's",
+      "lint_class": "unity-side injection",
+      "needs_probe_streams": false,
+      "seeded": {
+        "detected_on_seeds": 3,
+        "detecting_gates_that_failed_per_seed": {
+          "11": [
+            "H.dyn_shadow_ghost"
+          ],
+          "22": [
+            "H.dyn_shadow_ghost"
+          ],
+          "33": [
+            "H.dyn_shadow_ghost"
+          ]
+        },
+        "episode_inputs": "v2",
+        "failing_gates_per_seed": {
+          "11": [
+            "H.dyn_shadow_ghost"
+          ],
+          "22": [
+            "H.dyn_shadow_ghost"
+          ],
+          "33": [
+            "H.dyn_shadow_ghost"
+          ]
+        },
+        "seeds": 3
+      },
+      "seeds": 3,
+      "status": "run",
+      "task_id": "yard-d17"
+    },
+    {
+      "defect_id": "D6",
+      "detecting_gates": [],
+      "evaluation": "not built, blocked: D6's outdoor slot R13 is a humanoid task (the wheeled bin parking across leg 2 at t = 5 s, carving off), and its host is blocked: the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "status": "not built (blocked)",
+      "task_id": "yard-d6"
+    },
+    {
+      "defect_id": "D6",
+      "detecting_gates": [],
+      "evaluation": "not built, blocked: reserve RR3 (a cart entering from the side at t = 10 s, humanoid; D6's mechanism, the wheeled bin as the cart) needs the humanoid yard host, which is blocked: the humanoid yard host's clean control (var-humanoid, A02 at 1.2 m/s on the reference route) fails two hard gates on 3 of 3 perturbed seeds: H.dyn_foot_penetration (DM4b) 0.065 m where a foot crosses curb_east and 0.024 m at curb_west (limit 0.02; A02 has no foot IK), and H.foot_floor_contact 0.02135 m (A02's idle foot; 0.01953 m in the apartment; limit 0.02); its DM4a is about 0.56 against 0.19 to 0.23 at 2.0 m/s (the manager's decision of 22 Oct: blocked, to the operator; no tuning, no route change)",
+      "held_out": false,
+      "lint_class": null,
+      "needs_probe_streams": false,
+      "reserve": "RR3",
+      "status": "not built (blocked)",
+      "task_id": "yard-rr3"
+    }
+  ]
+}

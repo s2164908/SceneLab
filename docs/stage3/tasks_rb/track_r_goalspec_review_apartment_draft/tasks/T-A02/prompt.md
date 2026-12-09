@@ -1,0 +1,1 @@
+The Jackal carries a 2 kg parcel from the hall to the kitchen, rolling over the kitchen threshold, while a cleaning cart crosses the hallway to the store room. The store-room door swings open early on and the afternoon sun comes through the west window.

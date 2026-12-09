@@ -1,0 +1,73 @@
+{
+ "check": "probe_x4_kill_restart (S3-B07): only the owner writes the active run after kill and restart, under the campaign daemon and the v2 harness",
+ "probes": [
+  {
+   "probe": "P1 live owner",
+   "run_id": "830b845c-c09b-4b9f-9957-381031f961f3",
+   "attempt_live_with_its_editor": true,
+   "second_run_refused": true,
+   "live_run_left_in_runs": true,
+   "aborted_unchanged": true,
+   "no_row_for_the_live_run": true,
+   "pass": true,
+   "second_run_output": "{\n  \"error\": \"/data/scenelab-evidence/x4-probe-direct-20261026t090000/raw is owned by another campaign-v2 run: pid=95374 since 2026-10-25T22:00:01+00:00\"\n}"
+  },
+  {
+   "probe": "P2 chunk killed",
+   "killed_run_id": "f0b17e28-0013-4983-b989-250b1863280d",
+   "rerun_run_id": "112be4b6-39f5-4c09-a698-864509712b26",
+   "no_editor_survived": true,
+   "recorded_as_worker_fault": true,
+   "evidence_moved_to_aborted": true,
+   "no_write_after_recovery": true,
+   "slot_reran_under_a_new_run": true,
+   "pass": true
+  },
+  {
+   "probe": "P3 daemon killed and restarted",
+   "run": false,
+   "reason": "--direct: no daemon to kill; P3 runs in the daemon form at the rehearsal"
+  }
+ ],
+ "pass": true,
+ "mode": "direct",
+ "chunks": [
+  {
+   "at": "2026-10-26T09:00:00+11:00",
+   "event": "chunk_start",
+   "pid": 95370
+  },
+  {
+   "at": "2026-10-26T09:02:43+11:00",
+   "event": "chunk_end",
+   "pid": 95370,
+   "rc": 1
+  },
+  {
+   "at": "2026-10-26T09:02:45+11:00",
+   "event": "chunk_start",
+   "pid": 103197
+  },
+  {
+   "at": "2026-10-26T09:02:47+11:00",
+   "event": "chunk_end",
+   "pid": 103197,
+   "rc": -9
+  },
+  {
+   "at": "2026-10-26T09:02:49+11:00",
+   "event": "chunk_start",
+   "pid": 103378
+  },
+  {
+   "at": "2026-10-26T09:05:31+11:00",
+   "event": "chunk_end",
+   "pid": 103378,
+   "rc": 1
+  }
+ ],
+ "started": "2026-10-26T09:00:00+11:00",
+ "ended": "2026-10-26T09:05:33+11:00",
+ "campaign_id": "x4-probe-direct-20261026t090000",
+ "raw": "/data/scenelab-evidence/x4-probe-direct-20261026t090000/raw"
+}

@@ -1,0 +1,146 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "a9953350fd341c987e0e6803483e512c9dde46892803008881e36a38e8639749",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "unknown",
+      "id": "9ec4fc44-a4a2-4d50-9c40-02ea23263ef9",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": null,
+      "spec_sha256": "6c7ff452ed103c34bb392148f03fb3b4b96074f60a42509f1ae4bf746a5bbb89",
+      "status": "INELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "b2e06cb5-62b3-47be-8d68-385a633119ad",
+      "kind": "debug",
+      "parent_id": "9ec4fc44-a4a2-4d50-9c40-02ea23263ef9",
+      "rank_score": 0.7875000000000001,
+      "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "cd59d896-a6bb-50c3-bb76-549c96441c1f",
+      "kind": "reference",
+      "seconds": null,
+      "seed": 11,
+      "status": "FAILED"
+    },
+    {
+      "error_code": null,
+      "id": "65538b7e-daa8-5d03-b900-4b83711f171f",
+      "kind": "reference",
+      "seconds": 151.8,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "a79f229d-3cd3-47cc-b054-d1556b500b54",
+      "kind": "final_replay",
+      "seconds": 157.8,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "e7e38227-8466-42b0-a0af-ae79d0b9b713",
+      "kind": "final_replay",
+      "seconds": 165.2,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "25a61774-8f51-46f7-8c81-92eef86a9365",
+      "kind": "final_replay",
+      "seconds": 152.5,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 1,
+        "usd": 0.001958
+      },
+      "functional_critic": {
+        "calls": 2,
+        "usd": 0.005467
+      },
+      "vision_critic": {
+        "calls": 4,
+        "usd": 0.02922
+      }
+    },
+    "calls": 7,
+    "input_tokens": 33102,
+    "output_tokens": 22259,
+    "usd": 0.036645
+  },
+  "run_id": "019a848a-6e6e-417b-9637-2916d6db1f0c",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 102.65643638595239,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 67.72410569127186,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Could not determine from the stills whether the small bright-and-dark spot inside the exit disc in interior_fixed@t20 is the robot or a specular highlight, since it is only a few pixels wide.",
+        "Could not determine whether the flat grey wedge under the robot in the chase frames is an intersecting untextured plane or the headlight pool on the pipe floor."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 103.80074075170677,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 68.47233181825273,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the beige triangular surface inside the pipe is intended geometry (e.g. a floor/ramp the robot follows) or a modelling artifact cannot be established from still images.",
+        "Whether the robot is genuinely absent or merely sub-pixel/occluded in interior_fixed@t20 cannot be fully resolved at this resolution."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 102.785617494184,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 67.8099382390984,
+      "prompt_adherence": 5,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "interior_fixed@t20: the bright disc contains only a tiny low-contrast shape, so I cannot confirm with confidence that the expected robot is what is shown there.",
+        "chase@t10: I cannot fully disambiguate whether the large bright disc behind the robot is the far opening or a saturated headlight bloom; the measured exit/near-to-mid luminance ratios are consistent with an opening reading, but the frame alone is ambiguous."
+      ]
+    }
+  ]
+}

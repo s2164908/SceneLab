@@ -1,0 +1,92 @@
+{
+  "accepted": false,
+  "budget_usd": null,
+  "bundle": {
+    "accepted": false,
+    "bundle_sha256": "12ae33ca77aa01fc2cc9ab46e92455221d7f552ff45a837671df98ad19b83bfe",
+    "path": "artifacts/run-r4-E-search/bundles/e274770e-ff10-488d-95a4-9219c4a01c50",
+    "problems": [],
+    "run_id": "e274770e-ff10-488d-95a4-9219c4a01c50",
+    "verified": true
+  },
+  "candidates": 6,
+  "children": 3,
+  "condition": "E",
+  "debug_depth": 0,
+  "executor": "unity",
+  "exploration_rounds": 1,
+  "fixture": "pipe20",
+  "goal_fallback": false,
+  "inference_usd": 0.141047,
+  "initial_candidates": 3,
+  "initial_hard_pass": 3,
+  "input_tokens": 80099,
+  "invocations": 15,
+  "jobs": 6,
+  "live": true,
+  "note": "real Unity GPU evidence through the fenced job/commit path",
+  "output_tokens": 72756,
+  "planner_scenes": 2,
+  "prompt_sha256": "b449fe22e49692d54dc05cccece28a74e2d952f7ed10e4dee7d1164ab483bcf1",
+  "rankings": 1,
+  "resumed": true,
+  "run_id": "e274770e-ff10-488d-95a4-9219c4a01c50",
+  "scenes": [
+    {
+      "model_id": "deepseek-flash",
+      "origin": "model",
+      "prompt_template_sha256": "818c207b2e0ba4c7011bfd4973d0fb84b7c0f4f69a285f5336ac65cae08bd4f1",
+      "scene_sha256": "b90295a0ed51fb1fc522aaf9a937766b8d02e2142317704ea436e358901daf09"
+    },
+    {
+      "fallback_reason": "MODEL_PROVIDER_ERROR: an earlier call with this idempotency key is INDETERMINATE; its outcome is uncertain and it is not resent automatically",
+      "origin": "fallback",
+      "scene_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "warnings": []
+    },
+    {
+      "model_id": "deepseek-flash",
+      "origin": "model",
+      "prompt_template_sha256": "818c207b2e0ba4c7011bfd4973d0fb84b7c0f4f69a285f5336ac65cae08bd4f1",
+      "scene_sha256": "5650b9b7291c2b6169f66ece995c95f252fb8327e025384b26f3acef29dbd6f4"
+    }
+  ],
+  "schema_version": "1.0",
+  "search": true,
+  "seed": 11,
+  "simulated": false,
+  "status": "STOPPED_BUDGET",
+  "steps": [
+    "generate",
+    "job-requested",
+    "job-requested",
+    "job-requested",
+    "execute:reference",
+    "execute:reference",
+    "execute:reference",
+    "critique:eligible",
+    "critique:eligible",
+    "critique:eligible",
+    "rank:round0:4",
+    "search:q_clearance_definition:3",
+    "explore-child-requested:refine",
+    "explore-child-requested:refine",
+    "explore-child-requested:refine",
+    "explore:round0:continue",
+    "job-requested",
+    "job-requested",
+    "job-requested"
+  ],
+  "tasks": {
+    "search": 1
+  },
+  "terminal_reason": "wall-time cap reached",
+  "v_calibrated": false,
+  "visual_gate_note": "the frozen V predicate is uncalibrated until the T11 human calibration; an acceptance here is a pipeline outcome, not a calibrated research acceptance",
+  "visual_gates": {},
+  "wall_seconds": 843.0711179140199,
+  "winner_candidate_id": null,
+  "winner_metrics": null,
+  "winner_score": null,
+  "worker_seconds": 496.41642858003615
+}

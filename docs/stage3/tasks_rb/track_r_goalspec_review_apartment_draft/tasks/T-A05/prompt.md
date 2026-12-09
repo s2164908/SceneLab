@@ -1,0 +1,1 @@
+A person walks from the hall into the living room while the late-afternoon sun shines in through the west window and casts long shadows across the floor. A cleaning cart is pushed from the hall towards the store room, and the lamps in the hall, living room and kitchen are on.

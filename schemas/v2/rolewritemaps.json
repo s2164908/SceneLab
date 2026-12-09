@@ -1,0 +1,160 @@
+{
+  "Fn": {
+    "organisation": "Fn",
+    "roles": {
+      "camera": [
+        "camera"
+      ],
+      "layout": [
+        "layout"
+      ],
+      "lighting": [
+        "object_shadow_flags",
+        "robot_render",
+        "lighting"
+      ],
+      "motion": [
+        "object_motion",
+        "object_nav",
+        "navigation",
+        "robot_motion"
+      ],
+      "physics": [
+        "object_physics",
+        "robot_physics"
+      ],
+      "placement": [
+        "object_placement"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "none",
+    "scoped_classes": []
+  },
+  "Hi": {
+    "organisation": "Hi",
+    "roles": {
+      "lights_owner": [
+        "lighting"
+      ],
+      "robot_owner": [
+        "robot_render",
+        "robot_physics",
+        "robot_motion"
+      ],
+      "supervisor": [
+        "layout",
+        "camera",
+        "object_nav",
+        "navigation"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "zone",
+    "scoped_classes": [
+      "object_placement",
+      "object_physics",
+      "object_motion",
+      "object_shadow_flags"
+    ]
+  },
+  "Hi-obj": {
+    "organisation": "Hi-obj",
+    "roles": {
+      "supervisor": [
+        "layout",
+        "camera",
+        "robot_render",
+        "lighting",
+        "object_nav",
+        "navigation",
+        "robot_physics",
+        "robot_motion"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "object",
+    "scoped_classes": [
+      "object_placement",
+      "object_physics",
+      "object_motion",
+      "object_shadow_flags"
+    ]
+  },
+  "Hy": {
+    "organisation": "Hy",
+    "roles": {
+      "composition": [
+        "layout",
+        "camera",
+        "object_nav",
+        "navigation"
+      ],
+      "lighting_service": [
+        "object_shadow_flags",
+        "robot_render",
+        "lighting"
+      ],
+      "robot_owner": [
+        "robot_physics",
+        "robot_motion"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "zone",
+    "scoped_classes": [
+      "object_placement",
+      "object_physics",
+      "object_motion"
+    ]
+  },
+  "Hy-inv": {
+    "organisation": "Hy-inv",
+    "roles": {
+      "composition": [
+        "layout",
+        "camera",
+        "object_nav",
+        "navigation"
+      ],
+      "lighting_service": [
+        "object_shadow_flags",
+        "robot_render",
+        "lighting"
+      ],
+      "robot_owner": [
+        "robot_physics",
+        "robot_motion"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "zone",
+    "scoped_classes": [
+      "object_placement",
+      "object_physics",
+      "object_motion"
+    ]
+  },
+  "all": {
+    "organisation": "all",
+    "roles": {
+      "all": [
+        "layout",
+        "camera",
+        "object_placement",
+        "object_physics",
+        "object_motion",
+        "object_shadow_flags",
+        "robot_render",
+        "lighting",
+        "object_nav",
+        "navigation",
+        "robot_physics",
+        "robot_motion"
+      ]
+    },
+    "schema_version": "2.0",
+    "scope": "none",
+    "scoped_classes": []
+  }
+}

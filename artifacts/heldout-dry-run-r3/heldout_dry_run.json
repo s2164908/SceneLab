@@ -1,0 +1,506 @@
+{
+  "acceptance": "07 row S3-B35: dry run of seed 66 on one reference per robot",
+  "heldout_config_sha256": "9aff678e163f03d616d381c9bf4515dc844bcaf940306bd997a341d7909ccbdc",
+  "item": "S3-B35",
+  "references": {
+    "apartment-humanoid": {
+      "dvc_heldout": {
+        "controller_swap": {
+          "per_seed": {
+            "66": true
+          },
+          "reason": "every hard gate passed on every seed",
+          "valid": true
+        },
+        "jitter_only": {
+          "per_seed": {
+            "44": false,
+            "55": false
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        },
+        "overall": {
+          "per_seed": {
+            "44": false,
+            "55": false,
+            "66": true
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        }
+      },
+      "episode_inputs": {
+        "dm1a_promoted": true,
+        "form": "v2"
+      },
+      "seeds": {
+        "66": {
+          "applied": {
+            "controllers": {
+              "hum_0": "humanoid_navmesh_cc_v1/swapped"
+            },
+            "lights_scaled": 4,
+            "movers_shifted": 2,
+            "robots": {
+              "hum_0": {
+                "body": "character_controller",
+                "lateral_m": -0.17167642917637096,
+                "position_target": [
+                  0.941283,
+                  0.0125,
+                  1.661323
+                ],
+                "spawn_error_deg": 0.0,
+                "spawn_error_m": 0.0,
+                "yaw_deg": -1.308244925173181
+              }
+            }
+          },
+          "controller": "swapped",
+          "dvc_valid": true,
+          "error": null,
+          "frames_by_kind": {
+            "canonical": 9,
+            "canonical_probe": 9,
+            "probe_a": 61,
+            "probe_b": 31,
+            "probe_heldout": 31
+          },
+          "hard_failures": [],
+          "heldout_camera": true,
+          "light_gain": 0.9492499542041923,
+          "problems": [],
+          "robots": {
+            "hum_0": {
+              "contact_count": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "episode_rows": 1501,
+              "final_distance_to_goal_m": 0.0956,
+              "limb_max_pen_m": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "limb_min_margin_m": {
+                "max": 0.25,
+                "min": 0.206198
+              },
+              "max_speed_m_s": 2.0,
+              "path_statuses": [
+                "complete",
+                "none"
+              ],
+              "physics_steps_all_one": true,
+              "pre_roll_rows": 100,
+              "prop_max_pen_m": {
+                "max": 0.224349,
+                "min": 7e-06
+              },
+              "robot_max_pen_m": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "rows": 1601,
+              "t_arrival_s": 2.94
+            }
+          },
+          "seconds": 47.4,
+          "shadows_by_camera": {
+            "chase": {
+              "caster_samples": {
+                "below_floor": 3,
+                "measured": 59,
+                "overlapped": 2
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.71298,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "doorway_fixed": {
+              "caster_samples": {
+                "below_floor": 31,
+                "measured": 1,
+                "overlapped": 2
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.93962,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "heldout": {
+              "caster_samples": {
+                "below_floor": 29,
+                "measured": 1,
+                "overlapped": 1
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.934742,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "room_fixed": {
+              "caster_samples": {
+                "below_floor": 1,
+                "overlapped": 2
+              },
+              "dm1a_passed": null,
+              "dm1a_value": null,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            }
+          },
+          "spawn_check": {
+            "hum_0": {
+              "first_row_off_m": 0.0,
+              "first_row_yaw_off_deg": 2e-06,
+              "lateral_m": -0.17167642917637096,
+              "yaw_offset_deg": -1.308244925173181
+            }
+          },
+          "suite_passed": true,
+          "test_failures": []
+        }
+      },
+      "spec": "fixtures/v2/apartment_v1/variants/humanoid/scene.json",
+      "staged": {
+        "Assets/SceneLabV2/Catalogue/A02": {
+          "bytes": 11271681,
+          "files": 20,
+          "hash_record_checked": true,
+          "source": "/data/scenelab-assets/admitted/unity-starter-assets-thirdperson",
+          "tree_sha256": "0fca9537026286dc1311d9340bd55223a4495b3d1d36526ecfab4b8c2cccfcad"
+        }
+      },
+      "suite_passed": true,
+      "what": "the reference apartment's humanoid variant (S3-B33), A02 staged"
+    },
+    "apartment-jackal": {
+      "dvc_heldout": {
+        "controller_swap": {
+          "per_seed": {
+            "66": true
+          },
+          "reason": "every hard gate passed on every seed",
+          "valid": true
+        },
+        "jitter_only": {
+          "per_seed": {
+            "44": false,
+            "55": false
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        },
+        "overall": {
+          "per_seed": {
+            "44": false,
+            "55": false,
+            "66": true
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        }
+      },
+      "episode_inputs": {
+        "dm1a_promoted": true,
+        "form": "v2"
+      },
+      "seeds": {
+        "66": {
+          "applied": {
+            "controllers": {
+              "jackal_0": "jackal_skid_steer_v1/swapped"
+            },
+            "lights_scaled": 4,
+            "movers_shifted": 2,
+            "robots": {
+              "jackal_0": {
+                "body": "jackal_chassis_teleport",
+                "lateral_m": -0.17167642917637096,
+                "position_target": [
+                  0.941118,
+                  0.063519,
+                  1.661207
+                ],
+                "spawn_error_deg": 0.0,
+                "spawn_error_m": 0.0,
+                "yaw_deg": -1.308244925173181
+              }
+            }
+          },
+          "controller": "swapped",
+          "dvc_valid": true,
+          "error": null,
+          "frames_by_kind": {
+            "canonical": 9,
+            "canonical_probe": 9,
+            "probe_a": 61,
+            "probe_b": 31,
+            "probe_heldout": 31
+          },
+          "hard_failures": [],
+          "heldout_camera": true,
+          "light_gain": 0.9492499542041923,
+          "problems": [],
+          "robots": {
+            "jackal_0": {
+              "contact_count": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "episode_rows": 1501,
+              "final_distance_to_goal_m": 0.1253,
+              "limb_max_pen_m": null,
+              "limb_min_margin_m": null,
+              "max_speed_m_s": 0.841,
+              "path_statuses": [
+                "complete",
+                "none"
+              ],
+              "physics_steps_all_one": true,
+              "pre_roll_rows": 100,
+              "prop_max_pen_m": {
+                "max": 0.224349,
+                "min": 0.0
+              },
+              "robot_max_pen_m": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "rows": 1601,
+              "t_arrival_s": 8.0
+            }
+          },
+          "seconds": 47.2,
+          "shadows_by_camera": {
+            "chase": {
+              "caster_samples": {
+                "below_floor": 2,
+                "overlapped": 62
+              },
+              "dm1a_passed": null,
+              "dm1a_value": null,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "doorway_fixed": {
+              "caster_samples": {
+                "below_floor": 1,
+                "off_image": 5,
+                "overlapped": 28
+              },
+              "dm1a_passed": null,
+              "dm1a_value": null,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "heldout": {
+              "caster_samples": {
+                "occluded": 1,
+                "off_image": 4,
+                "overlapped": 26
+              },
+              "dm1a_passed": null,
+              "dm1a_value": null,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "room_fixed": {
+              "caster_samples": {
+                "overlapped": 3
+              },
+              "dm1a_passed": null,
+              "dm1a_value": null,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            }
+          },
+          "spawn_check": {
+            "jackal_0": {
+              "first_row_off_m": 0.000196,
+              "first_row_yaw_off_deg": 0.000447,
+              "lateral_m": -0.17167642917637096,
+              "yaw_offset_deg": -1.308244925173181
+            }
+          },
+          "suite_passed": true,
+          "test_failures": []
+        }
+      },
+      "spec": "catalogue/apartment_v1/reference/scene.json",
+      "staged": {},
+      "suite_passed": true,
+      "what": "the reference apartment (S3-B28), the Jackal"
+    },
+    "yard-jackal": {
+      "dvc_heldout": {
+        "controller_swap": {
+          "per_seed": {
+            "66": true
+          },
+          "reason": "every hard gate passed on every seed",
+          "valid": true
+        },
+        "jitter_only": {
+          "per_seed": {
+            "44": false,
+            "55": false
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        },
+        "overall": {
+          "per_seed": {
+            "44": false,
+            "55": false,
+            "66": true
+          },
+          "reason": "replays missing for seeds [44, 55]",
+          "valid": false
+        }
+      },
+      "episode_inputs": {
+        "dm1a_promoted": true,
+        "form": "v2"
+      },
+      "seeds": {
+        "66": {
+          "applied": {
+            "controllers": {
+              "jackal_0": "jackal_skid_steer_v1/swapped"
+            },
+            "lights_scaled": 1,
+            "movers_shifted": 1,
+            "robots": {
+              "jackal_0": {
+                "body": "jackal_chassis_teleport",
+                "lateral_m": -0.17167642917637096,
+                "position_target": [
+                  2.000041,
+                  0.063499,
+                  8.171677
+                ],
+                "spawn_error_deg": 0.0,
+                "spawn_error_m": 0.0,
+                "yaw_deg": -1.308244925173181
+              }
+            }
+          },
+          "controller": "swapped",
+          "dvc_valid": true,
+          "error": null,
+          "frames_by_kind": {
+            "canonical": 9,
+            "canonical_probe": 9,
+            "probe_a": 61,
+            "probe_b": 31,
+            "probe_heldout": 31
+          },
+          "hard_failures": [],
+          "heldout_camera": true,
+          "light_gain": 0.9492499542041923,
+          "problems": [],
+          "robots": {
+            "jackal_0": {
+              "contact_count": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "episode_rows": 1501,
+              "final_distance_to_goal_m": 0.131,
+              "limb_max_pen_m": null,
+              "limb_min_margin_m": null,
+              "max_speed_m_s": 0.8383,
+              "path_statuses": [
+                "complete",
+                "none"
+              ],
+              "physics_steps_all_one": true,
+              "pre_roll_rows": 100,
+              "prop_max_pen_m": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "robot_max_pen_m": {
+                "max": 0.0,
+                "min": 0.0
+              },
+              "rows": 1601,
+              "t_arrival_s": 23.34
+            }
+          },
+          "seconds": 47.8,
+          "shadows_by_camera": {
+            "chase": {
+              "caster_samples": {
+                "below_floor": 2,
+                "measured": 2,
+                "occluded": 37,
+                "overlapped": 23
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.98091,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "gate_fixed": {
+              "caster_samples": {
+                "measured": 1,
+                "off_image": 1,
+                "overlapped": 1
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.966216,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "heldout": {
+              "caster_samples": {
+                "measured": 5,
+                "occluded": 4,
+                "off_image": 10,
+                "overlapped": 12
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.966292,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            },
+            "yard_fixed": {
+              "caster_samples": {
+                "below_floor": 1,
+                "measured": 5,
+                "occluded": 4,
+                "off_image": 11,
+                "overlapped": 13
+              },
+              "dm1a_passed": true,
+              "dm1a_value": 0.964968,
+              "dm1b_passed": true,
+              "dm1b_value": 0.0
+            }
+          },
+          "spawn_check": {
+            "jackal_0": {
+              "first_row_off_m": 4.1e-05,
+              "first_row_yaw_off_deg": 0.000239,
+              "lateral_m": -0.17167642917637096,
+              "yaw_offset_deg": -1.308244925173181
+            }
+          },
+          "suite_passed": true,
+          "test_failures": []
+        }
+      },
+      "spec": "catalogue/street_yard_v1/reference/scene.json",
+      "staged": {},
+      "suite_passed": true,
+      "what": "the draft reference yard (S3-B34), the Jackal"
+    }
+  },
+  "schema_version": "1.0",
+  "test": "SceneLab.V2.PlayModeTests.EpisodeTelemetryTests.Episode_AppliesTheEpisodeInputs"
+}

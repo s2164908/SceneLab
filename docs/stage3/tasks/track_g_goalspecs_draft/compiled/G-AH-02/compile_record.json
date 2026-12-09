@@ -1,0 +1,371 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13152,
+      "output_tokens": 13430,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/humanoid\",\"required_views\":[\"doorway_fixed\"],\"protected_ids\":[\"hum_0\",\"cleaning_cart\",\"bedroom_door_leaf\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"bedroom\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hall\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"living_room\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"bedroom_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"east_window\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"double_bed\",\"collection\":\"objects\",\"asset_ids\":[\"bed_double\"]},{\"kind\":\"required_entity\",\"id\":\"bedside_table\",\"collection\":\"objects\",\"asset_ids\":[\"side_table\"]},{\"kind\":\"required_entity\",\"id\":\"bedroom_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_square_table\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"bedroom_bookshelf\",\"collection\":\"objects\",\"asset_ids\":[\"wooden_bookshelf_worn\"]},{\"kind\":\"required_entity\",\"id\":\"bedroom_door_leaf\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"living_sofa\",\"collection\":\"objects\",\"asset_ids\":[\"lounge_sofa\"]},{\"kind\":\"required_entity\",\"id\":\"tv_cabinet\",\"collection\":\"objects\",\"asset_ids\":[\"cabinet_television\"]},{\"kind\":\"required_entity\",\"id\":\"television\",\"collection\":\"objects\",\"asset_ids\":[\"television_modern\"]},{\"kind\":\"required_entity\",\"id\":\"coffee_table\",\"collection\":\"objects\",\"asset_ids\":[\"table_coffee\"]},{\"kind\":\"required_entity\",\"id\":\"rug\",\"collection\":\"objects\",\"asset_ids\":[\"rug_rectangle\"]},{\"kind\":\"required_entity\",\"id\":\"lounge_chair\",\"collection\":\"objects\",\"asset_ids\":[\"lounge_chair\"]},{\"kind\":\"required_entity\",\"id\":\"potted_plant\",\"collection\":\"objects\",\"asset_ids\":[\"potted_plant\"]},{\"kind\":\"required_entity\",\"id\":\"trash_can\",\"collection\":\"objects\",\"asset_ids\":[\"trashcan\"]},{\"kind\":\"required_entity\",\"id\":\"cleaning_cart\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]}],\"relations\":[{\"kind\":\"facing\",\"a\":\"living_sofa\",\"b\":\"television\",\"params\":{}},{\"kind\":\"on\",\"a\":\"television\",\"b\":\"tv_cabinet\",\"params\":{}},{\"kind\":\"on\",\"a\":\"coffee_table\",\"b\":\"rug\",\"params\":{}},{\"kind\":\"on\",\"a\":\"bedroom_lamp\",\"b\":\"bedside_table\",\"params\":{}}],\"relation_wordings\":[\"facing\",\"on\",\"on\",\"with\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":0.2,\"min_z\":0.8,\"max_x\":0.8,\"max_z\":1.8},\"goal_region\":{\"min_x\":2.4,\"min_z\":8.6,\"max_x\":3.4,\"max_z\":9.4},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"cleaning_cart\",\"bedroom_door_leaf\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"double_bed\",\"bedroom_bookshelf\",\"coat_rack\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":3}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":90.0,\"elevation_deg\":15.0},\"light_poses\":{}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"doorway_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"doorway_fixed\"}]}",
+      "usd": "0.008031"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "446b33e7-bf48-4da3-b7ee-64f232528604",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "bedroom",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "living_room",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "bedroom_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "east_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bed_double"
+        ],
+        "collection": "objects",
+        "id": "double_bed",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "side_table"
+        ],
+        "collection": "objects",
+        "id": "bedside_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_square_table"
+        ],
+        "collection": "objects",
+        "id": "bedroom_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "wooden_bookshelf_worn"
+        ],
+        "collection": "objects",
+        "id": "bedroom_bookshelf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "door_leaf"
+        ],
+        "collection": "objects",
+        "id": "bedroom_door_leaf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lounge_sofa"
+        ],
+        "collection": "objects",
+        "id": "living_sofa",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cabinet_television"
+        ],
+        "collection": "objects",
+        "id": "tv_cabinet",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "television_modern"
+        ],
+        "collection": "objects",
+        "id": "television",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "table_coffee"
+        ],
+        "collection": "objects",
+        "id": "coffee_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rug_rectangle"
+        ],
+        "collection": "objects",
+        "id": "rug",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lounge_chair"
+        ],
+        "collection": "objects",
+        "id": "lounge_chair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "potted_plant",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "trashcan"
+        ],
+        "collection": "objects",
+        "id": "trash_can",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cleaning_cart",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 3.4,
+            "max_z": 9.4,
+            "min_x": 2.4,
+            "min_z": 8.6
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 0.8,
+            "max_z": 1.8,
+            "min_x": 0.2,
+            "min_z": 0.8
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "cleaning_cart",
+          "bedroom_door_leaf"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 3,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "double_bed",
+          "bedroom_bookshelf",
+          "coat_rack"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 15.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "361aeea5cdf1e50c59fe1d0ab106302e8304da8ce37dd096683a98c59eeaa43f",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "cleaning_cart",
+      "bedroom_door_leaf"
+    ],
+    "relations": [
+      {
+        "a": "living_sofa",
+        "b": "television",
+        "c": null,
+        "kind": "facing",
+        "params": {
+          "max_angle_deg": 22.5,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "television",
+        "b": "tv_cabinet",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "coffee_table",
+        "b": "rug",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "bedroom_lamp",
+        "b": "bedside_table",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "doorway_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/humanoid"
+  },
+  "input_tokens": 13152,
+  "label": "G-AH-02",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 13430,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 22.5,
+      "class": "facing",
+      "kind": "facing",
+      "relation": 0,
+      "wording": "facing"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "on"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 2,
+      "wording": "on"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 3,
+      "wording": "with"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Soft morning sun comes in low through the east window of the bedroom as the humanoid walks out past the end of the double bed, through the hall and into the living room to the television. The bedroom has the double bed, a bedside table with a lamp, a coat rack and a tall worn bookshelf; the living room has a long sofa facing the television on its cabinet, a coffee table on the rectangular rug, a lounge chair, a potted plant and a trash can. The bedroom door swings open ahead of it while it is still beside the bed, and a cleaning cart crosses the hall in front of it. It walks close past the bookshelf and the coat rack, and its shadow should be visible from the doorway camera.",
+  "task_prompt_sha256": "361aeea5cdf1e50c59fe1d0ab106302e8304da8ce37dd096683a98c59eeaa43f",
+  "usd": "0.008031"
+}

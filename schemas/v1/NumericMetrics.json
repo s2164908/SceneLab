@@ -1,0 +1,321 @@
+{
+  "$defs": {
+    "FramingMetrics": {
+      "additionalProperties": false,
+      "description": "Object-mask containment of the robot and the pipe mouth (V's measurable framing half).\n\nMeasured from the exact binary label masks, never from a model: for every frame in which the\nrobot is expected, how many ROBOT pixels exist and how many of them lie on the image border\n(a clipped subject), and for the exterior view of the far opening, how many PIPE_OPENING\npixels exist and how many lie on any of the four image borders (a cut-off mouth); a border\npixel is counted once, corners included.  A camera that points away\nfrom the exit, or a frame that shows only part of the emerging robot, is a visible defect the\nverifier can cite deterministically.",
+      "properties": {
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Flags",
+          "type": "array"
+        },
+        "measurable": {
+          "title": "Measurable",
+          "type": "boolean"
+        },
+        "opening_border_pixels": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Opening Border Pixels",
+          "type": "object"
+        },
+        "opening_pixels": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Opening Pixels",
+          "type": "object"
+        },
+        "robot_border_pixels": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Robot Border Pixels",
+          "type": "object"
+        },
+        "robot_pixels": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Robot Pixels",
+          "type": "object"
+        }
+      },
+      "required": [
+        "measurable"
+      ],
+      "title": "FramingMetrics",
+      "type": "object"
+    },
+    "LuminanceMetrics": {
+      "additionalProperties": false,
+      "description": "Masked linear-HDR luminance (0.2126R + 0.7152G + 0.0722B), interior-fixed t0/10/20.",
+      "properties": {
+        "exit_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Median"
+        },
+        "exit_mid_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Mid Ratio"
+        },
+        "exit_pixels": {
+          "default": 0,
+          "title": "Exit Pixels",
+          "type": "integer"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 32,
+          "title": "Flags",
+          "type": "array"
+        },
+        "measurable": {
+          "title": "Measurable",
+          "type": "boolean"
+        },
+        "mid_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mid Median"
+        },
+        "mid_pixels": {
+          "default": 0,
+          "title": "Mid Pixels",
+          "type": "integer"
+        },
+        "near_mid_ratio": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Near Mid Ratio"
+        },
+        "opening_median": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opening Median"
+        },
+        "opening_pixels": {
+          "default": 0,
+          "title": "Opening Pixels",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "measurable"
+      ],
+      "title": "LuminanceMetrics",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/NumericMetrics.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Independent measurements recomputed from XML/CSV/hierarchy/manifest (never from a model).",
+  "properties": {
+    "frame_ms_mean": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame Ms Mean"
+    },
+    "frame_ms_p95": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Frame Ms P95"
+    },
+    "framing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FramingMetrics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "goal_reached_time_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Goal Reached Time S"
+    },
+    "luminance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LuminanceMetrics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "max_wall_penetration_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Wall Penetration M"
+    },
+    "min_envelope_clearance_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Min Envelope Clearance M"
+    },
+    "moving_clearance_std_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Moving Clearance Std M"
+    },
+    "moving_velocity_std_m_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Moving Velocity Std M S"
+    },
+    "pipe_length_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipe Length M"
+    },
+    "robot_max_z_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Robot Max Z M"
+    },
+    "telemetry_finite": {
+      "title": "Telemetry Finite",
+      "type": "boolean"
+    },
+    "telemetry_rows": {
+      "title": "Telemetry Rows",
+      "type": "integer"
+    },
+    "wall_contact_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wall Contact Count"
+    }
+  },
+  "required": [
+    "manifest_sha256",
+    "telemetry_rows",
+    "telemetry_finite"
+  ],
+  "title": "NumericMetrics",
+  "type": "object"
+}

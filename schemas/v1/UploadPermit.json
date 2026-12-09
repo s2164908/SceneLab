@@ -1,0 +1,66 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/UploadPermit.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "artifact_id": {
+      "format": "uuid",
+      "title": "Artifact Id",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "headers": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 16,
+      "title": "Headers",
+      "type": "object"
+    },
+    "logical_name": {
+      "title": "Logical Name",
+      "type": "string"
+    },
+    "max_bytes": {
+      "maximum": 536870912,
+      "minimum": 0,
+      "title": "Max Bytes",
+      "type": "integer"
+    },
+    "method": {
+      "const": "PUT",
+      "default": "PUT",
+      "title": "Method",
+      "type": "string"
+    },
+    "storage_key": {
+      "title": "Storage Key",
+      "type": "string"
+    },
+    "upload_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Upload Url"
+    }
+  },
+  "required": [
+    "artifact_id",
+    "logical_name",
+    "storage_key",
+    "max_bytes",
+    "expires_at"
+  ],
+  "title": "UploadPermit",
+  "type": "object"
+}

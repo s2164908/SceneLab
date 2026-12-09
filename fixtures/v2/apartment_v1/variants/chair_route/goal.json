@@ -1,0 +1,166 @@
+{
+  "schema_version": "2.0",
+  "goal_id": "5a7f4c1e-3d2b-4c9a-9e61-0b2d3c4e5f61",
+  "family": "apartment_v1",
+  "prompt_sha256": "e082d3d15cde496717141cbda4ed27081e344db813073b82a900903d70104b4e",
+  "hard_constraints": [
+    {
+      "kind": "required_entity",
+      "id": "jackal_0",
+      "collection": "robots",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "cart_01",
+      "collection": "objects",
+      "asset_ids": [
+        "cleaning_cart"
+      ]
+    },
+    {
+      "kind": "required_entity",
+      "id": "hall",
+      "collection": "rooms",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "living",
+      "collection": "rooms",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "store",
+      "collection": "rooms",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "west_window",
+      "collection": "openings",
+      "asset_ids": []
+    }
+  ],
+  "relations": [
+    {
+      "kind": "on",
+      "a": "mug_01",
+      "b": "kitchen_table_01",
+      "c": null,
+      "params": {
+        "max_distance_m": null,
+        "max_angle_deg": null,
+        "min_clearance_m": null
+      }
+    },
+    {
+      "kind": "on",
+      "a": "tv_01",
+      "b": "tv_cabinet_01",
+      "c": null,
+      "params": {
+        "max_distance_m": null,
+        "max_angle_deg": null,
+        "min_clearance_m": null
+      }
+    }
+  ],
+  "protected_ids": [
+    "jackal_0",
+    "cart_01",
+    "thr_living"
+  ],
+  "protected_feature_ranges": {
+    "thr_living": {
+      "min": 0.0,
+      "max": 0.05
+    }
+  },
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "jackal_0",
+      "within_s": 30.0
+    },
+    {
+      "kind": "light_fixed",
+      "light_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-MOVE",
+      "subject_ids": [
+        "cart_01"
+      ],
+      "params": {
+        "robot_id": "jackal_0"
+      }
+    },
+    {
+      "id": "OB-LIGHT",
+      "subject_ids": [
+        "sun"
+      ],
+      "params": {
+        "light_poses": {},
+        "sun": {
+          "azimuth_deg": 250.0,
+          "elevation_deg": 30.0
+        }
+      }
+    },
+    {
+      "id": "OB-SHADOW",
+      "subject_ids": [
+        "jackal_0"
+      ],
+      "params": {
+        "camera": "doorway_fixed"
+      }
+    },
+    {
+      "id": "OB-PROX",
+      "subject_ids": [
+        "thr_living"
+      ],
+      "params": {
+        "robot_id": "jackal_0",
+        "max_distance_m": 0.0,
+        "min_count": 1
+      }
+    },
+    {
+      "id": "OB-ROBOT",
+      "subject_ids": [
+        "jackal_0"
+      ],
+      "params": {
+        "prefab_id": "jackal_ab_v1",
+        "start_region": {
+          "min_x": 0.5,
+          "min_z": 0.5,
+          "max_x": 2.0,
+          "max_z": 3.0
+        },
+        "goal_region": {
+          "min_x": 6.0,
+          "min_z": 1.0,
+          "max_x": 7.0,
+          "max_z": 2.0
+        },
+        "payload_required": true
+      }
+    }
+  ],
+  "test_profile": "room/jackal",
+  "required_views": [
+    "room_fixed",
+    "doorway_fixed",
+    "chase"
+  ]
+}

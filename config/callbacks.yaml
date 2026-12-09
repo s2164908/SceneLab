@@ -1,0 +1,8 @@
+# Pre-registered terminal-callback destinations. A run references one of these ids (`callback_id`);
+# a request can never carry an arbitrary URL. The signing secret is read from the named environment
+# variable and is never stored in this file.
+callbacks:
+  n8n_terminal:
+    description: n8n "WaitForTerminalCallback" webhook (production URL of the SceneLab workflow).
+    url: http://127.0.0.1:5678/webhook/scenelab-terminal
+    secret_env: SCENELAB_CALLBACK_SECRET_N8N

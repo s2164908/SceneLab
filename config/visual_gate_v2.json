@@ -1,0 +1,67 @@
+{
+  "critic": {
+    "model": {
+      "model_id": "claude-haiku-5-5",
+      "provider": "anthropic"
+    },
+    "prompt_template": "vision_critic",
+    "prompt_template_sha256": "b5bbf924d4941ceaf24517f94a1a8ddab9ceaf53c38c2202a8d9de0534ee40ae",
+    "role": {
+      "effort": "high",
+      "max_input_tokens": 160000,
+      "max_output_tokens": 16384,
+      "model_id": "claude-haiku-5-5",
+      "temperature": null
+    }
+  },
+  "decisions": {
+    "DEC-17": "calibrated against two independent AI agent raters, not human raters",
+    "DEC-44": "the same rule on the Claude Haiku 5.5 critic, calibrated over X1's twelve scenes against the same two agent raters (S3-B48); same-family agreement",
+    "DEC-7": "calibration amendments 1 (the exit region is the visible outdoor ground), 2 (the critic's other caveats are recorded and do not block) and 3 (the measured framing rules)",
+    "DEC-8": "an inclusive absolute exposure window of +/-2 EV around the unmodified reference's exit and mid medians"
+  },
+  "framing": {
+    "expected_robot_visible": [
+      "chase@t0",
+      "chase@t10",
+      "chase@t20",
+      "exterior_fixed@t20",
+      "interior_fixed@t10",
+      "interior_fixed@t20"
+    ],
+    "opening_frame": "exterior_fixed@t20"
+  },
+  "luminance": {
+    "exit_mid_min": 4.0,
+    "near_mid_min": 1.5,
+    "regions": {
+      "exit": 4,
+      "mid": 2,
+      "opening": 3
+    }
+  },
+  "options": {
+    "diagnostic_caveats_not_blocking": true,
+    "exposure_window": {
+      "exit_max": 0.965,
+      "exit_min": 0.06,
+      "mid_max": 0.0094,
+      "mid_min": 0.00059
+    }
+  },
+  "ordinal_floor": {
+    "dimensions": [
+      "prompt_adherence",
+      "expected_view_robot_visibility"
+    ],
+    "min_score": 3
+  },
+  "predicate_source_sha256": {
+    "calculate_framing": "b08e57c709c713b289a8d4614e32b0b5303bbdd744d8d53139b36e9865746147",
+    "calculate_luminance": "2f720b88d8698c6ae27eb6fa05b8a581130254c6b2e33625db7a2525f48a8385",
+    "evaluate_visual_gates": "77b04a08f83e3cc7ebf24203b946cf8626e638687649ba0f64035fe27ab6f87e"
+  },
+  "rater_rubric_sha256": "e4170b7958b95f3be7c2c8b50ae563842d21790fc7f0c8086fefc93cd7c9c6d8",
+  "rule_id": "visual-gate-v2",
+  "schema_version": "1.0"
+}

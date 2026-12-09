@@ -1,0 +1,452 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13937,
+      "output_tokens": 6238,
+      "raw": "{\"schema_version\": \"2.0\", \"family\": \"apartment_v1\", \"test_profile\": \"room/humanoid\", \"required_views\": [\"room_fixed\", \"doorway_fixed\"], \"protected_ids\": [\"hum_0\", \"cart_01\"], \"hard_constraints\": [{\"kind\": \"required_entity\", \"id\": \"hum_0\", \"collection\": \"robots\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"cart_01\", \"collection\": \"objects\", \"asset_ids\": [\"cleaning_cart\"]}, {\"kind\": \"required_entity\", \"id\": \"hall\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"living\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"kitchen\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"store\", \"collection\": \"rooms\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"west_window\", \"collection\": \"openings\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"lamp_hall\", \"collection\": \"lights\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"lamp_living\", \"collection\": \"lights\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"lamp_kitchen\", \"collection\": \"lights\", \"asset_ids\": []}], \"relations\": [], \"relation_wordings\": [], \"obligations\": [{\"id\": \"OB-ROBOT\", \"subject_ids\": [\"hum_0\"], \"params\": {\"prefab_id\": \"humanoid_kin_v1\", \"start_region\": {\"min_x\": 0.5, \"min_z\": 0.5, \"max_x\": 2.5, \"max_z\": 1.5}, \"goal_region\": {\"min_x\": 4.5, \"min_z\": 1.0, \"max_x\": 6.5, \"max_z\": 3.0}, \"payload_required\": false}}, {\"id\": \"OB-MOVE\", \"subject_ids\": [\"cart_01\"], \"params\": {\"robot_id\": \"hum_0\"}}, {\"id\": \"OB-LIGHT\", \"subject_ids\": [\"sun\", \"lamp_hall\", \"lamp_living\", \"lamp_kitchen\"], \"params\": {\"sun\": {\"azimuth_deg\": 255, \"elevation_deg\": 15}, \"light_poses\": {\"lamp_hall\": {\"position\": {\"x\": 1.5, \"y\": 2.4, \"z\": 2.0}, \"yaw_deg\": 0, \"pitch_deg\": 90, \"roll_deg\": 0}, \"lamp_living\": {\"position\": {\"x\": 5.5, \"y\": 2.4, \"z\": 2.0}, \"yaw_deg\": 0, \"pitch_deg\": 90, \"roll_deg\": 0}, \"lamp_kitchen\": {\"position\": {\"x\": 5.5, \"y\": 2.4, \"z\": 5.0}, \"yaw_deg\": 0, \"pitch_deg\": 90, \"roll_deg\": 0}}}}, {\"id\": \"OB-SHADOW\", \"subject_ids\": [\"hum_0\"], \"params\": {\"camera\": \"doorway_fixed\"}}], \"dynamic_requirements\": [{\"kind\": \"arrival\", \"robot_id\": \"hum_0\", \"within_s\": 30.0}, {\"kind\": \"light_fixed\", \"light_ids\": [\"sun\", \"lamp_hall\", \"lamp_living\", \"lamp_kitchen\"]}, {\"kind\": \"shadow_visible\", \"subject_ids\": [\"hum_0\"], \"camera\": \"doorway_fixed\"}]}",
+      "usd": "0.004513"
+    }
+  ],
+  "bindings": [
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/0/params/start_region",
+      "value": {
+        "max_x": 1.5,
+        "max_z": 2.0,
+        "min_x": 0.5,
+        "min_z": 1.0
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/0/params/goal_region",
+      "value": {
+        "max_x": 6.75,
+        "max_z": 1.75,
+        "min_x": 6.25,
+        "min_z": 1.25
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/2/params/sun",
+      "value": {
+        "azimuth_deg": 250.0,
+        "elevation_deg": 30.0
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/2/params/light_poses/lamp_hall",
+      "value": {
+        "pitch_deg": 0.0,
+        "position": {
+          "x": 1.5,
+          "y": 2.4,
+          "z": 2.0
+        },
+        "roll_deg": 0.0,
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/2/params/light_poses/lamp_living",
+      "value": {
+        "pitch_deg": 90.0,
+        "position": {
+          "x": 5.5,
+          "y": 2.5,
+          "z": 2.0
+        },
+        "roll_deg": 0.0,
+        "yaw_deg": 0.0
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/2/params/light_poses/lamp_kitchen",
+      "value": {
+        "pitch_deg": 0.0,
+        "position": {
+          "x": 5.5,
+          "y": 2.4,
+          "z": 5.0
+        },
+        "roll_deg": 0.0,
+        "yaw_deg": 0.0
+      }
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": {
+    "family": "apartment_v1",
+    "features": [
+      "thr_living"
+    ],
+    "lights": [
+      "sun",
+      "lamp_hall",
+      "lamp_kitchen",
+      "lamp_living"
+    ],
+    "motifs": [
+      "kitchen_chairs",
+      "kitchen_units",
+      "living_shelves",
+      "store_boxes"
+    ],
+    "objects": {
+      "armchair_01": {
+        "asset_id": "armchair_01"
+      },
+      "cart_01": {
+        "asset_id": "cleaning_cart"
+      },
+      "coat_rack_01": {
+        "asset_id": "coat_rack_standing"
+      },
+      "coffee_table_01": {
+        "asset_id": "table_coffee"
+      },
+      "door_store_leaf": {
+        "asset_id": "door_leaf"
+      },
+      "floor_lamp_01": {
+        "asset_id": "lamp_round_floor"
+      },
+      "kitchen_table_01": {
+        "asset_id": "round_wooden_table_02"
+      },
+      "mug_01": {
+        "asset_id": "mug"
+      },
+      "plant_01": {
+        "asset_id": "potted_plant"
+      },
+      "sofa_01": {
+        "asset_id": "lounge_sofa"
+      },
+      "trashcan_01": {
+        "asset_id": "trashcan"
+      },
+      "tv_01": {
+        "asset_id": "television_modern"
+      },
+      "tv_cabinet_01": {
+        "asset_id": "cabinet_television"
+      },
+      "wall_cabinet_01": {
+        "asset_id": "kitchen_cabinet_upper"
+      }
+    },
+    "openings": [
+      "door_kitchen",
+      "door_living",
+      "door_store",
+      "west_window"
+    ],
+    "robots": {
+      "hum_0": {
+        "prefab_id": "humanoid_kin_v1"
+      }
+    },
+    "rooms": {
+      "hall": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 0.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "kitchen": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 6.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          }
+        ]
+      },
+      "living": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "store": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          },
+          {
+            "x": 0.0,
+            "z": 6.0
+          }
+        ]
+      }
+    },
+    "zones": [
+      "z_hall",
+      "z_kitchen",
+      "z_living",
+      "z_store"
+    ]
+  },
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "lamp_hall",
+          "lamp_living",
+          "lamp_kitchen"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "8bb58efd-863d-4d4e-83f8-7f30a5d9c74d",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cart_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "living",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "kitchen",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "store",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "west_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "lamp_hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "lamp_living",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "lamp_kitchen",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 6.5,
+            "max_z": 3.0,
+            "min_x": 4.5,
+            "min_z": 1.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 2.5,
+            "max_z": 1.5,
+            "min_x": 0.5,
+            "min_z": 0.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "cart_01"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "lamp_hall": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 1.5,
+                "y": 2.4,
+                "z": 2.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            },
+            "lamp_kitchen": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 5.5,
+                "y": 2.4,
+                "z": 5.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            },
+            "lamp_living": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 5.5,
+                "y": 2.4,
+                "z": 2.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 255.0,
+            "elevation_deg": 15.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "lamp_hall",
+          "lamp_living",
+          "lamp_kitchen"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "64ba0a9b3d37ccca234aa9f22294a2e7d5fe3a24885bf4ca930e98bced8ef4eb",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "cart_01"
+    ],
+    "relations": [],
+    "required_views": [
+      "room_fixed",
+      "doorway_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/humanoid"
+  },
+  "input_tokens": 13937,
+  "label": "R09",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 6238,
+  "placeholders": [],
+  "relations_from_table": [],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "The humanoid walks from the hall into the living room while the late-afternoon sun shines in through the west window and casts long shadows across the floor. A cleaning cart is pushed from the hall towards the store room, and the lamps in the hall, living room and kitchen are on.",
+  "task_prompt_sha256": "64ba0a9b3d37ccca234aa9f22294a2e7d5fe3a24885bf4ca930e98bced8ef4eb",
+  "usd": "0.004513"
+}

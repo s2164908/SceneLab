@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "WriteClass": {
+      "enum": [
+        "layout",
+        "camera",
+        "object_placement",
+        "object_physics",
+        "object_motion",
+        "object_shadow_flags",
+        "robot_render",
+        "lighting",
+        "object_nav",
+        "navigation",
+        "robot_physics",
+        "robot_motion"
+      ],
+      "title": "WriteClass",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/RoleWriteMap.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One organisation's write map.  ``roles`` holds the fixed roles; ``scoped_classes`` are held\nby the zone owners (``scope = zone``: every ``owner_role`` named in ``/zones``) or the object\nowners (``scope = object``: given by the orchestrator's frozen partition).",
+  "properties": {
+    "organisation": {
+      "enum": [
+        "all",
+        "Fn",
+        "Hi",
+        "Hi-obj",
+        "Hy",
+        "Hy-inv"
+      ],
+      "title": "Organisation",
+      "type": "string"
+    },
+    "roles": {
+      "maxProperties": 8,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,31}$": {
+          "items": {
+            "$ref": "#/$defs/WriteClass"
+          },
+          "type": "array"
+        }
+      },
+      "title": "Roles",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "none",
+        "zone",
+        "object"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "scoped_classes": {
+      "items": {
+        "$ref": "#/$defs/WriteClass"
+      },
+      "title": "Scoped Classes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "organisation",
+    "roles",
+    "scope"
+  ],
+  "title": "RoleWriteMap",
+  "type": "object"
+}

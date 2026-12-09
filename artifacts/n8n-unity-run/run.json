@@ -1,0 +1,128 @@
+{
+  "accepted": true,
+  "budget_usd": null,
+  "bundle": {
+    "accepted": true,
+    "bundle_sha256": "5f4a56eaf89fa92e6ea2ee8e3950cddacf605844038ab95be83f037ddd43e895",
+    "path": "artifacts\\n8n-unity-run\\bundles\\97eb0dd5-5bbd-43d5-b28f-e47d11deb477",
+    "problems": [],
+    "run_id": "97eb0dd5-5bbd-43d5-b28f-e47d11deb477",
+    "verified": true
+  },
+  "candidates": 1,
+  "children": 0,
+  "condition": "B",
+  "debug_depth": 0,
+  "executor": "unity",
+  "exploration_rounds": 0,
+  "fixture": "pipe20",
+  "goal_fallback": true,
+  "inference_usd": 0.0,
+  "initial_candidates": 1,
+  "initial_hard_pass": 1,
+  "input_tokens": 0,
+  "invocations": 0,
+  "jobs": 4,
+  "live": false,
+  "note": "real Unity GPU evidence through the fenced job/commit path",
+  "output_tokens": 0,
+  "planner_scenes": 0,
+  "prompt_sha256": "7929a779d1dcfcfc2b7b10d0e5fee7569c549b5efb14c18237bebba131430f19",
+  "rankings": 0,
+  "resumed": true,
+  "run_id": "97eb0dd5-5bbd-43d5-b28f-e47d11deb477",
+  "scenes": [
+    {
+      "fallback_reason": "offline harness: a deterministic variant of the reference scene",
+      "origin": "fallback",
+      "scene_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "warnings": [
+        "the offline planner does not interpret the goal"
+      ]
+    }
+  ],
+  "schema_version": "1.0",
+  "search": false,
+  "seed": 11,
+  "simulated": false,
+  "status": "ACCEPTED",
+  "steps": [
+    "plan",
+    "generate",
+    "job-requested",
+    "execute:reference",
+    "critique:eligible",
+    "replay-scheduled",
+    "execute:final_replay",
+    "execute:final_replay",
+    "execute:final_replay",
+    "vision-gate:pass",
+    "vision-gate:pass",
+    "vision-gate:pass",
+    "finalize:ACCEPTED"
+  ],
+  "tasks": {},
+  "terminal_reason": null,
+  "v_calibrated": false,
+  "visual_gate_note": "the frozen V predicate is uncalibrated until the T11 human calibration; an acceptance here is a pipeline outcome, not a calibrated research acceptance",
+  "visual_gates": {
+    "pass": 3
+  },
+  "wall_seconds": 671.6676160999923,
+  "winner_candidate_id": "b479cfe1-1896-45ce-b1f2-26885a3d1fe6",
+  "winner_metrics": {
+    "frame_ms_mean": 0.008193204530313124,
+    "frame_ms_p95": 0.008,
+    "framing": {
+      "flags": [],
+      "measurable": true,
+      "opening_border_pixels": {
+        "exterior_fixed@t20": 0
+      },
+      "opening_pixels": {
+        "exterior_fixed@t20": 87456
+      },
+      "robot_border_pixels": {
+        "chase@t0": 0,
+        "chase@t10": 0,
+        "chase@t20": 0,
+        "exterior_fixed@t20": 0,
+        "interior_fixed@t10": 0,
+        "interior_fixed@t20": 0
+      },
+      "robot_pixels": {
+        "chase@t0": 17062,
+        "chase@t10": 17062,
+        "chase@t20": 17080,
+        "exterior_fixed@t20": 18131,
+        "interior_fixed@t10": 834,
+        "interior_fixed@t20": 194
+      }
+    },
+    "goal_reached_time_s": 19.5,
+    "luminance": {
+      "exit_median": 0.24119884679019452,
+      "exit_mid_ratio": 102.65643638595239,
+      "exit_pixels": 864,
+      "flags": [],
+      "measurable": true,
+      "mid_median": 0.002349573541432619,
+      "mid_pixels": 50166,
+      "near_mid_ratio": 67.72410569127186,
+      "opening_median": 0.1591227668493986,
+      "opening_pixels": 3840
+    },
+    "manifest_sha256": "65bc5277e556f58f469a252bedf7e9ce28a6e96b3ae4531f058d92d1ec6c3910",
+    "max_wall_penetration_m": 0.0,
+    "min_envelope_clearance_m": 0.745243,
+    "moving_clearance_std_m": 0.008505666118962824,
+    "moving_velocity_std_m_s": 0.0,
+    "pipe_length_m": 20.0,
+    "robot_max_z_m": 21.0,
+    "telemetry_finite": true,
+    "telemetry_rows": 1501,
+    "wall_contact_count": 0
+  },
+  "winner_score": 0.25,
+  "worker_seconds": 667.3403987000347
+}

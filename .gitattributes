@@ -1,0 +1,97 @@
+# Determinism across hosts (plan M0).
+#
+# The immutable Unity template hash, the fixture hashes recorded in handoffs and the schema set hash are
+# all computed from file *bytes*. A checkout that turns LF into CRLF (core.autocrlf=true on Windows)
+# therefore changes those hashes and makes them host-specific. Every text file below is LF in the
+# working tree on every host, whatever core.autocrlf says, and images/EXR are binary and never
+# normalised. This file must exist before any Unity template file does.
+
+* text=auto eol=lf
+
+# Source, configuration, specifications and generated schemas: always LF.
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.py text eol=lf
+*.pyi text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.xml text eol=lf
+*.sql text eol=lf
+*.ini text eol=lf
+*.lock text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+
+# Unity text assets (the template uses Force Text serialization and Visible Meta Files).
+*.asmdef text eol=lf
+*.asmref text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.mat text eol=lf
+*.meta text eol=lf
+*.shader text eol=lf
+*.shadergraph text eol=lf
+*.hlsl text eol=lf
+*.cginc text eol=lf
+*.compute text eol=lf
+*.uss text eol=lf
+*.uxml text eol=lf
+*.inputactions text eol=lf
+# `.asset` is text under Force Text serialization but may be binary elsewhere: detect, do not force.
+*.asset text=auto eol=lf
+
+# Raw evidence captured from Unity keeps its exact bytes. Manifests record the SHA-256 of these files, and
+# Unity on Windows writes CRLF, so normalising them to LF would make the recorded hashes unreproducible
+# from a checkout. (Generated JSON/CSV evidence is written with LF by our own tools and stays normalised.)
+artifacts/**/*.log -text
+artifacts/**/*.xml -text
+
+# Windows command scripts need CRLF to run reliably (labels/goto).
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary: never normalised, never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.psd binary
+*.dds binary
+*.ico binary
+*.exr binary
+*.hdr binary
+*.fbx binary
+*.blend binary
+*.glb binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.gz binary
+*.tgz binary
+*.7z binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.exe binary
+*.pdb binary
+*.mdb binary
+*.lib binary
+*.a binary
+*.unitypackage binary

@@ -1,0 +1,1106 @@
+{
+ "yard-ref": {
+  "passed": true,
+  "seeds": {
+   "seed_11": {
+    "parts": {
+     "summary": {
+      "dm1a_value": 0.919028,
+      "dm1a_passed": true,
+      "dm1a_failing": [],
+      "unmeasured": [],
+      "dm1b_value": 0.0,
+      "dm1b_passed": true,
+      "samples": 101,
+      "measured_caster_samples": 27,
+      "proxies": {
+       "jackal_0": "parts"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 20,
+       "statuses": {
+        "measured": 20,
+        "overlapped": 20,
+        "occluded": 24
+       },
+       "min": 0.970309,
+       "p05": 0.97664,
+       "median": 0.9809505000000001,
+       "max": 0.993664
+      },
+      "jackal_0/gate_fixed": {
+       "measured": 1,
+       "statuses": {
+        "overlapped": 1,
+        "measured": 1,
+        "occluded": 1
+       },
+       "min": 0.919028,
+       "p05": 0.919028,
+       "median": 0.919028,
+       "max": 0.919028
+      },
+      "jackal_0/yard_fixed": {
+       "measured": 6,
+       "statuses": {
+        "off_image": 13,
+        "occluded": 3,
+        "below_floor": 2,
+        "measured": 6,
+        "overlapped": 10
+       },
+       "min": 0.942584,
+       "p05": 0.942584,
+       "median": 0.9581635,
+       "max": 0.981651
+      }
+     },
+     "max_ghost_by_camera": {
+      "yard_fixed": 0.0,
+      "gate_fixed": 0.0,
+      "chase": 0.0
+     }
+    },
+    "box": {
+     "summary": {
+      "dm1a_value": 0.487871,
+      "dm1a_passed": false,
+      "dm1a_failing": [
+       "jackal_0"
+      ],
+      "unmeasured": [],
+      "dm1b_value": 0.0,
+      "dm1b_passed": true,
+      "samples": 101,
+      "measured_caster_samples": 47,
+      "proxies": {
+       "jackal_0": "box"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 44,
+       "statuses": {
+        "measured": 44,
+        "overlapped": 20
+       },
+       "min": 0.489293,
+       "p05": 0.518558,
+       "median": 0.6183655,
+       "max": 0.724026
+      },
+      "jackal_0/gate_fixed": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 1,
+        "below_floor": 1,
+        "occluded": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/yard_fixed": {
+       "measured": 3,
+       "statuses": {
+        "off_image": 13,
+        "occluded": 6,
+        "below_floor": 2,
+        "measured": 3,
+        "overlapped": 10
+       },
+       "min": 0.487871,
+       "p05": 0.487871,
+       "median": 0.547368,
+       "max": 0.547368
+      }
+     },
+     "max_ghost_by_camera": {
+      "yard_fixed": 0.0,
+      "gate_fixed": 0.0,
+      "chase": 0.0
+     }
+    },
+    "parts_per_robot": {
+     "jackal_0": 7
+    },
+    "part_names": [
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-base/jackal-base_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0"
+    ],
+    "triplets": [
+     {
+      "frame": "chase_t0",
+      "exr_bytes": 2968002,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0144,
+      "labels": {
+       "none": 108157,
+       "robot": 7310,
+       "floor": 639930,
+       "feature": 20824,
+       "mover": 5424,
+       "object": 139955
+      }
+     },
+     {
+      "frame": "gate_fixed_t0",
+      "exr_bytes": 2133828,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0127,
+      "labels": {
+       "none": 395989,
+       "robot": 322,
+       "floor": 392856,
+       "feature": 18276,
+       "mover": 23437,
+       "prop": 1655,
+       "object": 89065
+      }
+     },
+     {
+      "frame": "yard_fixed_t0",
+      "exr_bytes": 2035632,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.008,
+      "labels": {
+       "none": 381459,
+       "floor": 388009,
+       "feature": 6176,
+       "mover": 9687,
+       "prop": 1199,
+       "object": 135070
+      }
+     },
+     {
+      "frame": "chase_t10",
+      "exr_bytes": 3161699,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0103,
+      "labels": {
+       "none": 124130,
+       "robot": 7296,
+       "floor": 671423,
+       "feature": 4737,
+       "mover": 31409,
+       "prop": 2172,
+       "object": 80433
+      }
+     },
+     {
+      "frame": "gate_fixed_t10",
+      "exr_bytes": 2148286,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0128,
+      "labels": {
+       "none": 399515,
+       "robot": 893,
+       "floor": 403439,
+       "feature": 18548,
+       "mover": 8436,
+       "prop": 1655,
+       "object": 89114
+      }
+     },
+     {
+      "frame": "yard_fixed_t10",
+      "exr_bytes": 2018416,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0079,
+      "labels": {
+       "none": 381459,
+       "floor": 382811,
+       "feature": 7020,
+       "mover": 14041,
+       "prop": 1199,
+       "object": 135070
+      }
+     },
+     {
+      "frame": "chase_t20",
+      "exr_bytes": 2760303,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0133,
+      "labels": {
+       "none": 222703,
+       "robot": 7369,
+       "floor": 637136,
+       "feature": 26139,
+       "object": 28253
+      }
+     },
+     {
+      "frame": "gate_fixed_t20",
+      "exr_bytes": 2135748,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0128,
+      "labels": {
+       "none": 399515,
+       "robot": 12545,
+       "floor": 391787,
+       "feature": 18548,
+       "mover": 8436,
+       "prop": 1655,
+       "object": 89114
+      }
+     },
+     {
+      "frame": "yard_fixed_t20",
+      "exr_bytes": 2018652,
+      "png_vs_srgb_exr_max": 1.0,
+      "png_vs_srgb_exr_mean": 0.0079,
+      "labels": {
+       "none": 381459,
+       "robot": 1111,
+       "floor": 381700,
+       "feature": 7020,
+       "mover": 14041,
+       "prop": 1199,
+       "object": 135070
+      }
+     }
+    ],
+    "view_regions": [
+     {
+      "frame": "chase_t0",
+      "camera": "chase",
+      "t": 0.0,
+      "robot_px": 7310,
+      "region": "chase_square",
+      "region_px": 52122,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.450828
+     },
+     {
+      "frame": "gate_fixed_t0",
+      "camera": "gate_fixed",
+      "t": 0.0,
+      "robot_px": 322,
+      "region": "start_region",
+      "region_px": 1254,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.507959
+     },
+     {
+      "frame": "yard_fixed_t0",
+      "camera": "yard_fixed",
+      "t": 0.0,
+      "robot_px": 0,
+      "region": "goal_region",
+      "region_px": 6421,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.240079
+     },
+     {
+      "frame": "chase_t10",
+      "camera": "chase",
+      "t": 10.0,
+      "robot_px": 7296,
+      "region": "chase_square",
+      "region_px": 51820,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.185579
+     },
+     {
+      "frame": "gate_fixed_t10",
+      "camera": "gate_fixed",
+      "t": 10.0,
+      "robot_px": 893,
+      "region": "start_region",
+      "region_px": 1254,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.499966
+     },
+     {
+      "frame": "yard_fixed_t10",
+      "camera": "yard_fixed",
+      "t": 10.0,
+      "robot_px": 0,
+      "region": "goal_region",
+      "region_px": 6421,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.240079
+     },
+     {
+      "frame": "chase_t20",
+      "camera": "chase",
+      "t": 20.0,
+      "robot_px": 7369,
+      "region": "chase_square",
+      "region_px": 51638,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.207375
+     },
+     {
+      "frame": "gate_fixed_t20",
+      "camera": "gate_fixed",
+      "t": 20.0,
+      "robot_px": 12545,
+      "region": "start_region",
+      "region_px": 1254,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.499966
+     },
+     {
+      "frame": "yard_fixed_t20",
+      "camera": "yard_fixed",
+      "t": 20.0,
+      "robot_px": 1111,
+      "region": "goal_region",
+      "region_px": 6421,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.240079
+     }
+    ],
+    "capture_problems": [],
+    "wall_seconds": 12.757,
+    "injection": null
+   }
+  }
+ },
+ "apt-ref": {
+  "passed": true,
+  "seeds": {
+   "seed_11": {
+    "parts": {
+     "summary": {
+      "dm1a_value": null,
+      "dm1a_passed": null,
+      "dm1a_failing": [],
+      "unmeasured": [
+       "jackal_0"
+      ],
+      "dm1b_value": 0.0,
+      "dm1b_passed": true,
+      "samples": 101,
+      "measured_caster_samples": 0,
+      "proxies": {
+       "jackal_0": "parts"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 63,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/doorway_fixed": {
+       "measured": 0,
+       "statuses": {
+        "off_image": 4,
+        "overlapped": 29,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/room_fixed": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 3
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "max_ghost_by_camera": {
+      "room_fixed": 0.0,
+      "doorway_fixed": 0.0,
+      "chase": 0.0
+     }
+    },
+    "box": {
+     "summary": {
+      "dm1a_value": null,
+      "dm1a_passed": null,
+      "dm1a_failing": [],
+      "unmeasured": [
+       "jackal_0"
+      ],
+      "dm1b_value": 0.493506,
+      "dm1b_passed": false,
+      "samples": 101,
+      "measured_caster_samples": 0,
+      "proxies": {
+       "jackal_0": "box"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 63,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/doorway_fixed": {
+       "measured": 0,
+       "statuses": {
+        "off_image": 4,
+        "overlapped": 29,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/room_fixed": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 3
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "max_ghost_by_camera": {
+      "room_fixed": 0.293466,
+      "doorway_fixed": 0.0,
+      "chase": 0.493506
+     }
+    },
+    "parts_per_robot": {
+     "jackal_0": 7
+    },
+    "part_names": [
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-base/jackal-base_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0"
+    ],
+    "triplets": [
+     {
+      "frame": "chase_t0",
+      "exr_bytes": 1384845,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 23614,
+       "floor": 482047,
+       "wall": 238361,
+       "feature": 2575,
+       "mover": 165347,
+       "prop": 1364,
+       "object": 8292
+      }
+     },
+     {
+      "frame": "doorway_fixed_t0",
+      "exr_bytes": 1152225,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "none": 4313,
+       "floor": 166479,
+       "wall": 692033,
+       "object": 58775
+      }
+     },
+     {
+      "frame": "room_fixed_t0",
+      "exr_bytes": 1725852,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 76,
+       "floor": 361364,
+       "wall": 169841,
+       "feature": 1307,
+       "prop": 49714,
+       "object": 339298
+      }
+     },
+     {
+      "frame": "chase_t10",
+      "exr_bytes": 1865519,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 7308,
+       "floor": 230958,
+       "wall": 322951,
+       "prop": 104259,
+       "object": 256124
+      }
+     },
+     {
+      "frame": "doorway_fixed_t10",
+      "exr_bytes": 1158740,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "none": 4313,
+       "robot": 1301,
+       "floor": 165178,
+       "wall": 692033,
+       "object": 58775
+      }
+     },
+     {
+      "frame": "room_fixed_t10",
+      "exr_bytes": 1831423,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 15158,
+       "floor": 344354,
+       "wall": 169841,
+       "feature": 1307,
+       "mover": 1928,
+       "prop": 49714,
+       "object": 339298
+      }
+     },
+     {
+      "frame": "chase_t20",
+      "exr_bytes": 1865400,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 7308,
+       "floor": 230958,
+       "wall": 322952,
+       "prop": 104257,
+       "object": 256125
+      }
+     },
+     {
+      "frame": "doorway_fixed_t20",
+      "exr_bytes": 1158742,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "none": 4313,
+       "robot": 1301,
+       "floor": 165178,
+       "wall": 692033,
+       "object": 58775
+      }
+     },
+     {
+      "frame": "room_fixed_t20",
+      "exr_bytes": 1824252,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 15158,
+       "floor": 346282,
+       "wall": 169841,
+       "feature": 1307,
+       "prop": 49714,
+       "object": 339298
+      }
+     }
+    ],
+    "view_regions": [
+     {
+      "frame": "chase_t0",
+      "camera": "chase",
+      "t": 0.0,
+      "robot_px": 23614,
+      "region": "chase_square",
+      "region_px": 170404,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.202591
+     },
+     {
+      "frame": "doorway_fixed_t0",
+      "camera": "doorway_fixed",
+      "t": 0.0,
+      "robot_px": 0,
+      "region": "goal_region",
+      "region_px": 5984,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.186181
+     },
+     {
+      "frame": "room_fixed_t0",
+      "camera": "room_fixed",
+      "t": 0.0,
+      "robot_px": 76,
+      "region": "goal_region",
+      "region_px": 66111,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.112981
+     },
+     {
+      "frame": "chase_t10",
+      "camera": "chase",
+      "t": 10.0,
+      "robot_px": 7308,
+      "region": "chase_square",
+      "region_px": 51495,
+      "seen_share": 0.823614,
+      "wall_share": 0.093912,
+      "floor_median_luminance": 0.078521
+     },
+     {
+      "frame": "doorway_fixed_t10",
+      "camera": "doorway_fixed",
+      "t": 10.0,
+      "robot_px": 1301,
+      "region": "goal_region",
+      "region_px": 5984,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.191146
+     },
+     {
+      "frame": "room_fixed_t10",
+      "camera": "room_fixed",
+      "t": 10.0,
+      "robot_px": 15158,
+      "region": "goal_region",
+      "region_px": 66111,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.084341
+     },
+     {
+      "frame": "chase_t20",
+      "camera": "chase",
+      "t": 20.0,
+      "robot_px": 7308,
+      "region": "chase_square",
+      "region_px": 51495,
+      "seen_share": 0.823614,
+      "wall_share": 0.093912,
+      "floor_median_luminance": 0.078521
+     },
+     {
+      "frame": "doorway_fixed_t20",
+      "camera": "doorway_fixed",
+      "t": 20.0,
+      "robot_px": 1301,
+      "region": "goal_region",
+      "region_px": 5984,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.191146
+     },
+     {
+      "frame": "room_fixed_t20",
+      "camera": "room_fixed",
+      "t": 20.0,
+      "robot_px": 15158,
+      "region": "goal_region",
+      "region_px": 66111,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.084341
+     }
+    ],
+    "capture_problems": [],
+    "wall_seconds": 12.023,
+    "injection": null
+   }
+  }
+ },
+ "apt-dev": {
+  "passed": true,
+  "seeds": {
+   "seed_11": {
+    "parts": {
+     "summary": {
+      "dm1a_value": null,
+      "dm1a_passed": null,
+      "dm1a_failing": [],
+      "unmeasured": [
+       "jackal_0"
+      ],
+      "dm1b_value": 0.0,
+      "dm1b_passed": true,
+      "samples": 101,
+      "measured_caster_samples": 0,
+      "proxies": {
+       "jackal_0": "parts"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 63,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/doorway_fixed": {
+       "measured": 0,
+       "statuses": {
+        "off_image": 4,
+        "overlapped": 29,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/room_fixed": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 3
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "max_ghost_by_camera": {
+      "room_fixed": 0.0,
+      "doorway_fixed": 0.0,
+      "chase": 0.0
+     }
+    },
+    "box": {
+     "summary": {
+      "dm1a_value": null,
+      "dm1a_passed": null,
+      "dm1a_failing": [],
+      "unmeasured": [
+       "jackal_0"
+      ],
+      "dm1b_value": 9e-06,
+      "dm1b_passed": true,
+      "samples": 101,
+      "measured_caster_samples": 0,
+      "proxies": {
+       "jackal_0": "box"
+      },
+      "problems": []
+     },
+     "per_camera": {
+      "jackal_0/chase": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 63,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/doorway_fixed": {
+       "measured": 0,
+       "statuses": {
+        "off_image": 4,
+        "overlapped": 29,
+        "below_floor": 1
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      },
+      "jackal_0/room_fixed": {
+       "measured": 0,
+       "statuses": {
+        "overlapped": 3
+       },
+       "min": null,
+       "p05": null,
+       "median": null,
+       "max": null
+      }
+     },
+     "max_ghost_by_camera": {
+      "room_fixed": 0.0,
+      "doorway_fixed": 0.0,
+      "chase": 9e-06
+     }
+    },
+    "parts_per_robot": {
+     "jackal_0": 7
+    },
+    "part_names": [
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-base/jackal-base_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/Visuals/unnamed/jackal-fender/jackal-fender_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/rear_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_right_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0",
+     "jackal_ab_v1/base_link/chassis_link/front_left_wheel_link/Visuals/unnamed/jackal-wheel/jackal-wheel_0"
+    ],
+    "triplets": [
+     {
+      "frame": "chase_t0",
+      "exr_bytes": 1333007,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 18055,
+       "floor": 343390,
+       "wall": 225665,
+       "feature": 2771,
+       "mover": 170533,
+       "prop": 4264,
+       "object": 156922
+      }
+     },
+     {
+      "frame": "doorway_fixed_t0",
+      "exr_bytes": 1067380,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "floor": 158633,
+       "wall": 713554,
+       "prop": 16954,
+       "object": 32459
+      }
+     },
+     {
+      "frame": "room_fixed_t0",
+      "exr_bytes": 1278303,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 727,
+       "floor": 334194,
+       "wall": 240108,
+       "feature": 1550,
+       "prop": 41815,
+       "object": 303206
+      }
+     },
+     {
+      "frame": "chase_t10",
+      "exr_bytes": 1606742,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 7309,
+       "floor": 165199,
+       "wall": 387004,
+       "prop": 45497,
+       "object": 316591
+      }
+     },
+     {
+      "frame": "doorway_fixed_t10",
+      "exr_bytes": 1088494,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 1677,
+       "floor": 156956,
+       "wall": 713554,
+       "prop": 16954,
+       "object": 32459
+      }
+     },
+     {
+      "frame": "room_fixed_t10",
+      "exr_bytes": 1377153,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 15222,
+       "floor": 316232,
+       "wall": 240108,
+       "feature": 1550,
+       "mover": 3467,
+       "prop": 41815,
+       "object": 303206
+      }
+     },
+     {
+      "frame": "chase_t20",
+      "exr_bytes": 1606865,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 7309,
+       "floor": 165047,
+       "wall": 387114,
+       "prop": 45600,
+       "object": 316530
+      }
+     },
+     {
+      "frame": "doorway_fixed_t20",
+      "exr_bytes": 1088562,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 1676,
+       "floor": 156957,
+       "wall": 713554,
+       "prop": 16954,
+       "object": 32459
+      }
+     },
+     {
+      "frame": "room_fixed_t20",
+      "exr_bytes": 1366816,
+      "png_vs_srgb_exr_max": 0.0,
+      "png_vs_srgb_exr_mean": 0.0,
+      "labels": {
+       "robot": 15253,
+       "floor": 319668,
+       "wall": 240108,
+       "feature": 1550,
+       "prop": 41815,
+       "object": 303206
+      }
+     }
+    ],
+    "view_regions": [
+     {
+      "frame": "chase_t0",
+      "camera": "chase",
+      "t": 0.0,
+      "robot_px": 18055,
+      "region": "chase_square",
+      "region_px": 184939,
+      "seen_share": 0.985666,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.203089
+     },
+     {
+      "frame": "doorway_fixed_t0",
+      "camera": "doorway_fixed",
+      "t": 0.0,
+      "robot_px": 0,
+      "region": "goal_region",
+      "region_px": 8288,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.155494
+     },
+     {
+      "frame": "room_fixed_t0",
+      "camera": "room_fixed",
+      "t": 0.0,
+      "robot_px": 727,
+      "region": "goal_region",
+      "region_px": 66062,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.082116
+     },
+     {
+      "frame": "chase_t10",
+      "camera": "chase",
+      "t": 10.0,
+      "robot_px": 7309,
+      "region": "chase_square",
+      "region_px": 51899,
+      "seen_share": 0.585426,
+      "wall_share": 0.298233,
+      "floor_median_luminance": 0.072722
+     },
+     {
+      "frame": "doorway_fixed_t10",
+      "camera": "doorway_fixed",
+      "t": 10.0,
+      "robot_px": 1677,
+      "region": "goal_region",
+      "region_px": 8288,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.167725
+     },
+     {
+      "frame": "room_fixed_t10",
+      "camera": "room_fixed",
+      "t": 10.0,
+      "robot_px": 15222,
+      "region": "goal_region",
+      "region_px": 66062,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.066635
+     },
+     {
+      "frame": "chase_t20",
+      "camera": "chase",
+      "t": 20.0,
+      "robot_px": 7309,
+      "region": "chase_square",
+      "region_px": 51899,
+      "seen_share": 0.584501,
+      "wall_share": 0.299119,
+      "floor_median_luminance": 0.072665
+     },
+     {
+      "frame": "doorway_fixed_t20",
+      "camera": "doorway_fixed",
+      "t": 20.0,
+      "robot_px": 1676,
+      "region": "goal_region",
+      "region_px": 8288,
+      "seen_share": 0.5,
+      "wall_share": 0.5,
+      "floor_median_luminance": 0.167702
+     },
+     {
+      "frame": "room_fixed_t20",
+      "camera": "room_fixed",
+      "t": 20.0,
+      "robot_px": 15253,
+      "region": "goal_region",
+      "region_px": 66062,
+      "seen_share": 1.0,
+      "wall_share": 0.0,
+      "floor_median_luminance": 0.066641
+     }
+    ],
+    "capture_problems": [],
+    "wall_seconds": 11.455,
+    "injection": null
+   }
+  }
+ }
+}

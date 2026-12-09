@@ -1,0 +1,40 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/ImplementationDraft.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evidence_ids": {
+      "items": {
+        "maxLength": 170,
+        "pattern": "^(frame|metric|artifact|finding|gate|search|log):[A-Za-z0-9_.:@\\-]{1,150}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "extension_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extension Source"
+    },
+    "rationale": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "rationale"
+  ],
+  "title": "ImplementationDraft",
+  "type": "object"
+}

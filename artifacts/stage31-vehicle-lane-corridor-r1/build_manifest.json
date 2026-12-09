@@ -1,0 +1,71 @@
+{
+  "bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collision_detection": "Discrete",
+      "id": "ground",
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 0,
+      "collection": "actors",
+      "collision_detection": "ContinuousDynamic",
+      "id": "pvc_ball_v1",
+      "mass_kg": 0.7200000286102295,
+      "material_bounciness": 0.550000011920929,
+      "material_id": "pvc",
+      "placeholder": true,
+      "provides_contacts": true,
+      "role": "dynamic_actor"
+    }
+  ],
+  "builder_version": "3.1.0",
+  "capability": 1,
+  "control_scene_path": null,
+  "control_scene_sha256": null,
+  "control_spec_sha256": null,
+  "fixed_step_s": 0.019999999552965164,
+  "goal_sha256": null,
+  "materials": {
+    "materials": [
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.699999988079071,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.800000011920929
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.550000011920929,
+        "dynamic_friction": 0.4000000059604645,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      }
+    ],
+    "pair_overrides": [
+      {
+        "friction": 0.6000000238418579,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.550000011920929
+      }
+    ]
+  },
+  "physics_step_s": 0.004999999888241291,
+  "scene_id": "v3_step_probe",
+  "scene_path": "Assets/SceneLabV3/Scenes/episode.unity",
+  "scene_sha256": "90b06b657d03ba9c385f83874425fc7d36d3684884a5942cf97cdbfaa1a36d4f",
+  "schema_version": "stage31-build-manifest/v1",
+  "spec_sha256": "28e248c7c9dab6e97fb3df3937c77dff9235320c663d7c7dfa7faf1067292624",
+  "steps_per_frame": 4,
+  "task_id": "v3-step-probe"
+}

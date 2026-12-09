@@ -1,0 +1,115 @@
+{
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "jackal_0",
+      "within_s": 30.0
+    },
+    {
+      "kind": "light_fixed",
+      "light_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "family": "apartment_v1",
+  "goal_id": "d9035819-df08-4f16-a568-1420ebeb6f6b",
+  "hard_constraints": [
+    {
+      "asset_ids": [],
+      "collection": "robots",
+      "id": "jackal_0",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "hall",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "kitchen",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "store",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "openings",
+      "id": "west_window",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "cleaning_cart"
+      ],
+      "collection": "objects",
+      "id": "cart_01",
+      "kind": "required_entity"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-ROBOT",
+      "params": {
+        "goal_region": {
+          "max_x": 6.25,
+          "max_z": 1.75,
+          "min_x": 5.75,
+          "min_z": 1.25
+        },
+        "payload_required": true,
+        "prefab_id": "jackal_ab_v1",
+        "start_region": {
+          "max_x": 1.5,
+          "max_z": 2.0,
+          "min_x": 0.5,
+          "min_z": 1.0
+        }
+      },
+      "subject_ids": [
+        "jackal_0"
+      ]
+    },
+    {
+      "id": "OB-MOVE",
+      "params": {
+        "robot_id": "jackal_0"
+      },
+      "subject_ids": [
+        "cart_01"
+      ]
+    },
+    {
+      "id": "OB-LIGHT",
+      "params": {
+        "light_poses": {},
+        "sun": {
+          "azimuth_deg": 250.0,
+          "elevation_deg": 30.0
+        }
+      },
+      "subject_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "prompt_sha256": "66131209b3e236cc8c3008e074ba2968d763ff946cdf8f8b6d20c8a0fccbbbbf",
+  "protected_feature_ranges": {},
+  "protected_ids": [
+    "jackal_0",
+    "cart_01"
+  ],
+  "relations": [],
+  "required_views": [
+    "room_fixed"
+  ],
+  "schema_version": "2.0",
+  "test_profile": "room/jackal"
+}

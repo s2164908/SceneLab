@@ -1,0 +1,115 @@
+{
+  "after_loss": {
+    "editors": [],
+    "jobs": [
+      {
+        "attempt": 1,
+        "committed": false,
+        "error_code": null,
+        "fencing_token": 1,
+        "id": "60c92343-7268-5102-94ed-06f2b15b5e85",
+        "kind": "reference",
+        "lease_expires_at": "2026-10-14T14:06:17.845162+11:00",
+        "lease_owner": "pipeline-worker-01",
+        "manifest_attempt": null,
+        "manifest_token": null,
+        "seed": 11,
+        "status": "RUNNING"
+      }
+    ]
+  },
+  "check": "WS2 item 8 / T05: a real job's evidence reaches the store, then the driver dies before the commit",
+  "fault": "JobRepository.commit_result replaced by os._exit(137) in the first driver only (the A2-009 seam)",
+  "jobs_final": [
+    {
+      "attempt": 2,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 3,
+      "id": "60c92343-7268-5102-94ed-06f2b15b5e85",
+      "kind": "reference",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "2",
+      "manifest_token": "3",
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "9b1cae07-3a0e-4f40-9ac0-e767401bf9f2",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "98382f45-d70c-4464-8d82-59159d758fa6",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "370a415f-8fce-43ed-b403-291392c29d6a",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "run_final": {
+    "cancel_requested": false,
+    "created_at": "2026-10-14T14:03:52.424081+11:00",
+    "id": "4fa37c18-1d11-46cb-a2ec-1949c658561d",
+    "status": "ACCEPTED",
+    "terminal_reason": null
+  },
+  "run_id": "4fa37c18-1d11-46cb-a2ec-1949c658561d",
+  "timeline": [
+    {
+      "at": "2026-10-14T03:05:51.594071+00:00",
+      "code": 137,
+      "event": "driver exited inside commit_result",
+      "run_id": "4fa37c18-1d11-46cb-a2ec-1949c658561d",
+      "stored_files": 33
+    },
+    {
+      "at": "2026-10-14T03:06:31.620966+00:00",
+      "code": 0,
+      "event": "recover-run started (exit code recorded when it finished)"
+    },
+    {
+      "at": "2026-10-14T03:06:32.537601+00:00",
+      "code": 0,
+      "event": "run --resume started (exit code recorded when it finished)"
+    }
+  ],
+  "workspaces": [
+    "370a415f-8fce-43ed-b403-291392c29d6a-a1",
+    "60c92343-7268-5102-94ed-06f2b15b5e85-a1",
+    "60c92343-7268-5102-94ed-06f2b15b5e85-a2",
+    "98382f45-d70c-4464-8d82-59159d758fa6-a1",
+    "9b1cae07-3a0e-4f40-9ac0-e767401bf9f2-a1"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "capture_delta_time_s": 0.019999999552965164,
+  "complete": true,
+  "fixed_delta_time_s": 0.02,
+  "graphics_api": "Vulkan",
+  "holds": true,
+  "item": "S3-B24 S-STEP",
+  "logs": [],
+  "route": "Time.captureDeltaTime = fixedDeltaTime",
+  "scenarios": [
+    {
+      "delta_time_max_s": 0.02,
+      "delta_time_min_s": 0.02,
+      "expected_elapsed_s": 31.999999,
+      "first_frame_steps": 1,
+      "fixed_time_elapsed_s": 31.999989,
+      "frames": 1600,
+      "frames_with_exactly_one_step": 1600,
+      "game_time_elapsed_s": 31.999989,
+      "scenario": "plain",
+      "steps_per_frame_histogram": {
+        "1": 1600
+      },
+      "wall_seconds": 0.554
+    },
+    {
+      "delta_time_max_s": 0.02,
+      "delta_time_min_s": 0.02,
+      "expected_elapsed_s": 31.999999,
+      "first_frame_steps": 1,
+      "fixed_time_elapsed_s": 31.999989,
+      "frames": 1600,
+      "frames_with_exactly_one_step": 1600,
+      "game_time_elapsed_s": 31.999989,
+      "scenario": "render",
+      "steps_per_frame_histogram": {
+        "1": 1600
+      },
+      "wall_seconds": 4.632
+    },
+    {
+      "delta_time_max_s": 0.02,
+      "delta_time_min_s": 0.02,
+      "expected_elapsed_s": 31.999999,
+      "first_frame_steps": 1,
+      "fixed_time_elapsed_s": 31.999989,
+      "frames": 1600,
+      "frames_with_exactly_one_step": 1600,
+      "game_time_elapsed_s": 31.999989,
+      "scenario": "stall",
+      "steps_per_frame_histogram": {
+        "1": 1600
+      },
+      "wall_seconds": 10.33
+    },
+    {
+      "delta_time_max_s": 0.01,
+      "delta_time_min_s": 0.01,
+      "expected_elapsed_s": 31.999999,
+      "first_frame_steps": 1,
+      "fixed_time_elapsed_s": 15.999994,
+      "frames": 1600,
+      "frames_with_exactly_one_step": 800,
+      "game_time_elapsed_s": 15.999989,
+      "scenario": "timescale",
+      "steps_per_frame_histogram": {
+        "0": 800,
+        "1": 800
+      },
+      "wall_seconds": 0.542
+    },
+    {
+      "fixed_updates_total": 1600,
+      "scenario": "wait_for_fixed_update_loop",
+      "steps_per_wait_histogram": {
+        "1": 1600
+      },
+      "updates_total": 1599,
+      "waits": 1600
+    }
+  ],
+  "schema_version": "1.0",
+  "unity_version": "6000.3.25f1"
+}

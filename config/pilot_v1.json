@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "pilot_id": "pilot-v1",
+  "decision": "DEC-24",
+  "decided_on": "2026-10-15",
+  "decided_by": "operator",
+  "scope": "the held-out A-F pilot: the full preregistered 180-run schedule, or the frozen 90-run fallback when the admission rule selects it",
+  "heldout_lock": {
+    "path": "benchmarks/heldout_v1.lock.json",
+    "sha256": "79453ae26bd8dc54b9080870a5506becab717f76e2b071e355ca874074df033f"
+  },
+  "conditions": ["A", "B", "C", "D", "E", "F"],
+  "replicates": 3,
+  "evaluation_seed": 20261004,
+  "budget_usd_per_run": 10.0,
+  "calibration": "judged by the frozen agent-calibrated V (visual-gate-v1, DEC-17); every result is reported as agent-calibrated (DEC-25)",
+  "note": "the operator's opt-in (DEC-24, docs/status.md) recorded for the committed held-out lock; a re-frozen lock is a new preregistration and needs a new opt-in"
+}

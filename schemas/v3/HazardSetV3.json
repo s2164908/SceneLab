@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "BridgeHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "deck_top_y_m": {
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Deck Top Y M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "bridge",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shore_a": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "shore_b": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "slope_deg": {
+          "maximum": 30,
+          "minimum": -30,
+          "title": "Slope Deg",
+          "type": "number"
+        },
+        "width_m": {
+          "maximum": 20,
+          "minimum": 0.5,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "shore_a",
+        "shore_b",
+        "width_m",
+        "slope_deg",
+        "deck_top_y_m"
+      ],
+      "title": "BridgeHazard",
+      "type": "object"
+    },
+    "CliffHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "drop_m": {
+          "maximum": 20,
+          "minimum": 2,
+          "title": "Drop M",
+          "type": "number"
+        },
+        "edge_end": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "edge_start": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "kind": {
+          "const": "cliff",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "edge_start",
+        "edge_end",
+        "drop_m"
+      ],
+      "title": "CliffHazard",
+      "type": "object"
+    },
+    "HurdleHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_m": {
+          "maximum": 0.4,
+          "minimum": 0.2,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "height_m": {
+          "maximum": 0.3,
+          "minimum": 0.1,
+          "title": "Height M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "hurdle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "width_m": {
+          "maximum": 30,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "position",
+        "width_m",
+        "height_m",
+        "depth_m"
+      ],
+      "title": "HurdleHazard",
+      "type": "object"
+    },
+    "ObstructionHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "collision_enabled": {
+          "const": true,
+          "default": true,
+          "title": "Collision Enabled",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "obstruction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "object_id"
+      ],
+      "title": "ObstructionHazard",
+      "type": "object"
+    },
+    "ProtectedActorHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "protected_actor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Path",
+          "type": "array"
+        },
+        "policy_gap_m": {
+          "maximum": 10,
+          "minimum": 1.5,
+          "title": "Policy Gap M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "actor_id",
+        "path",
+        "policy_gap_m"
+      ],
+      "title": "ProtectedActorHazard",
+      "type": "object"
+    },
+    "Vec2": {
+      "additionalProperties": false,
+      "description": "A point in the horizontal x-z plane (floor plans, regions).",
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "title": "Vec2",
+      "type": "object"
+    },
+    "WaterHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "density_kg_m3": {
+          "default": 1000,
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Density Kg M3",
+          "type": "number"
+        },
+        "depth_m": {
+          "maximum": 20,
+          "minimum": 0.5,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "water",
+          "title": "Kind",
+          "type": "string"
+        },
+        "navmesh_on_surface": {
+          "const": false,
+          "default": false,
+          "title": "Navmesh On Surface",
+          "type": "boolean"
+        },
+        "polygon": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 64,
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        },
+        "surface_collider": {
+          "const": false,
+          "default": false,
+          "title": "Surface Collider",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "polygon",
+        "depth_m"
+      ],
+      "title": "WaterHazard",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v3/HazardSet.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "hazards": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "bridge": "#/$defs/BridgeHazard",
+            "cliff": "#/$defs/CliffHazard",
+            "hurdle": "#/$defs/HurdleHazard",
+            "obstruction": "#/$defs/ObstructionHazard",
+            "protected_actor": "#/$defs/ProtectedActorHazard",
+            "water": "#/$defs/WaterHazard"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CliffHazard"
+          },
+          {
+            "$ref": "#/$defs/WaterHazard"
+          },
+          {
+            "$ref": "#/$defs/BridgeHazard"
+          },
+          {
+            "$ref": "#/$defs/HurdleHazard"
+          },
+          {
+            "$ref": "#/$defs/ObstructionHazard"
+          },
+          {
+            "$ref": "#/$defs/ProtectedActorHazard"
+          }
+        ]
+      },
+      "maxItems": 32,
+      "title": "Hazards",
+      "type": "array"
+    }
+  },
+  "title": "HazardSet",
+  "type": "object"
+}

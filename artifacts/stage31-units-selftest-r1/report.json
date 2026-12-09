@@ -1,0 +1,80 @@
+{
+  "pass": true,
+  "restart_semantics": [
+    {
+      "case": "worker killed by SIGKILL after 2 cells is restarted and resumes",
+      "evaluations_run_in_total": 81,
+      "ledger_cells": 81,
+      "ledger_cells_unique": true,
+      "pass": true,
+      "restarts": "1",
+      "result": "success"
+    },
+    {
+      "case": "an incomplete matrix (exit 1) waits for a person, not restarted",
+      "exit_status": "1",
+      "ledger_cells": 2,
+      "pass": true,
+      "restarts": "0",
+      "result": "exit-code"
+    },
+    {
+      "case": "night unit: a signal in step one restarts the unit; step two still runs after a step that needed a person; exit 1 is not restarted",
+      "exit_status": "1",
+      "pass": true,
+      "restarts": "1",
+      "result": "exit-code",
+      "step_log": [
+        "one:killed",
+        "one:needs-person",
+        "two:ok"
+      ]
+    }
+  ],
+  "schema": "stage31-units-selftest/v1",
+  "units": [
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-calibrate",
+      "validate_only": "ok"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-reference",
+      "validate_only": "ok"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-recount",
+      "validate_only": "ok"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-night",
+      "validate_only": "ok"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-rehearse",
+      "validate_only": "skipped (sealed sets are not read by lane C)"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-official",
+      "validate_only": "skipped (sealed sets are not read by lane C)"
+    },
+    {
+      "systemd_verify": "ok",
+      "systemd_verify_output": "",
+      "unit": "scenelab-s31-mev",
+      "validate_only": "skipped (the memory ledger is frozen on Sat 7)"
+    }
+  ],
+  "what": "rendered gate-week units under systemd; fake evaluator; no model, Unity, lock or sealed set"
+}

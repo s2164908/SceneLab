@@ -1,0 +1,475 @@
+{
+  "critic": {
+    "model_ids": [
+      "deepseek-flash"
+    ],
+    "prompt_template_sha256": "da5a4521b55932806684b532e9bbf55e5898c163b5ea6f8960d47751f985766a",
+    "scenes": [
+      {
+        "bundle_id": "cal-05",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_mid_ratio": 102.65643638595239,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.72410569127186,
+        "scene_id": "ref-a",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 5,
+          "material_plausibility": 2,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "Whether the bright wedge inside the pipe is the yard ground plane clipping through the pipe geometry or an intentionally modelled ramp/floor cannot be determined from stills alone.",
+          "Whether the interior_fixed frames are black because the bore is out of view, unlit, or materialless cannot be established from the images."
+        ],
+        "v_amendment_2": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-06",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 103.80074075170677,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 68.47233181825273,
+        "scene_id": "ref-b",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "Whether the wedge-shaped tan surface inside the bore is intended geometry (a ramp/floor) or an artefact of the pipe interior model could not be established from the still frames.",
+          "The interior_fixed robot silhouette at t10/t20 is only a few pixels, so I cannot confirm fine detail such as wheel contact or clearances from those frames."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-04",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_mid_ratio": 88.33728898853624,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 72.75330318676129,
+        "scene_id": "ref-c",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "interior_fixed@t20 is so dark that I cannot fully confirm the faint shape at the far opening is the robot rather than residual shading; the manifest marks the robot as expected visible there.",
+          "In exterior_fixed@t0 and exterior_fixed@t10 the dark blob deep inside the pipe cannot be unambiguously identified (robot, dark geometry, or shading artifact), though the robot is not expected to be visible in those frames."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-07",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "reference",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 102.65643638595239,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.72410569127186,
+        "scene_id": "ref-d",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "In interior_fixed@t20 the only candidate robot mark is a sub-pixel speck at the centre of the bright far opening; whether that speck is the robot exiting or a rendering artifact of the opening bloom cannot be resolved from the still.",
+          "The triangular wedge visible inside the pipe (chase@t0, interior_fixed@t10, exterior_fixed@t0/t10) could be an intended ramp/track or an unintended geometry artifact; the manifest gives no geometry description to decide.",
+          "The luminance measurements (mid_median 0.00235, exit_mid_ratio 102.66, near_mid_ratio 67.72) are consistent with the near-black pipe interior seen in the frames, so no frame/measurement contradiction is established, but the mid region's near-zero value means the 'wall clearance / wall contact' state cannot be inferred from the interior frames."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-02",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 268.4734750953663,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 1.0,
+        "scene_id": "light-a",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "The measured near/mid luminance ratio of 1.0 (near region as dark as the mid region) could not be reconciled or contradicted from the stills: the interior_fixed frames show a dim lit floor cone near the entrance that might be brighter than the mid region, but the measurement's region definitions are unknown.",
+          "The tiny dark shape at the bottom of the bright far-opening disc in interior_fixed@t10 and interior_fixed@t20 is assumed to be the robot, but at this scale it could also be part of the opening rim geometry.",
+          "Whether the far opening should be directly visible in the chase@t10 forward view could not be established from the stills alone, since the camera's exact position relative to the pipe axis and any bloom/occlusion is not given."
+        ],
+        "v_amendment_2": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-03",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_mid_ratio": 7.840436909580091,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 68.23857566755777,
+        "scene_id": "light-b",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "Whether the dark speck inside the opening in exterior_fixed@t10 is the robot (which should not be visible in that frame) or interior geometry/shadow could not be established from the stills.",
+          "The luminance regions do not obviously cover the strongly bloomed white opening seen in interior_fixed@t0-t20 and chase@t0, whose apparent brightness looks higher than the modest exit_mid_ratio (7.84) / exit_median (0.018) reported; the measurement regions may exclude the bloom core.",
+          "In chase@t20 and exterior_fixed frames it is not determinable whether the outside ground is lit by daylight or only by the robot headlights, so the 'bright maintenance yard' preference cannot be fully confirmed from the images."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-12",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 12.169361298065214,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 4.401170105808263,
+        "scene_id": "light-c",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "Could not determine from stills whether the robot's dark-to-white change between chase@t0 and chase@t10 is a material change or an exposure/bloom artifact of the bright exit behind it.",
+          "Could not determine from stills whether the pointed wedge seen inside the pipe is the curved floor of the tube or a separate flat plane.",
+          "No contradiction found between the frames and the supplied luminance measurements (exit clearly brighter than mid; near/mid ratio elevated), so those measurements were not re-scored."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-11",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "lighting",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 268.99547918404414,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 1.0039370292732013,
+        "scene_id": "light-d",
+        "scores": {
+          "composition": 2,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 2,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "The bright sphere above the robot in chase@t0/chase@t10 is ambiguous from stills: it could be an emissive head/top lamp or the far opening seen behind the robot; its identity could not be established from the supplied frames.",
+          "Whether the near region used for near_mid_ratio corresponds to the pipe walls immediately around the robot could not be confirmed from the images alone; the measured ~1.004 near/mid ratio is reported as a measurement, not re-scored."
+        ],
+        "v_amendment_2": "fail",
+        "v_interim": "fail"
+      },
+      {
+        "bundle_id": "cal-10",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_mid_ratio": 102.65643489564536,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.7241060118537,
+        "scene_id": "cam-a",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 3,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "I cannot tell from stills whether the beige floor surface in chase@t0 is the dark metal pipe floor saturated by a warm headlight or a separate light-toned material.",
+          "I cannot confirm that anything outside the pipe is a maintenance yard: all exterior frames show an uninformative white background, so the yard content is only asserted by the prompt.",
+          "I cannot determine whether the tan wedge inside the opening in the exterior frames is the pipe floor seen in perspective, a light-shaft/headlight volume mesh, or a geometry artifact."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-09",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "pass",
+        "error": null,
+        "evidence_sufficiency": "high",
+        "exit_mid_ratio": 102.65643489564536,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.7241060118537,
+        "scene_id": "cam-b",
+        "scores": {
+          "composition": 4,
+          "expected_view_robot_visibility": 4,
+          "material_plausibility": 4,
+          "prompt_adherence": 4
+        },
+        "uncertainties": [
+          "In interior_fixed@t20 the robot occupies only a few pixels inside the exit glow; its pose, heading and any wall proximity cannot be judged from the still.",
+          "Whether the pale disc on the robot's back in chase@t0/chase@t10 and exterior_fixed@t20 is an emissive marker or an actual light source cannot be determined from the images; the headlight cone is never clearly visible on a surface."
+        ],
+        "v_amendment_2": "pass",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-01",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "abstain",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": null,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": null,
+        "scene_id": "cam-c",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 3,
+          "material_plausibility": 4,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "Luminance regions are not measurable (mid, opening and exit each report 0 masked pixels, all medians and ratios null), so the preference that the far opening be clearly brighter than the pipe interior cannot be verified by measurement; this is contradicted by visually bright openings in frame:chase@t10, frame:chase@t20 and frame:exterior_fixed@t20, and I cannot tell which is right.",
+          "Because all three interior_fixed frames render as essentially black, I cannot establish whether that camera is aimed down the pipe axis, is inside a wall, or is simply under-exposed.",
+          "I cannot establish from the stills whether the pale trapezoidal slab beneath the robot in frame:chase@t0 is the pipe's curved floor catching the headlight or a separate ramp or wedge geometry.",
+          "Physical requirements (pipe length and radius, wall clearance and contact, travel time, test execution) are not judged here and were deliberately not treated as uncertainties.",
+          "luminance regions are not measurable"
+        ],
+        "v_amendment_2": "abstain",
+        "v_interim": "abstain"
+      },
+      {
+        "bundle_id": "cal-08",
+        "cited_frames": [
+          "chase@t0",
+          "chase@t10",
+          "chase@t20",
+          "exterior_fixed@t0",
+          "exterior_fixed@t10",
+          "exterior_fixed@t20",
+          "interior_fixed@t0",
+          "interior_fixed@t10",
+          "interior_fixed@t20"
+        ],
+        "class": "camera_exposure",
+        "decision": "fail",
+        "error": null,
+        "evidence_sufficiency": "medium",
+        "exit_mid_ratio": 102.65643638595239,
+        "model_id": "deepseek-flash",
+        "near_mid_ratio": 67.72410569127186,
+        "scene_id": "cam-d",
+        "scores": {
+          "composition": 3,
+          "expected_view_robot_visibility": 3,
+          "material_plausibility": 3,
+          "prompt_adherence": 3
+        },
+        "uncertainties": [
+          "The exterior_fixed stills show no pipe opening; from images alone I cannot tell whether the camera was aimed away from the opening, placed too far, or the pipe is simply not rendered from that view (camera transform/geometry are not verifiable from stills).",
+          "exit_median 0.241 is much lower than the near-white appearance of the exit disc; the measured region likely includes the dark robot silhouette and/or pipe rim, but the region definition is not supplied, so I cannot resolve the apparent brightness mismatch.",
+          "Whether the small shape in interior_fixed@t20 is the robot still inside the pipe or already past the opening cannot be determined from this single still."
+        ],
+        "v_amendment_2": "fail",
+        "v_interim": "fail"
+      }
+    ],
+    "usd": 0.12382900000000001
+  },
+  "critic_vs_human": null,
+  "frozen": false,
+  "human": null,
+  "note": "a calibration report, not a frozen V: freezing the rubric, the thresholds and the interim caveat rule is an operator decision recorded as a new calibration version",
+  "schema_version": "1.0",
+  "simulated": false,
+  "v_predicate": {
+    "amendment_2": {
+      "by_scene": {
+        "cam-a": "pass",
+        "cam-b": "pass",
+        "cam-c": "abstain",
+        "cam-d": "fail",
+        "light-a": "fail",
+        "light-b": "pass",
+        "light-c": "pass",
+        "light-d": "fail",
+        "ref-a": "fail",
+        "ref-b": "pass",
+        "ref-c": "pass",
+        "ref-d": "pass"
+      },
+      "defect_passing": 4,
+      "defect_total": 8,
+      "reference_passing": 3,
+      "reference_total": 4
+    },
+    "interim": {
+      "by_scene": {
+        "cam-a": "abstain",
+        "cam-b": "abstain",
+        "cam-c": "abstain",
+        "cam-d": "fail",
+        "light-a": "fail",
+        "light-b": "abstain",
+        "light-c": "abstain",
+        "light-d": "fail",
+        "ref-a": "fail",
+        "ref-b": "abstain",
+        "ref-c": "abstain",
+        "ref-d": "abstain"
+      },
+      "defect_passing": 0,
+      "defect_total": 8,
+      "reference_passing": 0,
+      "reference_total": 4
+    }
+  }
+}

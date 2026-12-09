@@ -1,0 +1,109 @@
+{
+  "calibration_sha256": "5349fed26adf3807014e2482ff0f942fbd403631ed836bbac13490932e7e8818",
+  "datasets": [
+    {
+      "path": "benchmarks/engineering_v1.jsonl",
+      "sha256": "38844c79d0ad693668b366712fd5962ecd41a9be24ce8cac34cd378864cd4c41"
+    },
+    {
+      "path": "benchmarks/heldout_v1.jsonl",
+      "sha256": "b597839b436196b74eb297adaa06c1c849e64fe3d1c5c5b361248530b156baae"
+    },
+    {
+      "path": "benchmarks/vision_calibration.jsonl",
+      "sha256": "357f334e952112a06756ab84c70ae52a229dda19054a1757f91dcb7a902e0526"
+    }
+  ],
+  "demonstrations": [
+    {
+      "asset": {
+        "name": "x2-geometry-short-pipe.tar.gz",
+        "sha256": "3991c6d349ae3b20e9b1cb9218c67de252bcbffbc34c518214ffcdadcf7c653c",
+        "tag": "demonstrations-v1"
+      },
+      "bundle_path": "artifacts/x2-repairs-r1/bundles/bba897c7-8268-451c-9227-02c7ab0e85ee",
+      "bundle_sha256": "6e53d01cb9100026fb2b5f75c0e3785d8ee3a10ccea99d9ad9298ce1df041e0e",
+      "defect_class": "geometry_short_pipe",
+      "name": "x2-geometry-short-pipe"
+    }
+  ],
+  "documents": [
+    {
+      "path": "README.md",
+      "sha256": "570d5f31d6f43c4ae1f4286843234409cd7e5d242f6c143487f3e370fa455f7c"
+    },
+    {
+      "path": "docs/status.md",
+      "sha256": "0caaf2300a76a7eea9bcbe5e32304759ea46eca4f281a7e6090f9e8c7802a053"
+    },
+    {
+      "path": "docs/operator_guide.md",
+      "sha256": "b392e5e01a0ee337e221699de55a457d01b30b409170cbfb1479349b4bc3c0a1"
+    },
+    {
+      "path": "docs/limitations.md",
+      "sha256": "8ded3bd303a1e933aa8ef07e53c28a73a631f962c3f09dbf9310523c29ef736c"
+    },
+    {
+      "path": "docs/benchmark.md",
+      "sha256": "a04a828d367c03bd09c79ef72322626b9bfbc84da41cdf3ce8221a9b99ad3d48"
+    },
+    {
+      "path": "docs/unity_io_contract.md",
+      "sha256": "af79bf3937687a54bfa34c100d9c77c648ec93a0e195c725f8a3d70d2fe2392d"
+    },
+    {
+      "path": "plan.md",
+      "sha256": "73b156db4ffe3b73d5ab4a3f9f4c7cd2caa1457c6bce93d6d952de20932fae4c"
+    }
+  ],
+  "evaluation_outputs": [
+    {
+      "path": "artifacts/engineering-v1/summary.json",
+      "sha256": "e3dc047b24cab0354d3fce27ffb4271ae3132ee3dd15728d0a6b8bf5606969f6"
+    },
+    {
+      "path": "artifacts/engineering-v1-offline/summary.json",
+      "sha256": "effba622fb74dc99b0f682c9fc6e0c0c00fe65b0f0e39c94e1356f73337c7f0b"
+    }
+  ],
+  "incomplete": [
+    {
+      "check": "colleague_replay",
+      "reason": "X5 is met by an AI agent's clean-clone replay (artifacts/x5-rehearsal-2026-10-14/), accepted by the operator under DEC-23, not by a second person: a replay by a person would remove this marker"
+    },
+    {
+      "check": "held_out_pilot",
+      "reason": "the held-out set is frozen (benchmarks/heldout_v1.lock.json) and the full 180-run A-F pilot is opted in for stage 3 (DEC-24), but it has not run"
+    },
+    {
+      "check": "extension_containment",
+      "reason": "generated C# stays disabled until the containment probes pass; the operator grants elevation for them in stage 3 (DEC-26)"
+    },
+    {
+      "check": "human_calibration",
+      "reason": "V is frozen from two independent AI agent raters (DEC-17), not human raters: no person has rated the calibration set, so V is calibrated against model judgement; stage 3 keeps this V (DEC-25)"
+    }
+  ],
+  "models_lock_sha256": "9040b2de41f290be5da6664007881eee1606f90abec1fcf8193f113ae0a042b8",
+  "policy_sha256": "293a37e5619ff4582cd124ddbdaa26a576664ac329589768563f4386050a4964",
+  "references": [
+    {
+      "path": "artifacts/handoffs/H2a-execution-reference-r4.json",
+      "sha256": "4ef425698c7a2ade22a0b56e16c4482a20b382814fc9f910dec9553fb8fedabc"
+    }
+  ],
+  "rubric_sha256": "1756d302d01c863f2690aa2f111127bcb058c4f82fdf388e669ffb05e7ca1fc3",
+  "runtime_lock_sha256": "1f2985d0737bdd8250eed114937617e8cfaed74e6ab8b6be4e0df79e086d7951",
+  "scanned": [],
+  "schema_set_sha256": "866f66dfc8394c405acf19579f38b1eb268e5dff6f9de87f0fa4e6015028d835",
+  "schema_version": "1.0",
+  "smoke": [
+    {
+      "path": "artifacts/handoffs/H1a-s0-smoke-r6.json",
+      "sha256": "3b530bc684d8f4625911e13ec502b1e5958246110e5195ffb9ea2b3c66e08eb9"
+    }
+  ],
+  "source_revision": "98f1e720177262ad88d8b12fb30f832b150ec5a6",
+  "version": "0.1.0-research-prototype"
+}

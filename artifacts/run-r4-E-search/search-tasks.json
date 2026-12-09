@@ -1,0 +1,72 @@
+{
+  "bundle_sha256": "12ae33ca77aa01fc2cc9ab46e92455221d7f552ff45a837671df98ad19b83bfe",
+  "bundle_tasks_json_sha256": "63fc3d3e6daddc1d7ca27c0bebf5609ffb2c536f95c24957bd6046bd68d0aaad",
+  "condition": "E",
+  "note": "the search and retrieval task rows of the verified bundle (kept on the worker, git-ignored); each result keeps its citation id, URL and the SHA-256 of the retrieved content, and the third-party excerpt text is left out",
+  "run_id": "e274770e-ff10-488d-95a4-9219c4a01c50",
+  "schema_version": "1.0",
+  "status": "STOPPED_BUDGET",
+  "tasks": [
+    {
+      "attempt": 1,
+      "created_at": "2026-10-14T13:06:27.835754+11:00",
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "9fcf83f1-0095-4fb0-8cf2-5a029323438c",
+      "idempotency_key": "agent:search:e274770e-ff10-488d-95a4-9219c4a01c50:q_clearance_definition",
+      "input_hash": "2d26c5fcc7c58b0c2755ec59254b7e293ad32d79038fcb6aee0642bcb3eb0671",
+      "kind": "agent",
+      "output_ref": "invocation:ba2f6c70-7055-4a98-9655-34de10b14519",
+      "role": "search",
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 0,
+      "created_at": "2026-10-14T13:06:34.651185+11:00",
+      "error_code": null,
+      "fencing_token": 0,
+      "id": "93836e5f-b417-4839-808d-652e97678508",
+      "idempotency_key": "search:e274770e-ff10-488d-95a4-9219c4a01c50:q_clearance_definition",
+      "input_hash": "b6b8ac2dc7722dff97d26eb854a32ad7fdcd2b03b53096548f3539e5b29456a0",
+      "kind": "retrieval",
+      "output_ref_sha256": "af2577037bf137b4e534d8d64dad0931b0b2eab9b54a5c0051ac7dc5eb0a33f5",
+      "question": {
+        "kind": "clarification",
+        "question_id": "q_clearance_definition",
+        "source_span": {
+          "end": 501,
+          "start": 433
+        },
+        "text": "'At least 5 cm of clearance' does not say whether clearance is measured from the pipe walls, the corridor envelope or another surface; how should min_envelope_clearance_m be measured?"
+      },
+      "results": [
+        {
+          "citation_id": "docs_unity3d_com_d9643c40",
+          "content_sha256": "d9643c40ab9f0a2ac73b1690bb21fbe8934c136d8a4bee6d61162a32d5ae38b6",
+          "publisher": "docs.unity3d.com",
+          "retrieved_at": "2026-10-14T02:06:31.380220Z",
+          "title": "Configurable Joint component reference - Unity - Manual",
+          "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/class-ConfigurableJoint.html"
+        },
+        {
+          "citation_id": "docs_unity3d_com_2bba7202",
+          "content_sha256": "2bba72026e93feea1e787609e9b36bfdef2c65c93e69d5279717883fcffd9930",
+          "publisher": "docs.unity3d.com",
+          "retrieved_at": "2026-10-14T02:06:31.380220Z",
+          "title": "Manual: Configure the size and density of Adaptive Probe Volumes",
+          "url": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/probevolumes-changedensity.html"
+        },
+        {
+          "citation_id": "docs_unity3d_com_d1cebd59",
+          "content_sha256": "d1cebd596fdc5ea7ffaaccb36336c27dfb44e19d187e1d4cc4c410b7908c093f",
+          "publisher": "docs.unity3d.com",
+          "retrieved_at": "2026-10-14T02:06:31.380220Z",
+          "title": "Physics - Unity - Manual",
+          "url": "https://docs.unity3d.com/6000.2/Documentation/Manual/class-PhysicsManager.html"
+        }
+      ],
+      "role": "search",
+      "status": "SUCCEEDED"
+    }
+  ]
+}

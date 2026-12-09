@@ -1,0 +1,59 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/CaptureProfile.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cameras": {
+      "items": {
+        "enum": [
+          "chase",
+          "interior_fixed",
+          "exterior_fixed"
+        ],
+        "type": "string"
+      },
+      "title": "Cameras",
+      "type": "array"
+    },
+    "expected_robot_visible": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Robot Visible",
+      "type": "array"
+    },
+    "fixed_exposure": {
+      "const": true,
+      "default": true,
+      "title": "Fixed Exposure",
+      "type": "boolean"
+    },
+    "height": {
+      "const": 720,
+      "default": 720,
+      "title": "Height",
+      "type": "integer"
+    },
+    "profile_id": {
+      "const": "nine_frame_v1",
+      "default": "nine_frame_v1",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "times_s": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Times S",
+      "type": "array"
+    },
+    "width": {
+      "const": 1280,
+      "default": 1280,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "title": "CaptureProfile",
+  "type": "object"
+}

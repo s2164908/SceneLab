@@ -1,0 +1,62 @@
+START fresh-launch-1-seed11 2026-10-28T16:45:52+11:00
+SUITE fresh-launch-1-seed11 rc=0 2026-10-28T17:11:05+11:00
+VERIFY fresh-launch-1-seed11 rc=1 2026-10-28T17:11:06+11:00
+START fresh-launch-2-seed11 2026-10-28T17:11:06+11:00
+SUITE fresh-launch-2-seed11 rc=0 2026-10-28T17:24:30+11:00
+VERIFY fresh-launch-2-seed11 rc=1 2026-10-28T17:24:31+11:00
+START fresh-launch-3-seed11 2026-10-28T17:24:31+11:00
+SUITE fresh-launch-3-seed11 rc=0 2026-10-28T17:43:45+11:00
+VERIFY fresh-launch-3-seed11 rc=1 2026-10-28T17:43:46+11:00
+START trial-seed11 2026-10-28T17:43:46+11:00
+SUITE trial-seed11 rc=0 2026-10-28T17:50:22+11:00
+VERIFY trial-seed11 rc=1 2026-10-28T17:50:23+11:00
+START trial-seed12 2026-10-28T17:50:23+11:00
+SUITE trial-seed12 rc=0 2026-10-28T18:02:42+11:00
+VERIFY trial-seed12 rc=1 2026-10-28T18:02:43+11:00
+START trial-seed13 2026-10-28T18:02:43+11:00
+SUITE trial-seed13 rc=0 2026-10-28T18:20:49+11:00
+VERIFY trial-seed13 rc=1 2026-10-28T18:20:50+11:00
+START trial-seed14 2026-10-28T18:20:50+11:00
+SUITE trial-seed14 rc=0 2026-10-28T18:30:04+11:00
+VERIFY trial-seed14 rc=1 2026-10-28T18:30:05+11:00
+START trial-seed15 2026-10-28T18:30:05+11:00
+SUITE trial-seed15 rc=0 2026-10-28T18:41:48+11:00
+VERIFY trial-seed15 rc=1 2026-10-28T18:41:49+11:00
+START trial-seed16 2026-10-28T18:41:49+11:00
+SUITE trial-seed16 rc=0 2026-10-28T18:53:25+11:00
+VERIFY trial-seed16 rc=1 2026-10-28T18:53:26+11:00
+START trial-seed17 2026-10-28T18:53:26+11:00
+SUITE trial-seed17 rc=3 2026-10-28T19:30:54+11:00
+VERIFY trial-seed17 rc=1 2026-10-28T19:30:55+11:00
+START trial-seed18 2026-10-28T19:30:55+11:00
+SUITE trial-seed18 rc=0 2026-10-28T19:50:11+11:00
+VERIFY trial-seed18 rc=1 2026-10-28T19:50:12+11:00
+START trial-seed19 2026-10-28T19:50:12+11:00
+SUITE trial-seed19 rc=0 2026-10-28T19:58:14+11:00
+VERIFY trial-seed19 rc=1 2026-10-28T19:58:15+11:00
+START trial-seed20 2026-10-28T19:58:15+11:00
+SUITE trial-seed20 rc=0 2026-10-28T20:12:05+11:00
+VERIFY trial-seed20 rc=1 2026-10-28T20:12:05+11:00
+Traceback (most recent call last):
+  File "/data/scenelab-tmp/lane-c/sarm1-tree/scripts/s_arm1_report.py", line 201, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/scenelab-tmp/lane-c/sarm1-tree/scripts/s_arm1_report.py", line 184, in main
+    rows = [readout(directory) for directory in args.directories]
+            ^^^^^^^^^^^^^^^^^^
+  File "/data/scenelab-tmp/lane-c/sarm1-tree/scripts/s_arm1_report.py", line 108, in readout
+    first_contact, release = _pad_contacts(contacts, object_id)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/scenelab-tmp/lane-c/sarm1-tree/scripts/s_arm1_report.py", line 37, in _pad_contacts
+    for line in path.read_text(encoding="utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/stage31-sarm1-r3/trial-seed17/contacts.jsonl'
+START trial-seed17 (relaunch after rc=3) 2026-10-28T20:12:32+11:00
+SUITE trial-seed17 rc=0 2026-10-28T20:23:41+11:00
+VERIFY trial-seed17 rc=1 2026-10-28T20:23:42+11:00

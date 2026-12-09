@@ -1,0 +1,608 @@
+{
+  "description": "Fresh launches' first episodes of the apartment, the Jackal's telemetry (1,601 rows, metric_us aside); pairs and, for the sample, all pairs",
+  "runs": {
+    "jm-r3": "bae9d67",
+    "jm-r3b": "bae9d67",
+    "det-jm-r1": "bae9d67 + Enhanced Determinism",
+    "det-jm-r1b": "bae9d67 + Enhanced Determinism",
+    "jm-r4": "049303c (Jackal head + movers)",
+    "jm-r4b": "049303c (Jackal head + movers)",
+    "jackal-r4": "Jackal head 24d5fa8",
+    "jw1-r1": "Jackal head, -job-worker-count 1",
+    "jw1-r1b": "Jackal head, -job-worker-count 1",
+    "jwdet-r1": "Jackal head + Enhanced Determinism, -job-worker-count 1",
+    "jwdet-r1b": "Jackal head + Enhanced Determinism, -job-worker-count 1",
+    "asl-r1": "Jackal head, address-space randomization off (setarch -R)",
+    "asl-r1b": "Jackal head, address-space randomization off (setarch -R)",
+    "aslw-r1": "Jackal head, setarch -R and -job-worker-count 1",
+    "aslw-r1b": "Jackal head, setarch -R and -job-worker-count 1",
+    "tau-r1": "Jackal head (b77c409, project bytes of 24d5fa8), default settings, fresh launch",
+    "tau-r2": "Jackal head (b77c409, project bytes of 24d5fa8), default settings, fresh launch",
+    "tau-r3": "Jackal head (b77c409, project bytes of 24d5fa8), default settings, fresh launch",
+    "tau-r4": "Jackal head (b77c409, project bytes of 24d5fa8), default settings, fresh launch"
+  },
+  "pairs": [
+    {
+      "a": "jm-r3",
+      "b": "jm-r3b",
+      "robot_x_at_row_0": [
+        0.999973,
+        1.000008
+      ],
+      "max_planar_difference_m": 0.019112,
+      "max_planar_difference_in_pre_roll_m": 0.002115,
+      "max_yaw_difference_deg": 2.609,
+      "arrival_s": [
+        6.76,
+        6.8
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.014767,
+        "robot_y": 0.006143,
+        "robot_z": 0.015192,
+        "robot_yaw_deg": 2.60896,
+        "up_y": 0.005344,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.255627,
+        "v_lat": 0.177253,
+        "remaining_distance_m": 0.152926,
+        "speed_m_s": 0.252385
+      },
+      "telemetry_identical": false,
+      "note": "identical bytes bae9d67, default settings"
+    },
+    {
+      "a": "det-jm-r1",
+      "b": "det-jm-r1b",
+      "robot_x_at_row_0": [
+        1.000062,
+        1.000185
+      ],
+      "max_planar_difference_m": 0.02004,
+      "max_planar_difference_in_pre_roll_m": 0.006855,
+      "max_yaw_difference_deg": 1.6507,
+      "arrival_s": [
+        6.76,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.018839,
+        "robot_y": 0.00633,
+        "robot_z": 0.01409,
+        "robot_yaw_deg": 1.650664,
+        "up_y": 0.007492,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.159427,
+        "v_lat": 0.30142,
+        "remaining_distance_m": 0.144944,
+        "speed_m_s": 0.145703
+      },
+      "telemetry_identical": false,
+      "note": "identical bytes bae9d67 + Enhanced Determinism"
+    },
+    {
+      "a": "jm-r4",
+      "b": "jm-r4b",
+      "robot_x_at_row_0": [
+        1.000185,
+        1.000062
+      ],
+      "max_planar_difference_m": 0.02004,
+      "max_planar_difference_in_pre_roll_m": 0.006855,
+      "max_yaw_difference_deg": 1.6926,
+      "arrival_s": [
+        6.74,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.018839,
+        "robot_y": 0.006481,
+        "robot_z": 0.01409,
+        "robot_yaw_deg": 1.692599,
+        "up_y": 0.007492,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.159427,
+        "v_lat": 0.30142,
+        "remaining_distance_m": 0.026284,
+        "speed_m_s": 0.146843
+      },
+      "telemetry_identical": false,
+      "note": "identical bytes 049303c, default settings"
+    },
+    {
+      "a": "jw1-r1",
+      "b": "jw1-r1b",
+      "robot_x_at_row_0": [
+        0.999989,
+        1.000021
+      ],
+      "max_planar_difference_m": 0.058872,
+      "max_planar_difference_in_pre_roll_m": 0.001928,
+      "max_yaw_difference_deg": 1.9348,
+      "arrival_s": [
+        6.84,
+        6.76
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.057505,
+        "robot_y": 0.011569,
+        "robot_z": 0.012611,
+        "robot_yaw_deg": 1.934757,
+        "up_y": 0.012349,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.396345,
+        "v_lat": 0.316608,
+        "remaining_distance_m": 0.186357,
+        "speed_m_s": 0.394599
+      },
+      "telemetry_identical": false,
+      "note": "Jackal head, -job-worker-count 1"
+    },
+    {
+      "a": "jwdet-r1",
+      "b": "jwdet-r1b",
+      "robot_x_at_row_0": [
+        1.000183,
+        1.000002
+      ],
+      "max_planar_difference_m": 0.016949,
+      "max_planar_difference_in_pre_roll_m": 0.010317,
+      "max_yaw_difference_deg": 1.5995,
+      "arrival_s": [
+        6.78,
+        6.76
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.016934,
+        "robot_y": 0.010552,
+        "robot_z": 0.008012,
+        "robot_yaw_deg": 1.599464,
+        "up_y": 0.006328,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.243087,
+        "v_lat": 0.250039,
+        "remaining_distance_m": 0.138611,
+        "speed_m_s": 0.242336
+      },
+      "telemetry_identical": false,
+      "note": "Jackal head + Enhanced Determinism, -job-worker-count 1"
+    },
+    {
+      "a": "asl-r1",
+      "b": "asl-r1b",
+      "robot_x_at_row_0": [
+        1.000008,
+        1.000216
+      ],
+      "max_planar_difference_m": 0.03457,
+      "max_planar_difference_in_pre_roll_m": 0.010449,
+      "max_yaw_difference_deg": 1.6462,
+      "arrival_s": [
+        6.8,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.033101,
+        "robot_y": 0.005234,
+        "robot_z": 0.015629,
+        "robot_yaw_deg": 1.646213,
+        "up_y": 0.002885,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.19889,
+        "v_lat": 0.171835,
+        "remaining_distance_m": 0.166299,
+        "speed_m_s": 0.198814
+      },
+      "telemetry_identical": false,
+      "note": "Jackal head, address-space randomization off"
+    },
+    {
+      "a": "aslw-r1",
+      "b": "aslw-r1b",
+      "robot_x_at_row_0": [
+        1.00001,
+        0.999989
+      ],
+      "max_planar_difference_m": 0.054931,
+      "max_planar_difference_in_pre_roll_m": 0.001439,
+      "max_yaw_difference_deg": 3.3085,
+      "arrival_s": [
+        6.78,
+        6.84
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.053711,
+        "robot_y": 0.013358,
+        "robot_z": 0.019991,
+        "robot_yaw_deg": 3.308518,
+        "up_y": 0.016228,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.401937,
+        "v_lat": 0.259097,
+        "remaining_distance_m": 0.171845,
+        "speed_m_s": 0.402766
+      },
+      "telemetry_identical": false,
+      "note": "Jackal head, address-space randomization off and -job-worker-count 1"
+    },
+    {
+      "a": "jackal-r4",
+      "b": "tau-r1",
+      "robot_x_at_row_0": [
+        0.999842,
+        1.000002
+      ],
+      "max_planar_difference_m": 0.055046,
+      "max_planar_difference_in_pre_roll_m": 0.010769,
+      "max_yaw_difference_deg": 2.517,
+      "arrival_s": [
+        6.84,
+        6.76
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.054203,
+        "robot_y": 0.012609,
+        "robot_z": 0.015657,
+        "robot_yaw_deg": 2.516972,
+        "up_y": 0.012024,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.384098,
+        "v_lat": 0.121717,
+        "remaining_distance_m": 0.179979,
+        "speed_m_s": 0.383072
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "jackal-r4",
+      "b": "tau-r2",
+      "robot_x_at_row_0": [
+        0.999842,
+        1.000183
+      ],
+      "max_planar_difference_m": 0.047169,
+      "max_planar_difference_in_pre_roll_m": 0.021028,
+      "max_yaw_difference_deg": 3.2408,
+      "arrival_s": [
+        6.84,
+        6.78
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.047169,
+        "robot_y": 0.006441,
+        "robot_z": 0.014173,
+        "robot_yaw_deg": 3.240833,
+        "up_y": 0.008386,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.363247,
+        "v_lat": 0.312928,
+        "remaining_distance_m": 0.165371,
+        "speed_m_s": 0.361747
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "jackal-r4",
+      "b": "tau-r3",
+      "robot_x_at_row_0": [
+        0.999842,
+        1.000008
+      ],
+      "max_planar_difference_m": 0.039678,
+      "max_planar_difference_in_pre_roll_m": 0.011813,
+      "max_yaw_difference_deg": 1.931,
+      "arrival_s": [
+        6.84,
+        6.78
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.039374,
+        "robot_y": 0.007614,
+        "robot_z": 0.013118,
+        "robot_yaw_deg": 1.931004,
+        "up_y": 0.008962,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.38694,
+        "v_lat": 0.151664,
+        "remaining_distance_m": 0.165371,
+        "speed_m_s": 0.386602
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "jackal-r4",
+      "b": "tau-r4",
+      "robot_x_at_row_0": [
+        0.999842,
+        1.000062
+      ],
+      "max_planar_difference_m": 0.067379,
+      "max_planar_difference_in_pre_roll_m": 0.015243,
+      "max_yaw_difference_deg": 3.0667,
+      "arrival_s": [
+        6.84,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.065679,
+        "robot_y": 0.012203,
+        "robot_z": 0.016256,
+        "robot_yaw_deg": 3.066691,
+        "up_y": 0.013076,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.406083,
+        "v_lat": 0.148356,
+        "remaining_distance_m": 0.194703,
+        "speed_m_s": 0.406161
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r1",
+      "b": "tau-r2",
+      "robot_x_at_row_0": [
+        1.000002,
+        1.000183
+      ],
+      "max_planar_difference_m": 0.022784,
+      "max_planar_difference_in_pre_roll_m": 0.010317,
+      "max_yaw_difference_deg": 4.5016,
+      "arrival_s": [
+        6.76,
+        6.78
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.016934,
+        "robot_y": 0.010262,
+        "robot_z": 0.0223,
+        "robot_yaw_deg": 4.501577,
+        "up_y": 0.006466,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.207002,
+        "v_lat": 0.251851,
+        "remaining_distance_m": 0.148406,
+        "speed_m_s": 0.203423
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r1",
+      "b": "tau-r3",
+      "robot_x_at_row_0": [
+        1.000002,
+        1.000008
+      ],
+      "max_planar_difference_m": 0.021865,
+      "max_planar_difference_in_pre_roll_m": 0.001044,
+      "max_yaw_difference_deg": 1.6968,
+      "arrival_s": [
+        6.76,
+        6.78
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.019346,
+        "robot_y": 0.006322,
+        "robot_z": 0.010429,
+        "robot_yaw_deg": 1.69679,
+        "up_y": 0.004912,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.221609,
+        "v_lat": 0.161238,
+        "remaining_distance_m": 0.154709,
+        "speed_m_s": 0.224161
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r1",
+      "b": "tau-r4",
+      "robot_x_at_row_0": [
+        1.000002,
+        1.000062
+      ],
+      "max_planar_difference_m": 0.014284,
+      "max_planar_difference_in_pre_roll_m": 0.004474,
+      "max_yaw_difference_deg": 1.7843,
+      "arrival_s": [
+        6.76,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.011823,
+        "robot_y": 0.003365,
+        "robot_z": 0.011555,
+        "robot_yaw_deg": 1.784289,
+        "up_y": 0.003349,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.178639,
+        "v_lat": 0.145979,
+        "remaining_distance_m": 0.14639,
+        "speed_m_s": 0.17917
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r2",
+      "b": "tau-r3",
+      "robot_x_at_row_0": [
+        1.000183,
+        1.000008
+      ],
+      "max_planar_difference_m": 0.019982,
+      "max_planar_difference_in_pre_roll_m": 0.009479,
+      "max_yaw_difference_deg": 4.7019,
+      "arrival_s": [
+        6.78,
+        6.78
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.01788,
+        "robot_y": 0.009672,
+        "robot_z": 0.019761,
+        "robot_yaw_deg": 4.701907,
+        "up_y": 0.003631,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.154036,
+        "v_lat": 0.279283,
+        "remaining_distance_m": 0.020754,
+        "speed_m_s": 0.153976
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r2",
+      "b": "tau-r4",
+      "robot_x_at_row_0": [
+        1.000183,
+        1.000062
+      ],
+      "max_planar_difference_m": 0.025934,
+      "max_planar_difference_in_pre_roll_m": 0.006789,
+      "max_yaw_difference_deg": 5.6586,
+      "arrival_s": [
+        6.78,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.01911,
+        "robot_y": 0.008088,
+        "robot_z": 0.022899,
+        "robot_yaw_deg": 5.658588,
+        "up_y": 0.009564,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.242014,
+        "v_lat": 0.274309,
+        "remaining_distance_m": 0.160845,
+        "speed_m_s": 0.238198
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    },
+    {
+      "a": "tau-r3",
+      "b": "tau-r4",
+      "robot_x_at_row_0": [
+        1.000008,
+        1.000062
+      ],
+      "max_planar_difference_m": 0.034185,
+      "max_planar_difference_in_pre_roll_m": 0.003429,
+      "max_yaw_difference_deg": 1.3783,
+      "arrival_s": [
+        6.78,
+        6.74
+      ],
+      "first_divergent_step_and_column": [
+        -100,
+        "robot_x"
+      ],
+      "max_abs_difference_per_column": {
+        "robot_x": 0.030817,
+        "robot_y": 0.007474,
+        "robot_z": 0.015083,
+        "robot_yaw_deg": 1.378344,
+        "up_y": 0.007773,
+        "support_tilt_deg": 0.0,
+        "v_long": 0.241394,
+        "v_lat": 0.173824,
+        "remaining_distance_m": 0.168065,
+        "speed_m_s": 0.242254
+      },
+      "telemetry_identical": false,
+      "note": "five-launch sample, Jackal head, default settings"
+    }
+  ],
+  "row_0_robot_x": {
+    "jm-r3": 0.999973,
+    "jm-r3b": 1.000008,
+    "det-jm-r1": 1.000062,
+    "det-jm-r1b": 1.000185,
+    "jm-r4": 1.000185,
+    "jm-r4b": 1.000062,
+    "jackal-r4": 0.999842,
+    "jw1-r1": 0.999989,
+    "jw1-r1b": 1.000021,
+    "jwdet-r1": 1.000183,
+    "jwdet-r1b": 1.000002,
+    "asl-r1": 1.000008,
+    "asl-r1b": 1.000216,
+    "aslw-r1": 1.00001,
+    "aslw-r1b": 0.999989,
+    "tau-r1": 1.000002,
+    "tau-r2": 1.000183,
+    "tau-r3": 1.000008,
+    "tau-r4": 1.000062
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/BudgetLimits.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Per-run caps.  Callers may lower limits; raising them needs operator policy.",
+  "properties": {
+    "candidate_cap": {
+      "default": 12,
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Candidate Cap",
+      "type": "integer"
+    },
+    "debug_descendants_per_root": {
+      "default": 2,
+      "maximum": 16,
+      "minimum": 0,
+      "title": "Debug Descendants Per Root",
+      "type": "integer"
+    },
+    "exploration_rounds": {
+      "default": 3,
+      "maximum": 16,
+      "minimum": 0,
+      "title": "Exploration Rounds",
+      "type": "integer"
+    },
+    "inference_usd": {
+      "default": 10.0,
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "title": "Inference Usd",
+      "type": "number"
+    },
+    "model_concurrency": {
+      "default": 2,
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Model Concurrency",
+      "type": "integer"
+    },
+    "unity_worker_s": {
+      "default": 2700,
+      "maximum": 86400,
+      "minimum": 0,
+      "title": "Unity Worker S",
+      "type": "integer"
+    },
+    "wall_time_s": {
+      "default": 3600,
+      "maximum": 86400,
+      "minimum": 60,
+      "title": "Wall Time S",
+      "type": "integer"
+    }
+  },
+  "title": "BudgetLimits",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+ "what": "Unity smoke on the restored :2 display (25 Oct 2026, lane C, an AI agent): apartment reference, build + EditMode + one nominal PlayMode episode with its canonical frames, under the worker lock (unit s3-lanec-x11-smoke-r1, run worktree at lane-c/x4-probe 1f1010c4)",
+ "started": "2026-10-25T14:11:24+11:00",
+ "ended": "2026-10-25T14:15:01+11:00",
+ "suite_rc": 1,
+ "suite_rc_reason": "the one known PlayMode failure StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst (HANDOFF section 0, open for lane B since the DEC-50 commit); not display-related",
+ "stages": [
+  {
+   "exit_code": 0,
+   "seconds": 97.7,
+   "stage": "build"
+  },
+  {
+   "exit_code": 0,
+   "seconds": 28.5,
+   "stage": "editmode"
+  },
+  {
+   "exit_code": 2,
+   "seconds": 88.3,
+   "stage": "playmode"
+  }
+ ],
+ "editmode": {
+  "executed": 60,
+  "failed": []
+ },
+ "playmode": {
+  "executed": 23,
+  "failed": [
+   "SceneLab.V2.PlayModeTests.JackalDriveTests.StepRule_NoTurnInPlaceWithAWheelOnAThreshold_DrivesOffFirst"
+  ]
+ },
+ "episode": {
+  "completed": true,
+  "fixed_steps": 1602,
+  "step_violations": 0,
+  "problems": [],
+  "wall_seconds": 2.699
+ },
+ "png_frames_written": 180,
+ "editor_hangs": [],
+ "suite_timeouts": [],
+ "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+ "graphics_api": "Vulkan",
+ "editor_version": "6000.3.25f1",
+ "runtime_lock_sha256": "3d04077b6ef5c05bef67f3f2e79762bda686ac85196ac29d7d6954a72028f4b7",
+ "spec_sha256": "02ecb2fb5ee908c40ae980b090c8732d91398fcd1ac1cc13642a7cadee625658",
+ "template_sha256": "387673dda58901c43445dc65514c5bca2885bf6eb9767f58c830d8850a3fd150",
+ "display_checks": {
+  "xdpyinfo_with_home_cookie": "answers",
+  "xdpyinfo_without_cookie": "refused (Authorization required)",
+  "x_server_tcp_listeners": 0,
+  "vnc_unix_socket_mode": "0600",
+  "log_files": "none (~/.config/tigervnc, ~/.vnc, ~/.xsession-errors absent)"
+ },
+ "verify_runtime": {
+  "lock": "config/runtime.lock.json",
+  "valid": true,
+  "rc": 0,
+  "at": "2026-10-25T14:10:51+11:00",
+  "under_worker_lock": true
+ }
+}

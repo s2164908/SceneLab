@@ -1,0 +1,343 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13313,
+      "output_tokens": 7039,
+      "raw": "{\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"cafe\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"street\",\"collection\":\"zones\"},{\"kind\":\"required_entity\",\"id\":\"crossing\",\"collection\":\"zones\"},{\"kind\":\"required_entity\",\"id\":\"corner\",\"collection\":\"zones\"},{\"kind\":\"required_entity\",\"id\":\"curb_0\",\"collection\":\"features\"},{\"kind\":\"required_entity\",\"id\":\"planter_a\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"planter_b\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"street_light\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\"]},{\"kind\":\"required_entity\",\"id\":\"stop_sign\",\"collection\":\"objects\",\"asset_ids\":[\"sign_stop\"]},{\"kind\":\"required_entity\",\"id\":\"delivery_van\",\"collection\":\"objects\",\"asset_ids\":[\"delivery_van\"]},{\"kind\":\"required_entity\",\"id\":\"suv\",\"collection\":\"objects\",\"asset_ids\":[\"suv\"]},{\"kind\":\"required_entity\",\"id\":\"hatchback\",\"collection\":\"objects\",\"asset_ids\":[\"hatchback\"]},{\"kind\":\"required_entity\",\"id\":\"taxi\",\"collection\":\"objects\",\"asset_ids\":[\"taxi\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_light\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_light\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_a\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"bollard_b\",\"collection\":\"objects\",\"asset_ids\":[\"bollard\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\"]},{\"kind\":\"required_entity\",\"id\":\"small_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_small\"]}],\"protected_ids\":[\"hum_0\",\"taxi\",\"pedestrian\",\"curb_0\"],\"protected_feature_ranges\":{},\"relations\":[{\"kind\":\"near\",\"a\":\"bollard_a\",\"b\":\"traffic_light\",\"params\":{}},{\"kind\":\"near\",\"a\":\"bollard_b\",\"b\":\"traffic_light\",\"params\":{}}],\"relation_wordings\":[\"beside\",\"beside\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":0.5,\"min_z\":-2.0,\"max_x\":2.5,\"max_z\":-0.5},\"goal_region\":{\"min_x\":6.0,\"min_z\":6.0,\"max_x\":8.0,\"max_z\":8.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"taxi\",\"pedestrian\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"curb_0\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"stop_sign\",\"delivery_van\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":270,\"elevation_deg\":15}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.004851"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "4bb29ebf-17ce-42da-ad0a-675d4c077395",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "cafe",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "street",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "crossing",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "corner",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "curb_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light"
+        ],
+        "collection": "objects",
+        "id": "street_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sign_stop"
+        ],
+        "collection": "objects",
+        "id": "stop_sign",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "delivery_van"
+        ],
+        "collection": "objects",
+        "id": "delivery_van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "suv"
+        ],
+        "collection": "objects",
+        "id": "suv",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "hatchback"
+        ],
+        "collection": "objects",
+        "id": "hatchback",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "taxi"
+        ],
+        "collection": "objects",
+        "id": "taxi",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_light"
+        ],
+        "collection": "objects",
+        "id": "traffic_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bollard"
+        ],
+        "collection": "objects",
+        "id": "bollard_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_small"
+        ],
+        "collection": "objects",
+        "id": "small_tree",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 8.0,
+            "max_z": 8.0,
+            "min_x": 6.0,
+            "min_z": 6.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 2.5,
+            "max_z": -0.5,
+            "min_x": 0.5,
+            "min_z": -2.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "taxi",
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "curb_0"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "stop_sign",
+          "delivery_van"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 270.0,
+            "elevation_deg": 15.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "a039a3269d0f5ffa161dfbe6c3761e06dd2356cd01c927542fcbe27e090a81d3",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "taxi",
+      "pedestrian",
+      "curb_0"
+    ],
+    "relations": [
+      {
+        "a": "bollard_a",
+        "b": "traffic_light",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "bollard_b",
+        "b": "traffic_light",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13313,
+  "label": "G-YH-02",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "yard"
+    }
+  ],
+  "output_tokens": 7039,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "beside"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In warm late-afternoon light from the west, the humanoid walks out of the caf\u00e9, steps down the curb, crosses the street and waits at the corner under the traffic light. Outside the caf\u00e9 are two planter boxes, a street light and a stop sign; along the street a delivery van, an SUV and a hatchback are parked, and the corner has two bollards beside the traffic light, a bush and a small tree. A taxi drives along the street across its path and a pedestrian comes the other way over the crossing; the humanoid walks close past the stop sign and the delivery van. Its shadow should be visible from the yard camera.",
+  "task_prompt_sha256": "a039a3269d0f5ffa161dfbe6c3761e06dd2356cd01c927542fcbe27e090a81d3",
+  "usd": "0.004851"
+}

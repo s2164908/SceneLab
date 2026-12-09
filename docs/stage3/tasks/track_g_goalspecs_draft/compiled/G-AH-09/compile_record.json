@@ -1,0 +1,360 @@
+{
+  "attempts": [
+    {
+      "error": "ValueError: every light the prompt places is an OB-LIGHT subject with its pose: add ['hallway_spot'] to OB-LIGHT",
+      "input_tokens": 13139,
+      "output_tokens": 8195,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/humanoid\",\"required_views\":[\"chase\"],\"protected_ids\":[\"hum_0\",\"guest_door\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"study\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"hallway\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom_door\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"east_window\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"guest_door\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"study_desk\",\"collection\":\"objects\",\"asset_ids\":[\"desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_chair\",\"collection\":\"objects\",\"asset_ids\":[\"chair_desk\"]},{\"kind\":\"required_entity\",\"id\":\"study_bookshelf\",\"collection\":\"objects\",\"asset_ids\":[\"wooden_bookshelf_worn\"]},{\"kind\":\"required_entity\",\"id\":\"study_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_closed_wide\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"hallway_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_open\"]},{\"kind\":\"required_entity\",\"id\":\"bench\",\"collection\":\"objects\",\"asset_ids\":[\"bench\"]},{\"kind\":\"required_entity\",\"id\":\"trash_can\",\"collection\":\"objects\",\"asset_ids\":[\"trashcan\"]},{\"kind\":\"required_entity\",\"id\":\"guest_bed\",\"collection\":\"objects\",\"asset_ids\":[\"bed_double\"]},{\"kind\":\"required_entity\",\"id\":\"side_table\",\"collection\":\"objects\",\"asset_ids\":[\"side_table\"]},{\"kind\":\"required_entity\",\"id\":\"bedside_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_square_table\"]},{\"kind\":\"required_entity\",\"id\":\"potted_plant\",\"collection\":\"objects\",\"asset_ids\":[\"potted_plant\"]},{\"kind\":\"required_entity\",\"id\":\"box_left\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"box_right\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"hallway_spot\",\"collection\":\"lights\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"on\",\"a\":\"bedside_lamp\",\"b\":\"side_table\",\"params\":{}},{\"kind\":\"near\",\"a\":\"desk_chair\",\"b\":\"study_desk\",\"params\":{}},{\"kind\":\"near\",\"a\":\"study_bookshelf\",\"b\":\"study_bookcase\",\"params\":{}},{\"kind\":\"near\",\"a\":\"box_left\",\"b\":\"box_right\",\"params\":{}}],\"relation_wordings\":[\"on it\",\"with\",\"next to\",\"side by side\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":0.5,\"min_z\":0.5,\"max_x\":1.5,\"max_z\":1.5},\"goal_region\":{\"min_x\":7.5,\"min_z\":0.5,\"max_x\":8.5,\"max_z\":1.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"guest_door\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"bench\",\"trash_can\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":90.0,\"elevation_deg\":15.0}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.005412"
+    },
+    {
+      "error": null,
+      "input_tokens": 13237,
+      "output_tokens": 11787,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/humanoid\",\"required_views\":[\"chase\"],\"protected_ids\":[\"hum_0\",\"guest_bedroom_door_leaf\"],\"protected_feature_ranges\":{},\"relations\":[{\"kind\":\"near\",\"a\":\"tall_bookshelf\",\"b\":\"wide_bookcase\"},{\"kind\":\"on\",\"a\":\"side_lamp\",\"b\":\"side_table\"},{\"kind\":\"near\",\"a\":\"box_a\",\"b\":\"box_b\"}],\"relation_wordings\":[\"next to\",\"on it\",\"side by side\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\"},{\"kind\":\"required_entity\",\"id\":\"study\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"hallway\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"east_window\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom_door\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"hallway_spot\",\"collection\":\"lights\"},{\"kind\":\"required_entity\",\"id\":\"study_desk\",\"collection\":\"objects\",\"asset_ids\":[\"desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_chair\",\"collection\":\"objects\",\"asset_ids\":[\"chair_desk\"]},{\"kind\":\"required_entity\",\"id\":\"tall_bookshelf\",\"collection\":\"objects\",\"asset_ids\":[\"wooden_bookshelf_worn\"]},{\"kind\":\"required_entity\",\"id\":\"wide_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_closed_wide\"]},{\"kind\":\"required_entity\",\"id\":\"coat_rack\",\"collection\":\"objects\",\"asset_ids\":[\"coat_rack_standing\"]},{\"kind\":\"required_entity\",\"id\":\"slim_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_open\"]},{\"kind\":\"required_entity\",\"id\":\"hall_bench\",\"collection\":\"objects\",\"asset_ids\":[\"bench\"]},{\"kind\":\"required_entity\",\"id\":\"trash_can\",\"collection\":\"objects\",\"asset_ids\":[\"trashcan\"]},{\"kind\":\"required_entity\",\"id\":\"double_bed\",\"collection\":\"objects\",\"asset_ids\":[\"bed_double\"]},{\"kind\":\"required_entity\",\"id\":\"side_table\",\"collection\":\"objects\",\"asset_ids\":[\"side_table\"]},{\"kind\":\"required_entity\",\"id\":\"side_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_square_table\"]},{\"kind\":\"required_entity\",\"id\":\"potted_plant\",\"collection\":\"objects\",\"asset_ids\":[\"potted_plant\"]},{\"kind\":\"required_entity\",\"id\":\"box_a\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"box_b\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"guest_bedroom_door_leaf\",\"collection\":\"objects\",\"asset_ids\":[\"door_leaf\"]}],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":1.0,\"min_z\":1.0,\"max_x\":2.0,\"max_z\":2.0},\"goal_region\":{\"min_x\":11.0,\"min_z\":1.0,\"max_x\":12.5,\"max_z\":2.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"guest_bedroom_door_leaf\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"hall_bench\",\"trash_can\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\",\"hallway_spot\"],\"params\":{\"sun\":{\"azimuth_deg\":90,\"elevation_deg\":15},\"light_poses\":{\"hallway_spot\":{\"position\":{\"x\":7.0,\"y\":2.4,\"z\":2.0},\"yaw_deg\":0,\"pitch_deg\":90,\"roll_deg\":0}}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\",\"hallway_spot\"]}]}",
+      "usd": "0.007218"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "hallway_spot"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "e36ef9ca-f3af-4263-82c9-b96f260f63f3",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "study",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hallway",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "guest_bedroom",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "east_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "guest_bedroom_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "hallway_spot",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "desk"
+        ],
+        "collection": "objects",
+        "id": "study_desk",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair_desk"
+        ],
+        "collection": "objects",
+        "id": "desk_chair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "wooden_bookshelf_worn"
+        ],
+        "collection": "objects",
+        "id": "tall_bookshelf",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_closed_wide"
+        ],
+        "collection": "objects",
+        "id": "wide_bookcase",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "coat_rack_standing"
+        ],
+        "collection": "objects",
+        "id": "coat_rack",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_open"
+        ],
+        "collection": "objects",
+        "id": "slim_bookcase",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bench"
+        ],
+        "collection": "objects",
+        "id": "hall_bench",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "trashcan"
+        ],
+        "collection": "objects",
+        "id": "trash_can",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bed_double"
+        ],
+        "collection": "objects",
+        "id": "double_bed",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "side_table"
+        ],
+        "collection": "objects",
+        "id": "side_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_square_table"
+        ],
+        "collection": "objects",
+        "id": "side_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "potted_plant"
+        ],
+        "collection": "objects",
+        "id": "potted_plant",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_open"
+        ],
+        "collection": "objects",
+        "id": "box_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_open"
+        ],
+        "collection": "objects",
+        "id": "box_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "door_leaf"
+        ],
+        "collection": "objects",
+        "id": "guest_bedroom_door_leaf",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 12.5,
+            "max_z": 2.5,
+            "min_x": 11.0,
+            "min_z": 1.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 2.0,
+            "max_z": 2.0,
+            "min_x": 1.0,
+            "min_z": 1.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "guest_bedroom_door_leaf"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "hall_bench",
+          "trash_can"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "hallway_spot": {
+              "pitch_deg": 90.0,
+              "position": {
+                "x": 7.0,
+                "y": 2.4,
+                "z": 2.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 0.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 15.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "hallway_spot"
+        ]
+      }
+    ],
+    "prompt_sha256": "45cdaf3b7b1ae8a5c7342e994f8a5069694ddfa701973e0faf46aedc6aa6ef98",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "guest_bedroom_door_leaf"
+    ],
+    "relations": [
+      {
+        "a": "tall_bookshelf",
+        "b": "wide_bookcase",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "side_lamp",
+        "b": "side_table",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "box_a",
+        "b": "box_b",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "chase"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/humanoid"
+  },
+  "input_tokens": 26376,
+  "label": "G-AH-09",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 19982,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "next to"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "on it"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "side by side"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Early on a summer morning, with the low sun coming through the east window and the hallway spot still on, the humanoid walks from the study, along the hallway, to the guest bedroom. The study has a desk with a desk chair and a tall worn bookshelf next to a wide closed bookcase; the hallway has a coat rack, a slim open bookcase, a bench and a trash can; the guest bedroom has a double bed, a side table with a lamp on it, a potted plant and two open cardboard boxes side by side. The guest-bedroom door swings open across its path well ahead of it, while it is still in the study, and it passes close by the bench and the trash can.",
+  "task_prompt_sha256": "45cdaf3b7b1ae8a5c7342e994f8a5069694ddfa701973e0faf46aedc6aa6ef98",
+  "usd": "0.012630"
+}

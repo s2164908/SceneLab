@@ -1,0 +1,375 @@
+{
+  "item": "S3-B25",
+  "passed": true,
+  "schema_version": "1.0",
+  "t2_facts": {
+    "articulation_bodies": 5,
+    "articulation_body_list": [
+      {
+        "is_root": true,
+        "joint_type": "FixedJoint",
+        "mass_kg": 16.523001,
+        "name": "chassis_link"
+      },
+      {
+        "is_root": false,
+        "joint_type": "RevoluteJoint",
+        "mass_kg": 0.477,
+        "name": "rear_right_wheel_link"
+      },
+      {
+        "is_root": false,
+        "joint_type": "RevoluteJoint",
+        "mass_kg": 0.477,
+        "name": "rear_left_wheel_link"
+      },
+      {
+        "is_root": false,
+        "joint_type": "RevoluteJoint",
+        "mass_kg": 0.477,
+        "name": "front_right_wheel_link"
+      },
+      {
+        "is_root": false,
+        "joint_type": "RevoluteJoint",
+        "mass_kg": 0.477,
+        "name": "front_left_wheel_link"
+      }
+    ],
+    "chassis_box_m": {
+      "length_z": 0.42,
+      "width_x": 0.31
+    },
+    "colliders": 5,
+    "footprint_centre_offset_m": {
+      "x": 0.0,
+      "z": 0.0
+    },
+    "footprint_half_diagonal_m": 0.3088,
+    "footprint_with_wheels_m": {
+      "length_z": 0.4569,
+      "width_x": 0.4156
+    },
+    "joint_details": [
+      {
+        "angular_damping": 0.05,
+        "drive_damping": 0.0,
+        "drive_force_limit": 3.4028234663852886e+38,
+        "drive_lower": 0.0,
+        "drive_stiffness": 0.0,
+        "drive_upper": 0.0,
+        "immovable": false,
+        "is_root": true,
+        "joint_friction": 0.05,
+        "joint_type": "FixedJoint",
+        "linear_damping": 0.05,
+        "name": "chassis_link",
+        "position_in_chassis": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "sleep_threshold": 0.005,
+        "solver_iterations": 6,
+        "solver_velocity_iterations": 1,
+        "twist_lock": "FreeMotion",
+        "use_gravity": true
+      },
+      {
+        "angular_damping": 0.0,
+        "axis_in_chassis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "drive_damping": 0.0,
+        "drive_force_limit": 3.4028234663852886e+38,
+        "drive_lower": 0.0,
+        "drive_stiffness": 0.0,
+        "drive_upper": 0.0,
+        "immovable": false,
+        "is_root": false,
+        "joint_friction": 0.0,
+        "joint_type": "RevoluteJoint",
+        "linear_damping": 0.0,
+        "name": "rear_right_wheel_link",
+        "position_in_chassis": {
+          "x": 0.1878,
+          "y": 0.0345,
+          "z": -0.131
+        },
+        "sleep_threshold": 0.005,
+        "solver_iterations": 6,
+        "solver_velocity_iterations": 1,
+        "twist_lock": "FreeMotion",
+        "use_gravity": true
+      },
+      {
+        "angular_damping": 0.0,
+        "axis_in_chassis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "drive_damping": 0.0,
+        "drive_force_limit": 3.4028234663852886e+38,
+        "drive_lower": 0.0,
+        "drive_stiffness": 0.0,
+        "drive_upper": 0.0,
+        "immovable": false,
+        "is_root": false,
+        "joint_friction": 0.0,
+        "joint_type": "RevoluteJoint",
+        "linear_damping": 0.0,
+        "name": "rear_left_wheel_link",
+        "position_in_chassis": {
+          "x": -0.1878,
+          "y": 0.0345,
+          "z": -0.131
+        },
+        "sleep_threshold": 0.005,
+        "solver_iterations": 6,
+        "solver_velocity_iterations": 1,
+        "twist_lock": "FreeMotion",
+        "use_gravity": true
+      },
+      {
+        "angular_damping": 0.0,
+        "axis_in_chassis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "drive_damping": 0.0,
+        "drive_force_limit": 3.4028234663852886e+38,
+        "drive_lower": 0.0,
+        "drive_stiffness": 0.0,
+        "drive_upper": 0.0,
+        "immovable": false,
+        "is_root": false,
+        "joint_friction": 0.0,
+        "joint_type": "RevoluteJoint",
+        "linear_damping": 0.0,
+        "name": "front_right_wheel_link",
+        "position_in_chassis": {
+          "x": 0.1878,
+          "y": 0.0345,
+          "z": 0.131
+        },
+        "sleep_threshold": 0.005,
+        "solver_iterations": 6,
+        "solver_velocity_iterations": 1,
+        "twist_lock": "FreeMotion",
+        "use_gravity": true
+      },
+      {
+        "angular_damping": 0.0,
+        "axis_in_chassis": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "drive_damping": 0.0,
+        "drive_force_limit": 3.4028234663852886e+38,
+        "drive_lower": 0.0,
+        "drive_stiffness": 0.0,
+        "drive_upper": 0.0,
+        "immovable": false,
+        "is_root": false,
+        "joint_friction": 0.0,
+        "joint_type": "RevoluteJoint",
+        "linear_damping": 0.0,
+        "name": "front_left_wheel_link",
+        "position_in_chassis": {
+          "x": -0.1878,
+          "y": 0.0345,
+          "z": 0.131
+        },
+        "sleep_threshold": 0.005,
+        "solver_iterations": 6,
+        "solver_velocity_iterations": 1,
+        "twist_lock": "FreeMotion",
+        "use_gravity": true
+      }
+    ],
+    "link_names": [
+      "base_link",
+      "chassis_link",
+      "rear_right_wheel_link",
+      "rear_left_wheel_link",
+      "front_right_wheel_link",
+      "front_left_wheel_link"
+    ],
+    "mass_within_1_percent_of_18_43": true,
+    "materials_magenta_or_unsupported": 0,
+    "nav_radius_candidate_m": 0.3588,
+    "renderers": 7,
+    "shaders": [
+      "Universal Render Pipeline/Lit"
+    ],
+    "total_mass_kg": 18.431001,
+    "urdf_joints": 5,
+    "urdf_links": 6
+  },
+  "t2_import": {
+    "mode": "editor (AssetDatabase, STL post-processor)",
+    "urdf": "Assets/JackalImport/jackal.urdf"
+  },
+  "t3_bake_a": {
+    "importer_components_stripped": 43,
+    "masses_after_inertia_kg": {
+      "chassis_link": 16.523001,
+      "front_left_wheel_link": 0.477,
+      "front_right_wheel_link": 0.477,
+      "rear_left_wheel_link": 0.477,
+      "rear_right_wheel_link": 0.477
+    },
+    "owned_meshes": [
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-base_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-base_0.asset",
+        "triangles": 992,
+        "vertices": 2976
+      },
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-fender_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-fender_0.asset",
+        "triangles": 84,
+        "vertices": 252
+      },
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-wheel_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-wheel_0.asset",
+        "triangles": 2672,
+        "vertices": 8016
+      },
+      {
+        "from": "Assets/JackalImport/meshes/Cylinder.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/Cylinder.asset",
+        "triangles": 121,
+        "vertices": 1864
+      }
+    ],
+    "prefab": "Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab",
+    "prefab_articulation_bodies": 5,
+    "prefab_missing_scripts": 0,
+    "prefab_saved": true,
+    "remaining_monobehaviours": [],
+    "tag": "a"
+  },
+  "t3_bake_b": {
+    "importer_components_stripped": 43,
+    "masses_after_inertia_kg": {
+      "chassis_link": 16.523001,
+      "front_left_wheel_link": 0.477,
+      "front_right_wheel_link": 0.477,
+      "rear_left_wheel_link": 0.477,
+      "rear_right_wheel_link": 0.477
+    },
+    "owned_meshes": [
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-base_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-base_0.asset",
+        "triangles": 992,
+        "vertices": 2976
+      },
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-fender_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-fender_0.asset",
+        "triangles": 84,
+        "vertices": 252
+      },
+      {
+        "from": "Assets/JackalImport/jackal_description/meshes/jackal-wheel_0.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-wheel_0.asset",
+        "triangles": 2672,
+        "vertices": 8016
+      },
+      {
+        "from": "Assets/JackalImport/meshes/Cylinder.asset",
+        "to": "Assets/SceneLabV2/Catalogue/A01/Meshes/Cylinder.asset",
+        "triangles": 121,
+        "vertices": 1864
+      }
+    ],
+    "prefab": "Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab",
+    "prefab_articulation_bodies": 5,
+    "prefab_missing_scripts": 0,
+    "prefab_saved": true,
+    "remaining_monobehaviours": [],
+    "tag": "b"
+  },
+  "t3_stability": {
+    "files": [
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Materials/black.mat",
+        "sha256_a": "c2c66a2885785ec115e1474e23842c9f567e8b173bbc92615c6cf1cec2486d24",
+        "sha256_a_modulo_guids": "64668d981182e25056e7454a2210449c4d9b2612f4de79f98830203ae01b2c0a",
+        "sha256_b": "95d76786012afd33e42a8d4876f898868ac555934d008f6aeb7b8cf62c4e3137",
+        "sha256_b_modulo_guids": "1fc60bd6cf62f6b3e3c869b901588052b7b31f113351567170721e36d1039519"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Materials/dark_grey.mat",
+        "sha256_a": "0b9fb0395b9e6ccc8fb62736acbf742f1e3e9871da1b62a6aed1761f1c8e535d",
+        "sha256_a_modulo_guids": "ee80e52a5ec290118d7e00fa3325901578590fafd2e02324fb41c81e637985ee",
+        "sha256_b": "a1206fbba431a397a7d8ea9cea53951536a57b827c05769eb9394b549c69a5f5",
+        "sha256_b_modulo_guids": "47bbbe4cb8aa7077b5dfdab2b6282b5230133564dffee80e12d53976792b37cc"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Materials/yellow.mat",
+        "sha256_a": "28e8abe9a9daa7b005e31293bfa71474ba03397efca4b40a88de88509c3f2789",
+        "sha256_a_modulo_guids": "53b1ab29715fdfe5f63ab0a30c94f3925794e1175119f2553802c1dc024adbf3",
+        "sha256_b": "573c6d69339c5b4e545f7fd77257e9bd1980b2b6826c7653019f82014de424cb",
+        "sha256_b_modulo_guids": "ed8210554671cd02f10dd2fbf21e75a56d59bbca13ccdada26f0a734f69cc84d"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Meshes/Cylinder.asset",
+        "sha256_a": "00fbe50590df490f81da48918601fd3b57972a26d750f1384e94f77ac316e1b0",
+        "sha256_a_modulo_guids": "00fbe50590df490f81da48918601fd3b57972a26d750f1384e94f77ac316e1b0",
+        "sha256_b": "00fbe50590df490f81da48918601fd3b57972a26d750f1384e94f77ac316e1b0",
+        "sha256_b_modulo_guids": "00fbe50590df490f81da48918601fd3b57972a26d750f1384e94f77ac316e1b0"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-base_0.asset",
+        "sha256_a": "1289b9e743a7b7a1790b5537aa64bef60c11de18c4de2d2f0af98346c7428b20",
+        "sha256_a_modulo_guids": "1289b9e743a7b7a1790b5537aa64bef60c11de18c4de2d2f0af98346c7428b20",
+        "sha256_b": "1289b9e743a7b7a1790b5537aa64bef60c11de18c4de2d2f0af98346c7428b20",
+        "sha256_b_modulo_guids": "1289b9e743a7b7a1790b5537aa64bef60c11de18c4de2d2f0af98346c7428b20"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-fender_0.asset",
+        "sha256_a": "19984ea6319d3b2d5a6cd1a75f0dfc0c85a3acf3872c84493cfa992e3a5eb106",
+        "sha256_a_modulo_guids": "19984ea6319d3b2d5a6cd1a75f0dfc0c85a3acf3872c84493cfa992e3a5eb106",
+        "sha256_b": "19984ea6319d3b2d5a6cd1a75f0dfc0c85a3acf3872c84493cfa992e3a5eb106",
+        "sha256_b_modulo_guids": "19984ea6319d3b2d5a6cd1a75f0dfc0c85a3acf3872c84493cfa992e3a5eb106"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/Meshes/jackal-wheel_0.asset",
+        "sha256_a": "8fe50f5b3d768bf5f3c2d4f32086c6ff6ccd4ae54c93f1e7ea59b3a092b20b77",
+        "sha256_a_modulo_guids": "8fe50f5b3d768bf5f3c2d4f32086c6ff6ccd4ae54c93f1e7ea59b3a092b20b77",
+        "sha256_b": "8fe50f5b3d768bf5f3c2d4f32086c6ff6ccd4ae54c93f1e7ea59b3a092b20b77",
+        "sha256_b_modulo_guids": "8fe50f5b3d768bf5f3c2d4f32086c6ff6ccd4ae54c93f1e7ea59b3a092b20b77"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab",
+        "sha256_a": "c03ad5fde0916de1ea4bcdfc832b8a5c0d575ffb45523fb0829b9b214f8aad0c",
+        "sha256_a_modulo_guids": "db9df863676e38d970e05940096911899fa72c694b8c91792c0fbc592000164e",
+        "sha256_b": "795338943a8d5b42cecbedb73597235f9fb4f4b6bab5247fc1f513efd76e8398",
+        "sha256_b_modulo_guids": "bbbc10480f633e950699073c8d2b85b22b33ae5eeaa9b5d8f47b547bfa10f5b3"
+      },
+      {
+        "file": "Assets/SceneLabV2/Catalogue/A01/source/jackal.urdf",
+        "sha256_a": "4168245f9740e46065be759328609c91f4f5fd0e31d0e9d6e47b2aa5a791a3f7",
+        "sha256_a_modulo_guids": "4168245f9740e46065be759328609c91f4f5fd0e31d0e9d6e47b2aa5a791a3f7",
+        "sha256_b": "4168245f9740e46065be759328609c91f4f5fd0e31d0e9d6e47b2aa5a791a3f7",
+        "sha256_b_modulo_guids": "4168245f9740e46065be759328609c91f4f5fd0e31d0e9d6e47b2aa5a791a3f7"
+      }
+    ],
+    "files_a": 9,
+    "files_b": 9,
+    "identical_bytes": false,
+    "identical_modulo_guids": false
+  },
+  "tests": "T2,T3",
+  "unity_version": "6000.3.25f1"
+}

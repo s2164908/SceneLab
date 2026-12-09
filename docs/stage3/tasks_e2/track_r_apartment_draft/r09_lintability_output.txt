@@ -1,0 +1,16 @@
+== R09 (compile r8): seeded sun.attach_to=hum_0 control=world; library class LINT-spec; injector lintability ok
+  GoalSpec: dynamic [('light_fixed', ['sun', 'lamp_hall', 'lamp_living', 'lamp_kitchen']), ('shadow_visible', ['hum_0'])] obligations [('OB-ROBOT', ['hum_0']), ('OB-MOVE', ['cart_01']), ('OB-LIGHT', ['sun', 'lamp_hall', 'lamp_living', 'lamp_kitchen']), ('OB-SHADOW', ['hum_0'])]
+  shared t=0 pre-check on the seeded root: passes
+  seeded root under the final GoalSpec (validate_root + H.required_entities + static OB-ROBOT/OB-LIGHT): valid
+  control under the final GoalSpec: valid
+  lint suite on the seeded root, no GoalSpec: classes=['LINT-spec', 'LINT-geom'] errors=[('LG.sim_light_moves', 'LINT-geom'), ('LS.light_on_moving_body', 'LINT-spec')]
+  lint suite on the seeded root, final GoalSpec: classes=['LINT-spec', 'LINT-geom'] errors=[('LG.sim_light_moves', 'LINT-geom'), ('LS.light_on_moving_body', 'LINT-spec')]
+  lint suite on the control, final GoalSpec: classes [] errors []
+== dev-D3 (compile r8): seeded sun.attach_to=jackal_0 control=world; library class LINT-spec; injector lintability ok
+  GoalSpec: dynamic [('light_fixed', ['sun'])] obligations [('OB-ROBOT', ['jackal_0']), ('OB-MOVE', ['cart_01']), ('OB-LIGHT', ['sun'])]
+  shared t=0 pre-check on the seeded root: passes
+  seeded root under the final GoalSpec (validate_root + H.required_entities + static OB-ROBOT/OB-LIGHT): valid
+  control under the final GoalSpec: valid
+  lint suite on the seeded root, no GoalSpec: classes=['LINT-spec', 'LINT-geom'] errors=[('LG.sim_light_moves', 'LINT-geom'), ('LS.light_on_moving_body', 'LINT-spec')]
+  lint suite on the seeded root, final GoalSpec: classes=['LINT-spec', 'LINT-geom'] errors=[('LG.sim_light_moves', 'LINT-geom'), ('LS.light_on_moving_body', 'LINT-spec')]
+  lint suite on the control, final GoalSpec: classes [] errors []

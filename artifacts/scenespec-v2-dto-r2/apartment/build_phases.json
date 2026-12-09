@@ -1,0 +1,283 @@
+{
+  "builder_version": "scenelab.builder.spec2.0",
+  "family": "apartment_v1",
+  "phases": [
+    {
+      "actions": [
+        "verified the template hash",
+        "verified the catalogue hash",
+        "checked the template layers",
+        "created the root and its groups"
+      ],
+      "counts": {},
+      "errors": [],
+      "name": "template",
+      "pending": [
+        {
+          "item": "S3-B32",
+          "what": "verify the warm Library snapshot hash"
+        }
+      ],
+      "phase": "P0",
+      "status": "partial",
+      "values": {
+        "catalogue_id": "apartment_dev_v0",
+        "catalogue_placeholder": true,
+        "expected_catalogue_sha256": "cb4da0628b6b5085da886db4971be25041823dbe6448db412936a74e1f96abc3",
+        "expected_library_snapshot_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "expected_template_sha256": "83001c80520ef97baef2eb9ffa7977143a68bdf6288718ccdb503ea8db2548c1",
+        "family": "apartment_v1",
+        "fixed_timestep_s": 0.02,
+        "gravity_y": -9.81,
+        "observed_catalogue_sha256": "cb4da0628b6b5085da886db4971be25041823dbe6448db412936a74e1f96abc3",
+        "observed_template_sha256": "83001c80520ef97baef2eb9ffa7977143a68bdf6288718ccdb503ea8db2548c1"
+      },
+      "wall_ms": 35,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "built room floors, walls (exterior outside the polygon, shared partitions centred) and openings"
+      ],
+      "counts": {
+        "features_threshold": 1,
+        "floors": 3,
+        "openings": 3,
+        "wall_pieces_exterior": 9,
+        "wall_pieces_shared": 6
+      },
+      "errors": [],
+      "name": "shell",
+      "pending": [
+        {
+          "item": "S3-B25 (T5), S3-B34",
+          "what": "how a ramp meets the ground at its top end (built as a wedge rising along travel)"
+        }
+      ],
+      "phase": "P1",
+      "status": "partial",
+      "values": {},
+      "wall_ms": 46,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "expanded motifs (Row, AgainstWall, TileGrid) deterministically",
+        "placed static objects"
+      ],
+      "counts": {
+        "asset_placeholders": 5,
+        "motifs": 1,
+        "static_motif_members": 3,
+        "static_objects": 2
+      },
+      "errors": [],
+      "name": "static_objects_motifs_materials",
+      "pending": [],
+      "phase": "P2",
+      "status": "done",
+      "values": {},
+      "wall_ms": 8,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "Physics.SyncTransforms()",
+        "cross-checked static overlaps (objects, walls) and floor and instance supports"
+      ],
+      "counts": {
+        "object_pairs_checked": 10
+      },
+      "errors": [],
+      "name": "sync_transforms_and_precheck_crosscheck",
+      "pending": [
+        {
+          "item": "S3-B25, S3-B28",
+          "what": "cross-check of wall supports, bounds and the straight route corridor"
+        }
+      ],
+      "phase": "P3",
+      "status": "partial",
+      "values": {
+        "object_overlaps": [],
+        "object_wall_overlaps": [],
+        "support_gaps": []
+      },
+      "wall_ms": 3,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "baked the NavMesh in EditMode over include_layers"
+      ],
+      "counts": {
+        "navmesh_triangles": 8,
+        "navmesh_vertices": 18
+      },
+      "errors": [],
+      "name": "navmesh_bake",
+      "pending": [
+        {
+          "item": "S3-B25, S3-B26",
+          "what": "per-robot agent types (Jackal radius fixed at G1b, humanoid r_h at T9); the bake uses the template's agent type 0"
+        }
+      ],
+      "phase": "P4",
+      "status": "partial",
+      "values": {
+        "agent_radius_m": 0.5,
+        "agent_type_id": 0,
+        "include_layers": [
+          "shell",
+          "floor",
+          "furniture"
+        ],
+        "template_layers": [
+          "Shell",
+          "Support",
+          "Furniture"
+        ]
+      },
+      "wall_ms": 22,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "placed movers, dynamic props and robots"
+      ],
+      "counts": {
+        "asset_placeholders": 4,
+        "carving_obstacles_movers": 1,
+        "dynamic_props": 2,
+        "hinged": 1,
+        "keyframes": 5,
+        "kinematic_movers": 2,
+        "obstacles_not_carving": 2,
+        "robots": 1
+      },
+      "errors": [],
+      "name": "dynamic_props_movers_robots",
+      "pending": [
+        {
+          "item": "S3-B29",
+          "what": "scripted_path keyframe playback for /objects/cart_01"
+        },
+        {
+          "item": "S3-B29",
+          "what": "hinge keyframe playback for /objects/door_01"
+        },
+        {
+          "item": "S3-B29",
+          "what": "physics materials and material variants on the catalogue meshes"
+        },
+        {
+          "item": "S3-B25",
+          "what": "Jackal prefab, ArticulationBody skid-steer and follower for /robots/jackal_0"
+        }
+      ],
+      "phase": "P5",
+      "status": "partial",
+      "values": {},
+      "wall_ms": 8,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "placed the sun and the punctual lights (realtime only; attached lights keep their world pose)"
+      ],
+      "counts": {
+        "lights": 2,
+        "sun": 1
+      },
+      "errors": [],
+      "name": "lights_and_urp",
+      "pending": [
+        {
+          "item": "S3-B24",
+          "what": "URP shadow distance and cascades applied at runtime without persisting (spike S-URP)"
+        },
+        {
+          "item": "S3-B30",
+          "what": "fixed exposure applied at capture"
+        }
+      ],
+      "phase": "P6",
+      "status": "partial",
+      "values": {
+        "fixed_ev": 0.0,
+        "requested_cascade_count": 2,
+        "requested_shadow_distance_m": 25.0
+      },
+      "wall_ms": 4,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "placed the presentation camera (disabled; never read by a gate)"
+      ],
+      "counts": {
+        "presentation_cameras": 1
+      },
+      "errors": [],
+      "name": "measurement_cameras",
+      "pending": [
+        {
+          "item": "S3-B30",
+          "what": "template-owned measurement cameras placed from the frozen GoalSpec (room_cap_v1, yard_cap_v1)"
+        }
+      ],
+      "phase": "P7",
+      "status": "partial",
+      "values": {},
+      "wall_ms": 1,
+      "warnings": []
+    },
+    {
+      "actions": [
+        "saved the NavMesh data as Assets/SceneLabV2/Scenes/SceneV2_NavMesh.asset",
+        "saved the scene"
+      ],
+      "counts": {},
+      "errors": [],
+      "name": "save_and_editmode_tests",
+      "pending": [
+        {
+          "item": "S3-B31",
+          "what": "the named, spec-parameterised EditMode gate tests run in the EditMode launch"
+        }
+      ],
+      "phase": "P8",
+      "status": "partial",
+      "values": {
+        "scene_path": "Assets/SceneLabV2/Scenes/SceneV2.unity"
+      },
+      "wall_ms": 238,
+      "warnings": []
+    },
+    {
+      "actions": [],
+      "counts": {},
+      "errors": [],
+      "name": "playmode_episode",
+      "pending": [
+        {
+          "item": "S3-B27",
+          "what": "2 s pre-roll with robots and movers frozen, then the 30 s episode at captureDeltaTime = fixedDeltaTime = 0.02 (telemetry v2)"
+        },
+        {
+          "item": "S3-B30",
+          "what": "probe streams A and B and the canonical frames"
+        }
+      ],
+      "phase": "P9",
+      "status": "pending",
+      "values": {},
+      "wall_ms": 0,
+      "warnings": []
+    }
+  ],
+  "scene_id": "apartment_canonical",
+  "schema_version": "1.0",
+  "spec_sha256": "c08f8aa4ba0738b727d05c8eb2530a51e8a5252fb6b2ac74cb8f59dcfe0d0238",
+  "success": true
+}

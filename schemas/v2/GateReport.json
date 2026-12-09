@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "GateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[a-z]+:[A-Za-z0-9_.:@/\\-]{1,150}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "gate": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_.\\-]{0,63}$",
+          "title": "Gate",
+          "type": "string"
+        },
+        "hard": {
+          "title": "Hard",
+          "type": "boolean"
+        },
+        "kind": {
+          "enum": [
+            "static",
+            "dynamic",
+            "obligation_t0",
+            "obligation_dynamic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Passed"
+        },
+        "pointer_hints": {
+          "items": {
+            "maxLength": 256,
+            "pattern": "^(/[^/]+)*$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Pointer Hints",
+          "type": "array"
+        },
+        "soft_margin": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Soft Margin"
+        },
+        "subject_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Subject Ids",
+          "type": "array"
+        },
+        "t_first_s": {
+          "anyOf": [
+            {
+              "maximum": 32,
+              "minimum": -2,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T First S"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 16,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "gate",
+        "kind",
+        "hard",
+        "passed"
+      ],
+      "title": "GateResult",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/GateReport.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "built": {
+      "title": "Built",
+      "type": "boolean"
+    },
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "compile_errors": {
+      "items": {
+        "maxLength": 500,
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Compile Errors",
+      "type": "array"
+    },
+    "episode_seed": {
+      "minimum": 0,
+      "title": "Episode Seed",
+      "type": "integer"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/GateResult"
+      },
+      "maxItems": 128,
+      "title": "Results",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "worker_seconds": {
+      "minimum": 0,
+      "title": "Worker Seconds",
+      "type": "number"
+    }
+  },
+  "required": [
+    "candidate_id",
+    "spec_sha256",
+    "episode_seed",
+    "built",
+    "worker_seconds"
+  ],
+  "title": "GateReport",
+  "type": "object"
+}

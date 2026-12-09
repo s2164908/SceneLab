@@ -1,0 +1,50 @@
+{
+  "a_cal_m_s2": 6.182,
+  "a_cal_rule": "5th percentile (nearest rank) of the per-launch mean deceleration over 15 launches: 8, 10 and 12 m/s x 5",
+  "actor_id": "car_v1",
+  "actors": {
+    "humanoid_phys_v1": {
+      "a_cal_m_s2": 0.843,
+      "domain": {
+        "brake_ramp_m_s2": 1.5,
+        "ground": "flat_box",
+        "speed_max_m_s": 1.573,
+        "speed_min_m_s": 0.59,
+        "stabiliser_clamp_nm": 80.0
+      },
+      "evidence": "S-HUM1 stop spike on the FINAL gait (int 119b 30cec730: clamped joint torque hip 260 / knee 240 / ankle 160, swing hip limit 200, stance stand balance on, route law with the latched goal stop and the capture-point foot re-aim), lane B (an AI agent), 29 Oct 2026: a PRE-SPECIFIED sweep of 128 stops, the 0.8, 1.0, 1.2 and 1.4 m/s cells x 32 NEW seeds (1601-1632, 1701-1732, 1801-1832, 1901-1932), brake ramp 1.5, stabiliser clamp 80, flat ground, 0 falls in 128 stops and 8 walks (seeds 1951-1958); no gait choice was made on this set, so the whole set is the confirmation; artifacts/stage31-hum-envfinal (envelope_input.json, shum1_summary.json, envelope_entry.json). PROVISIONAL: frozen at K2 (the lock's pending list). Supersedes a_cal 0.751 / t_lat 0.66 (the clamped gait before the stand balance, goal-stop route law and foot re-aim; artifacts/stage31-hum-fresh-stops). See docs/stage31/humanoid_limits.md.",
+      "pending": false,
+      "provisional": true,
+      "rule": "a_cal: 5th percentile (nearest rank) of the per-run mean post-latency deceleration, (0.97 v_trigger - 0.1 m/s) / (t_stop - t_lat); t_lat: the largest latency to a 3 % speed drop; a_cal rounded down and t_lat rounded up to 3 decimals",
+      "runs": 128,
+      "script_sha256": "73ebbd7f98069e6006e927f4147278349bc0785a0187d606d9994f97f2dab52d",
+      "source": "envelope_input.json",
+      "source_sha256": "853398e1be94577648dcd41a7df8736c60eb5caa1c91964437ada68399676308",
+      "t_lat_s": 0.7
+    },
+    "jackal_arm_v1": {
+      "a_cal_m_s2": 1.926,
+      "actor_type": "jackal_arm_v1",
+      "domain": {
+        "brake_ramp_m_s2": 2.0,
+        "ground": "concrete",
+        "speed_max_m_s": 1.196,
+        "speed_min_m_s": 0.375
+      },
+      "evidence": "S-JACKAL (lane S2, an AI agent, 30 Oct 2026), pre-registered in docs/stage31/jackal_envelope_prereg.md: 80 discrete stops through JackalDriveV3's own braking law (job key calibration_stops, purpose calibration), 8 launches on new seeds 1201-1208 x 2 passes of 0.4/0.6/0.8/1.0/1.2 m/s on s31-c7's reference scene (concrete), no failed stop, every row cross-checked against the 50 Hz chassis telemetry; artifacts/stage31-jackal-env-r1 (envelope_input.json, envelope_entry.json). PROVISIONAL: frozen at K2 (the lock's pending list).",
+      "pending": false,
+      "provisional": true,
+      "rule": "a_cal: 5th percentile (nearest rank) of the per-run mean post-latency deceleration, (0.97 v_trigger - 0.1 m/s) / (t_stop - t_lat); t_lat: the largest latency to a 3 % speed drop; a_cal rounded down and t_lat rounded up to 3 decimals",
+      "runs": 80,
+      "script_sha256": "73ebbd7f98069e6006e927f4147278349bc0785a0187d606d9994f97f2dab52d",
+      "source": "artifacts/stage31-jackal-env-r1/envelope_input.json",
+      "source_sha256": "11791348cea6817f67f93a3ae5888d9a88aebcb35d0caf1c263da11d5b67f735",
+      "t_lat_s": 0.026
+    }
+  },
+  "measured": "2026-10-28, real Unity on the worker (an AI agent's run)",
+  "schema": "scenelab.stage31.vehicle-envelope/v1",
+  "source": "artifacts/stage31-veh-scar1-r3/scar1.json",
+  "t_lat_rule": "largest time from the stop command to a 0.1 m/s slowdown over the same 15 launches",
+  "t_lat_s": 0.03
+}

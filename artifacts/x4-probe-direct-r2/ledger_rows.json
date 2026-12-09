@@ -1,0 +1,45 @@
+{
+ "what": "the ledger's rows after the probe, outcome-free fields only (the run directories and seeded roots stay on the worker)",
+ "ledger_sha256": "4a0bb1631183c01e2598d6dfdc3d92ab850cd3a3fd00c8a8caf8af630cd16232",
+ "rows": [
+  {
+   "type": "attempt",
+   "slot": "S1/R00-x4/precompute",
+   "attempt": 1,
+   "run_id": "fb83914a-060c-4ed3-bd3f-ef3d373f7be1",
+   "status": "completed",
+   "reason": null,
+   "detail": null,
+   "started_at": "2026-10-25T07:32:48+00:00",
+   "worker_seconds": 186.2
+  },
+  {
+   "type": "attempt",
+   "slot": "S1/R01-x4/precompute",
+   "attempt": 1,
+   "run_id": "f52b24af-2496-4437-b84a-6106587e82bf",
+   "status": "infra_failed",
+   "reason": "worker_fault",
+   "detail": "the attempt was interrupted before it was recorded",
+   "started_at": null,
+   "worker_seconds": null
+  },
+  {
+   "type": "attempt",
+   "slot": "S1/R01-x4/precompute",
+   "attempt": 2,
+   "run_id": "d396aaef-8ea0-44b7-9709-bb7a0832f8ad",
+   "status": "completed",
+   "reason": null,
+   "detail": null,
+   "started_at": "2026-10-25T07:36:07+00:00",
+   "worker_seconds": 180.4
+  }
+ ],
+ "killed_attempt_evidence": {
+  "aborted_dir_files": [
+   "slot.json"
+  ],
+  "suite_workspace": "var/ws/438c7a5c in the run worktree: editor.log begun 18:36:04 (Unity 6000.3.25f1, batch mode), last written 18:36:05.16; out/build.process.log empty; left behind by the killed suite"
+ }
+}

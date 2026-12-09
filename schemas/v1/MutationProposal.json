@@ -1,0 +1,148 @@
+{
+  "$defs": {
+    "ScenePatch": {
+      "additionalProperties": false,
+      "properties": {
+        "json_pointer": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Json Pointer",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "replace",
+            "add",
+            "remove"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "op",
+        "json_pointer"
+      ],
+      "title": "ScenePatch",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/MutationProposal.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "before_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Before Value"
+    },
+    "evidence_ids": {
+      "items": {
+        "maxLength": 170,
+        "pattern": "^(frame|metric|artifact|finding|gate|search|log):[A-Za-z0-9_.:@\\-]{1,150}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "extension_artifact_id": {
+      "anyOf": [
+        {
+          "format": "uuid",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extension Artifact Id"
+    },
+    "hypothesis": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Hypothesis",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "debug",
+        "refine",
+        "explore"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "parent_candidate_id": {
+      "format": "uuid",
+      "title": "Parent Candidate Id",
+      "type": "string"
+    },
+    "patches": {
+      "items": {
+        "$ref": "#/$defs/ScenePatch"
+      },
+      "maxItems": 16,
+      "title": "Patches",
+      "type": "array"
+    },
+    "predicted_metric": {
+      "title": "Predicted Metric",
+      "type": "string"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "search_result_ids": {
+      "items": {
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Search Result Ids",
+      "type": "array"
+    },
+    "target_value": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Value"
+    }
+  },
+  "required": [
+    "parent_candidate_id",
+    "kind",
+    "hypothesis",
+    "predicted_metric",
+    "reason"
+  ],
+  "title": "MutationProposal",
+  "type": "object"
+}

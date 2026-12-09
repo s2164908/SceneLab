@@ -1,0 +1,373 @@
+{
+  "$defs": {
+    "AssetBox": {
+      "additionalProperties": false,
+      "description": "Collision-box size at scale 1; the pivot is the bottom centre of the box.",
+      "properties": {
+        "x": {
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "exclusiveMinimum": 0,
+          "maximum": 20,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "AssetBox",
+      "type": "object"
+    },
+    "CatalogueAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "default_nav": {
+          "$ref": "#/$defs/NavSpec"
+        },
+        "default_physics": {
+          "$ref": "#/$defs/PhysicsSpec"
+        },
+        "default_render": {
+          "$ref": "#/$defs/RenderSpec"
+        },
+        "hinge_offset_x_m": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": -5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hinge Offset X M"
+        },
+        "licence_tier": {
+          "enum": [
+            "tier1",
+            "ucl"
+          ],
+          "title": "Licence Tier",
+          "type": "string"
+        },
+        "material_variants": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Material Variants",
+          "type": "array"
+        },
+        "size_m": {
+          "$ref": "#/$defs/AssetBox"
+        }
+      },
+      "required": [
+        "size_m",
+        "material_variants",
+        "default_physics",
+        "default_render",
+        "default_nav",
+        "licence_tier"
+      ],
+      "title": "CatalogueAsset",
+      "type": "object"
+    },
+    "NavSpec": {
+      "additionalProperties": false,
+      "description": "How the object enters navigation; the builder derives layers, bake membership and\n``NavMeshObstacle`` carving from this role alone (03 §8.1).",
+      "properties": {
+        "role": {
+          "enum": [
+            "obstacle_static",
+            "obstacle_carving",
+            "ignored"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "title": "NavSpec",
+      "type": "object"
+    },
+    "PhysicsMaterialInfo": {
+      "additionalProperties": false,
+      "description": "Template-owned PhysicsMaterial (its friction-combine mode is never writable).",
+      "properties": {
+        "bounciness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Bounciness",
+          "type": "number"
+        },
+        "dynamic_friction": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Dynamic Friction",
+          "type": "number"
+        },
+        "static_friction": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Static Friction",
+          "type": "number"
+        }
+      },
+      "required": [
+        "dynamic_friction",
+        "static_friction",
+        "bounciness"
+      ],
+      "title": "PhysicsMaterialInfo",
+      "type": "object"
+    },
+    "PhysicsSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "mass_kg": {
+          "maximum": 3000,
+          "minimum": 0.01,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "material": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "static",
+            "kinematic_mover",
+            "dynamic_prop"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "mass_kg",
+        "material"
+      ],
+      "title": "PhysicsSpec",
+      "type": "object"
+    },
+    "RenderSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "cast_shadows": {
+          "enum": [
+            "on",
+            "off"
+          ],
+          "title": "Cast Shadows",
+          "type": "string"
+        },
+        "material_variant": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Material Variant",
+          "type": "string"
+        },
+        "receive_shadows": {
+          "title": "Receive Shadows",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cast_shadows",
+        "receive_shadows",
+        "material_variant"
+      ],
+      "title": "RenderSpec",
+      "type": "object"
+    },
+    "RobotPrefabInfo": {
+      "additionalProperties": false,
+      "description": "Template-owned robot footprint: the straight route corridor of the pre-check has half-width\n``half_width_m`` + 0.05 m (03 §7.6).",
+      "properties": {
+        "drivers": {
+          "items": {
+            "enum": [
+              "jackal_skid_steer_v1",
+              "jackal_wheelcollider_v1",
+              "jackal_kinematic_v1",
+              "humanoid_navmesh_cc_v1"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Drivers",
+          "type": "array"
+        },
+        "half_width_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Half Width M",
+          "type": "number"
+        },
+        "height_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 2.5,
+          "title": "Height M",
+          "type": "number"
+        },
+        "length_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "title": "Length M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "half_width_m",
+        "length_m",
+        "height_m",
+        "drivers"
+      ],
+      "title": "RobotPrefabInfo",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/Catalogue.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "assets": {
+      "maxProperties": 512,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "$ref": "#/$defs/CatalogueAsset"
+        }
+      },
+      "title": "Assets",
+      "type": "object"
+    },
+    "catalogue_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Catalogue Id",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "pipe_v1",
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "layers": {
+      "items": {
+        "enum": [
+          "shell",
+          "floor",
+          "furniture"
+        ],
+        "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Layers",
+      "type": "array"
+    },
+    "physics_materials": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,63}$": {
+          "$ref": "#/$defs/PhysicsMaterialInfo"
+        }
+      },
+      "title": "Physics Materials",
+      "type": "object"
+    },
+    "pipe_materials": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Pipe Materials",
+      "type": "array"
+    },
+    "placeholder": {
+      "title": "Placeholder",
+      "type": "boolean"
+    },
+    "robot_prefabs": {
+      "additionalProperties": {
+        "$ref": "#/$defs/RobotPrefabInfo"
+      },
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "jackal_ab_v1",
+          "humanoid_kin_v1"
+        ]
+      },
+      "title": "Robot Prefabs",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tile_size_m": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tile Size M"
+    },
+    "tiles": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Tiles",
+      "type": "array"
+    }
+  },
+  "required": [
+    "catalogue_id",
+    "family",
+    "placeholder",
+    "assets",
+    "physics_materials",
+    "robot_prefabs",
+    "layers"
+  ],
+  "title": "Catalogue",
+  "type": "object"
+}

@@ -1,0 +1,517 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "rgb",
+        "linear_hdr",
+        "mask",
+        "editor_log",
+        "editmode_xml",
+        "playmode_xml",
+        "hierarchy",
+        "telemetry",
+        "gate_report",
+        "build_receipt",
+        "scene_spec",
+        "extension_source",
+        "error_evidence",
+        "log",
+        "bundle"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    },
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "format": "uuid",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/ArtifactKind"
+        },
+        "mime_type": {
+          "maxLength": 100,
+          "minLength": 3,
+          "title": "Mime Type",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 536870912,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "storage_key": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Storage Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "kind",
+        "content_sha256",
+        "size_bytes",
+        "mime_type",
+        "storage_key",
+        "created_at"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "EpisodeInputs": {
+      "additionalProperties": false,
+      "properties": {
+        "effective_lamp_intensity": {
+          "maximum": 5250.0,
+          "minimum": 0,
+          "title": "Effective Lamp Intensity",
+          "type": "number"
+        },
+        "effective_robot_pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "heading_yaw_offset_deg": {
+          "maximum": 2.0,
+          "minimum": -2.0,
+          "title": "Heading Yaw Offset Deg",
+          "type": "number"
+        },
+        "lamp_gain": {
+          "maximum": 1.05,
+          "minimum": 0.95,
+          "title": "Lamp Gain",
+          "type": "number"
+        },
+        "lateral_x_offset_m": {
+          "maximum": 0.05,
+          "minimum": -0.05,
+          "title": "Lateral X Offset M",
+          "type": "number"
+        },
+        "protocol_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Protocol Sha256",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocol_sha256",
+        "seed",
+        "lateral_x_offset_m",
+        "heading_yaw_offset_deg",
+        "lamp_gain",
+        "effective_robot_pose",
+        "effective_lamp_intensity"
+      ],
+      "title": "EpisodeInputs",
+      "type": "object"
+    },
+    "FrameEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_id": {
+          "enum": [
+            "chase",
+            "interior_fixed",
+            "exterior_fixed"
+          ],
+          "title": "Camera Id",
+          "type": "string"
+        },
+        "camera_matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Camera Matrix",
+          "type": "array"
+        },
+        "camera_pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "fixed_exposure_ev": {
+          "maximum": 4,
+          "minimum": -4,
+          "title": "Fixed Exposure Ev",
+          "type": "number"
+        },
+        "height": {
+          "const": 720,
+          "title": "Height",
+          "type": "integer"
+        },
+        "linear_hdr_artifact_id": {
+          "format": "uuid",
+          "title": "Linear Hdr Artifact Id",
+          "type": "string"
+        },
+        "mask_artifact_id": {
+          "format": "uuid",
+          "title": "Mask Artifact Id",
+          "type": "string"
+        },
+        "projection_matrix": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 16,
+          "minItems": 16,
+          "title": "Projection Matrix",
+          "type": "array"
+        },
+        "rgb_artifact_id": {
+          "format": "uuid",
+          "title": "Rgb Artifact Id",
+          "type": "string"
+        },
+        "robot_pose": {
+          "$ref": "#/$defs/Pose"
+        },
+        "sim_time_s": {
+          "title": "Sim Time S",
+          "type": "number"
+        },
+        "width": {
+          "const": 1280,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "camera_id",
+        "sim_time_s",
+        "rgb_artifact_id",
+        "linear_hdr_artifact_id",
+        "mask_artifact_id",
+        "camera_matrix",
+        "projection_matrix",
+        "camera_pose",
+        "robot_pose",
+        "fixed_exposure_ev",
+        "width",
+        "height"
+      ],
+      "title": "FrameEvidence",
+      "type": "object"
+    },
+    "HardwareProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "cpu": {
+          "maxLength": 200,
+          "title": "Cpu",
+          "type": "string"
+        },
+        "gpu_driver": {
+          "maxLength": 100,
+          "title": "Gpu Driver",
+          "type": "string"
+        },
+        "gpu_name": {
+          "maxLength": 200,
+          "title": "Gpu Name",
+          "type": "string"
+        },
+        "graphics_api": {
+          "maxLength": 50,
+          "title": "Graphics Api",
+          "type": "string"
+        },
+        "os": {
+          "maxLength": 200,
+          "title": "Os",
+          "type": "string"
+        },
+        "simulated": {
+          "default": false,
+          "title": "Simulated",
+          "type": "boolean"
+        },
+        "unity_version": {
+          "maxLength": 50,
+          "title": "Unity Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "os",
+        "cpu",
+        "gpu_name",
+        "gpu_driver",
+        "graphics_api",
+        "unity_version"
+      ],
+      "title": "HardwareProfile",
+      "type": "object"
+    },
+    "Pose": {
+      "additionalProperties": false,
+      "properties": {
+        "pitch_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Pitch Deg",
+          "type": "number"
+        },
+        "roll_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Roll Deg",
+          "type": "number"
+        },
+        "x": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "yaw_deg": {
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Yaw Deg",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z",
+        "yaw_deg",
+        "pitch_deg",
+        "roll_deg"
+      ],
+      "title": "Pose",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/EvidenceManifest.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "approximation_notes": {
+      "items": {
+        "maxLength": 500,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Approximation Notes",
+      "type": "array"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "maxItems": 200,
+      "minItems": 1,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "attempt": {
+      "minimum": 1,
+      "title": "Attempt",
+      "type": "integer"
+    },
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "compile_ok": {
+      "title": "Compile Ok",
+      "type": "boolean"
+    },
+    "editmode_xml_artifact_id": {
+      "format": "uuid",
+      "title": "Editmode Xml Artifact Id",
+      "type": "string"
+    },
+    "editor_log_artifact_id": {
+      "format": "uuid",
+      "title": "Editor Log Artifact Id",
+      "type": "string"
+    },
+    "episode_inputs": {
+      "$ref": "#/$defs/EpisodeInputs"
+    },
+    "episode_protocol_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Episode Protocol Sha256",
+      "type": "string"
+    },
+    "exit_code": {
+      "title": "Exit Code",
+      "type": "integer"
+    },
+    "extension_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Extension Sha256"
+    },
+    "fencing_token": {
+      "minimum": 1,
+      "title": "Fencing Token",
+      "type": "integer"
+    },
+    "finished_at": {
+      "format": "date-time",
+      "title": "Finished At",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/FrameEvidence"
+      },
+      "maxItems": 9,
+      "minItems": 9,
+      "title": "Frames",
+      "type": "array"
+    },
+    "gate_report_artifact_id": {
+      "format": "uuid",
+      "title": "Gate Report Artifact Id",
+      "type": "string"
+    },
+    "hardware_profile": {
+      "$ref": "#/$defs/HardwareProfile"
+    },
+    "hierarchy_artifact_id": {
+      "format": "uuid",
+      "title": "Hierarchy Artifact Id",
+      "type": "string"
+    },
+    "job_id": {
+      "format": "uuid",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "manifest_id": {
+      "format": "uuid",
+      "title": "Manifest Id",
+      "type": "string"
+    },
+    "playmode_xml_artifact_id": {
+      "format": "uuid",
+      "title": "Playmode Xml Artifact Id",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runtime_lock_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Runtime Lock Sha256",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "seed": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "telemetry_artifact_id": {
+      "format": "uuid",
+      "title": "Telemetry Artifact Id",
+      "type": "string"
+    },
+    "template_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Template Sha256",
+      "type": "string"
+    },
+    "worker_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Worker Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "run_id",
+    "candidate_id",
+    "job_id",
+    "attempt",
+    "fencing_token",
+    "spec_sha256",
+    "template_sha256",
+    "runtime_lock_sha256",
+    "worker_id",
+    "hardware_profile",
+    "seed",
+    "episode_protocol_sha256",
+    "episode_inputs",
+    "started_at",
+    "finished_at",
+    "exit_code",
+    "compile_ok",
+    "editmode_xml_artifact_id",
+    "playmode_xml_artifact_id",
+    "editor_log_artifact_id",
+    "hierarchy_artifact_id",
+    "telemetry_artifact_id",
+    "gate_report_artifact_id",
+    "frames",
+    "artifacts"
+  ],
+  "title": "EvidenceManifest",
+  "type": "object"
+}

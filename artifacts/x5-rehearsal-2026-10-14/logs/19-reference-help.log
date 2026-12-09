@@ -1,0 +1,27 @@
+usage: scenelab reference [-h] [--spec SPEC] [--seeds SEEDS]
+                          [--condition {A,B,C,D,E,F}] [--out OUT]
+                          [--database-url DATABASE_URL]
+                          [--executor {simulated,unity}]
+                          [--runtime-lock RUNTIME_LOCK] [--live]
+                          [--keep-workspaces] [--budget-usd BUDGET_USD]
+
+Run the reference spec through the shared pipeline, replay it on the three
+locked seeds and export a verified bundle (T16).
+
+options:
+  -h, --help            show this help message and exit
+  --spec SPEC
+  --seeds SEEDS         the locked replay seeds
+  --condition {A,B,C,D,E,F}
+  --out OUT
+  --database-url DATABASE_URL
+  --executor {simulated,unity}
+                        simulated is an offline mechanism demo; unity runs the
+                        real editor
+  --runtime-lock RUNTIME_LOCK
+  --live                use the locked provider roles instead of the offline
+                        model (needs --executor unity)
+  --keep-workspaces
+  --budget-usd BUDGET_USD
+                        per-run inference cap (default and ceiling:
+                        config/policy.yaml)

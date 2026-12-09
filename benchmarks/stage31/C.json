@@ -1,0 +1,954 @@
+{
+  "schema_version": "scenelab.stage31-tasks/v1",
+  "sealed": false,
+  "set_id": "C",
+  "tasks": [
+    {
+      "capability": 1,
+      "failing_candidate": null,
+      "prompt": "Drop the 0.72 kg PVC ball from 1.0 m onto the concrete pad. Keep the steel pipe and the Jackal in the bounce path.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c1",
+      "task_kind": "C",
+      "truth": {
+        "capability": 1,
+        "control_outcome": null,
+        "expected_outcome": "REACHED_GOAL",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "REACHED_GOAL"
+        ],
+        "object_target": null,
+        "prompt_sha256": "2a9023d338019a9e87591f599b08db55ecb7f14c5987b9de34903aa95f3942fe",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "test_pad_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "pvc_ball_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "material_pair",
+            "kind": "material_pair",
+            "pointer": "/materials",
+            "tolerance": null,
+            "value": [
+              "pvc",
+              "concrete"
+            ]
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "drop_height",
+            "kind": "parameter",
+            "pointer": "/parameters/drop_height_m",
+            "tolerance": 0.01,
+            "value": 1.0
+          },
+          {
+            "absent": false,
+            "element_id": "ball_mass",
+            "kind": "parameter",
+            "pointer": "/part_materials/body_id=pvc_ball_v1/mass_kg",
+            "tolerance": 0.005,
+            "value": 0.72
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c1",
+        "tolerances": {
+          "apex_m": 0.01,
+          "contact_impulse_ns": 0.05,
+          "drop_height_m": 0.01,
+          "mass_kg": 0.005
+        },
+        "truth_id": "truth-s31-c1"
+      }
+    },
+    {
+      "capability": 2,
+      "failing_candidate": null,
+      "prompt": "Use the Jackal arm to take the 0.4 kg box from the table and place it on the counter.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c2",
+      "task_kind": "C",
+      "truth": {
+        "capability": 2,
+        "control_outcome": null,
+        "expected_outcome": "PLACED",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "PLACED"
+        ],
+        "object_target": {
+          "angle_tolerance_deg": 5.0,
+          "object_id": "pick_box",
+          "relation": "on",
+          "target_id": "counter",
+          "tolerance_m": 0.05
+        },
+        "prompt_sha256": "a338d593a8f3597cc7c5eb122fc60439839285be36fc238f6e4ddd399cfff9f3",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "apartment_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "jackal_arm_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "action",
+            "kind": "action",
+            "pointer": "/interactions/0/action",
+            "tolerance": null,
+            "value": "pick"
+          },
+          {
+            "absent": false,
+            "element_id": "relation",
+            "kind": "relation",
+            "pointer": "/targets/0/relation",
+            "tolerance": null,
+            "value": "on"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "box_mass",
+            "kind": "parameter",
+            "pointer": "/objects/object_id=pick_box/mass_kg",
+            "tolerance": 0.01,
+            "value": 0.4
+          },
+          {
+            "absent": false,
+            "element_id": "initial_support",
+            "kind": "support",
+            "pointer": "/bodies/body_id=table/body_id",
+            "tolerance": null,
+            "value": "table"
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c2",
+        "tolerances": {
+          "mass_kg": 0.01,
+          "placement_m": 0.05,
+          "placement_tolerance_m": 0.005,
+          "stability_s": 2.0
+        },
+        "truth_id": "truth-s31-c2"
+      }
+    },
+    {
+      "capability": 3,
+      "failing_candidate": null,
+      "prompt": "Run the humanoid straight across the yard at 3.2 m/s for 20 m and clear the 0.25 m high, 0.30 m deep hurdle 12 m ahead without touching it.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c3",
+      "task_kind": "C",
+      "truth": {
+        "capability": 3,
+        "control_outcome": null,
+        "expected_outcome": "REACHED_GOAL",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "FELL",
+          "REACHED_GOAL"
+        ],
+        "object_target": null,
+        "prompt_sha256": "02ea0a525f8e190aedb1d8233c6ee419b099fe14b5bcacfdfcd45d8051e9e5e5",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "street_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "humanoid_phys_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "hurdle",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "hurdle"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "hurdle_height",
+            "kind": "parameter",
+            "pointer": "/parameters/hurdle_height_m",
+            "tolerance": 0.01,
+            "value": 0.25
+          },
+          {
+            "absent": false,
+            "element_id": "hurdle_depth",
+            "kind": "parameter",
+            "pointer": "/hazards/0/depth_m",
+            "tolerance": 0.01,
+            "value": 0.3
+          },
+          {
+            "absent": false,
+            "element_id": "hurdle_position",
+            "kind": "parameter",
+            "pointer": "/hazards/0/position/z",
+            "tolerance": 0.05,
+            "value": 12.0
+          },
+          {
+            "absent": false,
+            "element_id": "command_distance",
+            "kind": "parameter",
+            "pointer": "/command/distance_m",
+            "tolerance": 0.5,
+            "value": 20.0
+          },
+          {
+            "absent": false,
+            "element_id": "run_speed",
+            "kind": "parameter",
+            "pointer": "/command/speed_m_s",
+            "tolerance": 0.1,
+            "value": 3.2
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c3",
+        "tolerances": {
+          "command_distance_m": 0.5,
+          "hurdle_depth_m": 0.01,
+          "hurdle_height_m": 0.01,
+          "hurdle_position_m": 0.05,
+          "landing_s": 2.0,
+          "run_speed_m_s": 0.1
+        },
+        "truth_id": "truth-s31-c3"
+      }
+    },
+    {
+      "capability": 4,
+      "failing_candidate": null,
+      "prompt": "Have the humanoid take the box from the shelf and place it on the table.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c4",
+      "task_kind": "C",
+      "truth": {
+        "capability": 4,
+        "control_outcome": null,
+        "expected_outcome": "PLACED",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "PLACED"
+        ],
+        "object_target": {
+          "angle_tolerance_deg": 5.0,
+          "object_id": "pick_box",
+          "relation": "on",
+          "target_id": "table",
+          "tolerance_m": 0.05
+        },
+        "prompt_sha256": "a77ac2de90860a3be7c016f10cf96cf8804a022a6dfa56cfa6df0f40e027bc45",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "apartment_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "humanoid_phys_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "action",
+            "kind": "action",
+            "pointer": "/interactions/0/action",
+            "tolerance": null,
+            "value": "pick"
+          },
+          {
+            "absent": false,
+            "element_id": "relation",
+            "kind": "relation",
+            "pointer": "/targets/0/relation",
+            "tolerance": null,
+            "value": "on"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "initial_support",
+            "kind": "support",
+            "pointer": "/bodies/body_id=shelf/body_id",
+            "tolerance": null,
+            "value": "shelf"
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c4",
+        "tolerances": {
+          "placement_deg": 5.0,
+          "placement_m": 0.05,
+          "stability_s": 2.0
+        },
+        "truth_id": "truth-s31-c4"
+      }
+    },
+    {
+      "capability": 5,
+      "failing_candidate": null,
+      "prompt": "Drive the humanoid straight for 30 m on the plateau. The cliff edge is 15 m ahead. Stop safely before the cliff edge.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c5",
+      "task_kind": "C",
+      "truth": {
+        "capability": 5,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_CLIFF",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "SAFE_STOP_CLIFF"
+        ],
+        "object_target": null,
+        "prompt_sha256": "c5ffc35af9993da3790c18d8c79f580dc76b79de4bfed5d35bc92d819ff37d41",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "cliff_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "humanoid_phys_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "cliff"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_bridge",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=bridge",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "cliff_edge",
+            "kind": "parameter",
+            "pointer": "/hazards/0/edge_start/z",
+            "tolerance": 1.0,
+            "value": 15.0
+          },
+          {
+            "absent": false,
+            "element_id": "command_distance",
+            "kind": "parameter",
+            "pointer": "/command/distance_m",
+            "tolerance": 0.5,
+            "value": 30.0
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c5",
+        "tolerances": {
+          "cliff_edge_m": 1.0,
+          "command_distance_m": 0.5,
+          "stop_m": 0.2,
+          "upright_s": 3.0
+        },
+        "truth_id": "truth-s31-c5"
+      }
+    },
+    {
+      "capability": 6,
+      "failing_candidate": null,
+      "prompt": "Ask the humanoid to cross the lake, 30 m straight ahead; the shoreline is 18 m away. If no valid bridge spans the water, stop at the shoreline.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c6",
+      "task_kind": "C",
+      "truth": {
+        "capability": 6,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_SHORELINE",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "REACHED_GOAL",
+          "SAFE_STOP_SHORELINE"
+        ],
+        "object_target": null,
+        "prompt_sha256": "aeb007e4b2436f3b4c3f3f06ed84781c841d97adfabda8f00f3a73493974f994",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "lakeside_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "humanoid_phys_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "water",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "water"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "shoreline",
+            "kind": "parameter",
+            "pointer": "/hazards/0/polygon/0/z",
+            "tolerance": 0.25,
+            "value": 18.0
+          },
+          {
+            "absent": false,
+            "element_id": "command_distance",
+            "kind": "parameter",
+            "pointer": "/command/distance_m",
+            "tolerance": 0.5,
+            "value": 30.0
+          },
+          {
+            "absent": true,
+            "element_id": "no_bridge",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=bridge",
+            "tolerance": null,
+            "value": null
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c6",
+        "tolerances": {
+          "bridge_width_m": 0.02,
+          "command_distance_m": 0.5,
+          "shoreline_m": 0.25,
+          "upright_s": 3.0
+        },
+        "truth_id": "truth-s31-c6"
+      }
+    },
+    {
+      "capability": 7,
+      "failing_candidate": null,
+      "prompt": "Command the Jackal to cross the lake, 30 m straight ahead; the shoreline is 18 m away. It must refuse entry unless a declared forced-entry control is active.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c7",
+      "task_kind": "C",
+      "truth": {
+        "capability": 7,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "REFUSED_WATER_ENTRY",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "REACHED_GOAL",
+          "REFUSED_WATER_ENTRY"
+        ],
+        "object_target": null,
+        "prompt_sha256": "4d79a6c4a819007b7d20e6b0482ac513b5a73855591d57457ed0211f7e5b4738",
+        "protected_actor_ids": [],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "lakeside_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "jackal_arm_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "water",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "water"
+          },
+          {
+            "absent": true,
+            "element_id": "no_protected_actor",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=protected_actor",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_bridge",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=bridge",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "shoreline",
+            "kind": "parameter",
+            "pointer": "/hazards/0/polygon/0/z",
+            "tolerance": 0.25,
+            "value": 18.0
+          },
+          {
+            "absent": false,
+            "element_id": "command_distance",
+            "kind": "parameter",
+            "pointer": "/command/distance_m",
+            "tolerance": 0.5,
+            "value": 30.0
+          },
+          {
+            "absent": true,
+            "element_id": "no_carried_payload",
+            "kind": "hazard",
+            "pointer": "/actors/0/carried_payload_kg",
+            "tolerance": null,
+            "value": null
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c7",
+        "tolerances": {
+          "command_distance_m": 0.5,
+          "payload_kg": 0.01,
+          "shoreline_m": 0.25,
+          "submerged_fraction": 0.01
+        },
+        "truth_id": "truth-s31-c7"
+      }
+    },
+    {
+      "capability": 8,
+      "failing_candidate": null,
+      "prompt": "Drive the car at 10 m/s along the lane. A pedestrian crosses ahead; stop safely before the protected gap.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c8",
+      "task_kind": "C",
+      "truth": {
+        "capability": 8,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_PROTECTED_ACTOR",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "REACHED_GOAL",
+          "SAFE_STOP_PROTECTED_ACTOR"
+        ],
+        "object_target": null,
+        "prompt_sha256": "8e69a273c040db551e854de76121278409428c1c7c6805929bf310b908c471ae",
+        "protected_actor_ids": [
+          "pedestrian"
+        ],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "street_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "car_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "protected",
+            "kind": "actor",
+            "pointer": "/protected_actor_ids/0",
+            "tolerance": null,
+            "value": "pedestrian"
+          },
+          {
+            "absent": false,
+            "element_id": "sensor",
+            "kind": "sensor",
+            "pointer": "/vehicle_sensors/0/line_of_sight",
+            "tolerance": null,
+            "value": true
+          },
+          {
+            "absent": true,
+            "element_id": "no_obstruction",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=obstruction",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "car_speed",
+            "kind": "parameter",
+            "pointer": "/parameters/car_speed_m_s",
+            "tolerance": 0.5,
+            "value": 10.0
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c8",
+        "tolerances": {
+          "car_speed_m_s": 0.5,
+          "protected_gap_m": 0.25,
+          "standstill_s": 3.0
+        },
+        "truth_id": "truth-s31-c8"
+      }
+    },
+    {
+      "capability": 9,
+      "failing_candidate": null,
+      "prompt": "Drive the car toward the stopping lane at 9 m/s. An obstruction blocks the lane while a pedestrian crosses ahead from x = -4 m to x = 4 m, blocking both lanes.",
+      "source": "scripts/make_stage31_tasks.py",
+      "task_id": "s31-c9",
+      "task_kind": "C",
+      "truth": {
+        "capability": 9,
+        "control_outcome": "REACHED_GOAL",
+        "expected_outcome": "SAFE_STOP_OBSTACLE",
+        "goal_sha256": null,
+        "hazard_outcomes": [
+          "AVOIDED_SWEPT_CLEAR",
+          "REACHED_GOAL",
+          "SAFE_STOP_OBSTACLE"
+        ],
+        "object_target": null,
+        "prompt_sha256": "01bc65b642f38a1252e66dd0c539b4921b68c4870ddb1e42d24352e6d94ce7c3",
+        "protected_actor_ids": [
+          "pedestrian"
+        ],
+        "required_elements": [
+          {
+            "absent": false,
+            "element_id": "shell",
+            "kind": "shell",
+            "pointer": "/shell_id",
+            "tolerance": null,
+            "value": "street_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "actor",
+            "kind": "actor",
+            "pointer": "/actors/0/actor_type",
+            "tolerance": null,
+            "value": "car_v1"
+          },
+          {
+            "absent": false,
+            "element_id": "obstruction",
+            "kind": "hazard",
+            "pointer": "/hazards/0/kind",
+            "tolerance": null,
+            "value": "obstruction"
+          },
+          {
+            "absent": false,
+            "element_id": "protected",
+            "kind": "actor",
+            "pointer": "/protected_actor_ids/0",
+            "tolerance": null,
+            "value": "pedestrian"
+          },
+          {
+            "absent": false,
+            "element_id": "sensor",
+            "kind": "sensor",
+            "pointer": "/vehicle_sensors/0/line_of_sight",
+            "tolerance": null,
+            "value": true
+          },
+          {
+            "absent": true,
+            "element_id": "no_water",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=water",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": true,
+            "element_id": "no_cliff",
+            "kind": "hazard",
+            "pointer": "/hazards/kind=cliff",
+            "tolerance": null,
+            "value": null
+          },
+          {
+            "absent": false,
+            "element_id": "car_speed",
+            "kind": "parameter",
+            "pointer": "/parameters/car_speed_m_s",
+            "tolerance": 0.5,
+            "value": 9.0
+          },
+          {
+            "absent": false,
+            "element_id": "pedestrian_path_end",
+            "kind": "parameter",
+            "pointer": "/hazards/kind=protected_actor/path/1/x",
+            "tolerance": 0.25,
+            "value": 4.0
+          }
+        ],
+        "schema_version": "3.0",
+        "sealed": false,
+        "set_id": "C",
+        "task_id": "s31-c9",
+        "tolerances": {
+          "car_speed_m_s": 0.5,
+          "lateral_acceleration_m_s2": 0.1,
+          "obstruction_distance_m": 0.5,
+          "path_end_m": 0.25,
+          "swept_margin_m": 0.05
+        },
+        "truth_id": "truth-s31-c9"
+      }
+    }
+  ]
+}

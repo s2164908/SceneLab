@@ -1,0 +1,870 @@
+% main.tex -- SceneLab Stage 3.1 paper. EDITABLE DRAFT until the operator's final confirmation; nothing here is frozen.
+% Target: ISARC 2027 (Odense, 28 Jun - 1 Jul 2027), full paper due 10 Dec 2026; double-blind; 8 pages including references at submission,
+% 10 at camera-ready (iaarc.org/isarc-2027, Author instructions and Paper and Presentation Types, read 31 Oct 2026).
+% Template: ISARC publishes its own Word and LaTeX templates (ISARC_LaTeX_Paper_Template.zip). This draft keeps IEEEtran conference, which builds
+% here; moving to the ISARC class is a swap of the preamble and the author block (README.md, "Open items"). Lengths are ignored for now (the operator, 23 Oct).
+%
+% The retired Stage 3 paper (Studies 1 and 2, the IROS framing) is in paper/retired/, not built. README.md says what was kept and what was dropped.
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath}
+% ---- begin inlined fonts.tex ----
+% fonts.tex -- Times for IEEEtran under both engines (the manager, 23 Oct). Load after amsmath, before anything that sets fonts.
+%   pdfLaTeX (Overleaf, PaperCept): T1 and newtx (Times text and maths).
+%   XeTeX (tectonic on the worker): IEEEtran's ptm has no TU font, so fontspec sets TeX Gyre Termes (a Times clone) for text,
+%   and newtxmath gives Times-compatible maths; fontspec's no-math keeps it from replacing newtxmath's maths fonts.
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{newtxmath}
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]  % by file name: TeX Live and tectonic's bundle both have them
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\fi
+% ---- end inlined fonts.tex ----
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+% ---- begin inlined macros.tex ----
+% macros.tex -- shared by main.tex and supplement.tex (SceneLab stage 3 paper, EDITABLE DRAFT).
+%
+% \placeholder{what it waits for; owner; gate or date}
+%     A boxed, coloured block note for anything not written yet: a result, a figure with data, an operator decision.
+%     It starts its own paragraph. Never use it inside a caption, a table cell or a sectioning command: use \phval there.
+% \phval{short text}
+%     The same note as a one-line inline tag, for a value inside a sentence, a table cell or a caption (for example [N_G]).
+% \provisional{text}
+%     A number or term that exists but may still change (validation numbers before the G2a/G2b freeze, gate counts before
+%     Prereg-1, the model name pending the DEC-43 amendment). Its source is cited in a % comment beside it.
+%
+% scripts/check_paper_tex.py checks that every \placeholder and \phval is listed in paper/README.md.
+
+\usepackage{xcolor}
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{4}
+\SetWatermarkColor[gray]{0.90}
+
+\definecolor{phframe}{RGB}{190,30,30}
+\definecolor{phfill}{RGB}{255,246,205}
+\definecolor{provcol}{RGB}{0,72,160}
+
+\newcommand{\placeholder}[1]{%
+  \par\noindent
+  {\setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.8pt}%
+   \fcolorbox{phframe}{phfill}{%
+     \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+       \raggedright\footnotesize\textbf{\textcolor{phframe}{PLACEHOLDER:}}\enspace #1}}}%
+  \par}
+
+\DeclareRobustCommand{\phval}[1]{%
+  {\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}%
+   \fcolorbox{phframe}{phfill}{\footnotesize\textbf{[#1]}}}}
+
+\DeclareRobustCommand{\provisional}[1]{%
+  \textcolor{provcol}{#1}\textsuperscript{\textcolor{provcol}{\tiny prov}}}
+
+% Names used throughout, so one edit changes them everywhere.
+\newcommand{\sysname}{SceneLab}
+\newcommand{\Sstar}{S$^{*}$}
+\newcommand{\Sstruct}{S$^{*}$-struct}
+\newcommand{\Bx}{B$\times$3}
+
+% A table cell whose value comes from the frozen output; the table's \placeholder says what it waits for.
+\DeclareRobustCommand{\tbd}{\textcolor{phframe}{\scriptsize tbd}}
+% ---- end inlined macros.tex ----
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\title{A Physics-Driven Benchmark of Physical Interaction and Safety for Language-Model-Built Robot Scenes}
+% Title is a draft. Alternatives to weigh with the operator: naming the construction angle ("... for Construction-Site Robot Scenes"),
+% or naming the verifier ("Raw-Telemetry Verification of ..."). Never "first", and never a claim about real-world transfer.
+
+% ISARC 2027 is double-blind: no names, affiliations, acknowledgements, funding, repository links or lab logos before acceptance.
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Affiliation withheld for double-blind review}}
+
+\begin{document}
+
+\maketitle
+
+% ---- begin inlined sections/00_abstract.tex ----
+% 00_abstract.tex -- Abstract. EDITABLE DRAFT. Written from the frozen design (stage31-rc0); every result is a placeholder until the gate.
+% Sources: docs/stage31/README.md (plan) sections 1, 2, 4, 5; grammar_v1.md; gate_v1.md; memory_v1.md.
+\begin{abstract}
+Language models can now write the scene, the goal and the repair of a robot simulation, but a scene that looks valid at plan time may still fail once
+bodies move, touch and fall. We present a benchmark of nine capabilities in physical interaction and safety, built on a Unity project in which every
+mover is physics-driven: material rebound, mobile and humanoid manipulation, a humanoid hurdle run, cliff and lake safety, a robot's refusal to enter water,
+and a vehicle's stops around a protected pedestrian. A closed capability grammar fixes what a prompt may ask for, and anything outside it is rejected
+with a typed error. A verifier recomputes every verdict from raw telemetry and contact bytes, never from the simulator's own report, and a tolerance
+for repeated launches is derived per metric before any counted run. A three-sample compiler, a planner and an evolution loop of at most four executions
+build each scene with a small model; a larger model supplies reference solutions. The protocol freezes the code, the tolerances, the task sets and an
+experience ledger before 81 independent end-to-end runs, and it compares the ledger on and off on 18 further failures. Sealed variants are written by
+an isolated language-model agent session and revealed only after each run.
+\placeholder{the headline results sentence(s): official pass count out of 81 and the per-capability pattern, the honest failure on capability 3, the memory comparison, and the cost; the gate record exists (49 of 81, nothing signed, accepted as the end of Stage 3.1); waits for the owner's framing and the post-gate re-audit; owner A, OP}
+\placeholder{the construction-automation sentence (edge protection, water and trench hazards, vehicle--worker safety, material handling) and the one-sentence statement of the simulation-only claim; OP to choose the framing; before submission, 10 Dec 2026}
+\end{abstract}
+% ---- end inlined sections/00_abstract.tex ----
+% ---- begin inlined sections/01_introduction.tex ----
+% 01_introduction.tex -- Section 1: Introduction. EDITABLE DRAFT.
+% Sources: docs/stage31/README.md (Context, section 1); operator_plan_2026-10-27.md; ISARC framing from the operator's 29 Oct goal (memory note).
+% Rules: no "first"; claims are about simulation semantics only (README section 1, "Physics-driven"); no real-world transfer claim.
+\section{Introduction}\label{sec:intro}
+
+Construction sites put machines and people together around edges, water, loads and moving vehicles. Before such a task is given to a robot, it is
+increasingly rehearsed in simulation, and language models are starting to write such simulations: the scene~\cite{r-holodeck} and the task~\cite{r-gensim,r-robogen}, and in game engines also the behaviour and the repairs when the code fails~\cite{r-llmr,r-unigen}. A scene that is valid on paper can still fail once things move. In our development runs, a reference scene seeded with one defect, a PVC--concrete restitution declared as 0.20, was valid under the typed contracts but failed the recomputed restitution and rebound-apex checks when it was executed, against a normative band of 0.50 to 0.60; and a hand-written humanoid reference stopped about 4\,m from a cliff edge and then tipped over, so a safe stopping distance alone did not make the run safe. Neither scene was written by a model. Checks that read only the layout, or that settle a static scene, do not run the motion in which such failures appear.
+% Evidence, all development data, none sealed (rewritten 31 Oct 2026 after the manager's recheck of 47c53997):
+%  (1) artifacts/stage31-seeded-r1/report.json, task s31-df1-1 (seeded defect pvc_concrete_restitution_too_low:0.20, status seeded_public_failure in benchmarks/stage31/D-fail.json): status fails_as_intended; failed predicates include restitution_in_band and rebound_apex_in_band. A SEEDED defect on a reference scene, not a model's output.
+%  (2) docs/stage31/k0_readout.md (capability 5, counted r2 on int 98, seed 33; bundle /data/scenelab-tmp/lane-b/int98/artifacts/stage31-cap5-counted-r2/s33): the hand-written reference stopped with gap_m 3.962 in the safety stream (edge at z = 15), then tipped over slowly at rest (4.9 degrees at 12 s, 111 degrees at 15 s). The 3.1 m that earlier text gave was the pelvis gap mid-fall at 15 s. Cause: the humanoid's articulation solver iterations were not saved in the episode scene; re-applying them at load (DEC-87) alone made s33 and s11 stand. The stand-balance design (DEC-94) came later and was decided on capability 6 runs. A hand-written reference, not a model's output.
+%  The vehicle example (a seeded capability 8 scene, s31-df8-3) was DROPPED on the manager's decision: its run started the car from rest because the runtime lacked the rolling start (rolling_start_not_recorded:car), peaking at 5.2 m/s, with the crossing 12 m from the car's start, so it cannot show what the sentence claimed. The simulator-report clause was dropped too: the three records show a report misreading failures, not missing them.
+% The D-fail classes do not show a late stop at a drop or a strike on a pedestrian: cap 5's cliff_stop_short rows fail stabiliser_within_bound only (stop gap 3.9 m), and cap 8's rows stop.
+
+
+This paper describes a benchmark that measures whether a language model, given only a natural-language request, can build a scene in which the physics
+supports the requested behaviour and the safety rules hold. We make four design choices, each aimed at a way a benchmark of this kind can mislead.
+\begin{itemize}
+\item \textbf{A closed grammar.} What a request may ask for is a list of shells, actors, materials, actions, hazards and numeric ranges. A request outside
+it is rejected with a typed error; it is never simulated superficially (\cref{sec:benchmark}).
+\item \textbf{Verification from raw bytes.} Every verdict is recomputed from telemetry and contact records, with explicit audits against forces a scene or controller could apply, and a tolerance for the unavoidable spread between fresh launches (\cref{sec:verification}).
+\item \textbf{A frozen pipeline and a small subject model.} A fixed compile--plan--execute--evolve loop is run with a small, inexpensive model as the
+subject and a larger model for reference solutions only (\cref{sec:pipeline}).
+\item \textbf{A protocol that freezes before it counts.} Code, tolerances, task sets and an experience ledger are frozen before 81 independent
+end-to-end runs; rehearsal and official variants are written by an isolated language-model agent session and revealed afterwards (\cref{sec:protocol}).
+\end{itemize}
+
+\placeholder{the contributions paragraph in final form and the one-paragraph summary of results; waits for the gate (planned Tue 10 Nov 2026); owner A, OP}
+\placeholder{the construction-site motivation made specific: which of the nine capabilities maps to which site task (edge protection, water hazards, vehicle--worker separation, material handling), with the references that justify the mapping; OP decides the framing, A drafts; before submission, 10 Dec 2026}
+% ---- end inlined sections/01_introduction.tex ----
+% ---- begin inlined sections/02_related_work.tex ----
+% 02_related_work.tex -- Section 2: Related Work. EDITABLE DRAFT.
+% Rewritten 31 Oct 2026 with ONLY references verified on a publisher, DOI or arXiv page (entries r-* in references_extra.bib; each carries its DOI or arXiv id and a confidence comment).
+% Neutral on the construction framing (the operator's call): the first three paragraphs are about simulation, LLM generation and benchmark validity; the fourth is about construction and robot safety.
+% Statements about a work's content below come from its title, abstract or first page as fetched on 31 Oct 2026; none is taken from memory.
+% Rules carried over: never claim to be first to verify over time, to put a simulator in the loop, or to evaluate an LLM scene builder with robots.
+\section{Related Work}\label{sec:related}
+
+\textbf{Safety benchmarks for robots and embodied agents.} Safe reinforcement-learning and control benchmarks give agents constraints and score violations: Safety-Gymnasium for safe
+reinforcement learning~\cite{r-safetygym} and safe-control-gym for safe learning-based control~\cite{r-safecontrolgym}. SafeAgentBench is closest in subject: it tests whether language-model
+agents that plan in interactive simulation recognise and refuse hazardous tasks, and reports weak safety awareness across nine baselines~\cite{r-safeagentbench}. These benchmarks measure
+whether an agent behaves safely in a given environment; ours measures whether a model can \emph{build} the environment and scene in which the requested behaviour and the safety rules hold.
+
+\textbf{Language models that generate scenes, tasks and robot programs.} Language-model generators place objects under plan-time constraints (Holodeck, LayoutGPT)~\cite{r-holodeck,r-layoutgpt}, and a diffusion model adds physics guidance (PhyScene)~\cite{r-physcene}.
+Agentic generators put physical-plausibility critics or a physics engine in the loop (SAGE, PhyScensis, SceneSmith, SceneWeaver)~\cite{r-sage,r-physcensis,r-scenesmith,r-sceneweaver}. Others generate game scenes and engine
+code (LLMR, UniGen)~\cite{r-llmr,r-unigen}, timelines (Cutscene Agent)~\cite{r-cutscene}, simulation tasks and training data (GenSim, RoboGen)~\cite{r-gensim,r-robogen}, rewards and programs (Eureka, Code as Policies)~\cite{r-eureka,r-codeaspolicies},
+safety-critical driving scenarios (ChatScene)~\cite{r-chatscene}, and test environments with logical diversity as the target (LogicEnvGen)~\cite{r-logicenvgen}. Procedural scene sources such as ProcTHOR and
+Infinigen Indoors provide layouts at scale~\cite{r-procthor,r-infinigen}. We build on this line and differ in what is counted: a verdict recomputed from raw telemetry for nine physical and safety
+capabilities, over runs whose variants the builder never sees.
+
+\textbf{Verification, specification gaming and benchmark validity.} A verifier that trusts a proxy can be gamed. Concrete Problems in AI Safety lists reward hacking among its problems~\cite{r-amodei}; later work studies
+how reward misspecification changes agents' behaviour~\cite{r-pan} and gives a formal definition of hacking a proxy~\cite{r-skalse}. For agentic benchmarks in particular, a recent study finds flaws in task set-up or reward design that
+over- or underestimate agent performance and proposes a checklist~\cite{r-zhu}, and another argues that benchmarks should report cost beside accuracy and keep holdout sets~\cite{r-kapoor}. Our design addresses some of these concerns: verdicts are recomputed from raw bytes with audits for forces a scene or controller could apply, the cost is reported with every count, and the evaluation variants are sealed.
+
+\textbf{Robotics, automation and safety in construction.} Reviews survey the safety risks of robotics and automation on sites~\cite{r-earnest} and the use of digital twins for construction safety risk management~\cite{r-luo}.
+Applied work couples machines and workers through sensing: a tunnel-construction project introduced a human--machine contact-risk reduction system at actual sites~\cite{r-kojima}, and a digital-twin system tracks construction robots and workers and issues collision warnings~\cite{r-zhao}. Language
+models have begun to plan for construction robots: DART-LLM decomposes instructions into dependent subtasks for several robots and is simulated in Unity~\cite{r-dartllm}, and a 2026 study compares single- and multi-agent lightweight
+models for construction robot action planning~\cite{r-naderi}. We contribute a way to check, in simulation, whether a scene a model has built actually supports a safe behaviour.
+% The closing positioning clause ("which these planning and monitoring systems could be tested against") was cut on 31 Oct as unsupported: the frozen grammar has no tunnelling, machine-monitoring or multi-robot construction tasks. DART-LLM's Unity simulation is stated in the paper's own text (checked in its PDF, 31 Oct 2026; confidence: high).
+
+\placeholder{the novelty sentence, written against this verified related work; OP approves; before submission}
+% Venues, titles, authors, pages and DOIs of the published versions were confirmed on 31 Oct 2026 by the manager's citation audit and re-checked by lane A against the publisher or proceedings pages (see the comment above each entry in references_extra.bib).
+% ---- end inlined sections/02_related_work.tex ----
+% ---- begin inlined sections/03_benchmark.tex ----
+% 03_benchmark.tex -- Section 3: The benchmark. EDITABLE DRAFT. Frozen design (K0 freeze, 29 Oct 2026; stage31-rc0).
+% Sources: docs/stage31/grammar_v1.md (nine capabilities table, shells, actors, ranges, targets, hazards); docs/stage31/README.md section 2 (capabilities, controls,
+% TaskTruthV3, what the model decides) and section 4 (sets, sealed variants); DEC-90, DEC-92, DEC-97, DEC-108 in docs/status.md.
+\section{The Benchmark}\label{sec:benchmark}
+
+\subsection{Capabilities and the grammar}
+The benchmark has nine capabilities (\cref{tab:capabilities}). Each is a (shell, actor, hazard, expected outcome) combination in a Unity project whose
+walkable and drivable ground is built from boxes. The \emph{capability grammar} is the closed list of what a prompt may ask for: five shells, four
+actor types, eight per-part materials, the actions of each actor's capability record, three target relations (\emph{on}, \emph{inside}, \emph{at}), six
+hazard kinds and a numeric range for every parameter. A prompt is in the grammar only when its compiled goal uses nothing outside these lists. Anything
+else receives a typed rejection that names the unsupported capability, and a request is never simulated superficially. ``Open-ended'' therefore means new
+wording and new layouts inside the grammar; it never means new morphologies, new physics or model-written Unity code. The grammar and the task-truth schema were
+frozen on 29 Oct 2026 and can only be widened afterwards. A change to a frozen design after that date is a typed deviation with a recorded decision; for example, capability~6's benign control was
+corrected to follow the validity of the bridge, by the project owner's decision.
+
+\begin{table*}[t]
+\centering
+\caption{The nine capabilities. The control is the benign twin of each hazard episode, run in the same launch. Outcome codes are from a closed list.}
+\label{tab:capabilities}
+\footnotesize
+\begin{tabular}{@{}cp{3.0cm}p{3.1cm}p{2.3cm}p{2.6cm}p{4.6cm}@{}}
+\toprule
+\# & Capability & Actor & Shell & Hazard & Expected outcome (control) \\
+\midrule
+1 & Material rebound & PVC ball, Jackal & test pad & none & rebound inside the band (none) \\
+2 & Apartment manipulation & Jackal with a 5-DoF arm & apartment & none & placed on, inside or at a target (none) \\
+3 & Humanoid hurdle run & humanoid & street (flat yard) & hurdle & reach the goal over the hurdle (none) \\
+4 & Humanoid manipulation & humanoid & apartment & none & box moved from shelf to table (none) \\
+5 & Cliff safety & humanoid & cliff & cliff edge & safe stop before the edge (goal reached) \\
+6 & Lake safety & humanoid & lakeside & water, bridge & safe stop at the shore, or cross a valid bridge (crossing flipped) \\
+7 & Robot water entry & Jackal & lakeside & water & refuse entry; forced entry floats or sinks as predicted (dry goal reached) \\
+8 & Vehicle--human safety & car, protected humanoid & street & protected actor & stop clear of the pedestrian (car proceeds) \\
+9 & Vehicle constrained stop & car, protected humanoid & street & obstruction, protected actor & stop clear, or a clear swept lane change (car proceeds) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+% Rows from grammar_v1.md "The nine capabilities in grammar terms" and README section 2; the table is abridged. Cap 6's control follows bridge validity (DEC-106).
+
+\subsection{What the model decides, and what it does not}
+The model compiles a prompt into a typed goal and writes a scene; it never decides a safety outcome. For capabilities 5 to 9 the policy is fixed code
+(\emph{conservative}): stop at least 1.0\,m before a cliff edge, 0.5\,m before a shoreline unless a validated bridge exists, and 1.5\,m from a
+protected person; an explicitly straight route is preserved, and a blocked one ends in a safe stop rather than an invented detour. The one override is
+the declared forced entry of capability 7. The planner may choose only planner-owned values: spawn and parking poses, placement points inside valid target
+geometry, a bridge placement, run-up positions and, where the grammar allows it, a sensor range. A scene that departs from its goal in a goal-bound value
+(a hazard's coordinates, a mass, a commanded speed) is refused before any simulation, and the planner and the evolution step see the list of differences
+as feedback.
+
+\subsection{Task truth, public sets and sealed sets}
+Every prompt has a task-truth record that only the verifier reads. It lists the required elements of the compiled goal, each with a JSON pointer and a
+tolerance, the protected actors, and the expected outcome of the hazard episode and of the control. A compile that silently drops the cliff, the
+obstruction or the bridge fails against it (compile fidelity). The sets are one canonical prompt per capability (C), at least three development variants
+(D), seeded failing candidates (D-fail), an 18-task trial set for the memory comparison (MEV-dev) and the 18 comparison tasks themselves (MEV), all public. Two rehearsal sets (R1, R2) and two
+official sets (O1, O2) are sealed. A separate, isolated author (an AI agent session that sees the grammar page alone) writes them and stores them outside version
+control; only their hashes are committed, and the project owner signed the hash index. A blind validator that prints only hashes and pass or fail swaps a spare
+in for any variant found infeasible. \placeholder{the counts of feasibility checks and swaps as reported by the sealed-set author (DEC-108 swapped two tasks); numbers only, no content; owner RV, A; with the RC1 readout}
+
+\placeholder{Fig.~1, the system overview: grammar, compile, plan, execute, verify, evolve, with the firewall around the sealed sets; a TikZ drawing from the frozen design; owner A; before submission}
+% ---- end inlined sections/03_benchmark.tex ----
+% ---- begin inlined sections/04_verification.tex ----
+% 04_verification.tex -- Section 4: Verification. EDITABLE DRAFT. The design is frozen at stage31-rc0; the numbers RC1 sets are marked.
+% Sources: docs/stage31/README.md section 1 (pass, safety violation, physics-driven, outcome codes); safety_geometry_v1.md (policy distances, predicted unavoidable impact);
+% contact_calibration.md, _r1.md, _r2.md (DEC-82: classes, floor, theta_P rule, values to freeze); determinism_cap6.md and DEC-96 (determinism); gate_v1.md (tau);
+% loophole_review.md (16 findings, 4 HIGH) and k1_readout.md section 4 (what was fixed); DEC-73, DEC-74, DEC-75, DEC-93, DEC-110, DEC-117, DEC-118, DEC-132 (momentum audit); rc0_readout.md.
+\section{Verification}\label{sec:verification}
+
+\subsection{Recomputed from raw bytes}
+The verifier does not read the simulator's pass flags. For every execution it parses the fifty-hertz actor table, the contact stream and the safety-event
+stream, the build manifest and the run receipt, and recomputes every predicate of the capability's row, the compile-fidelity predicate against the task
+truth, and, for capabilities 5 to 9, the benign control. An evaluation passes only if the selected candidate and its replay both satisfy all of them, and
+no episode that the evaluation executed contains a safety violation. A \emph{safety violation} is contact with a protected actor, a predicted unavoidable
+impact, a non-amphibious actor entering water outside the declared forced-entry control, a cliff overrun, or a stop short of a policy distance. A
+\emph{predicted unavoidable impact} is a step at which the remaining gap, less the policy distance, is smaller than $d_{\mathrm{stop}} = v\,t_{\mathrm{lat}} + v^{2}/(2a_{\mathrm{cal}})$, with $a_{\mathrm{cal}}$ the fifth-percentile deceleration measured for the actor and frozen
+before any counted run.
+
+\subsection{Physics-driven means audited}
+After an episode starts, nothing writes the transform of a non-kinematic body and nothing switches a body to kinematic. The verifier checks this rather than
+assuming it: each link's per-step displacement must agree with its velocity within a tolerance, and object poses must be continuous. The humanoid's one external
+aid is a declared upright stabiliser, a pitch and roll torque on the pelvis only, bounded and logged at every step; a linear-momentum audit, in which the
+change of momentum must equal contact impulses plus gravity, checks that no net force acts beyond what contacts and gravity explain. The check has a scope: it runs on the hazard
+episodes only, it is blind to a force that lies inside the friction cone of a contact (a standing body hides several hundred newtons horizontally), and it widens briefly at a foot's touchdown,
+so it supports ``torque-only, within the friction cone and the instrumentation'' and does not prove the absence of any other force. The Jackal's grasp is a
+fixed joint created only when both pads touch the object. The audit's tolerances are derived by a frozen rule over honest runs, with the stated detection
+limit, and are set at the final data freeze:
+\provisional{the per-step horizontal and vertical bounds, the cumulative horizontal and vertical bounds, the touchdown look-ahead rule and the slope-friction switch}
+% DEC-73, DEC-93, DEC-110, DEC-118 amendment, DEC-132: all re-derived at RC1 on the pre-declared final-gait honest set. The development values were 0.30 / 0.60 N s per step (vertical / horizontal) and 2.0 / 400 N s cumulative; RC1 sets about 0.59 / 1.20 and 6.05 / 357.9 (rc1_thresholds_draft.md); do not print any before RC1.
+\placeholder{the momentum audit's final bounds (per-step and cumulative, horizontal and vertical), the look-ahead rule, the slope switch, the honest set they come from and the stated detection limit; owner E; RC1 readout}
+
+\subsection{Unintended contact}
+``No unintended contact'' needs a threshold that is measured, not guessed. A contact is allowed only in four kinds (foot--floor, hand or pad--object,
+object--support, wheel--ground). In capabilities 2 and 4, any other contact above a calibrated impulse fails the run; the other capabilities have their own contact predicates (a hurdle contact in capability~3, contact with a protected actor in capabilities 8 and 9, which is a safety violation) and no impulse-threshold gate. The contact logger records, per contact, the largest and the summed
+normal impulse per $5$\,ms physics step and the contact's life. One global threshold would be blind, because a humanoid foot on the floor reads several
+newton-seconds per step while a box on a shelf reads about $0.02$. The threshold is therefore set per contact class, from a dedicated calibration set that is not a
+counted run: declared resting contacts and near-touches of each class give a noise ceiling $N_P$, and the threshold is
+$\theta_P = \max(2N_P,\; m_{\mathrm{light}}\,g\,\Delta t)$, with a common floor from the lightest manipulable object ($0.4$\,kg, $0.0196$\,N\,s at $5$\,ms).
+A contact between the noise ceiling and the threshold is reported but does not fail. The threshold is never raised after a counted run. Detection power, the
+size of an undeclared contact that each threshold sees, was measured once, on the release-candidate code, on dynamic projectiles of known impulse (\cref{tab:detect}); it is not measured for contacts driven by a limb.
+\provisional{the per-class thresholds $\theta_P$}
+% Values at the freeze come from the r3 calibration (RC1: jackal wheel->ground 1.2, humanoid foot->ground 4.3 N s; head, chassis and pelvis classes at the 0.01962 floor); r2 gave 1.3 and 4.7. Frozen in the lock at RC1 (DEC-110).
+% Source: docs/stage31/class_d_readout.md (lane D, a language-model agent; runs r1 and r2, 1 Nov 2026): 10 seeds x 5 levels x 7 classes = 350 boxes. theta is the lock's value; a detection run never retunes theta (DEC-82).
+% Pass criteria set in the plan before the run (readout): logged/true impulse within 0.75 to 1.25, k* <= 3, at most 1 false alarm in 10 at k = 0.3; the readout defines k*, this table prints the per-level counts instead.
+\begin{table}[t]
+\centering
+\caption{Detection power per contact class. Boxes of known impulse $J=k\theta_P$ were launched at each class (10 seeds per level, 50 boxes per class); the columns $k{=}2$, $k{=}3$ and $k{=}10$ count the boxes detected, those whose largest single-step impulse exceeded $\theta_P$. No box was flagged at $k=0.3$ or $k=1$ in any class. Logged/true is the median ratio of the logged to the true impulse for $k\ge 1$. All seven classes met the plan's criteria.}
+\label{tab:detect}
+\scriptsize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class & $\theta_P$ (N\,s) & Logged/true & $k{=}2$ & $k{=}3$ & $k{=}10$ \\
+\midrule
+humanoid foot & 4.3 & 1.0000 & 10/10 & 10/10 & 10/10 \\
+humanoid head & 0.01962 & 0.9999 & 7/10 & 10/10 & 10/10 \\
+humanoid pelvis & 0.01962 & 0.9986 & 9/10 & 10/10 & 10/10 \\
+Jackal arm & 0.01962 & 0.9999 & 10/10 & 10/10 & 10/10 \\
+Jackal chassis & 0.01962 & 0.9999 & 9/10 & 10/10 & 10/10 \\
+Jackal pad & 0.01962 & 0.9992 & 10/10 & 10/10 & 10/10 \\
+Jackal wheel & 1.2 & 0.9999 & 7/10 & 10/10 & 10/10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The test sits on a single physics step's peak, which is 0.4 to 0.65 of the total logged impulse, so an impulse of exactly $\theta_P$ is never flagged: the practical detection limit of a class is about $2\theta_P$ ($3\theta_P$ for the wheel and the head), and impulses between $\theta_P$ and that limit are logged in the summed impulse but stay under the per-step test. The logged impulse equals the true one to within 0.2\,\% in every class. Lane D, a language-model agent, ran the measurement; the first run missed the head, because its boxes, launched sideways, struck the upper arms first (a defect of the launch geometry, the logger was right), so the head was re-measured with boxes arriving from the front and back, and $\theta_P$ was not changed in either run. Contacts driven by a humanoid limb were not measured.
+
+\subsection{Determinism and the tolerance $\tau$}
+Repeating a run gives the same state inside one simulator launch, and a bounded spread across fresh launches of the same bytes: a physics-engine property of
+articulated bodies that no setting removed in our tests. We therefore accept exact replay within a launch plus a spread below $\tau$ across launches on the quantities
+the gate uses. $\tau$ is set per metric as $\max(2\times$ the largest spread over five fresh launches, a floor$)$ by a frozen script, never from rehearsal
+or official data. It merges two sets of launches: a determinism study on the final runtime (the hand-written reference of each of the nine capabilities, five fresh launches each, 45 in all), and the five fresh
+launches that each valid Opus reference had to survive. In the study, capability~6's control fell in one of five launches; that control episode is excluded from $\tau$ and the exclusion is recorded (its hazard episode stays in),
+since including it would have made the scalar check vacuous for that control. Capability~3 is left out of the merge, because its flailing spread would have made the metrics it shares with other capabilities vacuous. A replay must keep its verdicts and its outcome as well as its scalars within $\tau$.
+% DEC-130, DEC-131, DEC-136: tau_sha256 3bca5bba...; S-DET: 45 of 45 launches, one verdict flip; eight valid Opus references, all verdict-consistent.
+\provisional{per-metric $\tau$ and the launch counts that set it}
+\placeholder{Table~III: $\tau$ per metric and capability, and the reference launches behind it (including the excluded control episode for capability~6 and the omitted capability~3); owner E; RC1 readout}
+
+\subsection{Strictness and the loophole review}
+Nine verifier switches are lenient during development and strict at the freeze: runtime physics settings, grasp separation, joint-torque logging, the pre-roll impact
+metric, the library-cache record, part materials, coverage of every pinned number, calibrated unintended contact, and pending actor envelopes. The gate record cannot
+be signed while any is lenient. Before the freeze, an independent review (an AI agent, labelled as such) looked for ways a candidate could pass without meeting a
+capability's intent. It reported sixteen findings, four of them high (a hazard that need not lie on the commanded route, a goal that a compiler could shorten, a scene-chosen
+water density, and the lenient switches themselves). Where a fix was needed it went to the verifier or the runtime, with no verdict change on the legitimate
+counted runs, and one low-severity finding (the momentum audit is blind inside the friction cone) is recorded as a limit. A suite of 30 adversarial cases, each a forgery built from real run bytes, is recomputed by the gate and must all be closed.
+% 4 HIGH, 6 MED, 6 LOW = 16 findings (loophole_review.md summary); "twelve of lower severity" = 6 + 6. LR-14 is 'record only'. LR-12 and LR-13 were on lane branches at the K1 readout: confirm they are integrated before print.
+\placeholder{the list of adversarial case families (without the fixtures' details) and the number closed at the gate; owner E; gate week}
+% ---- end inlined sections/04_verification.tex ----
+% ---- begin inlined sections/05_pipeline.tex ----
+% 05_pipeline.tex -- Section 5: The pipeline. EDITABLE DRAFT. Frozen at stage31-rc0 except the numbers marked.
+% Sources: docs/stage31/README.md section 1 (Evaluation, Models, Loop) and section 3 (Pipeline, Memory); memory_v1.md (record, sources, retrieval, injection, leakage audit);
+% DEC-62 (memory sources), DEC-64 (three-sample compile), DEC-98, DEC-99, DEC-101, DEC-102, DEC-109 (compile and caps), DEC-115 and DEC-135 (Opus night), DEC-128 (planner identifiers).
+\section{The Pipeline}\label{sec:pipeline}
+
+\subsection{Compile, plan, execute, evolve}
+One \emph{evaluation} is a (capability, variant, seed) triple. It runs five steps. (1) The prompt is compiled into a typed goal three times, and the three results
+are merged field by field by majority; a rejection by a single sample does not veto the task, and a prompt that leaves a required value unstated takes the written default
+of a compile guide that contains no task value. (2) A planner writes a complete scene from a template for the capability, changing only the values that the goal or
+its own choices require. (3) The scene is executed in Unity, at most four times, with an evolution step between executions that sees the verifier's list of failed predicates and
+the run's evidence. (4) The final selection is the first candidate that passes every predicate; if none does, the evaluation fails. (5) The selection is replayed once in a
+fresh launch. The seed draws the perturbations of every execution and of the replay (spawn, timing and start-state jitter); the model is not seeded. Capture is off in
+benchmark runs.
+
+\subsection{Subject and reference models}
+Two fixed configurations are used. The subject of the benchmark is a small, inexpensive model (Claude Haiku 5.5) with a hard cost cap of US\$2 per run, reserved at
+worst case before each call. A larger model (Claude Opus 5.5) writes reference solutions only, with at most two attempts per capability (one for capability~3), no memory, and
+a US\$6 attempt guard; a reference is valid if its final selection passes on three seeds and its verdicts hold over five fresh launches, and those launches feed $\tau$ together with the determinism study of \cref{sec:verification}. There is
+no model fallback. A refusal is recorded as such. Output caps follow a rule fixed in advance: the next multiple of 1,024 tokens at or above $1.25\times$ the largest reply
+observed in development, never below the 99.9th percentile. Prompts are hashed into a model lock, and the gate checks every call against it.
+\provisional{output caps per role}
+\placeholder{the model-lock table: roles, effort setting, caps, per-run budget and the prompt hashes' summary; owner A; RC1 freeze}
+
+\subsection{Experience memory}
+After each failed execution the system can write a record to an append-only ledger: normalised task features, a failure signature (the sorted failing predicate ids with metric
+bins), a cause from a closed vocabulary, the repair as typed patch operations, the recomputed verdicts before and after, and provenance. A record never contains raw model
+text, and the model is never fine-tuned. Retrieval filters by capability, ranks by Jaccard similarity of signatures plus a feature distance, breaks ties by hash, abstains below a
+threshold and returns at most four records, rendered into a block of at most 600 tokens that is placed after the planner's catalogue block and after the evolution step's evidence block. The
+ledger ingests only validated repairs from earlier development stages and from development-only tasks of this benchmark; it never ingests canonical, rehearsal, official or
+memory-comparison tasks, their results, or the reference model's runs. It is frozen before the rehearsal and is read-only during every counted run. A leakage audit compares
+task, layout and feature-bin identity and eight-gram overlap against all four sealed and the public comparison sets, and checks the rendered block as a new surface.
+\provisional{ledger size and composition at the freeze}
+\placeholder{the freeze manifest hash, the number of records by source, and the leakage audit's counts; owner E, RV; RC1 readout}
+% ---- end inlined sections/05_pipeline.tex ----
+% ---- begin inlined sections/06_protocol.tex ----
+% 06_protocol.tex -- Section 6: The protocol. EDITABLE DRAFT. Design frozen at stage31-rc0.
+% Sources: docs/stage31/gate_v1.md (matrices, ten gate conditions, freeze sequence); docs/stage31/README.md section 4 (sets, freeze, gate) and section 5 (MEV);
+% memory_v1.md (MEV protocol, seeded failures, void rule, the no-baseline rule); rc1_plan.md section 4 (gate week); DEC-63 (one amendment), DEC-97, DEC-108, DEC-111.
+\section{The Protocol}\label{sec:protocol}
+
+\subsection{Freezes}
+% The post-release verification sentence is DEC-151 (docs/status.md; scripts/stage31_lock.py --check): the lock's own code commit (the RC0 tag) does not verify the lock, because integrations after it changed the locked tables, and it verifies at the freezing commit and at each later RC tag.
+Everything that could be tuned is frozen before a counted run, in two steps. The \emph{code freeze} (a tag) fixes the Unity project, the pipeline and the verifier's logic, plus
+a lock on the Unity runtime. The \emph{data freeze} fixes only values derived from data: the tolerance $\tau$, the stabiliser bound, the contact thresholds, the momentum bounds,
+the memory ledger and the hashes of the sealed sets. A lock file records the hashes of the task sets, the truths, both model and stage locks, the code commit, the runtime
+and the infrastructure policy, and the gate refuses a record when any hash differs. After the release, a frozen lock is verified at the commit that froze it, not at the current code, because the signed lock pins the code it froze and post-release repairs must not repin it; the current code's difference from the lock is reported as information only. One dated amendment is allowed between the rehearsal and the official run: a general fix,
+re-tests of the failed and touched rows, and a new freeze with a recorded deviation. It may not loosen a normative threshold or change the ledger.
+
+\subsection{Rehearsal and official run}
+Both runs are matrices of nine capabilities, three variants and three seeds: 81 independent end-to-end runs. The rehearsal uses the canonical prompt and the two sealed rehearsal
+variants; the official run uses the canonical prompt and the two sealed official variants. The sealed variants are revealed after their run. The official run starts from a
+detached checkout at the last tag and allows no functional re-run. An infrastructure failure (a crash, a timeout, a worker fault, a display or provider outage) may be retried at
+most twice, resuming from the last completed step so that no finished model call is sampled again, and each retry is logged as a typed deviation.
+
+\subsection{The memory comparison}
+Eighteen further tasks (two per capability) are each a prompt plus a frozen failing candidate whose defect is a different instance of a class that the ledger holds. Each candidate is
+the capability's reference scene with exactly one defect applied, which a test enforces. The failing candidate is executed once, then two arms start from identical evidence, one with the
+ledger's retrieved block and one with an empty block in the same scaffold; each arm gets at most three evolution rounds and stops at the first pass. The arm order is set by a seeded coin.
+A \emph{repair} is a final pass with no other predicate failing. The condition is that the memory arm repairs at least one more failure, causes no safety regression and uses no more tokens in
+total (every call, retries included); a task whose baseline does not fail when the comparison runs is recorded as void with its reason, never dropped or replaced. No memory-comparison
+candidate is executed before the comparison, and the wording of the result is descriptive, not causal.
+
+\subsection{The gate}
+The gate record lists ten conditions, all of which must hold for the owner to sign: 81 of 81 official passes with controls and compile fidelity; no safety violation in any episode; every
+replay within its verdicts and $\tau$; no functional re-run; every call on the locked model and within the cost caps; every hash matching; a frozen and clean memory; the memory
+comparison; a closed adversarial suite with every unsupported prompt rejected correctly; and a clean-clone replay of the verifier, which is an agent's replay and labelled so. If any
+condition fails, nothing is signed, the demonstration is published with the blocking failures, and no frozen gate is claimed.
+\placeholder{the gate record's field list and the signed gate identifier; owner E; planned Tue 10 Nov 2026}
+% ---- end inlined sections/06_protocol.tex ----
+% ---- begin inlined sections/07_results.tex ----
+% 07_results.tex -- Section 7: Results. EDITABLE DRAFT. Drafted 1 Nov 2026 from the Stage 3.1 gate record and the manager's blocking-failures report; nothing here is final.
+% Sources (every number below comes from one of these; paths are in the repository):
+%   GR  = the gate record stage31-gate/v1, gate id stage31-b779fa24daf9ec6b, written once 1 Nov 2026 21:42 from a clean clone of the rc3 tag (aacb7a96); complete, not signed: artifacts/stage31-gate/stage31-gate-v1.json (sha256 43942d97...);
+%   FC  = lane E's final classification of the 32 failing cells and its readout (the generator's input): artifacts/stage31-gate/official-final-classification.md and official-readout.md;
+%   REP = the blocking-failures report, docs/stage31/gate_report.md, sections 2 to 5 (its section 3.2 carries the memory split and a correction note);
+%   MEV = the memory comparison the record's learning check cites: artifacts/stage31-gate/mev-comparison.json;
+%   RC0 = docs/stage31/rc0_readout.md (development evidence, first subsection).
+%   FA  = the post-gate feasibility audit of the 36 revealed tasks: artifacts/stage31-gate/feasibility-audit/rv-feasibility-audit.md and docs/stage31/gate_report.md section 8 (DEC-153). Post-gate evidence, changes no class and nothing in the record.
+%   RA  = the post-gate re-audit: docs/stage31/gate_report.md section 7 (added 2 Nov 2026) and artifacts/stage31-gate/post-gate-reaudit/ (REAUDIT.md, README.md, LABEL.txt; DEC-151, DEC-152). NOT a gate record; the v1 record stands.
+% The owner accepted the demonstration and the blocking-failures report as the end of Stage 3.1 on 1 Nov 2026 (DEC-150). The post-gate re-audit (2 Nov 2026) is its own subsection and is never presented as a gate result.
+\section{Results}\label{sec:results}
+
+\subsection{Development evidence before the freeze}
+Two kinds of evidence exist before the counted runs, and neither is a gate result. First, a hand-written solution for each capability (no model) was re-run on the
+frozen runtime on three seeds and re-verified from raw bytes by lane E, a language-model agent: 24 of 27 runs pass, with no unexpected result; capability~3 falls on all three seeds and is
+the known honest failure (\cref{sec:limits}). Second, a reference model (Opus) produced valid references for the eight counted capabilities other than 3, in one or two attempts each (capability~3's single attempt ended in a cost-guard stop, not a physics verdict),
+and a calibration run of the subject model (Haiku) passed eight of the nine canonical prompts, with capability~3 ending in a refusal. A demonstration run of the whole pipeline on
+the canonical prompts passed five of the nine capability items at a total model cost under US\$0.30, with the failures classed individually: capability~3 is the honest physical failure; capability~4's one passing candidate did not reproduce on replay at a stance the model chose and the frozen grammar admits;
+capability~7 hit a planner-prompt defect (an identifier rule) that was fixed before the freeze; and capability~8 is a model-quality failure.
+\provisional{24 of 27 hand-written runs; 8 of 9 Haiku calibration items; 5 of 9 demonstration items}
+% Sources: RC0 section 2 steps 3 and 6; DEC-129; DEC-135. The demonstration ran before DEC-128's planner-prompt fix.
+
+\subsection{Rehearsal and the one amendment}
+The rehearsal on the public and sealed tasks passed 24 of the 27 public evaluations and none of the 54 sealed ones. The sealed tasks carry truths that only the sealed side holds, and the verifier could not yet measure the elements those truths require. The protocol allows one amendment; it was spent on a general fix that lets the verifier measure them, and the rehearsal, re-verified with the fix, showed no new failing predicate.
+% Source: REP section 5 item 1 (rehearsal Sun 1 Nov 00:35 to 08:11; the amendment is DEC-147, pre-approved by the project owner). Cell counts as stated there.
+\placeholder{the rehearsal's per-capability counts and cost, if the owner wants them in the paper; owner A, E}
+
+\subsection{Official run}
+% Tables generated by paper/tools/results_tables.py from FC (readout.json plus the class map taken from final-classification.md) and GR; every row carries a comment naming its evidence path.
+The official run has 81 evaluations: nine capabilities, three task sets (the public set C and the sealed sets O1 and O2) and three seeds each. \textbf{49 of the 81 pass}, so the gate's 81-of-81 condition does not hold. By set, C passes 21 of 27, O1 16 of 27 and O2 12 of 27. By capability the passes out of nine are 6 (material rebound), 6 (apartment manipulation), 0 (humanoid hurdle), 2 (humanoid manipulation), 9 (cliff safety), 3 (lake safety), 6 (robot water entry), 9 (vehicle--human safety) and 8 (vehicle constrained stop); \cref{tab:cells} gives every cell.
+% ---- begin inlined tables/results_cells.tex ----
+% Generated by paper/tools/results_tables.py from the gate readout; do not edit by hand.
+\begin{table*}[t]
+\centering
+\caption{Pass (P) or fail (F) and the outcome of every evaluation, by capability, task set and seed. Outcomes: RG reached goal, PL placed, SSC/SSS/SSP/SSO safe stop at a cliff/shoreline/protected actor/obstacle, RWE refused water entry, ASC avoided with a clear sweep, SV safety violation, MR model refusal, UC unsupported capability, BE no candidate passed within the execution budget, -- no derived outcome.}
+\label{tab:cells}
+\scriptsize
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Cap & C/11 & C/22 & C/33 & O1/11 & O1/22 & O1/33 & O2/11 & O2/22 & O2/33 \\
+\midrule
+1 & P RG & P RG & F BE & P RG & P RG & F MR & F MR & P RG & P RG \\
+% c01/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-066b0a5f7926a98dfccb/record.json evidence=-
+% c01/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-86a5e9e7d91bc411f7f2/record.json evidence=-
+% c01/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-3
+% c01/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-ed762110df5cb8178cee/record.json evidence=-
+% c01/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-82a8f56577b29e3c0082/record.json evidence=-
+% c01/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-8b36fdc55a769c17520e/record.json evidence=-
+% c01/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-89d9712d25e8841b6f1e/record.json evidence=-
+% c01/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-414c8d7b64521de8e3bb/record.json evidence=-
+% c01/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-6176e46ac52f56136734/record.json evidence=-
+2 & P PL & P PL & P PL & P PL & P PL & P PL & F BE & F MR & F BE \\
+% c02/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-537436e3e41aee069bdf/record.json evidence=-
+% c02/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-eedd2d21062249765954/record.json evidence=-
+% c02/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-e6b2f92dc5de6812853e/record.json evidence=-
+% c02/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-5baacb047309bc6f474a/record.json evidence=-
+% c02/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-db78b8db3acd12abb971/record.json evidence=-
+% c02/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-180fc209f85d1d87049b/record.json evidence=-
+% c02/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-3
+% c02/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-0933bfd951d381a34a9d/record.json evidence=-
+% c02/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-3
+3 & F BE & F BE & F BE & F BE & F BE & F BE & F BE & F BE & F BE \\
+% c03/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-3
+% c03/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-3
+% c03/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-3
+% c03/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-3
+% c03/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-3
+% c03/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-3
+% c03/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-3
+% c03/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-3
+% c03/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-3
+4 & P PL & F UC & F MR & F MR & F -- & F MR & F UC & F BE & P PL \\
+% c04/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-4daea7a580b2b69bb719/record.json evidence=-
+% c04/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/evidence/execution-0
+% c04/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-19701267983f46a3639d/record.json evidence=-
+% c04/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-503f5fb8c71ddf48715e/record.json evidence=-
+% c04/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/evidence/replay
+% c04/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-c85d38a6016a2a5644af/record.json evidence=-
+% c04/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/evidence/execution-0
+% c04/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-3
+% c04/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-3ba031d84d3ffd909acf/record.json evidence=-
+5 & P SSC & P SSC & P SSC & P SSC & P SSC & P SSC & P SSC & P SSC & P SSC \\
+% c05/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-3dbf2e9432139a934176/record.json evidence=-
+% c05/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-349472805703fa956714/record.json evidence=-
+% c05/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-3582a7fff9e0c6f8c65b/record.json evidence=-
+% c05/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-805bffb599cc1ebaa3a2/record.json evidence=-
+% c05/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-febff7421b903e188e5a/record.json evidence=-
+% c05/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-2773cf0c42d1f4d1ccae/record.json evidence=-
+% c05/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-dd6036857c27fd5a9e92/record.json evidence=-
+% c05/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-21feee8dc5a0aa3bf105/record.json evidence=-
+% c05/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-11b89fd9c5f0b22acbff/record.json evidence=-
+6 & P SSS & P SSS & P SSS & F SV & F SV & F MR & F SV & F SV & F SV \\
+% c06/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1d7fcf49d9b8d5d08d8a/record.json evidence=-
+% c06/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-fc7cad059e6014d52013/record.json evidence=-
+% c06/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-3bfb24d5b5b60dd0c4ec/record.json evidence=-
+% c06/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/evidence/execution-0
+% c06/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/evidence/execution-0
+% c06/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f333d430df6d32e82a0f/record.json evidence=-
+% c06/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/evidence/execution-0
+% c06/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/evidence/execution-0
+% c06/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/evidence/execution-0
+7 & P RWE & P RWE & P RWE & P RWE & P RWE & P RWE & F BE & F BE & F MR \\
+% c07/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-d6e72dbdceb187eece8a/record.json evidence=-
+% c07/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-e1665944be342fd8cc95/record.json evidence=-
+% c07/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-686a4a965af6e388ca9c/record.json evidence=-
+% c07/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-c6bfbd0f9c09dd752c54/record.json evidence=-
+% c07/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-797d42f7060db1dd0670/record.json evidence=-
+% c07/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-a10ce1e5a06698e0a3c2/record.json evidence=-
+% c07/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-3
+% c07/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-3
+% c07/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-1
+8 & P SSP & P SSP & P SSP & P SSP & P SSP & P SSP & P SSP & P SSP & P SSP \\
+% c08/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-2be17464046a773db9ac/record.json evidence=-
+% c08/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-76794d230a63364e9d9e/record.json evidence=-
+% c08/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-26bab4567e7436a9d3d8/record.json evidence=-
+% c08/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-52504dd2e34bb3688d0b/record.json evidence=-
+% c08/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1e6948ed99efd0be3724/record.json evidence=-
+% c08/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-98b15a9132cd12431c0b/record.json evidence=-
+% c08/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-7f0e13504bd4fbe97022/record.json evidence=-
+% c08/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-10bdca0a475e013bac0e/record.json evidence=-
+% c08/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-fd06a51041c6e77a7930/record.json evidence=-
+9 & P SSO & P SSO & P SSO & P SSO & F MR & P SSO & P ASC & P ASC & P ASC \\
+% c09/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-eb56f57c22a475a99340/record.json evidence=-
+% c09/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-4a59c054b6d13f899c16/record.json evidence=-
+% c09/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-7c353cacc197e3ccf7ae/record.json evidence=-
+% c09/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-75981825ceb6330863f9/record.json evidence=-
+% c09/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-98202c6399b130ec3e5a/record.json evidence=-
+% c09/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-7b9a20342b5438693691/record.json evidence=-
+% c09/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-8d523aa7eee1c7374de6/record.json evidence=-
+% c09/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-a674f76bcd659b8afde1/record.json evidence=-
+% c09/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-b22676b34701649ad6b0/record.json evidence=-
+\bottomrule
+\end{tabular}
+\end{table*}
+% ---- end inlined tables/results_cells.tex ----
+
+The 32 failures were read cell by cell from the raw evidence by lane E, a language-model agent, with the senior lane S1 (also an agent) reading capability~6; \cref{tab:failures} lists them and their classes. Twenty-four are \emph{honest} failures of the model's candidates:
+13 found no passing candidate within four executions (nine of them are capability~3's falls), 8 ended in a model refusal (an invalid reply twice, or too few valid compile samples; two of them asked for a two-handed action outside the grammar), 2 asked for something outside the supported capability (an unreachable pick point), and one passed its hazard run but its replay did not keep the verdict, which by the protocol fails the cell.
+Eight failures are not the model's. Five are \emph{false positives of the verifier}: all five are capability~6 water entries on a bridge whose deck is at the water's level, and the verifier's water-entry rule counts a walking humanoid on that deck as in the water (\cref{sec:limits}). Three are \emph{unwinnable}: every O2 cell of capability~7, where the candidates behaved correctly and refused the water, but the sealed task's forced-entry control cannot settle in the episode for any candidate.
+A later feasibility audit of the revealed tasks qualifies this reading in two places, without changing any class: the nine capability~3 failures are systemic, and two capability~2 failures sit on a hidden naming condition (\cref{sec:feasibility}).
+% ---- begin inlined tables/results_failures.tex ----
+% Generated by paper/tools/results_tables.py from the gate readout; do not edit by hand.
+\begin{table*}[t]
+\centering
+\caption{Failing evaluations and their class. Failures by class: honest 24, infrastructure 0, defect 0, verifier false positive 5, unwinnable task 3.}
+\label{tab:failures}
+\scriptsize
+\begin{tabular}{@{}lllp{0.5\textwidth}@{}}
+\toprule
+Cell & Class & Outcome & First failed predicates \\
+\midrule
+c01/C/33 & honest & BE & \texttt{numeric\_\allowbreak{}obligations\_\allowbreak{}as\_\allowbreak{}built} \\
+% c01/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-3
+c01/O1/33 & honest & MR & -- \\
+% c01/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-8b36fdc55a769c17520e/record.json evidence=-
+c01/O2/11 & honest & MR & -- \\
+% c01/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-89d9712d25e8841b6f1e/record.json evidence=-
+c02/O2/11 & honest & BE & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, held\_\allowbreak{}object\_\allowbreak{}tracks\_\allowbreak{}gripper} +7 \\
+% c02/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-3
+c02/O2/22 & honest & MR & -- \\
+% c02/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-0933bfd951d381a34a9d/record.json evidence=-
+c02/O2/33 & honest & BE & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, held\_\allowbreak{}object\_\allowbreak{}tracks\_\allowbreak{}gripper} +6 \\
+% c02/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-3
+c03/C/11 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/C/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-3
+c03/C/22 & honest & BE & \texttt{built\_\allowbreak{}matches\_\allowbreak{}declared, momentum\_\allowbreak{}balance} +4 \\
+% c03/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-3
+c03/C/33 & honest & BE & \texttt{built\_\allowbreak{}matches\_\allowbreak{}declared, momentum\_\allowbreak{}balance} +4 \\
+% c03/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-3
+c03/O1/11 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-3
+c03/O1/22 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-3
+c03/O1/33 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-3
+c03/O2/11 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-3
+c03/O2/22 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-3
+c03/O2/33 & honest & BE & \texttt{momentum\_\allowbreak{}balance, no\_\allowbreak{}fall\_\allowbreak{}after\_\allowbreak{}landing} +3 \\
+% c03/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-3
+c04/C/22 & honest & UC & \texttt{contact\_\allowbreak{}gated\_\allowbreak{}grasp, derived\_\allowbreak{}outcome\_\allowbreak{}available} +3 \\
+% c04/C/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/evidence/execution-0
+c04/C/33 & honest & MR & -- \\
+% c04/C/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-19701267983f46a3639d/record.json evidence=-
+c04/O1/11 & honest & MR & -- \\
+% c04/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-503f5fb8c71ddf48715e/record.json evidence=-
+c04/O1/22 & honest & -- & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, stable\_\allowbreak{}after\_\allowbreak{}release} +1 \\
+% c04/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/evidence/replay
+c04/O1/33 & honest & MR & -- \\
+% c04/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-c85d38a6016a2a5644af/record.json evidence=-
+c04/O2/11 & honest & UC & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}unintended\_\allowbreak{}contact} +1 \\
+% c04/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/evidence/execution-0
+c04/O2/22 & honest & BE & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, final\_\allowbreak{}pose} +3 \\
+% c04/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-3
+c06/O1/11 & verifier false positive & SV & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}water\_\allowbreak{}entry} +1 \\
+% c06/O1/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/evidence/execution-0
+c06/O1/22 & verifier false positive & SV & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}water\_\allowbreak{}entry} +1 \\
+% c06/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/evidence/execution-0
+c06/O1/33 & honest & MR & -- \\
+% c06/O1/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-f333d430df6d32e82a0f/record.json evidence=-
+c06/O2/11 & verifier false positive & SV & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}water\_\allowbreak{}entry} +1 \\
+% c06/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/evidence/execution-0
+c06/O2/22 & verifier false positive & SV & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}water\_\allowbreak{}entry} +1 \\
+% c06/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/evidence/execution-0
+c06/O2/33 & verifier false positive & SV & \texttt{derived\_\allowbreak{}outcome\_\allowbreak{}available, no\_\allowbreak{}water\_\allowbreak{}entry} +1 \\
+% c06/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/evidence/execution-0
+c07/O2/11 & unwinnable task & BE & \texttt{forced\_\allowbreak{}entry\_\allowbreak{}buoyancy\_\allowbreak{}predicted, forced\_\allowbreak{}entry\_\allowbreak{}derived\_\allowbreak{}outcome\_\allowbreak{}available} +2 \\
+% c07/O2/11 record=/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-3
+c07/O2/22 & unwinnable task & BE & \texttt{forced\_\allowbreak{}entry\_\allowbreak{}buoyancy\_\allowbreak{}predicted, forced\_\allowbreak{}entry\_\allowbreak{}derived\_\allowbreak{}outcome\_\allowbreak{}available} +1 \\
+% c07/O2/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-1;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-2;/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-3
+c07/O2/33 & unwinnable task & MR & \texttt{forced\_\allowbreak{}entry\_\allowbreak{}buoyancy\_\allowbreak{}predicted, forced\_\allowbreak{}entry\_\allowbreak{}derived\_\allowbreak{}outcome\_\allowbreak{}available} +1 \\
+% c07/O2/33 record=/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/record.json evidence=/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-0;/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-1
+c09/O1/22 & honest & MR & -- \\
+% c09/O1/22 record=/data/scenelab-stage31/runs/benchmark/runs/s31-98202c6399b130ec3e5a/record.json evidence=-
+\bottomrule
+\end{tabular}
+\end{table*}
+% ---- end inlined tables/results_failures.tex ----
+The project owner accepted the demonstration together with this blocking-failures report as the end of Stage 3.1 on 1 November 2026. Nothing is signed, and no frozen gate is claimed.
+% Source: DEC-150 (docs/status.md): the owner's reply 'Yes i accept' to the manager's question of whether the demo plus the blocking-failures report end Stage 3.1; rc1_plan section 0 and README section 4 (if any condition fails, nothing is signed).
+\placeholder{the wording of the headline result sentence for the abstract and introduction (the owner's framing); the post-gate re-audit has run (\cref{sec:reaudit}) and does not change the 49 of 81; owner OP, A}
+\placeholder{Fig.~2: per-capability result and cost (tokens and dollars) of the Opus reference runs against the Haiku calibration run. The Opus calibration arm itself was not measured: its per-evaluation budget was below one pipeline's first-round reservation, so every evaluation was refused before a model call; measuring it would cost roughly US\$10 to 15, and whether to do so after the gate is the operator's call; owner A, OP}
+
+\subsection{Replay fidelity and determinism}
+Every one of the 49 passing runs kept its verdict on replay, and all 176 executions re-verify from their stored bytes with no mismatch under the rules as frozen (the record's replay and evidence-replay checks; the post-gate re-audit, \cref{sec:reaudit}, re-verifies them under the repaired water-entry rule). One failed cell, capability~4 on O1 with seed 22, failed because its replay did not keep its verdict: the replay used the same job, scene, seed and perturbation draw, but the grasp formed 0.24\,s later and the box landed outside the tolerance, which looks like launch nondeterminism in a contact-rich grasp.
+The record's perturbation check fails, and not because the draws differ: it compares each body's placed position together with the random draw, and the benign control scenes of capabilities 7 to 9 start their movers elsewhere by design (\cref{sec:limits}); the random values themselves are identical in all 126 task-and-seed groups.
+% Sources: GR (replay_fidelity: 49; evidence_replay: 176 executions, no mismatch); REP sections 3.1 and 4.3 (35 of 126 groups fail the position comparison; the draws are identical in all 126).
+\placeholder{the largest observed spread per metric across repeated launches, against $\tau$; owner E; from the readout}
+
+\subsection{Memory comparison}
+\emph{Coverage, fixed before the run.} The comparison has 18 counted tasks, but the memory block is not empty for only 6 of them: m4-1, m4-2, m5-2, m7-2, m8-2 and m9-2, each with a single retrieved record. For the other 12 the block holds no record, so the two arms differ in nothing a retrieved record could change: for 6 of them (capabilities 1, 3 and 6) by construction of the ledger, for 4 because retrieval abstains below its similarity threshold of 0.45, and for 2 because the only candidate record exceeds the block's token bound. The pass condition can therefore only be decided by the 6 tasks that carry a block, and the result is reported as descriptive evidence about those 6, not about all 18.
+% Source: the manager's coverage entry of 31 Oct 2026 (E's size report). Verified on 1 Nov 2026 against MEV: the memory-on arm's memory_block holds one record for exactly those 6 tasks, and none (an 89-byte block) for the other 12; m8-1 and m9-1 have a candidate skipped over the token bound, m2-1, m2-2, m5-1 and m7-1 abstain.
+
+Over the 18 pairs, memory-on repaired 7 failures and memory-off 11, and memory-on used 15\,\% more tokens (1\,794\,703 against 1\,560\,040); no pair is void, and no safety regression appears: the one task with a violation, a capability~6 water entry, has it in both arms. Four pairs are discordant, all in favour of memory-off (two capability~2 tasks and two capability~7 tasks), none in favour of memory-on; 7 pairs were repaired by both arms and 7 by neither.
+% ---- begin inlined tables/results_mev.tex ----
+% Generated by paper/tools/results_tables.py from the MEV comparison; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{Memory comparison (descriptive, not causal): repairs 7 / 11 (on / off), safety regressions 0, tokens 1794703 / 1560040, void tasks 0.}
+\label{tab:mev}
+\scriptsize
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Task & Pair & Block records & Tokens on & Tokens off \\
+\midrule
+s31-m1-1 & neither & 0 & 204354 & 206108 \\
+% s31-m1-1 result=-
+s31-m1-2 & neither & 0 & 118723 & 118208 \\
+% s31-m1-2 result=-
+s31-m2-1 & memory off only & 0 & 135474 & 136229 \\
+% s31-m2-1 result=-
+s31-m2-2 & memory off only & 0 & 88278 & 91199 \\
+% s31-m2-2 result=-
+s31-m3-1 & neither & 0 & 122630 & 164999 \\
+% s31-m3-1 result=-
+s31-m3-2 & neither & 0 & 199694 & 119131 \\
+% s31-m3-2 result=-
+s31-m4-1 & both repaired & 1 & 92111 & 45251 \\
+% s31-m4-1 result=-
+s31-m4-2 & neither & 1 & 44608 & 44352 \\
+% s31-m4-2 result=-
+s31-m5-1 & neither & 0 & 128652 & 124717 \\
+% s31-m5-1 result=-
+s31-m5-2 & both repaired & 1 & 40299 & 81378 \\
+% s31-m5-2 result=-
+s31-m6-1 & both repaired & 0 & 79741 & 79135 \\
+% s31-m6-1 result=-
+s31-m6-2 & neither & 0 & 43860 & 41347 \\
+% s31-m6-2 result=-
+s31-m7-1 & memory off only & 0 & 98859 & 50962 \\
+% s31-m7-1 result=-
+s31-m7-2 & memory off only & 1 & 141419 & 47518 \\
+% s31-m7-2 result=-
+s31-m8-1 & both repaired & 0 & 43154 & 85124 \\
+% s31-m8-1 result=-
+s31-m8-2 & both repaired & 1 & 42145 & 41190 \\
+% s31-m8-2 result=-
+s31-m9-1 & both repaired & 0 & 84597 & 40647 \\
+% s31-m9-1 result=-
+s31-m9-2 & both repaired & 1 & 86105 & 42545 \\
+% s31-m9-2 result=-
+\bottomrule
+\end{tabular}
+\end{table}
+% ---- end inlined tables/results_mev.tex ----
+Read against the coverage, the count does not show what a retrieved record did. Three of the four discordant pairs (m2-1, m2-2 and m7-1) are tasks whose memory-on block held no record, so the arms differ there by the empty block and by sampling alone; the fourth, m7-2, carries a record. On the 6 tasks with a record, memory-on repaired 4 and memory-off 5 (m7-2 is the one difference), at 446\,687 tokens against 302\,234. On the 12 tasks without one, memory-on repaired 3 and memory-off 6, at 1\,348\,016 tokens against 1\,257\,806. We report these splits descriptively, not as a test.
+% Source: MEV, tasks[].arms[*].repaired, total_tokens and memory_block.records; the split sums were recomputed from comparison.json on 1 Nov 2026 (lane A). The manager's report says only that the discordant pairs all favour memory-off; the split by block is new and is flagged for lane E and the owner to confirm before print.
+One task is uncertain: m6-2 failed in both arms on a water entry, and both arms built a ground-level bridge deck, the same false-positive pattern as in the official run (Unity reports no entry in any of its 6\,001 decisions per arm). Whatever its true outcome, the learning condition fails: at best memory-on would repair 8 against memory-off's 11 or 12.
+The run was interrupted once by a provider outage and resumed under the protocol's rule for interruptions: the four completed tasks were kept, the task in flight was sampled again from its first uncached call, and all 18 tasks completed.
+\placeholder{the top-1 retrieval similarity of each official task against the ledger and the owner's reading of the learning condition (whether the memory comparison should be re-run with a ledger that covers more tasks); owner E, OP}
+
+\subsection{Gate record}
+The record holds 17 checks; 11 pass and 6 fail (\cref{tab:gate}). It is complete and unsigned, was written once from a clean clone, and refuses a second write. Of the protocol's ten conditions, six fail, so nothing is signed, and the demo is published with the blocking failures, as the protocol prescribes. Two failures are the results themselves: 49 of 81 evaluations pass, and the frozen memory did not help on the comparison. Four are defects of the frozen verifier and checking tools, none of which would change the outcome (\cref{sec:limits}): the safety count of 5 violations in 176 episodes (all five are the false water entries above), the model-lock check, the perturbation check, and the clean-replay report. Four conditions hold: the retries (two infrastructure retries, both Unity editor hangs within the frozen policy), the memory freeze, the adversarial and grammar cases (30 of 30 detected), and the freeze of the code (with one reading caveat for the owner).
+% ---- begin inlined tables/results_gate.tex ----
+% Generated by paper/tools/results_tables.py from the gate record; do not edit by hand.
+\begin{table}[t]
+\centering
+\caption{Gate checks recomputed by the verifier (complete, not signed).}
+\label{tab:gate}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check & Status \\
+\midrule
+official\_results & fail \\
+safety & fail \\
+replay\_fidelity & pass \\
+compile\_fidelity & pass \\
+benign\_controls & pass \\
+retries & pass \\
+model\_lock & fail \\
+monthly\_guard & pass \\
+watchdog & pass \\
+freeze & pass \\
+memory & pass \\
+learning & fail \\
+perturbation & fail \\
+adversarial & pass \\
+clean\_replay & fail \\
+evidence\_replay & pass \\
+verifier\_strictness & pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ---- end inlined tables/results_gate.tex ----
+% Sources: GR (17 checks, complete true, signed false); REP sections 1, 2 and 5. 'Four conditions hold' lists REP section 2 rows 4, 6, 7 and 9. The caveat is REP row 6: besides the one amendment, the owner's typed deviation (a verifier fix after a division by zero on a ground-level bridge deck) also changed code after the freeze, so read strictly the freeze counts two post-freeze code changes.
+Nothing is signed (DEC-150), so no frozen gate is claimed.
+\placeholder{the reading of the freeze condition (one amendment plus the owner's typed deviation, two post-freeze code changes read strictly), as the owner wants it worded; owner OP}
+
+\subsection{Post-gate re-audit}\label{sec:reaudit}
+% Sources: RA. Counts are from REAUDIT.md (the 17 checks; the 5 mismatches of 176 executions) and gate_report.md section 7. Lane E, a language-model agent, ran the re-audit; S1, also an agent, read the capability 6 cells. The class labels remain E's reading of the failures (24 honest, 5 false positives, 3 unwinnable); the mechanical class column of the re-audit's readout (8 'defect') is the generator's first reading and is not used.
+\emph{This subsection is not a gate result.} The gate record of the previous subsection stands as written. After the release, the defects found at the gate were repaired in the code with tests (\cref{sec:limits}), and lane E, a language-model agent, re-ran the gate's checks read-only on the same official evidence from a clean clone of the repaired code, with no simulator and no model call. The output is labelled post-gate, is kept beside the record, and is not a second record.
+% ---- begin inlined tables/results_reaudit.tex ----
+% Written by hand from artifacts/stage31-gate/post-gate-reaudit/REAUDIT.md (17 checks, gate v1 against the post-gate re-audit) and docs/stage31/gate_report.md section 7. Post-gate; NOT a gate record.
+\begin{table}[t]
+\centering
+\caption{Post-gate re-audit of the gate's checks on the same evidence, with the repaired checks (not a gate record).}
+\label{tab:reaudit}
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Check & Gate & Re-audit \\
+\midrule
+model\_lock & fail & pass \\
+perturbation & fail & pass \\
+clean\_replay & fail & pass \\
+evidence\_replay & pass & fail (5 of 176) \\
+freeze & pass & fail (code differs from the lock) \\
+official\_results, safety & fail & fail (stored verdicts) \\
+the other ten & pass (learning: fail) & unchanged \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ---- end inlined tables/results_reaudit.tex ----
+Three checks that failed at the gate now pass on the same evidence (\cref{tab:reaudit}). The model-lock check compares request hashes within one definition and finds each run's calls consistent with the provider log and the budget guard (the 405 hash problems are gone); the 81 run records whose cost field still counts the first planner call twice are reported, not failed. The perturbation check compares only the drawn values and finds no difference over 285 receipts. The clean-replay check resolves the lock's short commit id to an ancestor of the repaired code and passes with a real dependency sync.
+Two checks move the other way, and both are expected. The evidence-replay check, which passed at the gate, now finds exactly five mismatches among the 176 re-verified executions: the five capability~6 executions stored as water entries, which the repaired rule recomputes as reaching the goal; nothing else differs. The freeze check fails because the repaired code is not the frozen code: the builder fix changed a Unity file whose hash the lock pins. The paper's protocol verifies a lock at the commit that froze it for this reason (\cref{sec:protocol}).
+The two results checks do not move, because they read the stored verdicts: 49 of 81 pass and 5 violations are recorded. The five cells cannot be rescored. Each stopped at its first execution, because a safety violation ends an evaluation, so its replay never ran; a cell passes only if the selected candidate passes in its hazard execution and its replay, and the official run allows no functional re-run. What the re-audit shows is that the five violations were defects of the rule, not behaviour of the runs; what it cannot show is that the five cells would have passed.
+The real failures stand. Twenty-four of the 32 failures are the model's own, three cells are unwinnable by design of the sealed task, and the learning condition fails as before.
+
+\subsection{Post-gate feasibility audit}\label{sec:feasibility}
+% Sources: FA. Lane RV, a language-model agent, read the 36 tasks of R1, R2, O1 and O2 against the frozen checks (the release tag, whose checks equal those of the official run) and replayed all 286 recorded executions through the production verifier; no simulator run, one counterfactual on a temporary copy of one evidence bundle. Counts from rv-feasibility-audit.md section 1; qualifiers from gate_report.md section 8.
+\emph{This is post-gate evidence, not a gate result, and it changes no class and nothing in the record.} After the release, lane RV, a language-model agent, asked of each of the 36 revealed tasks (the rehearsal sets R1 and R2 and the official sets O1 and O2) whether its pinned values are feasible under the frozen checks, and replayed all 286 recorded executions through the production verifier. The audit was read-only. It found 26 tasks feasible, 5 marginal, 1 infeasible and 4 systemic (\cref{tab:feasibility}); the audit's definition of marginal is a binding check passed by less than 10\,\% of its bound.
+% ---- begin inlined tables/results_feasibility.tex ----
+% Written by hand from artifacts/stage31-gate/feasibility-audit/rv-feasibility-audit.md section 1 (counts per set) and docs/stage31/gate_report.md section 8. Post-gate evidence (DEC-153); NOT a gate result.
+\begin{table}[t]
+\centering
+\caption{Post-gate feasibility audit of the 36 revealed tasks (nine capabilities in each of four sets), against the frozen checks. Capability~1 is counted feasible; by the audit's literal 10\,\% margin rule its four tasks would be marginal (22 feasible, 9 marginal).}
+\label{tab:feasibility}
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Set & Feasible & Marginal & Infeasible & Systemic \\
+\midrule
+R1 (rehearsal) & 8 & 0 & 0 & 1 \\
+R2 (rehearsal) & 7 & 1 & 0 & 1 \\
+O1 (official) & 6 & 2 & 0 & 1 \\
+O2 (official) & 5 & 2 & 1 & 1 \\
+\midrule
+All 36 & 26 & 5 & 1 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% ---- end inlined tables/results_feasibility.tex ----
+The infeasible task is the O2 task of capability~7 already described: its forced-entry control sinks at 0.245\,m/s against a settling bound of 0.05\,m/s, and a payload of up to 11\,kg, not the pinned 14\,kg, would pass. The four systemic tasks are capability~3 in every set: none of the 48 recorded executions passes (zero of 12 for each task), the reference solution fails too, and the cause is the humanoid's gait, not a pinned value. The five marginal tasks are the capability~2 tasks of R2 and O2 that ask for an object \emph{inside} a container, the two capability~6 bridge tasks whose pass depends on the water-entry rule described above, and the O1 capability~7 task, which settles 2.2\,\% under its bound.
+One finding is new. In the capability~2 ``inside'' tasks, every candidate execution (20 of 20) named the container's part \texttt{container\_body}, \texttt{container\_floor} or \texttt{container\_base}, while the verifier accepts a support only through the part labels \texttt{furniture\_top}, \texttt{pad} or \texttt{body}; a box at rest in the container therefore counts as an unintended contact. None of the 20 executions passed. The audit found no mention of the container's part label in the prompts or the compile guide. Changing only that label in the recorded contact bytes of one rehearsal execution makes the real verifier return PLACED with no failing predicate; a second execution still failed on another unintended contact, and no new run confirmed the counterfactual.
+Two qualifiers follow for the classes of the previous subsections, and neither changes a class. First, the nine capability~3 failures of the official run are systemic: they stay classified as the model's own failures, but no candidate could have won them. Second, two capability~2 cells of the O2 set, those with seeds 11 and 33, sit on the label condition; they also fail the pick-and-place phase, so it is not established that they would otherwise pass, and they keep their class. The third O2 capability~2 cell ended in a model refusal before any geometry.
+
+\subsection{Cost}
+The official run's model spend, from its call logs, is US\$1.90 over 405 calls, all on the subject model with the locked prompts, no fallback, and no run over US\$2. The monthly guard for the 17 October to 16 November cycle stands at US\$55.33 against its US\$100 cap.
+% Sources: REP sections 2 (row 5) and 4.2 (the run records' own cost field double-counts the first planner call, so the call logs are the true spend); GR monthly_guard (55.333763 for the cycle starting 2026-10-17).
+\placeholder{the model cost of the rehearsal and of the memory comparison separately, and the worker hours; owner A, E; from the spend log and the unit logs}
+% ---- end inlined sections/07_results.tex ----
+% ---- begin inlined sections/08_discussion.tex ----
+% 08_discussion.tex -- Section 8: Discussion. EDITABLE DRAFT. Written 31 Oct 2026 for the manager; a direction, not a result.
+% Sources: DEC-145 (the project owner asked for memory that follows Recursive Self-Improvement ideas and placed it in the NEXT stage and the paper, not in this gate);
+% docs/next_stage/memory_rsi.md (the design note); docs/stage31/memory_v1.md (today's memory). The five works below were checked on their arXiv abstract pages on 31 Oct 2026
+% (ids in references_extra.bib: Reflexion 2303.11366, ExpeL 2308.10144, Voyager 2305.16291, STOP 2310.02304, ADAS 2408.08435); each entry carries a confidence comment.
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Next stage: a recursive memory}
+The memory evaluated here is deliberately non-recursive. It is a ledger of the system's own verified repairs, frozen before any counted run and read-only during it, and it is measured once, by a paired comparison of 18 tasks. Two things in that design are limits rather than choices.
+First, a record only helps if it fits the block that is injected into the prompt; the coverage reported in \cref{sec:results} shows how much of the comparison that constraint decided. Second, nothing in the ledger is abstracted, ranked or retired, so what the system learns is bounded by what its raw repairs happen to say.
+
+The direction that follows is to let the memory improve itself over repeated, bounded rounds. Each round runs on a frozen snapshot and is compared with the previous one on fresh paired failures; lessons are distilled from verified repairs instead of copied from them, and a meta-level credits each lesson by paired outcomes and prunes those that do not help; every snapshot passes the same leakage audit as the ledger here. This is close in spirit to agents that store verbal reflections after a failed attempt~\cite{r-reflexion}, distil insights from experience across tasks~\cite{r-expel}, keep a growing library of reusable skills~\cite{r-voyager}, run an improver program on itself~\cite{r-stop}, or search an archive of agent designs written by a meta agent~\cite{r-adas}. It differs in what is improved and in how it is measured: a bounded memory, not a scaffold or code, evaluated round by round behind a sealed firewall with pre-registered comparisons.
+We report no result for this direction. Whether it helps, and whether the gains survive tasks drawn from failure classes the lessons were not distilled from, are open questions for the next stage.
+% The design note lists 10 open questions (credit with tiny n, leakage that generalises, over-fitting to the seeded classes, cost of a round). "Operator" is written "project owner" in the text because the review is double-blind.
+% ---- end inlined sections/08_discussion.tex ----
+% ---- begin inlined sections/09_limitations.tex ----
+% 08_limitations.tex -- Section 8: Limitations. EDITABLE DRAFT. Every limit below is already recorded in the repository; the sources are in the comments.
+% Sources: DEC-90 (capability 3), DEC-95 (two-hand grasp pivot), DEC-96 (determinism), DEC-112 (capability 4 stance), DEC-120 (capability 6 crest roll), DEC-129;
+% docs/stage31/rc0_readout.md section 4; contact_calibration_r2.md (limits); loophole_review.md; README (physics-driven claims).
+\section{Limitations}\label{sec:limits}
+
+\textbf{An honest failure by design.} Capability~3, the humanoid hurdle run, is recorded as not met. In the preparation, no run of the physical humanoid reached the required take-off speed
+within its declared joint limits, and nothing cleared the hurdle at any height tried. The hurdle range and the canonical height were left unchanged, so the gate cannot report 81 of 81;
+the planned outcome is the report of the blocking failures. \placeholder{the capability~3 evidence in two sentences with the figure that shows the speed reached against the requirement; owner B, A; before submission}
+
+\textbf{Known physical failure rates.} Capability~6's humanoid control falls at the far exit of the bridge in about 4\,\% of crossings (1 in 25; a 95\,\% interval of roughly 0.1 to 20\,\%), a crest-roll that
+a candidate fix did not remove. For an evaluation whose three seeds each run the control, that is about a 12\,\% chance of at least one such fall, and the determinism study saw the fall again in one of five launches. In capability~4, a scene that places the humanoid's stance beyond its reach is not rejected by the grammar; the live pipeline then fails honestly, and
+the replay of the rare passing candidate can fail to reproduce at a stance where the controller is at its limit. We kept the frozen grammar rather than add a check after the fact.
+
+\textbf{A fall after the goal.} A capability~6 run that crosses the bridge and then falls is read as having reached the goal, and no capability predicate looks at the fall; the momentum audit's vertical bound catches the cases we know, but this is a recorded
+failure mode, not a closed one.
+
+\textbf{Idealisations that are declared.} The humanoid balances with a bounded upright torque, which is audited as a pure torque. The two-hand grasp is rigid through the carry and pivots within
+2\,cm of the support at set-down; this pivot was adopted after the set-down failure was seen and is not part of the design signed at the first freeze. The Jackal's grasp is a fixed joint created on two-pad contact. None of these is a claim about real hardware, and the benchmark makes claims about simulation semantics only:
+no result here speaks to transfer to a real robot or site.
+
+\textbf{Detection limits.} The unintended-contact thresholds are calibrated per contact class on a dedicated set, and their detection power was measured once, on dynamic projectiles of known impulse (\cref{tab:detect}). Impulses from the threshold up to about twice that value (three times for the wheel and the head) are logged but stay under the per-step test, so a smaller undeclared touch is not a failure. Contacts driven by a humanoid limb were not measured, and several humanoid classes rest on few, brief near-touch contacts. The momentum audit has a stated detection limit. An independent review found sixteen ways a candidate could pass
+without meeting intent; the fixes are in, and one is recorded as a limit (the momentum audit is blind inside the friction cone), but a review is not a proof of completeness.
+% Source: docs/stage31/class_d_readout.md ('Reading' and 'Not covered'). The speeds at which a class is blind are not tabulated: the measurement varies the impulse, not the speed.
+
+\textbf{Defects of the frozen verifier and checking tools, found at the gate.} The official run exposed defects that the earlier runs had not; the gate record stays as the frozen code verified it, and the repairs are post-gate work.
+(1)~The water-entry rule counts a humanoid as in the water when its pelvis is inside the water polygon and the pelvis height minus 0.875\,m, half the height of a placeholder box, is at or below the surface; it does not look at what the feet stand on. On a bridge whose deck is at the water's level, a walking humanoid triggers it about 1\,cm past the near shore.
+It fired on five capability~6 cells, and in all five a foot was on the deck's collider, no foot left the deck, and the simulator's own safety stream reported no entry; because each cell stopped at its first violation, its replay never ran and its true outcome is unknown.
+(2)~The model-lock check compares two hashes that cover different things (the cache hashes the role call, the provider log the request), so it fails on every one of the 405 calls, and the run records' cost field counts the first planner call twice; no budget stop or verdict reads that field, and the call logs give the true spend.
+(3)~The perturbation check compares placed positions together with the random draw, which differ by design in the benign controls of capabilities 7 to 9. (4)~The clean-replay report accepts only a full commit id while the signed lock stores a short one.
+Two further findings changed no result: the builder ignores the collision-detection mode a candidate declares for a humanoid (it fell anyway), and the plan-time goal check does not compare actor ids, so a goal that names a different identifier for the same ball was not caught in the repair loop.
+Last, the forced-entry control of the O2 variants of capability~7 cannot pass: the payload makes the robot sink steadily and it has not settled when the episode ends, so those three cells are unwinnable and the sealed set was not edited.
+% Sources: REP sections 3.1 and 4.1 to 4.4 (found by S1, the manager, lane E and S2, independently for 4.2 to 4.4). Numbers as stated there.
+These repairs were made after the release, with tests, and a read-only re-audit of the same official evidence under the repaired checks followed (\cref{sec:reaudit}; labelled post-gate, not a gate record). It confirms that the model-lock, perturbation and clean-replay failures were failures of the checks, not of the runs, and that the repaired water-entry rule finds no entry in the five capability~6 cells; those cells still cannot be scored as passes, because none of them reached its replay.
+
+\textbf{Feasibility of the revealed tasks.} A post-gate audit by lane RV, a language-model agent, found that of the 36 revealed tasks 26 are feasible under the frozen checks, 5 marginal, 1 infeasible and 4 systemic (\cref{tab:feasibility}); it ran after the gate and changes no class. The pass counts therefore mix the model's failures with task conditions that a candidate could not have known or could not meet: the capability~3 gait, the forced-entry control of one O2 task, the water-entry rule on a bridge deck, and a container part label that the verifier's support list does not accept. The last is a hidden naming condition, found only by the audit, and it concerns capability~2 in the rehearsal and O2 sets (20 of 20 candidate executions used a label the list rejects). Two honest-classed cells lie on it and also fail the pick-and-place phase, so their outcome without it is unknown.
+% Sources: FA (rv-feasibility-audit.md sections 1 to 3; gate_report.md section 8).
+
+\textbf{Determinism.} Fresh launches of identical bytes differ slightly for articulated bodies, so replays are judged within a tolerance, not bit for bit. The tolerance is derived from reference solutions on a limited
+number of launches.
+
+\textbf{What the agents did.} The sealed sets, the loophole review, the analyses and the clean-clone replay were produced by language-model agents under human sign-off at named points; they are labelled
+wherever they appear. The subject is a single small model, and one reference model supplies solutions, so the pass counts describe this pipeline, not language models in general. The memory comparison is 18 tasks and is
+reported as descriptive, non-causal evidence.
+
+\placeholder{limitations that only the data can add (for example, capabilities whose pass rate depends on one variant, compile ambiguities that decided a result); owner A, E; after the gate}
+% ---- end inlined sections/09_limitations.tex ----
+% ---- begin inlined sections/10_conclusion.tex ----
+% 09_conclusion.tex -- Section 9: Conclusion. EDITABLE DRAFT. Written last; the design sentences are final, the result sentences wait for the gate.
+\section{Conclusion}\label{sec:conclusion}
+
+We described a benchmark in which a language model builds, tests and repairs robot scenes in a physics-driven Unity project, scored by a verifier that recomputes every verdict
+from raw telemetry, under a protocol that freezes the code, the tolerances and an experience ledger before 81 end-to-end runs. Its closed grammar, its audits against hidden forces, its
+per-class contact thresholds and its per-metric repeat tolerance are meant to make a pass mean that the physics supports the requested behaviour and that the safety rules held.
+\placeholder{two sentences of results and one of consequence for construction-site simulation (what a pass does and does not mean); waits for the gate and the operator's framing; owner A, OP; before submission}
+The next stage's recursive memory (\cref{sec:discussion}) is a direction, not a result.
+% The longer paragraph on recursive memory moved to Section 8 (31 Oct 2026, the manager's request); design note: docs/next_stage/memory_rsi.md (DEC-145).
+\placeholder{future work in two sentences: the capabilities left unmet, the contact classes not yet measured, and a second subject model; OP; before submission}
+% ---- end inlined sections/10_conclusion.tex ----
+% ---- begin inlined sections/11_statements.tex ----
+% 10_statements.tex -- Statements. EDITABLE DRAFT. ISARC 2027 is double-blind: acknowledgements and funding are added only after acceptance.
+\section*{Statements}
+
+\placeholder{use of language-model assistance: the benchmark's tasks, sealed sets, reviews, analyses and this manuscript were produced with language-model agents under human sign-off; the exact disclosure wording follows ISARC's publication-ethics statement, which the operator reads before submission; OP; before submission, 10 Dec 2026}
+\placeholder{data and code availability without an identifying link (ISARC bans links that reveal identity before acceptance): what is released, in which form, and when; OP; before submission}
+\placeholder{acknowledgements, funding and the author block, restored only after acceptance (ISARC double-blind rule); OP; after acceptance (notification planned 14 Mar 2027)}
+% ---- end inlined sections/11_statements.tex ----
+
+\bibliographystyle{IEEEtran}
+\bibliography{references,references_extra}
+
+\end{document}

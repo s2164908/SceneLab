@@ -1,0 +1,206 @@
+{
+  "$defs": {
+    "InspectedObject": {
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "default": true,
+          "title": "Active",
+          "type": "boolean"
+        },
+        "components": {
+          "items": {
+            "maxLength": 100,
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Components",
+          "type": "array"
+        },
+        "layer": {
+          "default": "Default",
+          "maxLength": 60,
+          "title": "Layer",
+          "type": "string"
+        },
+        "missing_script_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Missing Script Count",
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 120,
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 300,
+          "title": "Path",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec3"
+        },
+        "tag": {
+          "default": "Untagged",
+          "maxLength": 60,
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "name",
+        "position"
+      ],
+      "title": "InspectedObject",
+      "type": "object"
+    },
+    "InspectedPipe": {
+      "additionalProperties": false,
+      "properties": {
+        "collider_segment_count": {
+          "minimum": 0,
+          "title": "Collider Segment Count",
+          "type": "integer"
+        },
+        "inward_normals_ok": {
+          "title": "Inward Normals Ok",
+          "type": "boolean"
+        },
+        "measured_length_m": {
+          "title": "Measured Length M",
+          "type": "number"
+        },
+        "null_collider_count": {
+          "minimum": 0,
+          "title": "Null Collider Count",
+          "type": "integer"
+        },
+        "ring_centres": {
+          "items": {
+            "$ref": "#/$defs/Vec3"
+          },
+          "maxItems": 300,
+          "title": "Ring Centres",
+          "type": "array"
+        },
+        "ring_count": {
+          "minimum": 0,
+          "title": "Ring Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ring_count",
+        "ring_centres",
+        "measured_length_m",
+        "collider_segment_count",
+        "null_collider_count",
+        "inward_normals_ok"
+      ],
+      "title": "InspectedPipe",
+      "type": "object"
+    },
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/SceneInspection.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "camera_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Camera Ids",
+      "type": "array"
+    },
+    "fixed_timestep_s": {
+      "title": "Fixed Timestep S",
+      "type": "number"
+    },
+    "missing_script_count": {
+      "minimum": 0,
+      "title": "Missing Script Count",
+      "type": "integer"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/InspectedObject"
+      },
+      "maxItems": 4000,
+      "title": "Objects",
+      "type": "array"
+    },
+    "pipe": {
+      "$ref": "#/$defs/InspectedPipe"
+    },
+    "scene_id": {
+      "maxLength": 64,
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tag_counts": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "title": "Tag Counts",
+      "type": "object"
+    },
+    "unity_version": {
+      "maxLength": 50,
+      "title": "Unity Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "scene_id",
+    "unity_version",
+    "fixed_timestep_s",
+    "objects",
+    "tag_counts",
+    "missing_script_count",
+    "camera_ids",
+    "pipe"
+  ],
+  "title": "SceneInspection",
+  "type": "object"
+}

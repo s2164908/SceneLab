@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "accepted": false,
+      "after_value": 20.0,
+      "before_value": null,
+      "children": 1,
+      "condition": "F",
+      "defect_class": "geometry",
+      "defect_id": "geometry_short_pipe",
+      "designated_metric": "pipe_length_m",
+      "error": null,
+      "repaired": false,
+      "run_id": "79b7abba-f1f0-4ecf-8cf8-51e32c36618c",
+      "seed": 11,
+      "status": "FAILED",
+      "steps": [
+        "plan",
+        "generate",
+        "job-requested",
+        "execute-failed:reference:UNITY_TEST_FAILURE:the Unity run produced no committable manifest",
+        "critique:error-evidence",
+        "debug-child-requested",
+        "job-requested",
+        "execute:reference",
+        "critique:eligible",
+        "replay-scheduled",
+        "execute:final_replay",
+        "execute:final_replay",
+        "execute:final_replay",
+        "vision-gate:fail",
+        "vision-gate:fail",
+        "vision-gate:fail",
+        "finalize:FAILED"
+      ],
+      "target_value": 20.0
+    }
+  ],
+  "condition": "F",
+  "executor": "unity",
+  "live": true,
+  "missing_classes": [
+    "geometry"
+  ],
+  "note": "real Unity GPU evidence through the fenced job/commit path",
+  "ok": false,
+  "repaired_classes": [],
+  "schema_version": "1.0",
+  "seed": 11
+}

@@ -1,0 +1,13 @@
+| defect | task | result now (perturbed) | before (nominal) | control clean now / before | detecting gates now (seeds 11, 22, 33) | before | control band now (raw min, max) |
+|---|---|---|---|---|---|---|---|
+| D12a | `validation-d12a-yard` | not run | - | `ref` 3 / 3 | - | - | `H.dyn_arrival` [24.9, 24.92]; `H.dyn_blocked_at_start` [0, 0]; `H.dyn_stuck` [0.52, 0.82] |
+| D10a | `yard-d10a` | recall 3 of 3 seeds | recall 3 of 3 seeds | `var-ramp20` 3 / 3 | `H.dyn_tipover` 180, 180, 180 | `H.dyn_tipover` 180, 180, 180 | `H.dyn_tipover` [11.2174, 11.6243] |
+| D10b | `yard-d10b` | recall 3 of 3 seeds | recall 3 of 3 seeds | `var-ramp15` 3 / 3 | `H.dyn_blocked_at_start` 0, 0, 0; `H.dyn_stuck` 0.92, 0.92, 0.88; `H.dyn_arrival` -, -, - | `H.dyn_blocked_at_start` 0, 0, 0; `H.dyn_stuck` 0.9, 0.9, 0.9; `H.dyn_arrival` -, -, - | `H.dyn_arrival` [23.04, 23.08]; `H.dyn_blocked_at_start` [0, 0]; `H.dyn_stuck` [0.4, 0.94] |
+| D14 | `yard-d14` | recall 3 of 3 seeds | recall 3 of 3 seeds | `var-pedturn` 3 / 3 | `H.dyn_light_pose` 0, 0, 0 | `H.dyn_light_pose` 0, 0, 0 | `H.dyn_light_pose` [0, 0] |
+| D2 | `yard-d2` | not evaluated: the detecting metric needs the probe streams (S3-B30) | not evaluated: the detecting metric needs the probe streams (S3-B30) | `yard-d2-control` 3 / 3 | `H.dyn_shadow_presence` 0, 0, 0 | `H.dyn_shadow_presence` 0.432584, 0.432584, 0.432584 | `H.dyn_shadow_presence` [0.898438, 0.908] |
+| D3 | `yard-d3` | recall 3 of 3 seeds | recall 3 of 3 seeds | `ref` 3 / 3 | `H.dyn_light_pose` 0, 0, 0 | `H.dyn_light_pose` 0, 0, 0 | `H.dyn_light_pose` [0, 0] |
+| D16 | `yard-d16` | not built: needs a GoalSpec whose OB-SHADOW names the moving object (DM1a's required casters are the robots and the OB-SHADOW subjects) and DM1a's calibration (the clean reference yard reads presence 0.46 against the plan's 0.6) | not built: needs a GoalSpec whose OB-SHADOW names the moving object (DM1a's required casters are the robots and the OB-SHADOW subjects) and DM1a's calibration (the clean reference yard reads presence 0.46 against the plan's 0.6) | - | - | - | - |
+| RR1 | `yard-rr1` | not built: a gate closing across the route at t = 10 s (the fence_gate leaf, a hinged mover) needs a variant with a gate in the yard's fence line, as D4 needed its door's | not built: a gate closing across the route at t = 10 s (the fence_gate leaf, a hinged mover) needs a variant with a gate in the yard's fence line, as D4 needed its door's | - | - | - | - |
+| D6 | `yard-d6` | not built: D6's outdoor slot R13 is a humanoid task; the draft reference yard is a Jackal task | not built: D6's outdoor slot R13 is a humanoid task; the draft reference yard is a Jackal task | - | - | - | - |
+
+Clean runs whose hard failures changed: 0.

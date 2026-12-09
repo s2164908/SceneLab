@@ -1,0 +1,279 @@
+{
+  "conditions": [
+    {
+      "accepted": 3,
+      "autonomous_acceptance_rate": 0.25,
+      "budget_stopped": 0,
+      "cancelled": 0,
+      "candidates": 12,
+      "children": 0,
+      "condition": "A",
+      "defect_started": 9,
+      "errors": 0,
+      "exploration_rounds": 0,
+      "failed": 9,
+      "first_pass_candidate_rate": 0.5,
+      "first_pass_hard_success": 6,
+      "first_pass_run_rate": 0.5,
+      "inference_usd": 0.0,
+      "initial_candidates": 12,
+      "initial_hard_pass": 6,
+      "input_tokens": 0,
+      "max_debug_depth": 0,
+      "operator_required": 0,
+      "output_tokens": 0,
+      "repair_deltas": {},
+      "repair_efficacy": 0.0,
+      "repaired": 0,
+      "simulated_runs": 12,
+      "started": 12,
+      "usd_per_accepted": 0.0,
+      "wall_minutes_per_accepted": 0.16445552777812636,
+      "wall_seconds": 29.601995000062743,
+      "worker_minutes_per_accepted": 0.09659675111098397,
+      "worker_seconds": 17.387415199977113
+    },
+    {
+      "accepted": 9,
+      "autonomous_acceptance_rate": 0.75,
+      "budget_stopped": 0,
+      "cancelled": 0,
+      "candidates": 18,
+      "children": 6,
+      "condition": "B",
+      "defect_started": 9,
+      "errors": 0,
+      "exploration_rounds": 6,
+      "failed": 3,
+      "first_pass_candidate_rate": 0.5,
+      "first_pass_hard_success": 6,
+      "first_pass_run_rate": 0.5,
+      "inference_usd": 0.0,
+      "initial_candidates": 12,
+      "initial_hard_pass": 6,
+      "input_tokens": 0,
+      "max_debug_depth": 1,
+      "operator_required": 0,
+      "output_tokens": 0,
+      "repair_deltas": {
+        "geometry_short_pipe": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "motion_short_route": [
+          3.000000100045785,
+          3.0,
+          3.0
+        ]
+      },
+      "repair_efficacy": 0.6666666666666666,
+      "repaired": 6,
+      "simulated_runs": 12,
+      "started": 12,
+      "usd_per_accepted": 0.0,
+      "wall_minutes_per_accepted": 0.09611535777781952,
+      "wall_seconds": 51.90229320002254,
+      "worker_minutes_per_accepted": 0.057571005555574734,
+      "worker_seconds": 31.088343000010354
+    }
+  ],
+  "evaluation_seed": 20261004,
+  "executor": "simulated",
+  "frozen": {
+    "models_lock_sha256": "334f99fc6e7aa6a05db199f94224769e6004e98067d9901a21cea2e4b626635a",
+    "policy_version": "policy_v1",
+    "runtime_lock_sha256": "75ca2f0874620c141c82f83dde61203899b9c1e78fc0a32ab3e312ba0e56cbe0"
+  },
+  "live": false,
+  "note": "simulated evidence: this report exercises the harness mechanics end to end; it is not a real A/B result and cannot support a research claim The frozen V predicate is uncalibrated (T11 is pending), so an acceptance here is a pipeline outcome, not a calibrated research acceptance.",
+  "paired": [
+    {
+      "accepted_delta": 0.5,
+      "blocks": 12,
+      "control": "A",
+      "inference_usd_delta": 0.0,
+      "per_block": [
+        {
+          "case_id": "eng-clean-reference",
+          "control_accepted": true,
+          "control_repaired": false,
+          "seed": 11,
+          "treatment_accepted": true,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-clean-reference",
+          "control_accepted": true,
+          "control_repaired": false,
+          "seed": 22,
+          "treatment_accepted": true,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-clean-reference",
+          "control_accepted": true,
+          "control_repaired": false,
+          "seed": 33,
+          "treatment_accepted": true,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-geometry-short-pipe",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 11,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        },
+        {
+          "case_id": "eng-geometry-short-pipe",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 22,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        },
+        {
+          "case_id": "eng-geometry-short-pipe",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 33,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        },
+        {
+          "case_id": "eng-lighting-no-entry",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 11,
+          "treatment_accepted": false,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-lighting-no-entry",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 22,
+          "treatment_accepted": false,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-lighting-no-entry",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 33,
+          "treatment_accepted": false,
+          "treatment_repaired": false
+        },
+        {
+          "case_id": "eng-motion-short-route",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 11,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        },
+        {
+          "case_id": "eng-motion-short-route",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 22,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        },
+        {
+          "case_id": "eng-motion-short-route",
+          "control_accepted": false,
+          "control_repaired": false,
+          "seed": 33,
+          "treatment_accepted": true,
+          "treatment_repaired": true
+        }
+      ],
+      "repaired_delta": 0.5,
+      "treatment": "B",
+      "unmatched_blocks": 0,
+      "worker_seconds_delta": 1.1417439833361034
+    }
+  ],
+  "per_case": [
+    {
+      "accepted": 3,
+      "case_id": "eng-clean-reference",
+      "condition": "A",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 3,
+      "case_id": "eng-clean-reference",
+      "condition": "B",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 0,
+      "case_id": "eng-geometry-short-pipe",
+      "condition": "A",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 3,
+      "case_id": "eng-geometry-short-pipe",
+      "condition": "B",
+      "repaired": 3,
+      "started": 3
+    },
+    {
+      "accepted": 0,
+      "case_id": "eng-lighting-no-entry",
+      "condition": "A",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 0,
+      "case_id": "eng-lighting-no-entry",
+      "condition": "B",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 0,
+      "case_id": "eng-motion-short-route",
+      "condition": "A",
+      "repaired": 0,
+      "started": 3
+    },
+    {
+      "accepted": 3,
+      "case_id": "eng-motion-short-route",
+      "condition": "B",
+      "repaired": 3,
+      "started": 3
+    }
+  ],
+  "remaining": 0,
+  "runs": 24,
+  "scheduled": 24,
+  "schema_version": "1.0",
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "simulated": true,
+  "simulated_runs": 24,
+  "suite": "engineering_v1",
+  "suite_cases": [
+    "eng-clean-reference",
+    "eng-geometry-short-pipe",
+    "eng-lighting-no-entry",
+    "eng-motion-short-route"
+  ],
+  "suite_sha256": "38844c79d0ad693668b366712fd5962ecd41a9be24ce8cac34cd378864cd4c41",
+  "uncalibrated_runs": 24,
+  "v_calibrated": false
+}

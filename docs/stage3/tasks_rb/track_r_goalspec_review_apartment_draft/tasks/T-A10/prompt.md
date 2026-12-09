@@ -1,0 +1,1 @@
+The Jackal takes a parcel from the hall into the kitchen while a cleaning cart is wheeled across the hallway to the store room. The store-room door swings open as the trip begins, and the sun is low in the west window.

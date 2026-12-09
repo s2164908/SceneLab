@@ -1,0 +1,15 @@
+# Installed by scripts/install_worker_units.py (S3-B06). Writes integrity_report_<date>.json and
+# morning_summary_<date>.md under ~/.local/state/scenelab/daemon/integrity/ (pooled, outcome-blind).
+[Unit]
+Description=SceneLab daily integrity report and morning summary
+Documentation=file://@CHECKOUT@/docs/operator_guide.md
+
+[Service]
+Type=oneshot
+WorkingDirectory=@CHECKOUT@
+# The user manager's own XAUTHORITY is the GNOME session's Xwayland cookie, which :2 refuses; :2's cookie is
+# in ~/.Xauthority.
+Environment=DISPLAY=:2 XAUTHORITY=%h/.Xauthority
+ExecStart=@UV@ run --frozen --env-file .env scenelab integrity-report --verify-evidence
+# A failing criterion exits 1 after the report is written, so a failed unit is the alert.
+NoNewPrivileges=yes

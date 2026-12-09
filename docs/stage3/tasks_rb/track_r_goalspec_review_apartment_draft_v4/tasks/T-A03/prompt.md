@@ -1,0 +1,1 @@
+The humanoid walks from the hall into the living room, crossing the living-room doorway, while a cleaning cart is pushed from the hall towards the store room. Late-afternoon light comes through the west window.

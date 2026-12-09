@@ -1,0 +1,333 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 11690,
+      "output_tokens": 3869,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/jackal\",\"required_views\":[\"doorway_fixed\"],\"protected_ids\":[\"jackal_0\",\"cart_01\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"cart_01\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]},{\"kind\":\"required_entity\",\"id\":\"hall\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"living\",\"collection\":\"rooms\",\"asset_ids\":[]}],\"relations\":[],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":0.4,\"min_z\":0.6,\"max_x\":2.6,\"max_z\":1.8},\"goal_region\":{\"min_x\":4.5,\"min_z\":1.0,\"max_x\":6.5,\"max_z\":3.0},\"payload_required\":true}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"cart_01\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":260.0,\"elevation_deg\":15.0}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"camera\":\"doorway_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"jackal_0\"],\"camera\":\"doorway_fixed\"}]}",
+      "usd": "0.003104"
+    }
+  ],
+  "bindings": [
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/0/params/start_region",
+      "value": {
+        "max_x": 1.5,
+        "max_z": 2.0,
+        "min_x": 0.5,
+        "min_z": 1.0
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/0/params/goal_region",
+      "value": {
+        "max_x": 6.75,
+        "max_z": 1.75,
+        "min_x": 6.25,
+        "min_z": 1.25
+      }
+    },
+    {
+      "bound_from": "clean_reference",
+      "path": "/obligations/2/params/sun",
+      "value": {
+        "azimuth_deg": 250.0,
+        "elevation_deg": 30.0
+      }
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": {
+    "family": "apartment_v1",
+    "features": [
+      "thr_living"
+    ],
+    "lights": [
+      "sun",
+      "lamp_hall",
+      "lamp_kitchen",
+      "lamp_living"
+    ],
+    "motifs": [
+      "kitchen_chairs",
+      "kitchen_units",
+      "living_shelves",
+      "store_boxes"
+    ],
+    "objects": {
+      "armchair_01": {
+        "asset_id": "armchair_01"
+      },
+      "cart_01": {
+        "asset_id": "cleaning_cart"
+      },
+      "coat_rack_01": {
+        "asset_id": "coat_rack_standing"
+      },
+      "coffee_table_01": {
+        "asset_id": "table_coffee"
+      },
+      "door_store_leaf": {
+        "asset_id": "door_leaf"
+      },
+      "floor_lamp_01": {
+        "asset_id": "lamp_round_floor"
+      },
+      "kitchen_table_01": {
+        "asset_id": "round_wooden_table_02"
+      },
+      "mug_01": {
+        "asset_id": "mug"
+      },
+      "plant_01": {
+        "asset_id": "potted_plant"
+      },
+      "sofa_01": {
+        "asset_id": "lounge_sofa"
+      },
+      "trashcan_01": {
+        "asset_id": "trashcan"
+      },
+      "tv_01": {
+        "asset_id": "television_modern"
+      },
+      "tv_cabinet_01": {
+        "asset_id": "cabinet_television"
+      },
+      "wall_cabinet_01": {
+        "asset_id": "kitchen_cabinet_upper"
+      }
+    },
+    "openings": [
+      "door_kitchen",
+      "door_living",
+      "door_store",
+      "west_window"
+    ],
+    "robots": {
+      "jackal_0": {
+        "prefab_id": "jackal_ab_v1"
+      }
+    },
+    "rooms": {
+      "hall": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 0.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "kitchen": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 8.0,
+            "z": 6.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          }
+        ]
+      },
+      "living": {
+        "floor_polygon": [
+          {
+            "x": 3.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 0.0
+          },
+          {
+            "x": 8.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          }
+        ]
+      },
+      "store": {
+        "floor_polygon": [
+          {
+            "x": 0.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 4.0
+          },
+          {
+            "x": 3.0,
+            "z": 6.0
+          },
+          {
+            "x": 0.0,
+            "z": 6.0
+          }
+        ]
+      }
+    },
+    "zones": [
+      "z_hall",
+      "z_kitchen",
+      "z_living",
+      "z_store"
+    ]
+  },
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "6db3c309-d30e-4f77-b89a-eeb14e922906",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cart_01",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "living",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 6.5,
+            "max_z": 3.0,
+            "min_x": 4.5,
+            "min_z": 1.0
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 2.6,
+            "max_z": 1.8,
+            "min_x": 0.4,
+            "min_z": 0.6
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "cart_01"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 260.0,
+            "elevation_deg": 15.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "e082d3d15cde496717141cbda4ed27081e344db813073b82a900903d70104b4e",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "cart_01"
+    ],
+    "relations": [],
+    "required_views": [
+      "doorway_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/jackal"
+  },
+  "input_tokens": 11690,
+  "label": "apartment-reference",
+  "model_id": "claude-haiku-5-5",
+  "output_tokens": 3869,
+  "role": "goal_compiler",
+  "role_prompt_sha256": "0de1cfea1e2be1bbf59099b47873e8d9094533f20c37633ca362174216bfc214",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "The Jackal carries a parcel from the hall into the living room in late-afternoon light through the west window; a cleaning cart crosses the hallway on its way to the store room; the robot's shadow should be visible from the doorway camera.",
+  "task_prompt_sha256": "e082d3d15cde496717141cbda4ed27081e344db813073b82a900903d70104b4e",
+  "usd": "0.003104"
+}

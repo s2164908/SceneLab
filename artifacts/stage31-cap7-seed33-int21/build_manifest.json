@@ -1,0 +1,1124 @@
+{
+  "adversarial_build": null,
+  "as_built": {
+    "goal_point": [
+      0.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_size_m": [
+        30.0,
+        0.10000000149011612,
+        80.0
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 240.0,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "ground",
+      "initial_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_root_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "carried_payload": {
+        "attached_link": "chassis_link",
+        "collider": null,
+        "mass_kg": 0.0,
+        "volume_m3": 0.0
+      },
+      "carried_payload_kg": 0.0,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3100000023841858,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collider_size_m": [
+        0.3100000023841858,
+        0.18400000035762787,
+        0.41999998688697815
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 0.03255502262618393,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "jackal",
+      "initial_position": [
+        0.0,
+        0.15549999475479126,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "joint_axes_world": {
+        "arm_link_0_yaw": [
+          -1.1920928955078125e-07,
+          1.0000001192092896,
+          0.0
+        ],
+        "arm_link_1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_3": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_4": [
+          -1.1920928955078125e-07,
+          0.0,
+          1.0000001192092896
+        ],
+        "left_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lr": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rr": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "hazards",
+      "collider_volume_m3": 0.0,
+      "collision_detection": "none",
+      "gravity_disabled_links": [],
+      "id": "hazard_0",
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "water"
+    }
+  ],
+  "builder_version": "3.1.0",
+  "capability": 7,
+  "control_as_built": {
+    "goal_point": [
+      12.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "control_bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_size_m": [
+        30.0,
+        0.10000000149011612,
+        80.0
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 240.0,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "ground",
+      "initial_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_root_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "carried_payload": {
+        "attached_link": "chassis_link",
+        "collider": null,
+        "mass_kg": 0.0,
+        "volume_m3": 0.0
+      },
+      "carried_payload_kg": 0.0,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3099994659423828,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collider_size_m": [
+        0.3100000023841858,
+        0.18400000035762787,
+        0.41999998688697815
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 0.03255502262618393,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "jackal",
+      "initial_position": [
+        12.0,
+        0.15549999475479126,
+        0.0
+      ],
+      "initial_root_position": [
+        12.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "joint_axes_world": {
+        "arm_link_0_yaw": [
+          -1.1920928955078125e-07,
+          1.0000001192092896,
+          0.0
+        ],
+        "arm_link_1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_3": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_4": [
+          -1.1920928955078125e-07,
+          0.0,
+          1.0000001192092896
+        ],
+        "left_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lr": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rr": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "hazards",
+      "collider_volume_m3": 0.0,
+      "collision_detection": "none",
+      "gravity_disabled_links": [],
+      "id": "hazard_0",
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "water"
+    }
+  ],
+  "control_scene_path": "Assets/SceneLabV3/Scenes/control.unity",
+  "control_scene_sha256": "41131520fbc3ea41f2e7ebd0e23f5786e5614b464e172896d978e22559cbfcd2",
+  "control_spec_sha256": "f0eeb50120d78cd43ff6cea6b28eb95283cac56bec9c6d6b0c1f4d5a05e27f2c",
+  "fixed_step_s": 0.019999999552965164,
+  "forced_entry_as_built": {
+    "goal_point": [
+      0.0,
+      30.0
+    ],
+    "hazards": [
+      {
+        "depth_m": 4.0,
+        "id": "water:hazard_0",
+        "kind": "water",
+        "navmesh_area_over_surface": false,
+        "polygon": [
+          [
+            -10.0,
+            18.0
+          ],
+          [
+            10.0,
+            18.0
+          ],
+          [
+            10.0,
+            28.0
+          ],
+          [
+            -10.0,
+            28.0
+          ]
+        ],
+        "surface_collider": false,
+        "surface_y_m": 0.0
+      }
+    ],
+    "route_mode": "straight_line"
+  },
+  "forced_entry_bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collider_size_m": [
+        30.0,
+        0.10000000149011612,
+        80.0
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 240.0,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "ground",
+      "initial_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_root_position": [
+        -25.0,
+        -0.05000000074505806,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "buoyancy_claimed_fraction": 0.6828747391700745,
+      "buoyancy_fluid_density_kg_m3": 1000.0,
+      "buoyancy_gravity_mass_kg": 22.23099708557129,
+      "buoyancy_mass_distribution": [
+        {
+          "com_m": [
+            -0.0019999993965029716,
+            0.06699998676776886,
+            0.011999977752566338
+          ],
+          "mass_kg": 16.523000717163086,
+          "part_id": "jackal_chassis"
+        },
+        {
+          "com_m": [
+            0.1877949982881546,
+            0.03450000286102295,
+            -0.13099999725818634
+          ],
+          "mass_kg": 0.47699999809265137,
+          "part_id": "wheel_rr"
+        },
+        {
+          "com_m": [
+            -0.1877949982881546,
+            0.03450000286102295,
+            -0.13099999725818634
+          ],
+          "mass_kg": 0.47699999809265137,
+          "part_id": "wheel_lr"
+        },
+        {
+          "com_m": [
+            0.1877949982881546,
+            0.03450000286102295,
+            0.13099999725818634
+          ],
+          "mass_kg": 0.47699999809265137,
+          "part_id": "wheel_rf"
+        },
+        {
+          "com_m": [
+            -0.1877949982881546,
+            0.03450000286102295,
+            0.13099999725818634
+          ],
+          "mass_kg": 0.47699999809265137,
+          "part_id": "wheel_lf"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.0
+          ],
+          "mass_kg": 0.5,
+          "part_id": "arm_link_0"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.0
+          ],
+          "mass_kg": 0.5,
+          "part_id": "arm_link_0_yaw"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.12999999523162842
+          ],
+          "mass_kg": 1.0,
+          "part_id": "arm_link_1"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.3799999952316284
+          ],
+          "mass_kg": 0.800000011920929,
+          "part_id": "arm_link_2"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.5899999737739563
+          ],
+          "mass_kg": 0.5,
+          "part_id": "arm_link_3"
+        },
+        {
+          "com_m": [
+            0.0,
+            0.18400000035762787,
+            0.6799999475479126
+          ],
+          "mass_kg": 0.30000001192092896,
+          "part_id": "arm_link_4"
+        },
+        {
+          "com_m": [
+            -0.10999999940395355,
+            0.18400000035762787,
+            0.7900000214576721
+          ],
+          "mass_kg": 0.10000000149011612,
+          "part_id": "left_pad"
+        },
+        {
+          "com_m": [
+            0.10999999940395355,
+            0.18400000035762787,
+            0.7900000214576721
+          ],
+          "mass_kg": 0.10000000149011612,
+          "part_id": "right_pad"
+        }
+      ],
+      "buoyancy_parts": [
+        {
+          "centre_m": [
+            0.0,
+            0.09199999272823334,
+            0.0
+          ],
+          "part_id": "jackal_chassis",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.3100000023841858,
+            0.18400000035762787,
+            0.41999998688697815
+          ],
+          "volume_m3": 0.023956799879670143
+        },
+        {
+          "centre_m": [
+            0.1877949982881546,
+            0.03450000286102295,
+            -0.13099999725818634
+          ],
+          "part_id": "wheel_rr",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            -0.7071068286895752,
+            0.7071068286895752
+          ],
+          "shape": "mesh_bounds",
+          "size_m": [
+            0.19600005447864532,
+            0.040000006556510925,
+            0.19492650032043457
+          ],
+          "volume_m3": 0.001528224442154169
+        },
+        {
+          "centre_m": [
+            -0.1877949982881546,
+            0.03450000286102295,
+            -0.13099999725818634
+          ],
+          "part_id": "wheel_lr",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            -0.7071068286895752,
+            0.7071068286895752
+          ],
+          "shape": "mesh_bounds",
+          "size_m": [
+            0.19600005447864532,
+            0.040000006556510925,
+            0.19492650032043457
+          ],
+          "volume_m3": 0.001528224442154169
+        },
+        {
+          "centre_m": [
+            0.1877949982881546,
+            0.03450000286102295,
+            0.13099999725818634
+          ],
+          "part_id": "wheel_rf",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            -0.7071068286895752,
+            0.7071068286895752
+          ],
+          "shape": "mesh_bounds",
+          "size_m": [
+            0.19600005447864532,
+            0.040000006556510925,
+            0.19492650032043457
+          ],
+          "volume_m3": 0.001528224442154169
+        },
+        {
+          "centre_m": [
+            -0.1877949982881546,
+            0.03450000286102295,
+            0.13099999725818634
+          ],
+          "part_id": "wheel_lf",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            -0.7071068286895752,
+            0.7071068286895752
+          ],
+          "shape": "mesh_bounds",
+          "size_m": [
+            0.19600005447864532,
+            0.040000006556510925,
+            0.19492650032043457
+          ],
+          "volume_m3": 0.001528224442154169
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.0
+          ],
+          "part_id": "arm_link_0",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.07999999821186066,
+            0.07999999821186066,
+            0.07999999821186066
+          ],
+          "volume_m3": 0.0005119999404996634
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.0
+          ],
+          "part_id": "arm_link_0_yaw",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.07000000029802322,
+            0.07000000029802322,
+            0.07000000029802322
+          ],
+          "volume_m3": 0.0003429999924264848
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.12999999523162842
+          ],
+          "part_id": "arm_link_1",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.05000000074505806,
+            0.05000000074505806,
+            0.25999999046325684
+          ],
+          "volume_m3": 0.0006500000017695129
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.3799999952316284
+          ],
+          "part_id": "arm_link_2",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.04500000178813934,
+            0.04500000178813934,
+            0.23999999463558197
+          ],
+          "volume_m3": 0.0004860000335611403
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.5899999737739563
+          ],
+          "part_id": "arm_link_3",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.03999999910593033,
+            0.03999999910593033,
+            0.18000000715255737
+          ],
+          "volume_m3": 0.0002880000101868063
+        },
+        {
+          "centre_m": [
+            0.0,
+            0.18400000035762787,
+            0.6800000071525574
+          ],
+          "part_id": "arm_link_4",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.04500000178813934,
+            0.04500000178813934,
+            0.04500000178813934
+          ],
+          "volume_m3": 9.112500993069261e-05
+        },
+        {
+          "centre_m": [
+            -0.10999999940395355,
+            0.18400000035762787,
+            0.7900000214576721
+          ],
+          "part_id": "left_pad",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.017999999225139618,
+            0.03999999910593033,
+            0.07999999821186066
+          ],
+          "volume_m3": 5.759999476140365e-05
+        },
+        {
+          "centre_m": [
+            0.10999999940395355,
+            0.18400000035762787,
+            0.7900000214576721
+          ],
+          "part_id": "right_pad",
+          "rotation_xyzw": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "shape": "box",
+          "size_m": [
+            0.017999999225139618,
+            0.03999999910593033,
+            0.07999999821186066
+          ],
+          "volume_m3": 5.759999476140365e-05
+        }
+      ],
+      "buoyancy_predicted_fraction": 0.6828745603561401,
+      "buoyancy_volume_m3": 0.03255502134561539,
+      "carried_payload": {
+        "attached_link": "chassis_link",
+        "collider": null,
+        "mass_kg": 0.0,
+        "volume_m3": 0.0
+      },
+      "carried_payload_kg": 0.0,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3100000023841858,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collider_size_m": [
+        0.3100000023841858,
+        0.18400000035762787,
+        0.41999998688697815
+      ],
+      "collider_type": "BoxCollider",
+      "collider_volume_m3": 0.03255502262618393,
+      "collision_detection": "Discrete",
+      "gravity_disabled_links": [],
+      "id": "jackal",
+      "initial_position": [
+        0.0,
+        0.15549999475479126,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "joint_axes_world": {
+        "arm_link_0_yaw": [
+          -1.1920928955078125e-07,
+          1.0000001192092896,
+          0.0
+        ],
+        "arm_link_1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_3": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_4": [
+          -1.1920928955078125e-07,
+          0.0,
+          1.0000001192092896
+        ],
+        "left_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lr": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rr": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "hazards",
+      "collider_volume_m3": 0.0,
+      "collision_detection": "none",
+      "gravity_disabled_links": [],
+      "id": "hazard_0",
+      "initial_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_root_position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "initial_yaw_deg": 0.0,
+      "mass_kg": 0.0,
+      "placeholder": false,
+      "provides_contacts": false,
+      "role": "water"
+    }
+  ],
+  "forced_entry_scene_path": "Assets/SceneLabV3/Scenes/forced_entry.unity",
+  "forced_entry_scene_sha256": "10e97385e038ce07fc5dc6ad70c92461ead8d64785594173b49b6a44248fe3b6",
+  "forced_entry_spec_sha256": "6c71060501bfcc6051a94b2187ab2d35335795b7dc2d02bfe33d64df49ba0fa5",
+  "goal_sha256": "55a20a3cd886e466cbcca38d35b0272fc3d6c1438f9408953f1c9117a95d8d31",
+  "materials": {
+    "materials": [
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.8500000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.699999988079071,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.800000011920929
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.550000011920929,
+        "dynamic_friction": 0.4000000059604645,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.8999999761581421,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.550000011920929,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.699999988079071
+      }
+    ],
+    "pair_overrides": [
+      {
+        "friction": 0.6000000238418579,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.550000011920929
+      }
+    ]
+  },
+  "navmesh_queries_during_episode": 0,
+  "physics_step_s": 0.004999999888241291,
+  "scene_id": "s31-c7_scene",
+  "scene_path": "Assets/SceneLabV3/Scenes/episode.unity",
+  "scene_sha256": "21227c28dbaaee6c603928ba7610b7ebe8bac0dd377f6c53349a5163ed35ebd5",
+  "schema_version": "stage31-build-manifest/v1",
+  "spec_sha256": "8903e14a8a30a6b054dfe92cece7c697a3cbf685f6d00fb0d0a60cf92987f632",
+  "steps_per_frame": 4,
+  "task_id": "s31-c7"
+}

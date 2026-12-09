@@ -1,0 +1,28 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v2/TraceHeader.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Identifies the episode a trace set belongs to.",
+  "properties": {
+    "episode_seed": {
+      "title": "Episode Seed",
+      "type": "integer"
+    },
+    "simulated": {
+      "title": "Simulated",
+      "type": "boolean"
+    },
+    "spec_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Sha256",
+      "type": "string"
+    }
+  },
+  "required": [
+    "spec_sha256",
+    "episode_seed",
+    "simulated"
+  ],
+  "title": "TraceHeader",
+  "type": "object"
+}

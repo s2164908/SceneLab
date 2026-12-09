@@ -1,0 +1,188 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.5,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "f5f26eece2d00cca5437bb7e4b540f6bbd96d232c43f6bf669c5f7e8428ca626",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "pass",
+      "id": "acb33260-0497-43f9-bdf2-fb201908c23a",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.7875000000000001,
+      "spec_sha256": "6799075084ffc6ed7a301adedcc07cf68a8636433925698e3696957d81459f96",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "08dff365-f185-4a45-ada5-0f2e5d55994f",
+      "kind": "refine",
+      "parent_id": "acb33260-0497-43f9-bdf2-fb201908c23a",
+      "rank_score": 0.8999999999999999,
+      "spec_sha256": "57ac11b7234800fbb94cd7a4d336fedc3d54162a42148ffffa66a4d69b17c77f",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "7eab366d-8ef2-43de-8163-5f1534da01d7",
+      "kind": "refine",
+      "parent_id": "08dff365-f185-4a45-ada5-0f2e5d55994f",
+      "rank_score": 0.7875000000000001,
+      "spec_sha256": "8851e1f994f73b2e6326d765f3aceb2b426a7a976a45e6f1e8718bfaa0b23490",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "c7a49929-0e9e-48bd-a7fa-21f4765d4209",
+      "kind": "refine",
+      "parent_id": "7eab366d-8ef2-43de-8163-5f1534da01d7",
+      "rank_score": 0.8125,
+      "spec_sha256": "3f42fa66c37cee614dba40feab79c776d17f55fae37c70549e572f83af43bcf7",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": null,
+      "id": "43fa7238-503a-59d4-a35b-a2eea48bd2b6",
+      "kind": "reference",
+      "seconds": 149.4,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "3fc79e68-beca-5737-be34-98b72d9a1f0d",
+      "kind": "reference",
+      "seconds": 149.1,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "207cfd18-c481-501c-adf6-a76455e1edf8",
+      "kind": "reference",
+      "seconds": 148.3,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "de30f1d8-2dfb-5e9a-a628-1450f30c41af",
+      "kind": "reference",
+      "seconds": 146.3,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "87775bda-06e5-49a3-ac72-1bf0f58f2d01",
+      "kind": "final_replay",
+      "seconds": 145.0,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "e16ed6ab-ab52-4e1b-80d5-4a81091ee8e9",
+      "kind": "final_replay",
+      "seconds": 145.1,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "0ffd805e-09d4-4f37-90c8-0d1e6da45bad",
+      "kind": "final_replay",
+      "seconds": 146.1,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 3,
+        "usd": 0.021958
+      },
+      "meta_review": {
+        "calls": 3,
+        "usd": 0.002817
+      },
+      "ranker": {
+        "calls": 6,
+        "usd": 0.003633
+      },
+      "vision_critic": {
+        "calls": 15,
+        "usd": 0.140963
+      }
+    },
+    "calls": 27,
+    "input_tokens": 154570,
+    "output_tokens": 102489,
+    "usd": 0.169371
+  },
+  "run_id": "65a278a9-ea1e-4c8a-a004-1624ca1e940a",
+  "simulated": false,
+  "status": "FAILED",
+  "tasks": {
+    "meta_review": 3
+  },
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 102.65643638595239,
+      "expected_view_robot_visibility": 5,
+      "near_mid_ratio": 67.72410569127186,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "The dark trapezoid/wedge beneath the robot in chase@t0 and chase@t20 could be the pipe floor, a projection of the robot's shadow, or an extra piece of geometry; the stills alone do not let me identify it.",
+        "At t20 the robot appears as a silhouette inside the bright opening in exterior_fixed@t20 while chase@t20 shows it apparently out in daylight; both are compatible with the robot being at the exit plane at that instant, so I cannot fully resolve its exact position relative to the far opening.",
+        "Very low interior luminance (mid median 0.0023) hides the pipe wall shading, so I cannot judge whether the interior surface actually looks like dark metal or is simply unlit."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 103.80074075170677,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 68.47233181825273,
+      "prompt_adherence": 5,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the fixed interior camera is placed 'near the entrance looking down the pipe' as specified cannot be verified from the images alone; the geometry is consistent with that placement but not proven.",
+        "Headlight illumination of surfaces is ambiguous at this exposure: a faint glow is visible around the robot in chase@t0 but no measurable surface pool appears in the interior frames."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 102.785617494184,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 67.8099382390984,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the measured robot_pixels of 194 in interior_fixed@t20 is considered sufficient legibility for an expected-visible frame cannot be resolved from the images alone; the silhouette is identifiable but very small.",
+        "The exact metallic appearance of the pipe cannot be confirmed from stills: the interior luminance measurement (mid_median 0.0023) is close to black, so a metallic response may exist but be unmeasurable in these frames."
+      ]
+    }
+  ]
+}

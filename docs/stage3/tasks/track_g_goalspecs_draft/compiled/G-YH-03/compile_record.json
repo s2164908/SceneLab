@@ -1,0 +1,297 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13250,
+      "output_tokens": 9214,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"pedestrian\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"crate_top\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_base\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"log\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\"]},{\"kind\":\"required_entity\",\"id\":\"construction_barrier\",\"collection\":\"objects\",\"asset_ids\":[\"construction_barrier\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]},{\"kind\":\"required_entity\",\"id\":\"workshop_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"gate\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"workshop\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"courtyard\",\"collection\":\"zones\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"on\",\"a\":\"crate_top\",\"b\":\"crate_base\",\"params\":{}},{\"kind\":\"near\",\"a\":\"bush\",\"b\":\"planter_box\",\"params\":{}}],\"relation_wordings\":[\"stack of\",\"beside\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-1.5,\"min_z\":-5.5,\"max_x\":1.5,\"max_z\":-4.0},\"goal_region\":{\"min_x\":-1.5,\"min_z\":4.0,\"max_x\":1.5,\"max_z\":5.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"pedestrian\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"crate_top\",\"crate_base\",\"log\",\"stump\",\"planter_box\",\"bush\",\"construction_barrier\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":7}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"log\",\"construction_barrier\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":45,\"elevation_deg\":30},\"light_poses\":{}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"hum_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"hum_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.005932"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "3e23ea4e-10bf-40cf-8d17-f09c1c96f0d9",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_top",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_base",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "construction_barrier"
+        ],
+        "collection": "objects",
+        "id": "construction_barrier",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "workshop_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "workshop",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "courtyard",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 1.5,
+            "max_z": 5.5,
+            "min_x": -1.5,
+            "min_z": 4.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 1.5,
+            "max_z": -4.0,
+            "min_x": -1.5,
+            "min_z": -5.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 7,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "crate_top",
+          "crate_base",
+          "log",
+          "stump",
+          "planter_box",
+          "bush",
+          "construction_barrier"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "log",
+          "construction_barrier"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 45.0,
+            "elevation_deg": 30.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "f439a704104afcea41e99d51cc6b81ccd373c710cc36b1bf210f72b637fadad1",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "pedestrian"
+    ],
+    "relations": [
+      {
+        "a": "crate_top",
+        "b": "crate_base",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "bush",
+        "b": "planter_box",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13250,
+  "label": "G-YH-03",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "closed gate"
+    }
+  ],
+  "output_tokens": 9214,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    },
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "stack of"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "beside"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "Around mid-morning, with the sun in the north-east, the humanoid crosses the courtyard from the workshop door to the closed gate on the far side. It passes a stack of two crates, a log and a stump, a planter box with a bush beside it, and a construction barrier set out in front of the gate. A pedestrian walks across the courtyard in front of it, and it walks close by the log and the construction barrier. The yard camera should show its shadow.",
+  "task_prompt_sha256": "f439a704104afcea41e99d51cc6b81ccd373c710cc36b1bf210f72b637fadad1",
+  "usd": "0.005932"
+}

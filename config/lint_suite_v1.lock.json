@@ -1,0 +1,59 @@
+{
+  "caught_reading": "any error finding (LintReport.caught)",
+  "dependencies": {
+    "capture_rule_sha256": "6c29d650fedeeac052660eb8966c83061fb25cb7dede33feb3baa181f173cac3",
+    "files": {
+      "UnityProjectV2/Assets/SceneLabV2/Runtime/Humanoid/HumanoidBody.cs": "7efdb7cb57e07de861aa6a524c35a52b20fcdf347492bd8ceeb170aadbe1fefb",
+      "UnityProjectV2/Assets/SceneLabV2/Runtime/Jackal/JackalBody.cs": "98addbcd1fc015e0e13888fe8b40ed72b5c08111e414a2843cc69a16b9bbe351",
+      "UnityProjectV2/Assets/SceneLabV2/Runtime/Scene/TemplatePhysics.cs": "dedb92f4845a2a3d74a44a05362ff68d72710d24ce0927d224d98cd5923def41",
+      "docs/stage3/assets/t8_starter_assets_licence_record.md": "d9b1bbd88edd582dd02fe8ecfceed44865d98dccc7c5da51bf54100f0345ee10",
+      "src/scenelab/contracts/v2/capture.py": "98032206b566859507c760556735a706851582e0475b0f27473325957438128f",
+      "src/scenelab/contracts/v2/catalogue.py": "7bcea2f3cd42cceac865df99f01edcef2a33b378c145b0144a4b930f10516a6c",
+      "src/scenelab/contracts/v2/common.py": "88d6fc2fffa1489ff00a148c3e64dbe58fe8dc4f81046c909c68566b8d484f66",
+      "src/scenelab/contracts/v2/geometry.py": "9ce1b1ccda9f59502312cd59d41e13019364606610b23fd0832558bb5785c08a",
+      "src/scenelab/contracts/v2/goal.py": "f9d63ff3cc680821dd31b8d7d09c32e70855dd7fbd29b13a361437d30892a7b2",
+      "src/scenelab/contracts/v2/motifs.py": "dbc3dc5a39aae851f1a72cbd236f14c9211f08ec06a86710ba6cc2c2314f0a42",
+      "src/scenelab/contracts/v2/precheck.py": "17079b2c166060078589b21c1b4c139fa3ccfd1ad430ac13064c12b6a8007d3f",
+      "src/scenelab/contracts/v2/scene.py": "8e59e63edcc38f48c6a55d7f51df8694b98ce41404578389b53105dbd536d1ac",
+      "src/scenelab/verify_v2/obligations.py": "6bf04cadd71e6d39128f5c1ff0346236fbc9b45210cf2957bf2e5c52caf710be",
+      "src/scenelab/verify_v2/registry.py": "fbfcdfb054357159d45d6a1b9b711712a94ad644e4641de2bada215f4b29537e"
+    },
+    "recorded_at": "36257c5194e59a2bd7a3645c1ff852e51c027cb2 (the freeze commit; recorded after the freeze from that commit's files, at the manager's request on 22 Oct)"
+  },
+  "effort": {
+    "author": "S3-B36 lane (Claude Opus 5.5, an AI agent, on E2's behalf)",
+    "cap_person_days": 2.0,
+    "frozen": "2026-10-22T10:12+11:00",
+    "note": "Wall-clock time of one agent session from its first command to the freeze, not person-days; read: 05 sections 5, 9 and 12.1, 06 section 10 (O7), 03 section 8.1, the v2 contracts, the registry, the verifier and the UnityProjectV2 robot and physics constants. No file under fixtures/v2 and no validation artifact was opened before this freeze; the tests build their own scenes.",
+    "started": "2026-10-22T09:50+11:00",
+    "wall_hours": 0.37
+  },
+  "files": {
+    "src/scenelab/eval_v2/lint.py": "0aca2c65d62efb874fe953e6cfa3bebf2d618ef9b6f64087fb9738967cf5b838",
+    "src/scenelab/eval_v2/lsim.py": "662c907911bc625ca8905cc08e9c4293f898f3c4e3542156d2d700b366c2d4f3"
+  },
+  "frozen": "2026-10-22T10:12+11:00",
+  "rules": [
+    "L0.precheck",
+    "LS.light_on_moving_body",
+    "LS.shadow_caster_off",
+    "LS.sun_without_shadows",
+    "LS.base_offset_off_floor",
+    "LS.speed_above_walk_clip",
+    "LG.opening_below_nav_width",
+    "LG.goal_inside_nav_margin",
+    "LG.sim_contact",
+    "LG.sim_turn_sweep",
+    "LG.unplanned_mover_crosses_route",
+    "LG.sim_light_moves",
+    "LG.shadow_beyond_distance",
+    "LP.step_above_climb",
+    "LP.slope_above_limit",
+    "LP.static_tip_over",
+    "LP.traction_below_slope",
+    "LP.brake_tip_over"
+  ],
+  "schema_version": "1.0",
+  "sha256": "2d7d351214e37cc522be9f24026d714b8bfb2e503df85489c11ca1323f1c1168",
+  "suite": "lint_suite_v1"
+}

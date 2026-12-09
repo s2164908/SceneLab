@@ -1,0 +1,422 @@
+{
+  "fallback": true,
+  "fixture_id": "pipe20",
+  "goal": {
+    "approval_policy_id": "approval_v1",
+    "goal_id": "283f8fb3-60a1-5afe-9332-35a38293b418",
+    "hard_constraints": [
+      {
+        "constraint_id": "hc_compile",
+        "metric": "compile_ok",
+        "operator": "eq",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_no_missing_scripts",
+        "metric": "missing_script_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_required_objects",
+        "metric": "required_objects_present",
+        "operator": "eq",
+        "source_span": {
+          "end": 521,
+          "start": 502
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_editmode_tests",
+        "metric": "editmode_tests_passed",
+        "operator": "eq",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_playmode_tests",
+        "metric": "playmode_tests_passed",
+        "operator": "eq",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      },
+      {
+        "constraint_id": "hc_pipe_length",
+        "metric": "pipe_length_m",
+        "operator": "approx",
+        "source_span": {
+          "end": 88,
+          "start": 74
+        },
+        "target": 20.0,
+        "tolerance": 0.05,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_robot_reaches_exit",
+        "metric": "robot_max_z_m",
+        "operator": "gte",
+        "source_span": {
+          "end": 413,
+          "start": 391
+        },
+        "target": 20.5,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_goal_time",
+        "metric": "goal_reached_time_s",
+        "operator": "lte",
+        "source_span": {
+          "end": 431,
+          "start": 414
+        },
+        "target": 30.0,
+        "tolerance": 0.0,
+        "unit": "s"
+      },
+      {
+        "constraint_id": "hc_no_wall_contact",
+        "metric": "wall_contact_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 464,
+          "start": 433
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_wall_penetration",
+        "metric": "max_wall_penetration_m",
+        "operator": "lte",
+        "source_span": {
+          "end": 464,
+          "start": 433
+        },
+        "target": 0.01,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_clearance",
+        "metric": "min_envelope_clearance_m",
+        "operator": "gte",
+        "source_span": {
+          "end": 500,
+          "start": 474
+        },
+        "target": 0.05,
+        "tolerance": 0.0,
+        "unit": "m"
+      },
+      {
+        "constraint_id": "hc_no_exceptions",
+        "metric": "unhandled_exception_count",
+        "operator": "eq",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 0.0,
+        "tolerance": 0.0,
+        "unit": "count"
+      },
+      {
+        "constraint_id": "hc_fixed_timestep",
+        "metric": "fixed_timestep_s",
+        "operator": "approx",
+        "source_span": {
+          "end": 822,
+          "start": 790
+        },
+        "target": 0.02,
+        "tolerance": 1e-09,
+        "unit": "s"
+      },
+      {
+        "constraint_id": "hc_evidence_complete",
+        "metric": "evidence_complete",
+        "operator": "eq",
+        "source_span": {
+          "end": 521,
+          "start": 502
+        },
+        "target": 1.0,
+        "tolerance": 0.0,
+        "unit": "bool"
+      }
+    ],
+    "prompt_sha256": "b449fe22e49692d54dc05cccece28a74e2d952f7ed10e4dee7d1164ab483bcf1",
+    "required_views": [
+      "chase",
+      "interior_fixed",
+      "exterior_fixed"
+    ],
+    "schema_version": "1.0",
+    "soft_preferences": [
+      {
+        "description": "The scene matches the described robot-in-pipe task.",
+        "metric": "prompt_adherence",
+        "preference_id": "sp_prompt_adherence",
+        "source_span": {
+          "end": 23,
+          "start": 0
+        },
+        "target": 1.0,
+        "weight": 0.35
+      },
+      {
+        "description": "The far opening is clearly brighter than the pipe interior.",
+        "metric": "lighting_contrast",
+        "preference_id": "sp_lighting_contrast",
+        "source_span": {
+          "end": 766,
+          "start": 727
+        },
+        "target": 1.0,
+        "weight": 0.25
+      },
+      {
+        "description": "The robot is visible in the expected views.",
+        "metric": "expected_view_robot_visibility",
+        "preference_id": "sp_robot_visibility",
+        "source_span": {
+          "end": 557,
+          "start": 523
+        },
+        "target": 1.0,
+        "weight": 0.2
+      },
+      {
+        "description": "The three required views are well composed.",
+        "metric": "composition",
+        "preference_id": "sp_composition",
+        "source_span": {
+          "end": 521,
+          "start": 502
+        },
+        "target": 1.0,
+        "weight": 0.1
+      },
+      {
+        "description": "The pipe reads as dark metal.",
+        "metric": "material_plausibility",
+        "preference_id": "sp_material",
+        "source_span": {
+          "end": 65,
+          "start": 47
+        },
+        "target": 1.0,
+        "weight": 0.1
+      }
+    ],
+    "test_profile": "pipe_v1",
+    "uncertainties": [
+      {
+        "kind": "assumption",
+        "question_id": "q_reference_fallback",
+        "source_span": null,
+        "text": "Deterministic fallback: the prompt was not interpreted by a model; the reference goal of fixture 'pipe20' is applied (the reason is in the provenance)."
+      }
+    ]
+  },
+  "goal_provenance": {
+    "fallback": true,
+    "fallback_reason": "cli: deterministic reference mapping (no model call)",
+    "idempotency_key": "cli-plan-pipe20",
+    "model": null,
+    "output_sha256": "ca1955effc946430a0c569576c97c17695a6529a227b1c04fdeee6ac119d9aaa",
+    "prompt_template_sha256": null,
+    "reference_fixture": "pipe20",
+    "role": "goal_compiler",
+    "system_adjustments": [],
+    "warnings": []
+  },
+  "goal_sha256": "ca1955effc946430a0c569576c97c17695a6529a227b1c04fdeee6ac119d9aaa",
+  "mode": "reference",
+  "policy_sha256": "d3c8e9fbab008573184446f99c73e32f3374d875130aafb3deed98b0f1a47c0c",
+  "policy_version": "policy_v1",
+  "prompt_sha256": "b449fe22e49692d54dc05cccece28a74e2d952f7ed10e4dee7d1164ab483bcf1",
+  "scene": {
+    "cameras": [
+      {
+        "camera_id": "chase",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": "robot",
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 8.0,
+          "roll_deg": 0.0,
+          "x": 0.0,
+          "y": 0.45,
+          "yaw_deg": 0.0,
+          "z": 0.0
+        },
+        "width": 1280
+      },
+      {
+        "camera_id": "interior_fixed",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": null,
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 0.0,
+          "roll_deg": 0.0,
+          "x": 0.0,
+          "y": 0.35,
+          "yaw_deg": 0.0,
+          "z": 2.0
+        },
+        "width": 1280
+      },
+      {
+        "camera_id": "exterior_fixed",
+        "capture_times_s": [
+          0.0,
+          10.0,
+          20.0
+        ],
+        "far_m": 100.0,
+        "follow_target": null,
+        "fov_deg": 60.0,
+        "height": 720,
+        "near_m": 0.05,
+        "pose": {
+          "pitch_deg": 8.0,
+          "roll_deg": 0.0,
+          "x": 0.5,
+          "y": 0.4,
+          "yaw_deg": 185.0,
+          "z": 23.0
+        },
+        "width": 1280
+      }
+    ],
+    "environment": {
+      "ground_material_id": "concrete_v1",
+      "outside_sun_intensity": 1.0,
+      "owned_asset_ids": [],
+      "preset": "maintenance_yard_v1"
+    },
+    "extension": null,
+    "lighting": {
+      "ambient_intensity": 0.02,
+      "approximation_notes": [
+        "URP entry-light proxy approximates daylight spill."
+      ],
+      "auto_exposure": false,
+      "entry_proxy_enabled": true,
+      "entry_proxy_intensity": 800.0,
+      "fixed_exposure_ev": 0.0
+    },
+    "pipe": {
+      "axial_segments": 80,
+      "centreline": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 20.0
+        }
+      ],
+      "collider_mode": "segmented_convex",
+      "inner_radius_m": 1.0,
+      "material_id": "dark_steel_v1",
+      "radial_segments": 32,
+      "wall_thickness_m": 0.05
+    },
+    "render_pipeline": "URP",
+    "robot": {
+      "controller": "waypoint_v1",
+      "envelope_radius_m": 0.25,
+      "headlight_intensity": 120.0,
+      "intensity_unit": "unity_urp_light",
+      "max_speed_m_s": 1.0,
+      "prefab_id": "inspection_robot_v1",
+      "spawn": {
+        "pitch_deg": 0.0,
+        "roll_deg": 0.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yaw_deg": 0.0,
+        "z": 1.0
+      },
+      "waypoints": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.0
+        },
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 21.0
+        }
+      ]
+    },
+    "scene_id": "pipe20_reference",
+    "schema_version": "1.0",
+    "seed": 11,
+    "units": "m"
+  },
+  "scene_provenance": {
+    "fallback": true,
+    "fallback_reason": "cli: deterministic reference mapping (no model call)",
+    "idempotency_key": "cli-plan-pipe20",
+    "model": null,
+    "output_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+    "prompt_template_sha256": null,
+    "reference_fixture": "pipe20",
+    "role": "planner",
+    "system_adjustments": [],
+    "warnings": []
+  },
+  "scene_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+  "schema_version": "1.0"
+}

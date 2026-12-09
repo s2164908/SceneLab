@@ -1,0 +1,67 @@
+{
+  "method": "every calls.jsonl with a sibling cap-state.json under the repository worktrees and /data/scenelab-tmp (64,023 logs), deduplicated by request id and request hash (5,707 unique calls; 195,374 copies dropped), then scripts/stage31_derive_output_caps.py per model id",
+  "models": {
+    "claude-haiku-5-5": {
+      "compiler": {
+        "lock_after": 6144,
+        "lock_before": 6144,
+        "max": 4128,
+        "p99_9_cap": 4096,
+        "proposed_cap": 6144,
+        "samples": 5079,
+        "truncated_calls": 1
+      },
+      "evolution": {
+        "lock_after": 32768,
+        "lock_before": 32768,
+        "max": 18428,
+        "p99_9_cap": 18432,
+        "proposed_cap": 23552,
+        "samples": 91,
+        "truncated_calls": 5
+      },
+      "planner": {
+        "lock_after": 32768,
+        "lock_before": 28672,
+        "max": 26203,
+        "p99_9_cap": 26624,
+        "proposed_cap": 32768,
+        "samples": 491,
+        "truncated_calls": 1
+      }
+    },
+    "claude-opus-5-5": {
+      "compiler": {
+        "lock_after": 16384,
+        "lock_before": 16384,
+        "max": 320,
+        "p99_9_cap": 1024,
+        "proposed_cap": 1024,
+        "samples": 27,
+        "truncated_calls": 0
+      },
+      "evolution": {
+        "lock_after": 32768,
+        "lock_before": 32768,
+        "samples": 0
+      },
+      "planner": {
+        "lock_after": 32768,
+        "lock_before": 32768,
+        "max": 7872,
+        "p99_9_cap": 8192,
+        "proposed_cap": 10240,
+        "samples": 10,
+        "truncated_calls": 0
+      }
+    }
+  },
+  "notes": [
+    "Haiku planner: 26203 is the largest of 491 uncensored calls (one earlier call stopped at the old 18432 cap and is kept as a lower bound); the rule gives 32768 (1.25 x 26203 = 32753.75).",
+    "Haiku evolution: 5 of 91 calls stopped at the old 16384 cap, so the true maximum is unknown; the rule's 23552 is a lower bound and the lock keeps 32768.",
+    "Haiku compiler: unchanged at 6144; one 800-token max_tokens row with no request id or latency (it looks like a test fixture) does not move the maximum.",
+    "Opus: 27 compiler and 10 planner calls only; the rule's 1024 and 10240 are not applied (too few calls; Opus runs the reference flow, not the benchmark); the lock keeps its starting caps."
+  ],
+  "rule": "DEC-99: the next multiple of 1024 at or above 1.25 x the largest observed reply, never below the p99.9 rounded to 1024",
+  "schema": "stage31-rc1-output-caps/v1"
+}

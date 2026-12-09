@@ -1,0 +1,35 @@
+{
+  "config": "haiku-benchmark-v1",
+  "kind": "development smoke, not a benchmark run: no record, no matrix",
+  "rows": [
+    {
+      "candidates": 1,
+      "cap_spent_usd": "0.039601",
+      "capability": 1,
+      "cost": {
+        "calls": 7,
+        "input_tokens": 142441,
+        "output_tokens": 45117,
+        "usd": "0.036805"
+      },
+      "executions": [
+        {
+          "candidate_id": "cand-0be0b3b60bc8f6398358",
+          "purpose": "hazard",
+          "wall_s": null,
+          "worker_wait_s": null
+        }
+      ],
+      "outcome_code": "MODEL_REFUSAL",
+      "reason": "evolution reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\n  Value error, actor 'pvc_ball' has no body [type=value_error, input_value={'actors': [{'actor_id': ..., 'vehicle_sensors': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+      "result_wall_s": 510.0841989130713,
+      "retries": 0,
+      "seed": 11,
+      "selected": null,
+      "status": "failed",
+      "task_id": "s31-c1",
+      "wall_s": 510.1,
+      "worker_wait_s": 199.10850510396995
+    }
+  ]
+}

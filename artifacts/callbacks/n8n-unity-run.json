@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "kind": "n8n_control_plane_unity_run",
+  "recorded_at": "2026-10-06",
+  "request": {
+    "entry": "POST http://127.0.0.1:5678/webhook/scenelab-run",
+    "condition": "B",
+    "seed": 11,
+    "benchmark_fixture": "pipe20"
+  },
+  "run": {
+    "run_id": "97eb0dd5-5bbd-43d5-b28f-e47d11deb477",
+    "created_by": "n8n via the SceneLab API",
+    "driver": "scenelab run --resume with the real Unity executor and the offline model",
+    "executor": "unity",
+    "simulated": false,
+    "hardware_profile": "NVIDIA GeForce RTX 3060 Laptop GPU, Unity 6000.3.25f1",
+    "status": "ACCEPTED",
+    "accepted": true,
+    "jobs": 4,
+    "candidates": 1,
+    "live_model_calls": 0,
+    "inference_usd": 0.0,
+    "worker_seconds": 667.34,
+    "bundle_sha256": "5f4a56eaf89fa92e6ea2ee8e3950cddacf605844038ab95be83f037ddd43e895",
+    "v_calibrated": false,
+    "note": "real Unity evidence through the fenced job/commit path; the critiques came from the offline model and the visual rubric is not yet calibrated, so this is a pipeline acceptance, not a calibrated research result"
+  },
+  "delivery": {
+    "callback_id": "n8n_terminal",
+    "terminal_revision": 7,
+    "status": "delivered",
+    "attempts": 1
+  },
+  "n8n_execution": {
+    "execution_id": 11,
+    "status": "success",
+    "node_order": [
+      "WaitForTerminalCallback",
+      "VerifySignature",
+      "IsAuthentic",
+      "IsNewDelivery",
+      "ConfigCallback",
+      "FetchResult",
+      "IsAccepted",
+      "PresentArtifacts"
+    ],
+    "signature_verified": true,
+    "duplicate_delivery": false,
+    "result_status_from_api": "ACCEPTED",
+    "presentation": "accepted"
+  }
+}

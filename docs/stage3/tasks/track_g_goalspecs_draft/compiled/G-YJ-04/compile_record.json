@@ -1,0 +1,297 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13301,
+      "output_tokens": 8720,
+      "raw": "{\"family\":\"street_yard_v1\",\"test_profile\":\"yard/jackal\",\"required_views\":[\"yard_fixed\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\"},{\"kind\":\"required_entity\",\"id\":\"sliding_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]},{\"kind\":\"required_entity\",\"id\":\"delivery_van\",\"collection\":\"objects\",\"asset_ids\":[\"delivery_van\",\"van\"]},{\"kind\":\"required_entity\",\"id\":\"stop_sign\",\"collection\":\"objects\",\"asset_ids\":[\"sign_stop\"]},{\"kind\":\"required_entity\",\"id\":\"traffic_cone\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"crate\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"yard_fence\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"gate_tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_small\"]},{\"kind\":\"required_entity\",\"id\":\"long_building\",\"collection\":\"objects\",\"asset_ids\":[\"building_b\",\"building_d\"]},{\"kind\":\"required_entity\",\"id\":\"back_door\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"yard_ramp\",\"collection\":\"features\"},{\"kind\":\"required_entity\",\"id\":\"far_curb\",\"collection\":\"features\"},{\"kind\":\"required_entity\",\"id\":\"yard_zone\",\"collection\":\"zones\"},{\"kind\":\"required_entity\",\"id\":\"service_road\",\"collection\":\"zones\"}],\"relations\":[{\"kind\":\"near\",\"a\":\"gate_tree\",\"b\":\"sliding_gate\"}],\"relation_wordings\":[\"by\"],\"protected_ids\":[\"jackal_0\",\"delivery_van\",\"sliding_gate\",\"yard_ramp\",\"far_curb\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":-1.0,\"min_z\":-1.0,\"max_x\":1.0,\"max_z\":1.0},\"goal_region\":{\"min_x\":6.0,\"min_z\":12.0,\"max_x\":8.0,\"max_z\":14.0},\"payload_required\":true}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"delivery_van\",\"sliding_gate\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"yard_ramp\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"far_curb\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"stop_sign\",\"traffic_cone\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":270.0,\"elevation_deg\":10.0}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"camera\":\"yard_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"jackal_0\"],\"camera\":\"yard_fixed\"}]}",
+      "usd": "0.005691"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "yard_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "6cc7eb77-f7c9-4a31-b1e5-c5b9d610a699",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "sliding_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "delivery_van",
+          "van"
+        ],
+        "collection": "objects",
+        "id": "delivery_van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sign_stop"
+        ],
+        "collection": "objects",
+        "id": "stop_sign",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "traffic_cone",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "yard_fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_small"
+        ],
+        "collection": "objects",
+        "id": "gate_tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "building_b",
+          "building_d"
+        ],
+        "collection": "objects",
+        "id": "long_building",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "back_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "yard_ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "far_curb",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "yard_zone",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "service_road",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 8.0,
+            "max_z": 14.0,
+            "min_x": 6.0,
+            "min_z": 12.0
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 1.0,
+            "max_z": 1.0,
+            "min_x": -1.0,
+            "min_z": -1.0
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "delivery_van",
+          "sliding_gate"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "yard_ramp"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "far_curb"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "stop_sign",
+          "traffic_cone"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 270.0,
+            "elevation_deg": 10.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "yard_fixed"
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "4533514b168682f7577aaa4e83ae07016905cc1c3ff44a98af0150943c641d54",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "delivery_van",
+      "sliding_gate",
+      "yard_ramp",
+      "far_curb"
+    ],
+    "relations": [
+      {
+        "a": "gate_tree",
+        "b": "sliding_gate",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/jackal"
+  },
+  "input_tokens": 13301,
+  "label": "G-YJ-04",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "yard gate"
+    }
+  ],
+  "output_tokens": 8720,
+  "placeholders": [
+    {
+      "path": "/obligations/4/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "by"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In long golden light from a low western sun, the Jackal takes a parcel from the yard gate, up and over a ramp at the yard exit, across the service road, and up over the curb on the far side to the back door of the long building. A dumpster and a crate stand by the back door, a fence runs along the yard with a small tree by the gate, and a stop sign and a traffic cone mark the crossing. A delivery van drives along the service road across the robot's path while the sliding gate rolls shut behind it. The robot passes close to the stop sign and the traffic cone, and its shadow should be visible from the yard camera.",
+  "task_prompt_sha256": "4533514b168682f7577aaa4e83ae07016905cc1c3ff44a98af0150943c641d54",
+  "usd": "0.005691"
+}

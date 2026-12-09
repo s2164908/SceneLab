@@ -1,0 +1,144 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+    "goal": "catalogue/street_yard_v1/reference/goal.json",
+    "goal_sha256": "1d500da5bbfd4cc756c44a74afd9eb2cbc6c6cfb5553e69d5802a928582e0958",
+    "scene": "catalogue/street_yard_v1/reference/scene.json",
+    "scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2"
+  },
+  "operations": [
+    {
+      "op": "remove",
+      "path": "/robots/jackal_0",
+      "target": "scene",
+      "why": "the humanoid replaces the Jackal on the same route"
+    },
+    {
+      "op": "add",
+      "path": "/robots/hum_0",
+      "target": "scene",
+      "value": {
+        "driver": "humanoid_navmesh_cc_v1",
+        "goal": {
+          "x": 14.0,
+          "y": 0.0,
+          "z": 14.0
+        },
+        "max_speed_m_s": 1.2,
+        "params": {
+          "base_offset_m": 0.0,
+          "wheel_friction": null
+        },
+        "payload": {
+          "com_height_m": 0.0,
+          "mass_kg": 0.0
+        },
+        "prefab_id": "humanoid_kin_v1",
+        "render": {
+          "cast_shadows": "on"
+        },
+        "spawn": {
+          "position": {
+            "x": 2.0,
+            "y": 0.0,
+            "z": 8.0
+          },
+          "yaw_deg": 90.0
+        },
+        "waypoints": [
+          {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 8.0
+          },
+          {
+            "x": 10.0,
+            "y": 0.0,
+            "z": 14.0
+          }
+        ]
+      },
+      "why": "the humanoid walks the reference route (spawn, waypoints and goal the Jackal's) at 1.2 m/s, the canonical yard's humanoid speed (fixtures/v2/defects/validation-d12a-yard; the manager's decision of 22 Oct, a design judgment): at A02's walk-clip 2.0 m/s it would pass z = 11 at about 3.8 s, 0.64 m from the crossing pedestrian, and arrive at about 9 s, before RR3's t = 10 s; at 1.2 m/s it passes z = 11 at about 6.3 s, after the pedestrian has stopped 1.6 m away, and D6's t = 5 s and RR3's t = 10 s fall on its walk"
+    },
+    {
+      "op": "replace",
+      "path": "/hard_constraints/0/id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the required robot is the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/protected_ids/0",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the protected robot is the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/dynamic_requirements/0/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "the arrival requirement is the humanoid's"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/0/params/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "OB-MOVE: the pedestrian is requested to move on the humanoid's run"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/2/subject_ids",
+      "target": "goal",
+      "value": [
+        "hum_0"
+      ],
+      "why": "OB-SHADOW: the humanoid's shadow"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/3/params/robot_id",
+      "target": "goal",
+      "value": "hum_0",
+      "why": "OB-PROX: the humanoid crosses the curb"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/subject_ids",
+      "target": "goal",
+      "value": [
+        "hum_0"
+      ],
+      "why": "OB-ROBOT: the humanoid"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/params/prefab_id",
+      "target": "goal",
+      "value": "humanoid_kin_v1",
+      "why": "OB-ROBOT: its prefab"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/4/params/payload_required",
+      "target": "goal",
+      "value": false,
+      "why": "the humanoid carries no payload"
+    },
+    {
+      "op": "replace",
+      "path": "/test_profile",
+      "target": "goal",
+      "value": "yard/humanoid",
+      "why": "the humanoid's profile: its gates (feet, limbs) apply"
+    }
+  ],
+  "purpose": "the humanoid on the reference yard's route: the clean reference of R13 (D6 outdoors, the wheeled bin parking on the route) and RR7 (D2 with the humanoid)",
+  "scene_sha256": "8363bedf8084b7d802e27d0ceaabb9a0f2c9a51cbff359f5d6f4fc6fd6388887",
+  "schema_version": "1.0",
+  "variant": "humanoid"
+}

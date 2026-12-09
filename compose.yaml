@@ -1,0 +1,30 @@
+# Service preparation only. Select exact images in .env; no floating tags are supplied.
+# Compose reads .env automatically, so any service that needs the project model credential can
+# reference ${ANTHROPIC_API_KEY} (DEC-43); PostgreSQL and Redis themselves do not use it.
+services:
+  postgres:
+    image: ${SCENELAB_POSTGRES_IMAGE:?Set an approved exact PostgreSQL 16 image tag or digest}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scenelab}
+      POSTGRES_DB: ${POSTGRES_DB:-scenelab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the local database password}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: ${SCENELAB_REDIS_IMAGE:?Set an approved exact Redis 7 image tag or digest}
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  postgres_data:

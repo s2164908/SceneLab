@@ -1,0 +1,104 @@
+{
+  "code_sha256": {
+    "src/scenelab/commands/study3a.py": "9b1a360abd07eeae15231dee12d59a22e98d27e84dad1d16574f2c1e20e2f2b4",
+    "src/scenelab/contracts/v2/study3.py": "abe36ada7acbf645ba7f03699e7c4a775b02ce1cb2e31c143595c952e1c57156",
+    "src/scenelab/runs_v2/canary_probe.py": "36b69ffec8e80a3e47dec5daebd7f101f1631043bebdf7bfc411330fe35b6c6b",
+    "src/scenelab/runs_v2/scout_tools.py": "b3dc77e6dd63b535b37ecc9fe0fd06564b2a8cc68e36c9755637fd43be37bbe9",
+    "src/scenelab/runs_v2/study3a.py": "464289e2e0c0c1863201369d1c4a6513c104eef9cc1e2171727eca939860c215",
+    "src/scenelab/runs_v2/study3a_run.py": "e93b7d0531212860cdf26b3a492120bcb9a9b5d91044d93677289bbd32463cdf",
+    "src/scenelab/runs_v2/study3b.py": "ee3ebb4958a600f9b09655e228e64340c6b8b6d999a5a4e08a6e356bba86e2ad",
+    "src/scenelab/templates_v2/audit.py": "fb2e545844c6f906968acf5b46301a533c0487ae823da7e25d10e9854e2c706d",
+    "src/scenelab/templates_v2/build.py": "603bdb1e0ad5a95dcb82fcd6f94fae18979127fc53116863dbe00fc5839696a6",
+    "src/scenelab/templates_v2/extractor.py": "36f905df6c178c806b4c866b2ba5675bec71f4394c1ebb629d619c0634dee061",
+    "src/scenelab/templates_v2/ithor_scene.py": "7e1648cc9dd79bcb14aa1b91aa1f6c62014fa3d9b1b1a939383629ae1aff644a",
+    "src/scenelab/templates_v2/pool.py": "4a981b7105b89667f2b3eceb468c9d3b5163e001e5ee7f42e13306dbb0ef7214"
+  },
+  "schema": "scenelab.study3.lock/v1",
+  "status": "DRAFT until Prereg-2 (G3b, Fri 8 Jan 2027): pools rebuilt after the catalogue (G2a) and constants (Prereg-1) freeze",
+  "study3a": {
+    "allowed_hosts": [
+      "api.github.com",
+      "api.polyhaven.com",
+      "creativecommons.org",
+      "kenney.nl",
+      "package.openupm.com",
+      "polyhaven.com",
+      "raw.githubusercontent.com"
+    ],
+    "arms": [
+      "none",
+      "cite",
+      "grounded"
+    ],
+    "lock_roles": [
+      "asset_scout",
+      "asset_surveyor"
+    ],
+    "needs_sha256": {
+      "dev_needs_3a.json": "32b3154347393996e92ea4e1f31e75f957439ebf64d6cb171d56e0adbcbde548",
+      "needs_3a.json": "d65dd51c2c862cafa25f92a697213ce7ae0caf1a619d30551d2b5bf2d87abe16"
+    },
+    "prompts_sha256": {
+      "asset_cite": "4a773e139087d1f80d106e1dabbb9e54e01ee786c68a4ca47229650a5787870a",
+      "asset_none": "f2287d43ab71a71db502aaf4c08443d12ab640259e0081e333a579de1120e4d6",
+      "asset_scout": "0bc71eeaf5855d0bb2847afe934f3e281f8bc3606c0edec03368be7e1570bb33",
+      "asset_surveyor": "1b9e08849b87cb599c6ca04de0cb8c53a3852d5a27cb30fdd5bf72154fc2e240"
+    },
+    "reply_schemas_sha256": {
+      "AssetNeed": "81402a689dda989b6848674a7502f98f68b21a70dd5841c4ed7cae01a1f24288",
+      "AssetProposal": "be590a7f77b3a4c22553b93e281ba87af76cf20e743f51c87eeae02619f32022",
+      "PlainProposal": "e6a44bb01fdcb8b6188ebdd933a6249a5ce0328e2420fd8743957add03362359",
+      "SurveyDraft": "57568e853416f91949d7142bf8f34c84974cce4079119caaec39213e97c3c414"
+    },
+    "scout_turns": 12,
+    "source_tools_sha256": "9b3aa53dc60a61f2e04b296af10435727ac5e68d9b40d15d89162c77036c1636",
+    "survey_turns": 10
+  },
+  "study3b": {
+    "arms": [
+      "EX-none",
+      "EX-rand",
+      "EX-ret"
+    ],
+    "audit_version": "fragment_audit_v1",
+    "canary": [
+      "FloorPlan1",
+      "small_house"
+    ],
+    "canary_reference_sha256": "98003cb2ec3c7c61a044d657a5b8a00f7d331091400c9e739c8d84ae1af20e61",
+    "heading_sha256": "a66897a94865cada04cd937ccc3b0c0eeee6cd0da718346fefd930a2e67675ef",
+    "k": 4,
+    "near_duplicate_distance": 0.1,
+    "pools": {
+      "apartment_v1": {
+        "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+        "counts": {
+          "admitted": 289,
+          "no_robot_spot": 1,
+          "room_count": 709,
+          "too_few_objects": 1
+        },
+        "fragments": 289,
+        "light_rigs": [
+          "ex-apt-rig-small-house"
+        ],
+        "path": "exemplars/study3b/apartment_v1.json",
+        "provenance_sha256": "2f0df11241d5bb8072136d00d302710eb586cc14e4b523c5ba622fde50c5d262",
+        "sha256": "7369088f872fde61c2e7ac0ca0bbb1e28d6f11e176a2f9ef5bb19d2c3d79a785"
+      },
+      "street_yard_v1": {
+        "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+        "counts": {
+          "admitted": 60,
+          "considered": 60
+        },
+        "fragments": 60,
+        "light_rigs": [],
+        "path": "exemplars/study3b/street_yard_v1.json",
+        "sha256": "a75f02f83ca9f2d7b7e5a26ac4d3b2f8faefa962e910606a30becc006ab4a659"
+      }
+    },
+    "retrieval_version": "1.0",
+    "roots_per_arm": 2
+  }
+}

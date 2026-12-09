@@ -1,0 +1,151 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 1.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "3d28541fbc980554f87a3aef3ac794efe350f60f082e22bb7873c2faf1e8d826",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "unknown",
+      "id": "7ff692c8-9eff-45cf-a3ae-71c91233c3f1",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": null,
+      "spec_sha256": "6c7ff452ed103c34bb392148f03fb3b4b96074f60a42509f1ae4bf746a5bbb89",
+      "status": "INELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "828b6973-239c-4862-b64c-f4eac7b3079f",
+      "kind": "debug",
+      "parent_id": "7ff692c8-9eff-45cf-a3ae-71c91233c3f1",
+      "rank_score": 0.7625000000000001,
+      "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "08af1e37-22e9-5a71-a9a8-a1b52a4ddff0",
+      "kind": "reference",
+      "seconds": null,
+      "seed": 11,
+      "status": "FAILED"
+    },
+    {
+      "error_code": null,
+      "id": "a289c819-6bc3-5137-938b-b28776aaac19",
+      "kind": "reference",
+      "seconds": 163.4,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "14be37a3-b1e7-4d79-b4c7-51add53c22f2",
+      "kind": "final_replay",
+      "seconds": 162.7,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "76527211-3f38-4bae-852d-87fc5fe061db",
+      "kind": "final_replay",
+      "seconds": 152.1,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "f797ac80-01a7-4962-90a4-22d6e22c347d",
+      "kind": "final_replay",
+      "seconds": 154.1,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 1,
+        "usd": 0.001833
+      },
+      "functional_critic": {
+        "calls": 2,
+        "usd": 0.004708
+      },
+      "vision_critic": {
+        "calls": 4,
+        "usd": 0.050015
+      }
+    },
+    "calls": 7,
+    "input_tokens": 40218,
+    "output_tokens": 37072,
+    "usd": 0.056556
+  },
+  "run_id": "c70b08c1-ead5-44f4-87a4-6700ba482e1e",
+  "simulated": false,
+  "status": "FAILED",
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 102.65643638595239,
+      "expected_view_robot_visibility": 3,
+      "near_mid_ratio": 67.72410569127186,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Cannot verify the wall-clearance requirement (>=5 cm, no wall contact) from the rendered frames; no metric or annotation covers it.",
+        "Cannot verify the modelled pipe length (20 m) and inner radius (1 m) exactly; only the apparent exit-disc angular size in the interior_fixed frames is consistent with a long narrow pipe.",
+        "Cannot establish whether the small dark spike at the bottom of the exit disc in interior_fixed@t20 is the robot in silhouette or the pipe floor geometry, so the manifest expectation of robot visibility there is unresolved.",
+        "No camera/robot trajectory data (log or metric) was supplied, so the 'drives the full length and out within 30 s' timing is only inferred from the t0/t10/t20 appearance changes."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 103.80074075170677,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 68.47233181825273,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Robot position along the 20 m pipe at t=10 s cannot be established from a single fixed view: in frame:interior_fixed@t10 the robot projects near the far opening (objects on the axis project to the vanishing point at any depth), so I cannot confirm whether its travel rate matches a 1 m entry start and a full traverse.",
+        "Whether the scene is executable and testable in Unity, and whether the 1 m radius / 20 m length and the >=5 cm wall clearance are honoured, cannot be verified from rendered frames alone.",
+        "No contradiction was found between the frames and the supplied luminance measurements (exit_mid_ratio 103.8, near_mid_ratio 68.5, mid_median 0.0023), but the interior_fixed frames are so close to black that I cannot independently judge wall structure or material response there."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 102.785617494184,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 67.8099382390984,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Wall clearance (>= 5 cm, no wall contact) cannot be established from the nine stills; no distance or contact data is provided.",
+        "Pipe dimensions (20 m length, 1 m inner radius) cannot be measured from the images, only inferred from aperture size and perspective.",
+        "Possible timing discrepancy: chase@t20 shows the robot fully outside in daylight while exterior_fixed@t20 appears to show its lit body still within the pipe mouth; this may be camera geometry/timing offset rather than a desync, but it cannot be resolved from stills.",
+        "Whether the few-pixel speck in interior_fixed@t20 is the robot or a lighting artifact cannot be confirmed at this resolution."
+      ]
+    }
+  ]
+}

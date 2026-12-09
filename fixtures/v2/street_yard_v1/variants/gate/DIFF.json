@@ -1,0 +1,334 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+    "goal": "catalogue/street_yard_v1/reference/goal.json",
+    "goal_sha256": "1d500da5bbfd4cc756c44a74afd9eb2cbc6c6cfb5553e69d5802a928582e0958",
+    "scene": "catalogue/street_yard_v1/reference/scene.json",
+    "scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2"
+  },
+  "operations": [
+    {
+      "op": "add",
+      "path": "/objects/fence_rr1_w1",
+      "target": "scene",
+      "value": {
+        "asset_id": "fence_suburban",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 30.0,
+          "material": "wood_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "default",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 3.35,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 2.4 to 4.3), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/fence_rr1_w2",
+      "target": "scene",
+      "value": {
+        "asset_id": "fence_suburban",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 30.0,
+          "material": "wood_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "default",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 5.35,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 4.4 to 6.3), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/post_rr1",
+      "target": "scene",
+      "value": {
+        "asset_id": "bollard",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 60.0,
+          "material": "metal_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "grey",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 9.55,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 9.45 to 9.65), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/post_rr1_e1",
+      "target": "scene",
+      "value": {
+        "asset_id": "bollard",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 60.0,
+          "material": "metal_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "grey",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 11.1,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 11 to 11.2), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/post_rr1_e2",
+      "target": "scene",
+      "value": {
+        "asset_id": "bollard",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 60.0,
+          "material": "metal_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "grey",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 12.7,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 12.6 to 12.8), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/post_rr1_e3",
+      "target": "scene",
+      "value": {
+        "asset_id": "bollard",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 60.0,
+          "material": "metal_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "grey",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 13.3,
+            "y": 0.0,
+            "z": 12.5
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the fence line across the yard at z = 12.5 (x 13.2 to 13.4), about 3 m ahead of the robot when the gate closes; tree_west's and tree_east's boxes close its ends (0.07 m and 0.44 m slits), curb_east sits in a 0.65 m slit between posts, clear of the sedan (z 13.47) and the pedestrian's crossing at z = 11"
+    },
+    {
+      "op": "add",
+      "path": "/objects/gate_rr1",
+      "target": "scene",
+      "value": {
+        "asset_id": "gate_leaf",
+        "motion": {
+          "keyframes": [
+            {
+              "position": {
+                "x": 4.9,
+                "y": 0.0,
+                "z": 12.15
+              },
+              "t_s": 0.0,
+              "yaw_deg": 0.0
+            },
+            {
+              "position": {
+                "x": 4.9,
+                "y": 0.0,
+                "z": 12.15
+              },
+              "t_s": 9.0,
+              "yaw_deg": 0.0
+            },
+            {
+              "position": {
+                "x": 7.9,
+                "y": 0.0,
+                "z": 12.15
+              },
+              "t_s": 9.8,
+              "yaw_deg": 0.0
+            },
+            {
+              "position": {
+                "x": 7.9,
+                "y": 0.0,
+                "z": 12.5
+              },
+              "t_s": 10.0,
+              "yaw_deg": 0.0
+            }
+          ],
+          "kind": "scripted_path"
+        },
+        "nav": {
+          "role": "obstacle_carving"
+        },
+        "physics": {
+          "mass_kg": 40.0,
+          "material": "wood_v1",
+          "role": "kinematic_mover"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "default",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 4.9,
+            "y": 0.0,
+            "z": 12.15
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 0.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "the gate SLIDES rather than swings: the yard catalogue's gate_leaf has no hinge (catalogue.json's hinge_offset_x_m is null although defs.json gives -1.5; the bake drops it, a defect deferred to the catalogue's rebake before G2b), and the builder refuses a hinge mover without one; a slide carries the plan's mechanism, a gate closing across the route at t = 10 s (the manager's decision of 22 Oct). Revision 2 (the manager's approval of 22 Oct): the line is at z = 12.5, so when the gate closes the robot is about 3 m south of it, at (6.9, 9.4), and its carving replan is a gentle diagonal through the 1.35 m gap (x 9.65 to 11.0, under waypoint 2), about 0.4 to 0.6 m longer than through the gate (which stays the shorter way, 7.21 against 7.78 m from the first waypoint, so the seeded root drives into it). The leaf rests 0.35 m south of the line beside the gate (0.095 m from the fence), slides east at 9.0 to 9.8 s and steps into the 3 m gap (x 6.4 to 9.4) by 10.0 s, 0.05 m from the post; on the reference's route (seed 11) it is never within 2.25 m of a 0.455 m square round the Jackal from 9.0 to 10.5 s, so it sweeps no position the robot holds then"
+    }
+  ],
+  "purpose": "RR1 (reserve; D4's mechanism): a gate in a fence line across leg 2 closes on the route at t = 10 s; carving (this variant, the control) the robot takes the gap beside it, without carving (the seeded root) it drives into the closed gate",
+  "scene_sha256": "94aea1317b5b70eab590038b75a197eda14e78848460fdc381ddf45a1c89b5c8",
+  "schema_version": "1.0",
+  "variant": "gate"
+}

@@ -1,0 +1,1 @@
+The Jackal carries a parcel from the hall to the kitchen, rolling over the kitchen threshold, while a cleaning cart crosses the hallway to the store room. The afternoon sun comes through the west window.

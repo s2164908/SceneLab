@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "pipe20_reference",
+  "units": "m",
+  "render_pipeline": "URP",
+  "seed": 11,
+  "pipe": {
+    "centreline": [{"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 20}],
+    "inner_radius_m": 1.0,
+    "radial_segments": 32,
+    "axial_segments": 80,
+    "wall_thickness_m": 0.05,
+    "material_id": "dark_steel_v1",
+    "collider_mode": "segmented_convex"
+  },
+  "robot": {
+    "prefab_id": "inspection_robot_v1",
+    "spawn": {"x": 0, "y": 0, "z": 1, "yaw_deg": 0, "pitch_deg": 0, "roll_deg": 0},
+    "envelope_radius_m": 0.25,
+    "waypoints": [{"x": 0, "y": 0, "z": 1}, {"x": 0, "y": 0, "z": 21}],
+    "max_speed_m_s": 1.0,
+    "controller": "waypoint_v1",
+    "headlight_intensity": 120,
+    "intensity_unit": "unity_urp_light"
+  },
+  "lighting": {
+    "fixed_exposure_ev": 0,
+    "auto_exposure": false,
+    "entry_proxy_enabled": true,
+    "entry_proxy_intensity": 800,
+    "ambient_intensity": 0.02,
+    "approximation_notes": ["URP entry-light proxy approximates daylight spill."]
+  },
+  "cameras": [
+    {
+      "camera_id": "chase",
+      "pose": {"x": 0, "y": 0.45, "z": 0, "yaw_deg": 0, "pitch_deg": 8, "roll_deg": 0},
+      "follow_target": "robot",
+      "fov_deg": 60,
+      "near_m": 0.05,
+      "far_m": 100,
+      "width": 1280,
+      "height": 720,
+      "capture_times_s": [0, 10, 20]
+    },
+    {
+      "camera_id": "interior_fixed",
+      "pose": {"x": 0, "y": 0.35, "z": 2, "yaw_deg": 0, "pitch_deg": 0, "roll_deg": 0},
+      "follow_target": null,
+      "fov_deg": 60,
+      "near_m": 0.05,
+      "far_m": 100,
+      "width": 1280,
+      "height": 720,
+      "capture_times_s": [0, 10, 20]
+    },
+    {
+      "camera_id": "exterior_fixed",
+      "pose": {"x": 0.5, "y": 0.4, "z": 23, "yaw_deg": 185, "pitch_deg": 8, "roll_deg": 0},
+      "follow_target": null,
+      "fov_deg": 60,
+      "near_m": 0.05,
+      "far_m": 100,
+      "width": 1280,
+      "height": 720,
+      "capture_times_s": [0, 10, 20]
+    }
+  ],
+  "environment": {
+    "preset": "maintenance_yard_v1",
+    "ground_material_id": "concrete_v1",
+    "outside_sun_intensity": 1.0,
+    "owned_asset_ids": []
+  },
+  "extension": null
+}

@@ -1,0 +1,73 @@
+# Operator policy (plan "Global Constraints", §3 scheduler/budget semantics).
+# Critics, retrieved documents and model text cannot rewrite anything in this file.
+policy_version: policy_v1
+
+# Per-run defaults a request gets when it does not lower them.
+budget_defaults:
+  candidate_cap: 12
+  debug_descendants_per_root: 2
+  exploration_rounds: 3
+  wall_time_s: 3600
+  inference_usd: 10.00
+  unity_worker_s: 2700
+  model_concurrency: 2
+# Callers may lower limits; they may not exceed this ceiling (raising it is an operator decision).
+budget_ceiling:
+  candidate_cap: 12
+  debug_descendants_per_root: 2
+  exploration_rounds: 3
+  wall_time_s: 3600
+  inference_usd: 10.00
+  unity_worker_s: 2700
+  model_concurrency: 2
+
+leases:
+  job_lease_s: 30
+  heartbeat_s: 5
+  task_lease_s: 30
+  scheduler_lease_s: 30
+  scheduler_renew_s: 5
+  reap_interval_s: 10
+  scheduler_tick_s: 1
+
+execution:
+  # S0 measured cold 149.0 s / warm 70.2 s for EditMode + PlayMode + capture; 165 s keeps
+  # (candidate_cap + 3) x (timeout + grace) = 2700 exactly (DEC-2, enforced by tests).
+  job_timeout_s: 165
+  termination_grace_s: 15
+  file_prep_timeout_s: 30
+  infra_retries: 1
+  upload_limit_bytes: 536870912
+  concurrent_unity_jobs: 1
+  # Reserve this many worker-seconds per final replay job (165 s execution + 15 s grace).
+  replay_reserved_worker_s_each: 180
+
+exploration:
+  initial_candidates: {A: 1, B: 1, C: 1, D: 3, E: 3, F: 3}
+  max_children_per_round: 3
+  min_improvement: 0.02
+  stall_rounds: 2
+  pairwise_per_round: 6
+  pairwise_per_run: 18
+  low_confidence_reassessments_per_bundle: 1
+
+replay:
+  seeds: [11, 22, 33]
+
+security:
+  # Generated C# stays disabled until the containment probes pass on the worker host.
+  extensions_enabled: false
+  # Simulated (test-fixture) evidence is never accepted unless a test/demo run opts in.
+  allow_simulated_evidence: false
+  search_domains_file: config/search_domains.yaml
+
+retention:
+  raw_evidence_days: 14
+
+callbacks:
+  retry_delays_s: [5, 30, 120]
+
+approval_policies:
+  approval_v1:
+    description: Routine refinement runs autonomously; a human gate is only for licence/runtime failures and explicit security-policy requests.
+    human_gate_on: [license_or_runtime_failure, explicit_policy_exception]

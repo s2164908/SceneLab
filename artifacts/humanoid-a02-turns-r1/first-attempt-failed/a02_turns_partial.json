@@ -1,0 +1,97 @@
+{
+  "item": "S3-B26 a02 turns",
+  "model": "Assets/SceneLabV2/Catalogue/A02/Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx",
+  "notes": {
+    "armature_triangles": 47884,
+    "avatar_found": true,
+    "avatar_is_human": true,
+    "blend_parameter": "Speed",
+    "blend_trees": [
+      {
+        "children": [
+          {
+            "motion": "Idle",
+            "threshold": 0.0
+          },
+          {
+            "motion": "Walk_N",
+            "threshold": 2.0
+          },
+          {
+            "motion": "Run_N",
+            "threshold": 6.0
+          }
+        ],
+        "parameter": "Speed",
+        "state": "Idle Walk Run Blend"
+      },
+      {
+        "children": [
+          {
+            "motion": "JumpLand",
+            "threshold": 0.0
+          },
+          {
+            "motion": "Walk_N_Land",
+            "threshold": 2.0
+          },
+          {
+            "motion": "Run_N_Land",
+            "threshold": 6.0
+          }
+        ],
+        "parameter": "Speed",
+        "state": "JumpLand"
+      }
+    ],
+    "clips": [
+      "Idle",
+      "InAir",
+      "JumpLand",
+      "JumpStart",
+      "Run_N",
+      "Run_N_Land",
+      "Run_S",
+      "Walk_N",
+      "Walk_N_Land"
+    ],
+    "controller": "StarterAssetsThirdPerson",
+    "height_scale_note": "the figure is scaled to the template's 1.8 m by its visible skinned mesh bounds",
+    "importer_animation_type": "Human",
+    "locomotion_state": "Idle Walk Run Blend",
+    "skinned_models": [
+      {
+        "defines_avatar": true,
+        "path": "Assets/SceneLabV2/Catalogue/A02/Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx",
+        "triangles": 47884
+      }
+    ],
+    "walk_speed_from": "the locomotion blend tree's threshold of the walk clip"
+  },
+  "runs": [
+    {
+      "animator_clip_infos": 1,
+      "animator_controller_assigned": true,
+      "animator_culling_mode_after_binding": "AlwaysAnimate",
+      "animator_culling_mode_before_binding": "CullUpdateTransforms",
+      "animator_normalised_time_at_end": 6.414,
+      "arrived": true,
+      "clip": "Walk_N",
+      "distance_m": 11.908,
+      "envelope_m": 0.3504,
+      "r_h_m": 0.4004,
+      "reach_max_m": 0.3504,
+      "reach_min_m": 0.2806,
+      "route": "straight",
+      "steps": 309,
+      "straight_envelope_m": 0.3504,
+      "straight_samples": 309,
+      "template_navigation_radius_m": 0.44999998807907104,
+      "turning_envelope_m": 0.0,
+      "turning_samples": 0
+    }
+  ],
+  "schema_version": "1.0",
+  "source": "A02",
+  "walk_speed_m_s": 2.0
+}

@@ -1,0 +1,60 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/SearchResult.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "citation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Citation Id",
+      "type": "string"
+    },
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "excerpt": {
+      "maxLength": 2000,
+      "title": "Excerpt",
+      "type": "string"
+    },
+    "publisher": {
+      "maxLength": 200,
+      "title": "Publisher",
+      "type": "string"
+    },
+    "question_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Question Id",
+      "type": "string"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "title": "Retrieved At",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 300,
+      "title": "Title",
+      "type": "string"
+    },
+    "url": {
+      "maxLength": 500,
+      "minLength": 8,
+      "title": "Url",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question_id",
+    "url",
+    "title",
+    "retrieved_at",
+    "content_sha256",
+    "excerpt",
+    "publisher",
+    "citation_id"
+  ],
+  "title": "SearchResult",
+  "type": "object"
+}

@@ -1,0 +1,1 @@
+The Jackal carries a parcel from the hall into the living room, turning through the doorway, while a cleaning cart crosses the hall towards the store room. The living room has a sofa, an armchair, a coffee table and a potted plant, and late-afternoon light comes through the west window.

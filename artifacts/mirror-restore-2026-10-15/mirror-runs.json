@@ -1,0 +1,135 @@
+{
+  "note": "The first full mirror to /data (copied by the same module before it was committed) and the incremental run of the committed scenelab mirror run, both 2026-10-15; from /data/scenelab-mirror/mirror-log.jsonl.",
+  "runs": [
+    {
+      "at": "2026-10-15T19:35:56+11:00",
+      "dest": "/data/scenelab-mirror",
+      "dest_free_gb": 920.4,
+      "event": "mirror_run",
+      "ok": true,
+      "postgres": {
+        "bytes": 2462737,
+        "error": null,
+        "file": "/data/scenelab-mirror/postgres/scenelab-20261015T193555.dump",
+        "rc": 0,
+        "seconds": 0.4
+      },
+      "seconds": 57.0,
+      "sources": {
+        "checkout-artifacts": {
+          "error": null,
+          "rc": 0,
+          "seconds": 48.4,
+          "source": "/home/user/Dev/projects/SceneLab/artifacts",
+          "stats": {
+            "Number of files": "14,076 (reg: 11,750, dir: 2,326)",
+            "Number of regular files transferred": "11,750",
+            "Total file size": "38.69G bytes",
+            "Total transferred file size": "38.69G bytes"
+          }
+        },
+        "checkout-var": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.4,
+          "source": "/home/user/Dev/projects/SceneLab/var",
+          "stats": {
+            "Number of files": "396 (reg: 305, dir: 91)",
+            "Number of regular files transferred": "305",
+            "Total file size": "233.21M bytes",
+            "Total transferred file size": "233.21M bytes"
+          }
+        },
+        "ops-state": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.1,
+          "source": "/home/user/.local/state/scenelab",
+          "stats": {
+            "Number of files": "23 (reg: 17, dir: 6)",
+            "Number of regular files transferred": "17",
+            "Total file size": "144.18K bytes",
+            "Total transferred file size": "144.18K bytes"
+          }
+        },
+        "runs": {
+          "error": null,
+          "rc": 0,
+          "seconds": 7.6,
+          "source": "/home/user/Dev/projects/SceneLab-runs",
+          "stats": {
+            "Number of files": "13,312 (reg: 11,684, dir: 1,628)",
+            "Number of regular files transferred": "11,684",
+            "Total file size": "5.27G bytes",
+            "Total transferred file size": "5.27G bytes"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-10-15T19:52:45+11:00",
+      "dest": "/data/scenelab-mirror",
+      "dest_free_gb": 919.6,
+      "event": "mirror_run",
+      "ok": true,
+      "postgres": {
+        "bytes": 2540534,
+        "error": null,
+        "file": "/data/scenelab-mirror/postgres/scenelab-20261015T195245.dump",
+        "rc": 0,
+        "seconds": 0.4
+      },
+      "seconds": 1.4,
+      "sources": {
+        "checkout-artifacts": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.5,
+          "source": "/home/user/Dev/projects/SceneLab/artifacts",
+          "stats": {
+            "Number of files": "14,076 (reg: 11,750, dir: 2,326)",
+            "Number of regular files transferred": "1",
+            "Total file size": "38.69G bytes",
+            "Total transferred file size": "4.22K bytes"
+          }
+        },
+        "checkout-var": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.1,
+          "source": "/home/user/Dev/projects/SceneLab/var",
+          "stats": {
+            "Number of files": "396 (reg: 305, dir: 91)",
+            "Number of regular files transferred": "0",
+            "Total file size": "233.21M bytes",
+            "Total transferred file size": "0 bytes"
+          }
+        },
+        "ops-state": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.1,
+          "source": "/home/user/.local/state/scenelab",
+          "stats": {
+            "Number of files": "23 (reg: 17, dir: 6)",
+            "Number of regular files transferred": "1",
+            "Total file size": "152.76K bytes",
+            "Total transferred file size": "9.46K bytes"
+          }
+        },
+        "runs": {
+          "error": null,
+          "rc": 0,
+          "seconds": 0.4,
+          "source": "/home/user/Dev/projects/SceneLab-runs",
+          "stats": {
+            "Number of files": "13,316 (reg: 11,688, dir: 1,628)",
+            "Number of regular files transferred": "6",
+            "Total file size": "5.27G bytes",
+            "Total transferred file size": "26.67K bytes"
+          }
+        }
+      }
+    }
+  ]
+}

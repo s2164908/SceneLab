@@ -1,0 +1,119 @@
+{
+  "report_id": "34968f30-84bb-5d31-842d-f72589201232",
+  "manifest_sha256": "4bba8e1637a4a41f49b52cfea5b08fc33604eb29440807f6da2ac1597fdb5fd0",
+  "valid": true,
+  "checks": [
+    {
+      "check_id": "compile_ok",
+      "passed": true,
+      "observed": 1,
+      "expected": "eq 1.0",
+      "unit": "bool",
+      "evidence_ref": "build_receipt"
+    },
+    {
+      "check_id": "missing_script_count",
+      "passed": true,
+      "observed": 0,
+      "expected": "eq 0.0",
+      "unit": "count",
+      "evidence_ref": "hierarchy"
+    },
+    {
+      "check_id": "required_objects_present",
+      "passed": true,
+      "observed": 1,
+      "expected": "eq 1.0",
+      "unit": "bool",
+      "evidence_ref": "hierarchy"
+    },
+    {
+      "check_id": "pipe_length_m",
+      "passed": true,
+      "observed": 20.0,
+      "expected": "approx 20.0",
+      "unit": "m",
+      "evidence_ref": "hierarchy"
+    },
+    {
+      "check_id": "robot_max_z_m",
+      "passed": true,
+      "observed": 21.0,
+      "expected": "gte 20.5",
+      "unit": "m",
+      "evidence_ref": "telemetry"
+    },
+    {
+      "check_id": "goal_reached_time_s",
+      "passed": true,
+      "observed": 19.5,
+      "expected": "lte 30.0",
+      "unit": "s",
+      "evidence_ref": "telemetry"
+    },
+    {
+      "check_id": "wall_contact_count",
+      "passed": true,
+      "observed": 0,
+      "expected": "eq 0.0",
+      "unit": "count",
+      "evidence_ref": "telemetry"
+    },
+    {
+      "check_id": "max_wall_penetration_m",
+      "passed": true,
+      "observed": 0.0,
+      "expected": "lte 0.01",
+      "unit": "m",
+      "evidence_ref": "telemetry"
+    },
+    {
+      "check_id": "min_envelope_clearance_m",
+      "passed": true,
+      "observed": 0.745243,
+      "expected": "gte 0.05",
+      "unit": "m",
+      "evidence_ref": "telemetry"
+    },
+    {
+      "check_id": "unhandled_exception_count",
+      "passed": true,
+      "observed": 0,
+      "expected": "eq 0.0",
+      "unit": "count",
+      "evidence_ref": "editor.log"
+    },
+    {
+      "check_id": "fixed_timestep_s",
+      "passed": true,
+      "observed": 0.019999992102384567,
+      "expected": "approx 0.02",
+      "unit": "s",
+      "evidence_ref": "hierarchy"
+    },
+    {
+      "check_id": "evidence_complete",
+      "passed": true,
+      "observed": 1,
+      "expected": "eq 1.0",
+      "unit": "bool",
+      "evidence_ref": "manifest"
+    },
+    {
+      "check_id": "editmode_tests_passed",
+      "passed": true,
+      "observed": 1,
+      "expected": "eq 1.0",
+      "unit": "bool",
+      "evidence_ref": "editmode_tests_passed"
+    },
+    {
+      "check_id": "playmode_tests_passed",
+      "passed": true,
+      "observed": 1,
+      "expected": "eq 1.0",
+      "unit": "bool",
+      "evidence_ref": "playmode_tests_passed"
+    }
+  ]
+}

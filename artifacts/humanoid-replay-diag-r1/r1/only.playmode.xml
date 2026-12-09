@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-22 04:31:06Z" end-time="2026-10-22 04:31:26Z" duration="19.4967841">
+  <test-suite type="TestSuite" id="1060" name="com.unity.template.urp-blank" fullname="com.unity.template.urp-blank" runstate="Runnable" testcasecount="35" result="Failed" site="Child" start-time="2026-10-22 04:31:06Z" end-time="2026-10-22 04:31:26Z" duration="19.496784" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1046" name="SceneLab.V2.PlayModeTests.dll" fullname="/home/user/Dev/projects/SceneLab-runs/replay-diag-run/var/ws/fb893102/Library/ScriptAssemblies/SceneLab.V2.PlayModeTests.dll" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.484374" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="3106772" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1047" name="SceneLab" fullname="SceneLab" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.483327" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1048" name="V2" fullname="SceneLab.V2" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.482332" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1049" name="PlayModeTests" fullname="SceneLab.V2.PlayModeTests" runstate="Runnable" testcasecount="22" result="Failed" site="Child" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.481589" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1021" name="EpisodeTelemetryTests" fullname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" classname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" runstate="Runnable" testcasecount="9" result="Failed" site="Child" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.479571" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1030" name="Episode_ReplaysAreIdentical" fullname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests.Episode_ReplaysAreIdentical" methodname="Episode_ReplaysAreIdentical" classname="SceneLab.V2.PlayModeTests.EpisodeTelemetryTests" runstate="Runnable" seed="1556175806" result="Failed" start-time="2026-10-22 04:31:07Z" end-time="2026-10-22 04:31:26Z" duration="19.457217" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  hum_0: telemetry of run 2 differs from run 1 (metric_us aside)
+  String lengths are both 64. Strings differ at index 0.
+  Expected: "938f7b82681ccb5f5dd835198667c0daa7a68607e565b5386e69d2fe48638f4c"
+  But was:  "46423d38ea1b2109f5ad4d7d3dbb1fc0fd9aba56a44124801ec70f9a5924774e"
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at SceneLab.V2.PlayModeTests.EpisodeTelemetryTests+<Episode_ReplaysAreIdentical>d__23.MoveNext () [0x0020c] in /home/user/Dev/projects/SceneLab-runs/replay-diag-run/var/ws/fb893102/Assets/SceneLabV2/Tests/PlayMode/EpisodeTelemetryTests.cs:691
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@0bd5c5194236/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Reduced additional punctual light shadows resolution by 2 to make 13 shadow maps fit in the 2048x2048 shadow atlas. To avoid this, increase shadow atlas size, decrease big shadow resolutions, or reduce the number of shadow maps active in the same frame
+Saving results to: /home/user/.config/unity3d/Unity Technologies/com.unity.template.urp-blank/TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

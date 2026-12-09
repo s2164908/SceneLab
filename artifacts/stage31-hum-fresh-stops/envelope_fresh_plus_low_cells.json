@@ -1,0 +1,18 @@
+{
+  "a_cal_m_s2": 0.751,
+  "actor_type": "humanoid_phys_v1",
+  "domain": {
+    "brake_ramp_m_s2": 1.5,
+    "ground": "flat_box",
+    "speed_max_m_s": 1.563,
+    "speed_min_m_s": 0.587,
+    "stabiliser_clamp_nm": 80.0
+  },
+  "pending": false,
+  "rule": "a_cal: 5th percentile (nearest rank) of the per-run mean post-latency deceleration, (0.97 v_trigger - 0.1 m/s) / (t_stop - t_lat); t_lat: the largest latency to a 3 % speed drop; a_cal rounded down and t_lat rounded up to 3 decimals",
+  "runs": 160,
+  "script_sha256": "73ebbd7f98069e6006e927f4147278349bc0785a0187d606d9994f97f2dab52d",
+  "source": "/tmp/claude-1000/envelope_combo.json",
+  "source_sha256": "f797dd016acccd3633074f451c7009bdfec8b67456b3b92763c5a45d3452b15a",
+  "t_lat_s": 0.66
+}

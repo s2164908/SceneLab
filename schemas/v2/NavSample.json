@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/NavSample.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One ``navtrace.jsonl`` line: a robot's root position and heading at time ``t``, its speed,\nthe navigation path status and the remaining path corners.",
+  "properties": {
+    "corners": {
+      "items": {
+        "$ref": "#/$defs/Vec3"
+      },
+      "maxItems": 256,
+      "title": "Corners",
+      "type": "array"
+    },
+    "path_status": {
+      "pattern": "^(complete|partial|invalid|none)$",
+      "title": "Path Status",
+      "type": "string"
+    },
+    "position": {
+      "$ref": "#/$defs/Vec3"
+    },
+    "robot_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Robot Id",
+      "type": "string"
+    },
+    "speed_m_s": {
+      "maximum": 20,
+      "minimum": 0,
+      "title": "Speed M S",
+      "type": "number"
+    },
+    "t": {
+      "maximum": 32.0,
+      "minimum": -2.0,
+      "title": "T",
+      "type": "number"
+    },
+    "yaw_deg": {
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Yaw Deg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "t",
+    "robot_id",
+    "position",
+    "yaw_deg",
+    "speed_m_s",
+    "path_status"
+  ],
+  "title": "NavSample",
+  "type": "object"
+}

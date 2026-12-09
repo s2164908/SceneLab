@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "AssetDraft": {
+      "additionalProperties": false,
+      "description": "One candidate asset and the claims made about it.",
+      "properties": {
+        "ai_input_restriction": {
+          "enum": [
+            "restricted",
+            "unrestricted",
+            "unknown"
+          ],
+          "title": "Ai Input Restriction",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "pattern": "^r[0-9]{3,4}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Citations",
+          "type": "array"
+        },
+        "dimensions_m": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Dimensions"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "polycount": {
+          "anyOf": [
+            {
+              "maximum": 10000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Polycount"
+        },
+        "rationale": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "redistribution": {
+          "enum": [
+            "allowed",
+            "forbidden",
+            "unknown"
+          ],
+          "title": "Redistribution",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "polyhaven",
+            "kenney",
+            "github",
+            "openupm",
+            "other"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "spdx": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9.+\\-: ()]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Spdx"
+        },
+        "url": {
+          "pattern": "^https?://[^\\s]{1,500}$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "url",
+        "source",
+        "spdx",
+        "redistribution",
+        "ai_input_restriction",
+        "dimensions_m",
+        "polycount",
+        "rationale"
+      ],
+      "title": "AssetDraft",
+      "type": "object"
+    },
+    "Dimensions": {
+      "additionalProperties": false,
+      "description": "Metres: x width, y height, z depth.",
+      "properties": {
+        "x": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Dimensions",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/AssetProposal.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Candidate drafts, or an abstention, never both.",
+  "properties": {
+    "abstain": {
+      "anyOf": [
+        {
+          "const": "INSUFFICIENT_EVIDENCE",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Abstain"
+    },
+    "drafts": {
+      "items": {
+        "$ref": "#/$defs/AssetDraft"
+      },
+      "maxItems": 3,
+      "title": "Drafts",
+      "type": "array"
+    },
+    "need_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "store_queries": {
+      "items": {
+        "maxLength": 120,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Store Queries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "need_id"
+  ],
+  "title": "AssetProposal",
+  "type": "object"
+}

@@ -1,0 +1,345 @@
+{
+  "attempts": [
+    {
+      "error": "ValidationError: 1 validation error for GoalSpec\nrequired_views_note\n  Extra inputs are not permitted [type=extra_forbidden, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+      "input_tokens": 13257,
+      "output_tokens": 6853,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"pedestrian\",\"sliding_gate\"],\"protected_feature_ranges\":{},\"required_views_note\":null,\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"yard_gate\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"crate_a\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"crate_b\",\"collection\":\"objects\",\"asset_ids\":[\"crate\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"bush\",\"collection\":\"objects\",\"asset_ids\":[\"bush\",\"bush_large\"]},{\"kind\":\"required_entity\",\"id\":\"tree_oak\",\"collection\":\"objects\",\"asset_ids\":[\"tree_oak\"]},{\"kind\":\"required_entity\",\"id\":\"log_seat\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"rock_large\",\"collection\":\"objects\",\"asset_ids\":[\"rock_large\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]},{\"kind\":\"required_entity\",\"id\":\"sliding_gate\",\"collection\":\"objects\",\"asset_ids\":[\"gate_leaf\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"crate_a\",\"b\":\"dumpster\",\"params\":{\"max_distance_m\":null,\"max_angle_deg\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"crate_b\",\"b\":\"dumpster\",\"params\":{\"max_distance_m\":null,\"max_angle_deg\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"planter_box\",\"b\":\"bush\",\"params\":{\"max_distance_m\":null,\"max_angle_deg\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"log_seat\",\"b\":\"tree_oak\",\"params\":{\"max_distance_m\":null,\"max_angle_deg\":null,\"min_clearance_m\":null}},{\"kind\":\"near\",\"a\":\"rock_large\",\"b\":\"log_seat\",\"params\":{\"max_distance_m\":null,\"max_angle_deg\":null,\"min_clearance_m\":null}}],\"relation_wordings\":[\"beside\",\"beside\",\"next to\",\"under\",\"by\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-1.5,\"min_z\":0.5,\"max_x\":1.5,\"max_z\":2.5},\"goal_region\":{\"min_x\":5.0,\"min_z\":9.0,\"max_x\":7.0,\"max_z\":11.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"pedestrian\",\"sliding_gate\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"crate_a\",\"planter_box\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":90.0,\"elevation_deg\":5.0}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.004753"
+    },
+    {
+      "error": null,
+      "input_tokens": 13408,
+      "output_tokens": 6926,
+      "raw": "{\"schema_version\": \"2.0\", \"family\": \"street_yard_v1\", \"test_profile\": \"yard/humanoid\", \"required_views\": [\"yard_fixed\"], \"protected_ids\": [\"hum_0\", \"gate\", \"pedestrian\"], \"protected_feature_ranges\": {}, \"hard_constraints\": [{\"kind\": \"required_entity\", \"id\": \"hum_0\", \"collection\": \"robots\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"yard\", \"collection\": \"zones\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"yard_gate\", \"collection\": \"openings\", \"asset_ids\": []}, {\"kind\": \"required_entity\", \"id\": \"gate\", \"collection\": \"objects\", \"asset_ids\": [\"gate_leaf\"]}, {\"kind\": \"required_entity\", \"id\": \"pedestrian\", \"collection\": \"objects\", \"asset_ids\": [\"pedestrian\"]}, {\"kind\": \"required_entity\", \"id\": \"dumpster\", \"collection\": \"objects\", \"asset_ids\": [\"dumpster\"]}, {\"kind\": \"required_entity\", \"id\": \"crate_a\", \"collection\": \"objects\", \"asset_ids\": [\"crate\"]}, {\"kind\": \"required_entity\", \"id\": \"crate_b\", \"collection\": \"objects\", \"asset_ids\": [\"crate\"]}, {\"kind\": \"required_entity\", \"id\": \"planter_box\", \"collection\": \"objects\", \"asset_ids\": [\"planter_box\"]}, {\"kind\": \"required_entity\", \"id\": \"bush\", \"collection\": \"objects\", \"asset_ids\": [\"bush\", \"bush_large\"]}, {\"kind\": \"required_entity\", \"id\": \"rock\", \"collection\": \"objects\", \"asset_ids\": [\"rock_large\"]}, {\"kind\": \"required_entity\", \"id\": \"log_seat\", \"collection\": \"objects\", \"asset_ids\": [\"log\"]}, {\"kind\": \"required_entity\", \"id\": \"oak_tree\", \"collection\": \"objects\", \"asset_ids\": [\"tree_oak\"]}], \"relations\": [{\"kind\": \"near\", \"a\": \"crate_a\", \"b\": \"dumpster\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"crate_b\", \"b\": \"dumpster\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"dumpster\", \"b\": \"gate\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"planter_box\", \"b\": \"bush\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"rock\", \"b\": \"log_seat\", \"params\": {}}, {\"kind\": \"near\", \"a\": \"log_seat\", \"b\": \"oak_tree\", \"params\": {}}], \"relation_wordings\": [\"beside\", \"beside\", \"near\", \"next to\", \"by\", \"under\"], \"obligations\": [{\"id\": \"OB-ROBOT\", \"subject_ids\": [\"hum_0\"], \"params\": {\"prefab_id\": \"humanoid_kin_v1\", \"start_region\": {\"min_x\": 0.0, \"min_z\": 0.0, \"max_x\": 1.5, \"max_z\": 1.5}, \"goal_region\": {\"min_x\": 7.0, \"min_z\": 7.0, \"max_x\": 8.5, \"max_z\": 8.5}, \"payload_required\": false}}, {\"id\": \"OB-MOVE\", \"subject_ids\": [\"pedestrian\", \"gate\"], \"params\": {\"robot_id\": \"hum_0\"}}, {\"id\": \"OB-PROX\", \"subject_ids\": [\"crate_a\", \"planter_box\"], \"params\": {\"robot_id\": \"hum_0\", \"max_distance_m\": 0.675, \"min_count\": 2}}, {\"id\": \"OB-LIGHT\", \"subject_ids\": [\"sun\"], \"params\": {\"sun\": {\"azimuth_deg\": 90.0, \"elevation_deg\": 5.0}, \"light_poses\": {}}}], \"dynamic_requirements\": [{\"kind\": \"arrival\", \"robot_id\": \"hum_0\", \"within_s\": 30.0}, {\"kind\": \"light_fixed\", \"light_ids\": [\"sun\"]}]}",
+      "usd": "0.004804"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "97aea3c5-76c5-4938-b949-89de0db0b206",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "yard",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "yard_gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "gate_leaf"
+        ],
+        "collection": "objects",
+        "id": "gate",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "crate"
+        ],
+        "collection": "objects",
+        "id": "crate_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bush",
+          "bush_large"
+        ],
+        "collection": "objects",
+        "id": "bush",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rock_large"
+        ],
+        "collection": "objects",
+        "id": "rock",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log_seat",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_oak"
+        ],
+        "collection": "objects",
+        "id": "oak_tree",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 8.5,
+            "max_z": 8.5,
+            "min_x": 7.0,
+            "min_z": 7.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 1.5,
+            "max_z": 1.5,
+            "min_x": 0.0,
+            "min_z": 0.0
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "pedestrian",
+          "gate"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "crate_a",
+          "planter_box"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 5.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "9867964f8665207c346338e4ec10d3f491ca247366c463809026357b0ffa488f",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "gate",
+      "pedestrian"
+    ],
+    "relations": [
+      {
+        "a": "crate_a",
+        "b": "dumpster",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "crate_b",
+        "b": "dumpster",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "dumpster",
+        "b": "gate",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.85,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "planter_box",
+        "b": "bush",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "rock",
+        "b": "log_seat",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "log_seat",
+        "b": "oak_tree",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 26665,
+  "label": "G-YH-01",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "sliding gate"
+    }
+  ],
+  "output_tokens": 13779,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "beside"
+    },
+    {
+      "bound": 0.85,
+      "class": "near",
+      "kind": "near",
+      "relation": 2,
+      "wording": "near"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "next to"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 4,
+      "wording": "by"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 5,
+      "wording": "under"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In the early morning, with the sun just up in the east, the humanoid walks from the yard gate across the yard to the log seat under the oak tree. A dumpster with two crates beside it stands near the gate, a planter box next to a bush sits in the middle of the yard, and a large rock lies by the log seat. The sliding gate rolls shut behind the humanoid and a pedestrian cuts across the yard in front of it; it walks close past a crate and the planter box.",
+  "task_prompt_sha256": "9867964f8665207c346338e4ec10d3f491ca247366c463809026357b0ffa488f",
+  "usd": "0.009557"
+}

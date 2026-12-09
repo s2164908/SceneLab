@@ -1,0 +1,83 @@
+{
+  "$defs": {
+    "Vec3": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vec3",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/LightSample.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A GoalSpec-fixed light's world pose at time ``t`` (``sun`` for the sun: its forward axis is\nthe direction the light travels).",
+  "properties": {
+    "light_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "title": "Light Id",
+      "type": "string"
+    },
+    "pitch_deg": {
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Pitch Deg",
+      "type": "number"
+    },
+    "position": {
+      "$ref": "#/$defs/Vec3"
+    },
+    "roll_deg": {
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Roll Deg",
+      "type": "number"
+    },
+    "t": {
+      "maximum": 32.0,
+      "minimum": -2.0,
+      "title": "T",
+      "type": "number"
+    },
+    "yaw_deg": {
+      "maximum": 360,
+      "minimum": -360,
+      "title": "Yaw Deg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "t",
+    "light_id",
+    "position",
+    "yaw_deg",
+    "pitch_deg",
+    "roll_deg"
+  ],
+  "title": "LightSample",
+  "type": "object"
+}

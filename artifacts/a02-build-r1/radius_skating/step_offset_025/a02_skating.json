@@ -1,0 +1,221 @@
+{
+  "clips": [
+    {
+      "below_t9_limit_0_10": {
+        "plan_rest_at_t0_all_walking_steps": false,
+        "plan_rest_at_t0_steady_steps": false,
+        "planted_minimum_all_walking_steps": false,
+        "planted_minimum_steady_steps": false
+      },
+      "clip": "Walk_N",
+      "clip_average_speed_m_s": 0.0,
+      "clip_length_s": 0.9667,
+      "clip_loops_time": true,
+      "contact_height_m": 0.05,
+      "counts": {
+        "plan_rest_at_t0_all_walking_steps": {
+          "left_foot_steps": 137,
+          "right_foot_steps": 26,
+          "skating_steps": 139,
+          "steps": 307
+        },
+        "plan_rest_at_t0_steady_steps": {
+          "left_foot_steps": 120,
+          "right_foot_steps": 14,
+          "skating_steps": 120,
+          "steps": 283
+        },
+        "planted_minimum_all_walking_steps": {
+          "left_foot_steps": 29,
+          "right_foot_steps": 26,
+          "skating_steps": 49,
+          "steps": 307
+        },
+        "planted_minimum_steady_steps": {
+          "left_foot_steps": 22,
+          "right_foot_steps": 14,
+          "skating_steps": 32,
+          "steps": 283
+        }
+      },
+      "drive_speed_m_s": 2.0,
+      "foot_speed_in_contact": {
+        "max_m_s": 5.8087,
+        "mean_m_s": 0.3598,
+        "median_m_s": 0.1166,
+        "p95_m_s": 0.9986,
+        "samples": 295
+      },
+      "lowest_sole_height_m": [
+        0.02182,
+        0.0034
+      ],
+      "ratio": {
+        "plan_rest_at_t0_all_walking_steps": 0.4528,
+        "plan_rest_at_t0_steady_steps": 0.424,
+        "planted_minimum_all_walking_steps": 0.1596,
+        "planted_minimum_steady_steps": 0.1131
+      },
+      "rest_sole_height_at_t0_m": [
+        0.10287,
+        0.0034
+      ],
+      "samples": 309,
+      "speed_threshold_m_s": 0.5,
+      "steady_steps": 283,
+      "step_s": 0.02,
+      "walking_steps": 307
+    },
+    {
+      "below_t9_limit_0_10": {
+        "plan_rest_at_t0_all_walking_steps": false,
+        "plan_rest_at_t0_steady_steps": false,
+        "planted_minimum_all_walking_steps": false,
+        "planted_minimum_steady_steps": false
+      },
+      "clip": "Run_N",
+      "clip_average_speed_m_s": 0.0,
+      "clip_length_s": 0.6667,
+      "clip_loops_time": true,
+      "contact_height_m": 0.05,
+      "counts": {
+        "plan_rest_at_t0_all_walking_steps": {
+          "left_foot_steps": 65,
+          "right_foot_steps": 27,
+          "skating_steps": 88,
+          "steps": 102
+        },
+        "plan_rest_at_t0_steady_steps": {
+          "left_foot_steps": 62,
+          "right_foot_steps": 23,
+          "skating_steps": 82,
+          "steps": 95
+        },
+        "planted_minimum_all_walking_steps": {
+          "left_foot_steps": 23,
+          "right_foot_steps": 25,
+          "skating_steps": 48,
+          "steps": 102
+        },
+        "planted_minimum_steady_steps": {
+          "left_foot_steps": 23,
+          "right_foot_steps": 21,
+          "skating_steps": 44,
+          "steps": 95
+        }
+      },
+      "drive_speed_m_s": 6.0,
+      "foot_speed_in_contact": {
+        "max_m_s": 3.0245,
+        "mean_m_s": 1.2493,
+        "median_m_s": 1.049,
+        "p95_m_s": 2.4374,
+        "samples": 47
+      },
+      "lowest_sole_height_m": [
+        0.02682,
+        0.02403
+      ],
+      "ratio": {
+        "plan_rest_at_t0_all_walking_steps": 0.8627,
+        "plan_rest_at_t0_steady_steps": 0.8632,
+        "planted_minimum_all_walking_steps": 0.4706,
+        "planted_minimum_steady_steps": 0.4632
+      },
+      "rest_sole_height_at_t0_m": [
+        0.26103,
+        0.04157
+      ],
+      "samples": 104,
+      "speed_threshold_m_s": 0.5,
+      "steady_steps": 95,
+      "step_s": 0.02,
+      "walking_steps": 102
+    }
+  ],
+  "item": "S3-B26 a02 foot skating",
+  "model": "Assets/SceneLabV2/Catalogue/A02/Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx",
+  "notes": {
+    "armature_triangles": 47884,
+    "avatar_found": true,
+    "avatar_is_human": true,
+    "blend_parameter": "Speed",
+    "blend_trees": [
+      {
+        "children": [
+          {
+            "motion": "Idle",
+            "threshold": 0.0
+          },
+          {
+            "motion": "Walk_N",
+            "threshold": 2.0
+          },
+          {
+            "motion": "Run_N",
+            "threshold": 6.0
+          }
+        ],
+        "parameter": "Speed",
+        "state": "Idle Walk Run Blend"
+      },
+      {
+        "children": [
+          {
+            "motion": "JumpLand",
+            "threshold": 0.0
+          },
+          {
+            "motion": "Walk_N_Land",
+            "threshold": 2.0
+          },
+          {
+            "motion": "Run_N_Land",
+            "threshold": 6.0
+          }
+        ],
+        "parameter": "Speed",
+        "state": "JumpLand"
+      }
+    ],
+    "clips": [
+      "Idle",
+      "InAir",
+      "JumpLand",
+      "JumpStart",
+      "Run_N",
+      "Run_N_Land",
+      "Run_S",
+      "Walk_N",
+      "Walk_N_Land"
+    ],
+    "controller": "StarterAssetsThirdPerson",
+    "height_scale_note": "the figure is scaled to the template's 1.8 m by its visible skinned mesh bounds",
+    "importer_animation_type": "Human",
+    "locomotion_state": "Idle Walk Run Blend",
+    "run_clip_for_skating": "Run_N",
+    "run_speed_m_s_from_the_tree": 6.0,
+    "skinned_models": [
+      {
+        "defines_avatar": true,
+        "path": "Assets/SceneLabV2/Catalogue/A02/Assets/Starter Assets/Runtime/ThirdPersonController/Character/Models/Armature.fbx",
+        "triangles": 47884
+      }
+    ],
+    "walk_clip_events": [
+      {
+        "function": "OnFootstep",
+        "time_s": 0.3081
+      },
+      {
+        "function": "OnFootstep",
+        "time_s": 0.7705
+      }
+    ],
+    "walk_clip_length_s": 0.9667,
+    "walk_speed_from": "the locomotion blend tree's threshold of the walk clip"
+  },
+  "rule": "DM4a skating = share of steps with a foot's horizontal speed > 0.5 m/s while its sole is within 0.05 m of its resting height; T9 asks for < 10 percent on a straight walk (05 s4, s10)",
+  "schema_version": "1.0",
+  "source": "A02"
+}

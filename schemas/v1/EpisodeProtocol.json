@@ -1,0 +1,60 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/EpisodeProtocol.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "geometry_fixed": {
+      "const": true,
+      "default": true,
+      "title": "Geometry Fixed",
+      "type": "boolean"
+    },
+    "heading_yaw_range_deg": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Heading Yaw Range Deg",
+      "type": "array"
+    },
+    "lamp_gain_range": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Lamp Gain Range",
+      "type": "array"
+    },
+    "lateral_x_range_m": {
+      "items": {
+        "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "title": "Lateral X Range M",
+      "type": "array"
+    },
+    "protocol_id": {
+      "const": "episode_v1",
+      "default": "episode_v1",
+      "title": "Protocol Id",
+      "type": "string"
+    },
+    "rng": {
+      "const": "python_random_mt19937_v1",
+      "default": "python_random_mt19937_v1",
+      "title": "Rng",
+      "type": "string"
+    },
+    "vertical_pose_fixed": {
+      "const": true,
+      "default": true,
+      "title": "Vertical Pose Fixed",
+      "type": "boolean"
+    }
+  },
+  "title": "EpisodeProtocol",
+  "type": "object"
+}

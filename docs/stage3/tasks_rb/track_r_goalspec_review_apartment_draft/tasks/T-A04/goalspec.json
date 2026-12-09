@@ -1,0 +1,152 @@
+{
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "hum_0",
+      "within_s": 30.0
+    },
+    {
+      "kind": "light_fixed",
+      "light_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "family": "apartment_v1",
+  "goal_id": "6d46376b-a963-49ec-a47d-21f5b1128c66",
+  "hard_constraints": [
+    {
+      "asset_ids": [],
+      "collection": "robots",
+      "id": "hum_0",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "hall",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "living",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "rooms",
+      "id": "store",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [],
+      "collection": "openings",
+      "id": "west_window",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "cleaning_cart"
+      ],
+      "collection": "objects",
+      "id": "cart_01",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "lounge_sofa"
+      ],
+      "collection": "objects",
+      "id": "sofa_01",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "armchair_01"
+      ],
+      "collection": "objects",
+      "id": "armchair_01",
+      "kind": "required_entity"
+    },
+    {
+      "asset_ids": [
+        "table_coffee"
+      ],
+      "collection": "objects",
+      "id": "coffee_table_01",
+      "kind": "required_entity"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-ROBOT",
+      "params": {
+        "goal_region": {
+          "max_x": 6.75,
+          "max_z": 1.75,
+          "min_x": 6.25,
+          "min_z": 1.25
+        },
+        "payload_required": false,
+        "prefab_id": "humanoid_kin_v1",
+        "start_region": {
+          "max_x": 1.5,
+          "max_z": 2.0,
+          "min_x": 0.5,
+          "min_z": 1.0
+        }
+      },
+      "subject_ids": [
+        "hum_0"
+      ]
+    },
+    {
+      "id": "OB-MOVE",
+      "params": {
+        "robot_id": "hum_0"
+      },
+      "subject_ids": [
+        "cart_01"
+      ]
+    },
+    {
+      "id": "OB-PROX",
+      "params": {
+        "max_distance_m": 0.65,
+        "min_count": 3,
+        "robot_id": "hum_0"
+      },
+      "subject_ids": [
+        "sofa_01",
+        "armchair_01",
+        "coffee_table_01"
+      ]
+    },
+    {
+      "id": "OB-LIGHT",
+      "params": {
+        "light_poses": {},
+        "sun": {
+          "azimuth_deg": 250.0,
+          "elevation_deg": 30.0
+        }
+      },
+      "subject_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "prompt_sha256": "78a74dfbcbad60f020149ee703571595d9a2fc6e0f1f5b42b346266dcd1e6b89",
+  "protected_feature_ranges": {},
+  "protected_ids": [
+    "hum_0",
+    "cart_01"
+  ],
+  "relations": [],
+  "required_views": [
+    "room_fixed"
+  ],
+  "schema_version": "2.0",
+  "test_profile": "room/humanoid"
+}

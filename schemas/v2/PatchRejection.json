@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "FieldError": {
+      "additionalProperties": false,
+      "description": "One structural problem inside a validated payload, naming the exact field.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "limit": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limit"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "pointer",
+        "code",
+        "message"
+      ],
+      "title": "FieldError",
+      "type": "object"
+    },
+    "V2ErrorCode": {
+      "enum": [
+        "ACCESS_DENIED",
+        "SPEC_INVALID",
+        "UNKNOWN_ASSET",
+        "ID_COLLISION",
+        "DANGLING_REFERENCE",
+        "PROTECTED_ID",
+        "REPEAT",
+        "PRECHECK_FAIL"
+      ],
+      "title": "V2ErrorCode",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/PatchRejection.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What a proposer receives when its patch (or root) is refused.",
+  "properties": {
+    "code": {
+      "$ref": "#/$defs/V2ErrorCode"
+    },
+    "field_errors": {
+      "items": {
+        "$ref": "#/$defs/FieldError"
+      },
+      "maxItems": 64,
+      "title": "Field Errors",
+      "type": "array"
+    },
+    "message": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "step": {
+      "enum": [
+        "1",
+        "1b",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "title": "Step",
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "step",
+    "message",
+    "field_errors"
+  ],
+  "title": "PatchRejection",
+  "type": "object"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Fixed exposure is applied identically to the linear EXR and the display PNG (plan T04 capture spike).",
+  "method": "Same scene rendered at fixed_exposure_ev 0 and -2 (spec patch /lighting/fixed_exposure_ev=-2); per-pixel EXR ratio (pixels > 1e-6) and the PNG compared with clamp01(scaled EXR)^(1/2.2) rounded to 8 bits, compared in the same row order.",
+  "provenance": "A warm scratch workspace (E:\\SceneLabRuntime\\var\\ws\\tune) holding the same Assets/SceneLab sources and ProjectSettings as the pinned template, run through the verified launcher with the PlayMode capture test only. It is NOT a pinned-template official run; the official reference and defect captures are at EV 0.",
+  "builder_version": "scenelab.builder.v2",
+  "expected_gain": 0.25,
+  "ev": -2.0,
+  "frames": {
+    "interior_fixed_t10": {
+      "exr_ratio_min": 0.25,
+      "exr_ratio_max": 0.25,
+      "exr_ratio_median": 0.25,
+      "png_vs_scaled_exr_max_abs_err_8bit": 1.0,
+      "png_vs_scaled_exr_mean_abs_err_8bit": 1.4467592592592592E-06
+    },
+    "chase_t20": {
+      "exr_ratio_min": 0.25,
+      "exr_ratio_max": 0.25,
+      "exr_ratio_median": 0.25,
+      "png_vs_scaled_exr_max_abs_err_8bit": 1.0,
+      "png_vs_scaled_exr_mean_abs_err_8bit": 3.6168981481481483E-06
+    },
+    "exterior_fixed_t20": {
+      "exr_ratio_min": 0.25,
+      "exr_ratio_max": 0.25,
+      "exr_ratio_median": 0.25,
+      "png_vs_scaled_exr_max_abs_err_8bit": 1.0,
+      "png_vs_scaled_exr_mean_abs_err_8bit": 3.6168981481481483E-06
+    }
+  },
+  "conclusion": "EXR gain is exactly 2^EV for every pixel; the PNG equals the display transform of those same scaled pixels within one 8-bit level; the V ratios (exit/mid, near/mid) are exposure-invariant (102.656 and 67.724 at both EV 0 and EV -2)."
+}

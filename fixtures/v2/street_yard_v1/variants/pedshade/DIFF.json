@@ -1,0 +1,107 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+    "goal": "catalogue/street_yard_v1/reference/goal.json",
+    "goal_sha256": "1d500da5bbfd4cc756c44a74afd9eb2cbc6c6cfb5553e69d5802a928582e0958",
+    "scene": "catalogue/street_yard_v1/reference/scene.json",
+    "scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2"
+  },
+  "operations": [
+    {
+      "op": "replace",
+      "path": "/objects/pedestrian_01/transform/position",
+      "target": "scene",
+      "value": {
+        "x": 12.8,
+        "y": 0.0,
+        "z": 5.75
+      },
+      "why": "the pedestrian waits in house_east's shade, fixed from the sun geometry before any run: azimuth 135 is the bearing towards the sun, clockwise from +z (the template's Euler(elevation, azimuth + 180, 0)), so light travels towards (-0.707, +0.707) and falls 1/tan 40 = 1.19 m per metre of height; with the catalogue boxes as the casters, the ground under (12.8, 5.75) is in house_east's shadow (the ray towards the sun meets its north face, z 5.17, at 0.69 m), the pedestrian's head at 1.8 m at 2.49 m, and the tip of its own shadow, (11.28, 7.27), in house_east's (2.49 m) and car_suv's; so its shadow falls on shaded ground at t = 0 if the building's model stands at least 2.5 m there (its box is 4.13 m)"
+    },
+    {
+      "op": "replace",
+      "path": "/objects/pedestrian_01/transform/yaw_deg",
+      "target": "scene",
+      "value": 342.0,
+      "why": "facing the way it will walk"
+    },
+    {
+      "op": "replace",
+      "path": "/objects/pedestrian_01/motion/keyframes",
+      "target": "scene",
+      "value": [
+        {
+          "position": {
+            "x": 12.8,
+            "y": 0.0,
+            "z": 5.75
+          },
+          "t_s": 0.0,
+          "yaw_deg": 342.0
+        },
+        {
+          "position": {
+            "x": 12.8,
+            "y": 0.0,
+            "z": 5.75
+          },
+          "t_s": 3.9,
+          "yaw_deg": 342.0
+        },
+        {
+          "position": {
+            "x": 12.1,
+            "y": 0.0,
+            "z": 7.9
+          },
+          "t_s": 5.5,
+          "yaw_deg": 335.2
+        },
+        {
+          "position": {
+            "x": 11.5,
+            "y": 0.0,
+            "z": 9.2
+          },
+          "t_s": 6.5,
+          "yaw_deg": 349.4
+        },
+        {
+          "position": {
+            "x": 10.6,
+            "y": 0.0,
+            "z": 14.0
+          },
+          "t_s": 10.0,
+          "yaw_deg": 354.3
+        },
+        {
+          "position": {
+            "x": 10.3,
+            "y": 0.0,
+            "z": 17.0
+          },
+          "t_s": 12.2,
+          "yaw_deg": 354.3
+        }
+      ],
+      "why": "it waits in the shade until 3.9 s, then walks at 1.4 m/s past car_suv's north-east corner (0.25 m) and west of light_east's pole (0.12 m, the nearest footprint on the way, a 0.32 m disc against the catalogue boxes) and curb_east (0.18 m), out of the shade at about z = 8.6, and is on the route at (10.6, 14), 0.6 m east of waypoint 2, at t = 10 s; sunlit from z = 8.6 on (no catalogue box between it and the sun), in yard_fixed's view at 10.6 to 12.8 m from t = 8 to 12 s (bearings 47 to 72 degrees, the frame spans about 32 to 98); it stops at (10.3, 17) at 12.2 s; the Jackal (the reference's seed 11 trace) is never nearer than 2.25 m (at 20.1 s, on the third leg)"
+    },
+    {
+      "op": "replace",
+      "path": "/obligations/2/subject_ids",
+      "target": "goal",
+      "value": [
+        "jackal_0",
+        "pedestrian_01"
+      ],
+      "why": "OB-SHADOW requires the moving pedestrian to cast its shadow in yard_fixed as well as the robot (DM1a's required casters are the robots and the OB-SHADOW subjects)"
+    }
+  ],
+  "purpose": "D16: OB-SHADOW names the pedestrian, and the pedestrian starts in house_east's shade and crosses the sunlit route at t = 8 to 12 s, so a missing shadow is invisible at t = 0 (05 section 9.2; the manager's decision of 22 Oct, Q1 (b)); the reference's GoalSpec is unchanged",
+  "scene_sha256": "41119d43f4e44f342e2a42b4c493d7d1dd96a8cf3c11197c28bbb5086bfd4271",
+  "schema_version": "1.0",
+  "variant": "pedshade"
+}

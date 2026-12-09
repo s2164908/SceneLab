@@ -1,0 +1,364 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13274,
+      "output_tokens": 8681,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/jackal\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"jackal_0\",\"pedestrian\",\"curb\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"van\",\"collection\":\"objects\",\"asset_ids\":[\"delivery_van\"]},{\"kind\":\"required_entity\",\"id\":\"curb\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"plaza\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"street\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"cafe_building\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"side_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"planter_a\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\",\"planter_suburban\"]},{\"kind\":\"required_entity\",\"id\":\"planter_b\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box\",\"planter_suburban\"]},{\"kind\":\"required_entity\",\"id\":\"tree_a\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"tree_b\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"log_seat\",\"collection\":\"objects\",\"asset_ids\":[\"log\"]},{\"kind\":\"required_entity\",\"id\":\"stump\",\"collection\":\"objects\",\"asset_ids\":[\"stump\"]},{\"kind\":\"required_entity\",\"id\":\"small_rock\",\"collection\":\"objects\",\"asset_ids\":[\"rock_small\"]},{\"kind\":\"required_entity\",\"id\":\"street_light\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\"]},{\"kind\":\"required_entity\",\"id\":\"warning_sign\",\"collection\":\"objects\",\"asset_ids\":[\"sign_warning\"]},{\"kind\":\"required_entity\",\"id\":\"sedan\",\"collection\":\"objects\",\"asset_ids\":[\"sedan\"]},{\"kind\":\"required_entity\",\"id\":\"taxi\",\"collection\":\"objects\",\"asset_ids\":[\"taxi\"]},{\"kind\":\"required_entity\",\"id\":\"pedestrian\",\"collection\":\"objects\",\"asset_ids\":[\"pedestrian\"]}],\"relations\":[{\"kind\":\"on\",\"a\":\"tree_a\",\"b\":\"planter_a\",\"params\":{}},{\"kind\":\"on\",\"a\":\"tree_b\",\"b\":\"planter_b\",\"params\":{}},{\"kind\":\"near\",\"a\":\"small_rock\",\"b\":\"stump\",\"params\":{}},{\"kind\":\"near\",\"a\":\"sedan\",\"b\":\"taxi\",\"params\":{}},{\"kind\":\"near\",\"a\":\"pedestrian\",\"b\":\"jackal_0\",\"params\":{}}],\"relation_wordings\":[\"in each\",\"in each\",\"beside\",\"nose to tail\",\"in front of\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":-1.5,\"min_z\":-9.0,\"max_x\":1.5,\"max_z\":-7.0},\"goal_region\":{\"min_x\":-1.5,\"min_z\":6.0,\"max_x\":1.5,\"max_z\":8.0},\"payload_required\":true}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"pedestrian\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"curb\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"planter_a\",\"log_seat\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"light_poses\":{},\"sun\":{\"azimuth_deg\":180.0,\"elevation_deg\":80.0}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.005668"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "34774fe2-073b-4d19-9526-42807df181a3",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "delivery_van"
+        ],
+        "collection": "objects",
+        "id": "van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "curb",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "plaza",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "street",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "cafe_building",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "side_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box",
+          "planter_suburban"
+        ],
+        "collection": "objects",
+        "id": "planter_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box",
+          "planter_suburban"
+        ],
+        "collection": "objects",
+        "id": "planter_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "tree_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "tree_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "log"
+        ],
+        "collection": "objects",
+        "id": "log_seat",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "stump"
+        ],
+        "collection": "objects",
+        "id": "stump",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rock_small"
+        ],
+        "collection": "objects",
+        "id": "small_rock",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light"
+        ],
+        "collection": "objects",
+        "id": "street_light",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sign_warning"
+        ],
+        "collection": "objects",
+        "id": "warning_sign",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sedan"
+        ],
+        "collection": "objects",
+        "id": "sedan",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "taxi"
+        ],
+        "collection": "objects",
+        "id": "taxi",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "pedestrian"
+        ],
+        "collection": "objects",
+        "id": "pedestrian",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 1.5,
+            "max_z": 8.0,
+            "min_x": -1.5,
+            "min_z": 6.0
+          },
+          "payload_required": true,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 1.5,
+            "max_z": -7.0,
+            "min_x": -1.5,
+            "min_z": -9.0
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "pedestrian"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "curb"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "planter_a",
+          "log_seat"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 180.0,
+            "elevation_deg": 80.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "c878aea416b34227841a37153ebd432d302ab8c6dd31ea37d48320bc2993aa78",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "pedestrian",
+      "curb"
+    ],
+    "relations": [
+      {
+        "a": "tree_a",
+        "b": "planter_a",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "tree_b",
+        "b": "planter_b",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "small_rock",
+        "b": "stump",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.2,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "sedan",
+        "b": "taxi",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 3.05,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "pedestrian",
+        "b": "jackal_0",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/jackal"
+  },
+  "input_tokens": 13274,
+  "label": "G-YJ-03",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 8681,
+  "placeholders": [
+    {
+      "path": "/obligations/3/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "in each"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 1,
+      "wording": "in each"
+    },
+    {
+      "bound": 0.2,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "beside"
+    },
+    {
+      "bound": 3.05,
+      "class": "vehicles_nose_to_tail",
+      "kind": "near",
+      "relation": 3,
+      "wording": "nose to tail"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 4,
+      "wording": "in front of"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "At midday, with the sun almost overhead, the Jackal delivers a box from the back of a parked van, up the curb and across a small plaza to the side door of the caf\u00e9 building. The plaza has two planters with a tree in each, a log seat, a small rock beside a stump, a street light and a warning sign, and a sedan and a taxi are parked nose to tail along the street. A pedestrian cuts diagonally across the plaza in front of the robot, and the robot has to brush past a planter and the log seat.",
+  "task_prompt_sha256": "c878aea416b34227841a37153ebd432d302ab8c6dd31ea37d48320bc2993aa78",
+  "usd": "0.005668"
+}

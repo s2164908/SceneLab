@@ -1,0 +1,29 @@
+# Installed by scripts/install_worker_units.py (S3-B06). The persistent X11 session that real Unity
+# captures need: display :2 running XFCE, started at boot through the user manager (lingering is on), so
+# no login is needed.
+#
+# Since 25 Oct 2026 (the worker maintenance that removed TigerVNC because its log files grew on the root
+# disk) the X server runs in the foreground and writes NO log file: Xtigervnc logs to stderr and XFCE's
+# output goes to stdout, both to the user journal, which journald caps. It needs no VNC password file:
+# there is no VNC TCP port (-rfbport -1) and no X TCP listener; the only viewer path is a Unix socket in
+# the user's private runtime directory, mode 0600, behind VncAuth. X access is the existing :2 cookie in
+# ~/.Xauthority; the unit never creates one (with none it refuses to start: the operator adds it).
+[Unit]
+Description=SceneLab X11 session (Xtigervnc :2, XFCE, no VNC port, logs to the journal)
+Documentation=file://@CHECKOUT@/docs/stage3/od8_unattended_settings.md
+
+[Service]
+Type=simple
+# The user manager carries the GNOME session's Wayland display: XFCE must not attach to the operator's desktop. It gets
+# X11 only and a D-Bus session of its own (dbus-run-session), never the GNOME session's bus.
+UnsetEnvironment=WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS SESSION_MANAGER
+Environment=DISPLAY=:2 XAUTHORITY=%h/.Xauthority XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=XFCE GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb
+StandardOutput=journal
+StandardError=journal
+# A :2 server that is already running (one started by hand) is left alone.
+ExecStart=/bin/bash -c 'if xdpyinfo -display :2 >/dev/null 2>&1; then echo ":2 already answers: left alone"; exit 0; fi; if ! xauth -f %h/.Xauthority list :2 | grep -q MIT-MAGIC-COOKIE-1; then echo "no :2 cookie in %h/.Xauthority: the operator adds one"; exit 1; fi; /usr/bin/Xtigervnc :2 -auth %h/.Xauthority -rfbport -1 -rfbunixpath %t/scenelab-vnc-2.sock -rfbunixmode 0600 -nolisten tcp -geometry 1600x900 -depth 24 -SecurityTypes VncAuth -Log "*:stderr:30" & x=$$!; for i in $$(seq 150); do xdpyinfo -display :2 >/dev/null 2>&1 && break; sleep 0.2; done; dbus-run-session -- startxfce4 & wait $$x'
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

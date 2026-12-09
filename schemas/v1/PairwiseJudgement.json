@@ -1,0 +1,38 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/PairwiseJudgement.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What the pairwise judge emits; the system builds the terminal :class:`ComparisonRecord`.",
+  "properties": {
+    "cited_frame_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 18,
+      "title": "Cited Frame Ids",
+      "type": "array"
+    },
+    "reason": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "winner": {
+      "enum": [
+        "left",
+        "right",
+        "tie",
+        "abstain"
+      ],
+      "title": "Winner",
+      "type": "string"
+    }
+  },
+  "required": [
+    "winner",
+    "reason"
+  ],
+  "title": "PairwiseJudgement",
+  "type": "object"
+}

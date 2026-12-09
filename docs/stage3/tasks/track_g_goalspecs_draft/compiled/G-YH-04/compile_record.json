@@ -1,0 +1,309 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13273,
+      "output_tokens": 13176,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"street_yard_v1\",\"test_profile\":\"yard/humanoid\",\"required_views\":[\"yard_fixed\"],\"protected_ids\":[\"hum_0\",\"hatchback\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[\"humanoid_kin_v1\"]},{\"kind\":\"required_entity\",\"id\":\"garage\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"car_park\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"work_area\",\"collection\":\"zones\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"garage_door\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"fence\",\"collection\":\"objects\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"sedan\",\"collection\":\"objects\",\"asset_ids\":[\"sedan\"]},{\"kind\":\"required_entity\",\"id\":\"suv\",\"collection\":\"objects\",\"asset_ids\":[\"suv\"]},{\"kind\":\"required_entity\",\"id\":\"van\",\"collection\":\"objects\",\"asset_ids\":[\"van\",\"delivery_van\"]},{\"kind\":\"required_entity\",\"id\":\"taxi\",\"collection\":\"objects\",\"asset_ids\":[\"taxi\"]},{\"kind\":\"required_entity\",\"id\":\"dumpster\",\"collection\":\"objects\",\"asset_ids\":[\"dumpster\"]},{\"kind\":\"required_entity\",\"id\":\"cone_1\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"cone_2\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"cone_3\",\"collection\":\"objects\",\"asset_ids\":[\"traffic_cone\"]},{\"kind\":\"required_entity\",\"id\":\"street_light_1\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\",\"street_light_curved\"]},{\"kind\":\"required_entity\",\"id\":\"street_light_2\",\"collection\":\"objects\",\"asset_ids\":[\"street_light\",\"street_light_curved\"]},{\"kind\":\"required_entity\",\"id\":\"tree\",\"collection\":\"objects\",\"asset_ids\":[\"tree_default\",\"tree_simple\",\"tree_cone\"]},{\"kind\":\"required_entity\",\"id\":\"planter\",\"collection\":\"objects\",\"asset_ids\":[\"planter_suburban\",\"planter_box\"]},{\"kind\":\"required_entity\",\"id\":\"hatchback\",\"collection\":\"objects\",\"asset_ids\":[\"hatchback\"]},{\"kind\":\"required_entity\",\"id\":\"floodlight\",\"collection\":\"lights\",\"asset_ids\":[]}],\"relations\":[{\"kind\":\"on\",\"a\":\"tree\",\"b\":\"planter\",\"params\":{}}],\"relation_wordings\":[\"in a planter\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":-10.0,\"min_z\":-1.5,\"max_x\":-6.0,\"max_z\":1.5},\"goal_region\":{\"min_x\":10.5,\"min_z\":-1.0,\"max_x\":12.5,\"max_z\":1.0},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"hatchback\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"van\",\"cone_1\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0.675,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\",\"floodlight\"],\"params\":{\"light_poses\":{\"floodlight\":{\"position\":{\"x\":-4.4,\"y\":3.4,\"z\":0.0},\"yaw_deg\":90.0,\"pitch_deg\":55.0,\"roll_deg\":0.0}},\"sun\":{\"azimuth_deg\":270.0,\"elevation_deg\":0.0}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\",\"floodlight\"]}]}",
+      "usd": "0.007916"
+    }
+  ],
+  "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun",
+          "floodlight"
+        ]
+      }
+    ],
+    "family": "street_yard_v1",
+    "goal_id": "4dfb9d63-4994-4ba1-8866-3fdcbc2a0c1b",
+    "hard_constraints": [
+      {
+        "asset_ids": [
+          "humanoid_kin_v1"
+        ],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "garage",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "car_park",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "zones",
+        "id": "work_area",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "garage_door",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "objects",
+        "id": "fence",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "sedan"
+        ],
+        "collection": "objects",
+        "id": "sedan",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "suv"
+        ],
+        "collection": "objects",
+        "id": "suv",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "van",
+          "delivery_van"
+        ],
+        "collection": "objects",
+        "id": "van",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "taxi"
+        ],
+        "collection": "objects",
+        "id": "taxi",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "dumpster"
+        ],
+        "collection": "objects",
+        "id": "dumpster",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "cone_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "cone_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "traffic_cone"
+        ],
+        "collection": "objects",
+        "id": "cone_3",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light",
+          "street_light_curved"
+        ],
+        "collection": "objects",
+        "id": "street_light_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "street_light",
+          "street_light_curved"
+        ],
+        "collection": "objects",
+        "id": "street_light_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "tree_default",
+          "tree_simple",
+          "tree_cone"
+        ],
+        "collection": "objects",
+        "id": "tree",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_suburban",
+          "planter_box"
+        ],
+        "collection": "objects",
+        "id": "planter",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "hatchback"
+        ],
+        "collection": "objects",
+        "id": "hatchback",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "lights",
+        "id": "floodlight",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 12.5,
+            "max_z": 1.0,
+            "min_x": 10.5,
+            "min_z": -1.0
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": -6.0,
+            "max_z": 1.5,
+            "min_x": -10.0,
+            "min_z": -1.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "hatchback"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.675,
+          "min_count": 2,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "van",
+          "cone_1"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {
+            "floodlight": {
+              "pitch_deg": 55.0,
+              "position": {
+                "x": -4.4,
+                "y": 3.4,
+                "z": 0.0
+              },
+              "roll_deg": 0.0,
+              "yaw_deg": 90.0
+            }
+          },
+          "sun": {
+            "azimuth_deg": 270.0,
+            "elevation_deg": 0.0
+          }
+        },
+        "subject_ids": [
+          "sun",
+          "floodlight"
+        ]
+      }
+    ],
+    "prompt_sha256": "3b03c96c15d940f2a4290b72ee8b040dd73606d02c9e288132769a5e6f7e1dff",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "hatchback"
+    ],
+    "relations": [
+      {
+        "a": "tree",
+        "b": "planter",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "yard_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "yard/humanoid"
+  },
+  "input_tokens": 13273,
+  "label": "G-YH-04",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [],
+  "output_tokens": 13176,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.675
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "in a planter"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "At sunset, with the sun right on the western horizon and the floodlight above the garage door switched on, the humanoid walks from the garage across the car park to the fence on the far side. The car park holds a sedan, an SUV, a van and a taxi parked in a row, a dumpster in the corner, three traffic cones around a work area, two street lights and a tall tree in a planter at the edge. A hatchback reverses out of its space across the humanoid's path, and the humanoid walks close past the van and a traffic cone.",
+  "task_prompt_sha256": "3b03c96c15d940f2a4290b72ee8b040dd73606d02c9e288132769a5e6f7e1dff",
+  "usd": "0.007916"
+}

@@ -1,0 +1,176 @@
+{
+  "accepted": false,
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 3.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "bundle_sha256": "2b0abd3523910e7aa9cd962802069dd527ca890d1e57c49522fe740fdb514373",
+  "bundle_verified": true,
+  "candidates": [
+    {
+      "hard_gate_status": "fail",
+      "id": "b3f38fdc-918c-452a-97a4-0dc6d215830a",
+      "kind": "initial",
+      "parent_id": null,
+      "rank_score": 0.25,
+      "spec_sha256": "b62d69a4619494a490e78cee00d10f22f329da983b424741a69f89a45f9be209",
+      "status": "INELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "f423a8b9-7f11-4692-a34b-22d2e8c94716",
+      "kind": "debug",
+      "parent_id": "b3f38fdc-918c-452a-97a4-0dc6d215830a",
+      "rank_score": 0.7625000000000001,
+      "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d",
+      "status": "ELIGIBLE"
+    },
+    {
+      "hard_gate_status": "pass",
+      "id": "45e821f8-7b14-47f2-9b61-bb2af7ccc348",
+      "kind": "refine",
+      "parent_id": "f423a8b9-7f11-4692-a34b-22d2e8c94716",
+      "rank_score": 0.8125,
+      "spec_sha256": "16f11f75a5c988551a6b42b7b7e3d67b66c80ffb2076a81f51e6945c83e3ba85",
+      "status": "ELIGIBLE"
+    }
+  ],
+  "condition": "F",
+  "jobs": [
+    {
+      "error_code": "UNITY_TEST_FAILURE",
+      "id": "0777aa8b-0007-5c69-8449-a700195a5f19",
+      "kind": "reference",
+      "seconds": 206.2,
+      "seed": 11,
+      "status": "FAILED"
+    },
+    {
+      "error_code": null,
+      "id": "286897c2-7b6f-5054-b954-eb8f127fc6af",
+      "kind": "reference",
+      "seconds": 183.9,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "7094ac1e-0d87-539a-b522-c81283ce3da7",
+      "kind": "reference",
+      "seconds": 194.5,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "369be917-72b5-48aa-acfb-0ee408fba8b4",
+      "kind": "final_replay",
+      "seconds": 189.8,
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "fbd993ea-7fee-4fe6-b94c-adfb573f8baf",
+      "kind": "final_replay",
+      "seconds": 205.4,
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "error_code": null,
+      "id": "cc8882cf-017b-4f09-80a9-d414166410fd",
+      "kind": "final_replay",
+      "seconds": 183.7,
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "model_usage": {
+    "by_role": {
+      "evolution": {
+        "calls": 3,
+        "usd": 0.017521
+      },
+      "functional_critic": {
+        "calls": 3,
+        "usd": 0.00757
+      },
+      "meta_review": {
+        "calls": 2,
+        "usd": 0.002075
+      },
+      "ranker": {
+        "calls": 2,
+        "usd": 0.001241
+      },
+      "vision_critic": {
+        "calls": 9,
+        "usd": 0.093143
+      }
+    },
+    "calls": 19,
+    "input_tokens": 99100,
+    "output_tokens": 76509,
+    "usd": 0.12155
+  },
+  "run_id": "b4b9cfac-dc38-463a-8329-949831c427a8",
+  "simulated": false,
+  "status": "FAILED",
+  "tasks": {
+    "meta_review": 2
+  },
+  "terminal_reason": "seed 11: frozen V did not pass; seed 22: frozen V did not pass; seed 33: frozen V did not pass",
+  "v_calibrated": false,
+  "visual_gates": [
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 130.4418668062783,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 48.67160682792478,
+      "prompt_adherence": 4,
+      "seed": 11,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Could not determine from stills whether the bright wedge is the intended pipe floor/ramp or an unintended extra mesh, nor its exact extent relative to the pipe wall.",
+        "interior_fixed@t20 shows only a very small dark mark inside the bright opening; I cannot fully confirm it is the robot rather than a shadow or the wall edge.",
+        "Luminance measurements (exit_mid_ratio ~130, near_mid_ratio ~49) are consistent with the frames I inspected and show no contradiction, but they are aggregated and I cannot map them to individual frames."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "medium",
+      "exit_mid_ratio": 132.45861016545695,
+      "expected_view_robot_visibility": 4,
+      "near_mid_ratio": 49.40015657753013,
+      "prompt_adherence": 4,
+      "seed": 22,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the wedge/ramp mesh seen inside the tube (exterior_fixed@t0/t10, interior_fixed@t0, chase@t0) is intended scene geometry (e.g. a ramp into the pipe) or an unintended artifact could not be determined from stills.",
+        "The exterior_fixed camera does not show the far opening face-on, so I cannot confirm from the images how much daylight is visible through the far opening for that view.",
+        "The tiny pale shape at the centre of the opening in interior_fixed@t20 could be the robot or a lamp/reflection; it is too small to identify with confidence."
+      ]
+    },
+    {
+      "diagnostic_caveats_not_blocking": true,
+      "evidence_sufficiency": "high",
+      "exit_mid_ratio": 130.7050366777999,
+      "expected_view_robot_visibility": 5,
+      "near_mid_ratio": 48.7679919164265,
+      "prompt_adherence": 4,
+      "seed": 33,
+      "status": "abstain",
+      "unresolved_disagreements": [
+        "Whether the pipe is exactly 20 m long with a 1 m inner radius, and whether the 5 cm wall clearance is maintained, cannot be judged from still images.",
+        "The mid-luminance measurement (mid_median ~0.0018) is consistent with the near-black interior frames, but the darkest interior regions are close to the measurement floor, so exact interior shading fidelity is uncertain from these frames alone."
+      ]
+    }
+  ]
+}

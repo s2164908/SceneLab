@@ -1,0 +1,48 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/apartment_v1/catalogue.json",
+    "catalogue_sha256": "51b64b50c3914d6ce3a0a8e4e5d911dc371a9fb441e06c2bac61467d25d1bda2",
+    "goal": "catalogue/apartment_v1/reference/goal.json",
+    "goal_sha256": "db39a8a200985f097a52414b4e69d06512e92278430ff0fa5955b1a196298003",
+    "scene": "catalogue/apartment_v1/reference/scene.json",
+    "scene_sha256": "5fcce83fd3bfdd843a695a7718703fbe473b962c27d0975d2a0cbf4f86133f6f"
+  },
+  "operations": [
+    {
+      "op": "add",
+      "path": "/shell/features/ramp_living",
+      "target": "scene",
+      "value": {
+        "depth_m": 2.4,
+        "kind": "ramp",
+        "pose": {
+          "position": {
+            "x": 5.6,
+            "y": 0.0,
+            "z": 1.75
+          },
+          "yaw_deg": 90.0
+        },
+        "slope_deg": 15.0,
+        "width_m": 1.4
+      },
+      "why": "a 15 degree ramp across the Jackal's run through the living room (the Jackal's own slope limit is 30 degrees)"
+    },
+    {
+      "op": "replace",
+      "path": "/robots/jackal_0/goal",
+      "target": "scene",
+      "value": {
+        "x": 6.4,
+        "y": 0.536,
+        "z": 1.75
+      },
+      "why": "the goal is on the slope, 0.4 m before its top edge, inside the OB-ROBOT goal region (x 6 to 7, z 1 to 2); its y is the slope's height there (2.0 m of run at 15 degrees: 0.536 m), because the first run of this variant had the goal at y = 0 and the NavMesh query found no walkable point within 0.5 m of it (PathPartial at t = 0)"
+    }
+  ],
+  "purpose": "D10b: wheel friction 0.1 on a 15 degree ramp (mu_eff = min(0.1, floor) = 0.1 < tan 15 = 0.27; the control keeps the template's 1.0)",
+  "scene_sha256": "e57709faf01571af8821084a841cac067fbcb614f40ca71c648b71d32d47b0ec",
+  "schema_version": "1.0",
+  "variant": "ramp15"
+}

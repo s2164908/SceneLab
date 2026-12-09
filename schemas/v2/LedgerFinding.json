@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "Dependency": {
+      "additionalProperties": false,
+      "properties": {
+        "fragment_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Fragment Sha256",
+          "type": "string"
+        },
+        "pointer_prefix": {
+          "maxLength": 256,
+          "pattern": "^(/[^/]+)*$",
+          "title": "Pointer Prefix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer_prefix",
+        "fragment_sha256"
+      ],
+      "title": "Dependency",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/LedgerFinding.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A finding as the ledger keeps it.  ``gate`` is the verifier's gate name (DM2a, OB-MOVE,\n...), ``t_first_s`` the first violating episode time, ``pointer_hints`` the blame map's.",
+  "properties": {
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "depends_on": {
+      "items": {
+        "$ref": "#/$defs/Dependency"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Depends On",
+      "type": "array"
+    },
+    "finding_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "gate": {
+      "pattern": "^[A-Za-z0-9_.\\-]{1,32}$",
+      "title": "Gate",
+      "type": "string"
+    },
+    "pointer_hints": {
+      "items": {
+        "maxLength": 256,
+        "pattern": "^(/[^/]+)*$",
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Pointer Hints",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "severity": {
+      "default": "blocking",
+      "enum": [
+        "blocking",
+        "advisory"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "subject_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 8,
+      "title": "Subject Ids",
+      "type": "array"
+    },
+    "t_first_s": {
+      "anyOf": [
+        {
+          "maximum": 32,
+          "minimum": -2,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T First S"
+    }
+  },
+  "required": [
+    "finding_id",
+    "candidate_id",
+    "gate",
+    "depends_on"
+  ],
+  "title": "LedgerFinding",
+  "type": "object"
+}

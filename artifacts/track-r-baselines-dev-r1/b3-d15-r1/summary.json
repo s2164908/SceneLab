@@ -1,0 +1,232 @@
+{
+  "aborted": null,
+  "binding_cap": "wall",
+  "candidates": [
+    {
+      "executed": true,
+      "hard_failures": [
+        "H.dyn_arrival",
+        "H.dyn_blocked_at_start",
+        "H.dyn_robot_penetration",
+        "H.dyn_stuck",
+        "H.dyn_tipover",
+        "H.editmode_tests",
+        "OB-PROX"
+      ],
+      "id": "ef9212d0-7e03-4a9e-8d8d-fdebeacce130",
+      "kind": "root",
+      "round": 0
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "aba8013f-0cab-4aa1-8f35-3a238b93a5db",
+      "kind": "debug",
+      "round": 1
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "ed236655-f380-4edd-9226-d5076c3ac19b",
+      "kind": "debug",
+      "round": 1
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "921a4aec-e8a1-454d-a226-3deea72949ba",
+      "kind": "refine",
+      "round": 2
+    },
+    {
+      "executed": true,
+      "hard_failures": [],
+      "id": "3e1de630-5847-4ddd-8ee1-67faf3c2cdb7",
+      "kind": "debug",
+      "round": 1
+    }
+  ],
+  "cell": "B3",
+  "chains": {
+    "1": {
+      "candidates": [
+        "aba8013f-0cab-4aa1-8f35-3a238b93a5db"
+      ],
+      "executions": 1,
+      "model_calls": 8,
+      "representative": "aba8013f-0cab-4aa1-8f35-3a238b93a5db",
+      "stop": "call share",
+      "usd": "0.048449"
+    },
+    "2": {
+      "candidates": [
+        "ed236655-f380-4edd-9226-d5076c3ac19b",
+        "921a4aec-e8a1-454d-a226-3deea72949ba"
+      ],
+      "executions": 2,
+      "model_calls": 3,
+      "representative": "ed236655-f380-4edd-9226-d5076c3ac19b",
+      "stop": "visible-valid and no higher Q_det in the last step",
+      "usd": "0.014229"
+    },
+    "3": {
+      "candidates": [
+        "3e1de630-5847-4ddd-8ee1-67faf3c2cdb7"
+      ],
+      "executions": 1,
+      "model_calls": 2,
+      "representative": "3e1de630-5847-4ddd-8ee1-67faf3c2cdb7",
+      "stop": "cap: wall",
+      "usd": "0.010492"
+    }
+  },
+  "ended_at": "2026-10-22T18:43:50+00:00",
+  "executions": 4,
+  "model_calls": 13,
+  "model_id": "claude-haiku-5-5",
+  "note": "a dev run: development fixtures, not campaign data",
+  "recompute_problems": [],
+  "rejection_codes": {},
+  "rejections": 0,
+  "replays": {
+    "dvc": {
+      "per_seed": {
+        "11": true,
+        "22": true,
+        "33": true
+      },
+      "valid": true
+    },
+    "dvc_heldout": null,
+    "seeds": {
+      "11": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 3,
+          "movers_shifted": 2,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": -0.004762044649018138,
+              "position_target": [
+                0.998371,
+                0.0635,
+                1.504475
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 0.3586343164829757
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 1.0424,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": -0.0048,
+            "yaw_deg": 0.359
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      },
+      "22": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 3,
+          "movers_shifted": 2,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": 0.04582093798172729,
+              "position_target": [
+                1.015672,
+                0.0635,
+                1.456942
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": -2.1577884595416315
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 0.9524,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": 0.0458,
+            "yaw_deg": -2.158
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      },
+      "33": {
+        "applied": {
+          "controllers": {
+            "jackal_0": "jackal_skid_steer_v1/reference"
+          },
+          "lights_scaled": 3,
+          "movers_shifted": 2,
+          "robots": {
+            "jackal_0": {
+              "body": "jackal_chassis_teleport",
+              "lateral_m": 0.007032842313687317,
+              "position_target": [
+                1.002405,
+                0.0635,
+                1.493391
+              ],
+              "spawn_error_deg": 0.0,
+              "spawn_error_m": 0.0,
+              "yaw_deg": 0.793397973472671
+            }
+          }
+        },
+        "built": true,
+        "controller": "reference",
+        "hard_failures": [],
+        "light_gain": 1.0317,
+        "perturbation": {
+          "jackal_0": {
+            "lateral_m": 0.007,
+            "yaw_deg": 0.793
+          }
+        },
+        "receipt_form": "episode_v2",
+        "seed_set": "dvc"
+      }
+    }
+  },
+  "role_failures": [
+    "evolution: reply names another parent or kind",
+    "evolution: reply names another parent or kind",
+    "evolution: reply names another parent or kind",
+    "evolution: reply names another parent or kind",
+    "evolution: reply names another parent or kind",
+    "evolution: reply names another parent or kind"
+  ],
+  "rounds": 2,
+  "run_id": "e5713c0d-539b-42e5-bf1e-fc0c0412103d",
+  "schema_version": "1.0",
+  "seeded_root": "ef9212d0-7e03-4a9e-8d8d-fdebeacce130",
+  "seeded_root_executed_now": false,
+  "selected": "aba8013f-0cab-4aa1-8f35-3a238b93a5db",
+  "selected_hard_failures": [],
+  "selection_rule": "the best chain by visible gates, then Q_det",
+  "sink_failures": [],
+  "started_at": "2026-10-22T16:30:51+00:00",
+  "stop": "cap: wall",
+  "task_id": "dev-d15-apartment",
+  "track": "R",
+  "usd": "0.073170",
+  "vision": false
+}

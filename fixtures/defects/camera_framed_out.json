@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "defect_id": "camera_framed_out",
+  "defect_class": "framing",
+  "base_fixture": "pipe20",
+  "description": "The exterior camera is raised to y=1.35 at z=24.5 and tilted up (yaw 189, pitch -6), so the bottom of the pipe mouth and most of the emerging robot fall outside the frame. This reproduces the exterior framing defect of the F prompt run's winning scene in the AI visual review of 2026-10-06.",
+  "patches": [
+    {"op": "replace", "json_pointer": "/cameras/2/pose/y", "value": 1.35},
+    {"op": "replace", "json_pointer": "/cameras/2/pose/z", "value": 24.5},
+    {"op": "replace", "json_pointer": "/cameras/2/pose/yaw_deg", "value": 189},
+    {"op": "replace", "json_pointer": "/cameras/2/pose/pitch_deg", "value": -6}
+  ],
+  "designated_metric": "framing_ok",
+  "baseline_value": 1.0,
+  "defect_value": 0.0,
+  "target_value": 1.0,
+  "primary_failing_gate": "visual_framing_clean",
+  "hidden_from_agents": true
+}

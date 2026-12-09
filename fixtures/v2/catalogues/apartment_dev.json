@@ -1,0 +1,288 @@
+{
+  "schema_version": "2.0",
+  "catalogue_id": "apartment_dev_v0",
+  "family": "apartment_v1",
+  "placeholder": true,
+  "assets": {
+    "kitchen_table": {
+      "size_m": {
+        "x": 1.2,
+        "y": 0.75,
+        "z": 0.8
+      },
+      "material_variants": [
+        "oak",
+        "white"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 30.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "oak"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "chair": {
+      "size_m": {
+        "x": 0.45,
+        "y": 0.9,
+        "z": 0.45
+      },
+      "material_variants": [
+        "oak",
+        "black"
+      ],
+      "default_physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 5.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "oak"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "mug": {
+      "size_m": {
+        "x": 0.1,
+        "y": 0.12,
+        "z": 0.1
+      },
+      "material_variants": [
+        "white",
+        "blue"
+      ],
+      "default_physics": {
+        "role": "dynamic_prop",
+        "mass_kg": 0.3,
+        "material": "ceramic_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "default_nav": {
+        "role": "ignored"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "cleaning_cart": {
+      "size_m": {
+        "x": 0.6,
+        "y": 0.9,
+        "z": 1.0
+      },
+      "material_variants": [
+        "grey"
+      ],
+      "default_physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 25.0,
+        "material": "metal_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "grey"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "kitchen_counter": {
+      "size_m": {
+        "x": 1.0,
+        "y": 0.9,
+        "z": 0.6
+      },
+      "material_variants": [
+        "white",
+        "oak"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 60.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "fridge": {
+      "size_m": {
+        "x": 0.7,
+        "y": 1.8,
+        "z": 0.65
+      },
+      "material_variants": [
+        "white",
+        "steel"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 70.0,
+        "material": "metal_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "wall_shelf": {
+      "size_m": {
+        "x": 0.8,
+        "y": 0.3,
+        "z": 0.25
+      },
+      "material_variants": [
+        "oak"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 4.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "oak"
+      },
+      "default_nav": {
+        "role": "ignored"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    },
+    "door_leaf": {
+      "size_m": {
+        "x": 0.9,
+        "y": 2.0,
+        "z": 0.05
+      },
+      "material_variants": [
+        "white"
+      ],
+      "default_physics": {
+        "role": "kinematic_mover",
+        "mass_kg": 15.0,
+        "material": "wood_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "white"
+      },
+      "default_nav": {
+        "role": "obstacle_carving"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": -0.45
+    },
+    "planter": {
+      "size_m": {
+        "x": 0.5,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "material_variants": [
+        "terracotta"
+      ],
+      "default_physics": {
+        "role": "static",
+        "mass_kg": 20.0,
+        "material": "ceramic_v1"
+      },
+      "default_render": {
+        "cast_shadows": "on",
+        "receive_shadows": true,
+        "material_variant": "terracotta"
+      },
+      "default_nav": {
+        "role": "obstacle_static"
+      },
+      "licence_tier": "tier1",
+      "hinge_offset_x_m": null
+    }
+  },
+  "physics_materials": {
+    "wood_v1": {
+      "dynamic_friction": 0.5,
+      "static_friction": 0.6,
+      "bounciness": 0.0
+    },
+    "metal_v1": {
+      "dynamic_friction": 0.4,
+      "static_friction": 0.5,
+      "bounciness": 0.0
+    },
+    "ceramic_v1": {
+      "dynamic_friction": 0.5,
+      "static_friction": 0.6,
+      "bounciness": 0.1
+    },
+    "rubber_v1": {
+      "dynamic_friction": 0.9,
+      "static_friction": 1.0,
+      "bounciness": 0.2
+    }
+  },
+  "tiles": [],
+  "tile_size_m": null,
+  "pipe_materials": [],
+  "robot_prefabs": {
+    "jackal_ab_v1": {
+      "half_width_m": 0.21,
+      "length_m": 0.51,
+      "height_m": 0.25,
+      "drivers": [
+        "jackal_skid_steer_v1",
+        "jackal_wheelcollider_v1",
+        "jackal_kinematic_v1"
+      ]
+    },
+    "humanoid_kin_v1": {
+      "half_width_m": 0.25,
+      "length_m": 0.3,
+      "height_m": 1.8,
+      "drivers": [
+        "humanoid_navmesh_cc_v1"
+      ]
+    }
+  },
+  "layers": [
+    "shell",
+    "floor",
+    "furniture"
+  ]
+}

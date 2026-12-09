@@ -1,0 +1,60 @@
+{
+  "budget": {
+    "candidate_cap": 12,
+    "debug_descendants_per_root": 2,
+    "exploration_rounds": 3,
+    "inference_usd": 10.0,
+    "model_concurrency": 2,
+    "unity_worker_s": 2700,
+    "wall_time_s": 3600
+  },
+  "caps_held": true,
+  "check": "WS2 item 7 / T06: a real single-worker run while Redis is flushed and restarted",
+  "event_ids_unique": true,
+  "events": 19,
+  "inference_usd_spent": 0.0,
+  "revisions_contiguous": true,
+  "run_id": "a257c256-af3c-4c57-9887-eff99d745f2a",
+  "run_status": "ACCEPTED",
+  "timeline": [
+    {
+      "at": "2026-10-14T05:57:55.005789+00:00",
+      "event": "run and watchdog started"
+    },
+    {
+      "at": "2026-10-14T05:58:17.844376+00:00",
+      "dbsize": "0",
+      "editors": 1,
+      "event": "editor running; Redis keys before the loss"
+    },
+    {
+      "at": "2026-10-14T05:58:17.872244+00:00",
+      "event": "FLUSHALL",
+      "reply": "OK"
+    },
+    {
+      "at": "2026-10-14T05:58:18.366419+00:00",
+      "code": 0,
+      "dbsize": "0",
+      "event": "docker restart scenelab-redis"
+    },
+    {
+      "at": "2026-10-14T05:58:43.477307+00:00",
+      "dbsize": "0",
+      "event": "Redis keys after two watchdog cycles",
+      "watchdog_alive": true
+    },
+    {
+      "at": "2026-10-14T06:07:07.799714+00:00",
+      "code": 0,
+      "event": "run finished"
+    },
+    {
+      "at": "2026-10-14T06:07:19.799824+00:00",
+      "dbsize": "0",
+      "event": "Redis keys at the end",
+      "watchdog_alive": true
+    }
+  ],
+  "worker_seconds": 544.9203239670023
+}

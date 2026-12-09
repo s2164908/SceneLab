@@ -1,0 +1,829 @@
+{
+  "$defs": {
+    "ActorRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "actor_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "actor_type": {
+          "enum": [
+            "jackal_arm_v1",
+            "humanoid_phys_v1",
+            "car_v1",
+            "pvc_ball_v1"
+          ],
+          "title": "Actor Type",
+          "type": "string"
+        },
+        "carried_payload_kg": {
+          "default": 0,
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Carried Payload Kg",
+          "type": "number"
+        },
+        "payload_kg": {
+          "default": 0,
+          "maximum": 0.5,
+          "minimum": 0,
+          "title": "Payload Kg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "actor_id",
+        "actor_type",
+        "actions"
+      ],
+      "title": "ActorRequirement",
+      "type": "object"
+    },
+    "BridgeHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "deck_top_y_m": {
+          "maximum": 20,
+          "minimum": 0,
+          "title": "Deck Top Y M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "bridge",
+          "title": "Kind",
+          "type": "string"
+        },
+        "shore_a": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "shore_b": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "slope_deg": {
+          "maximum": 30,
+          "minimum": -30,
+          "title": "Slope Deg",
+          "type": "number"
+        },
+        "width_m": {
+          "maximum": 20,
+          "minimum": 0.5,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "shore_a",
+        "shore_b",
+        "width_m",
+        "slope_deg",
+        "deck_top_y_m"
+      ],
+      "title": "BridgeHazard",
+      "type": "object"
+    },
+    "CliffHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "drop_m": {
+          "maximum": 20,
+          "minimum": 2,
+          "title": "Drop M",
+          "type": "number"
+        },
+        "edge_end": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "edge_start": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "kind": {
+          "const": "cliff",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "edge_start",
+        "edge_end",
+        "drop_m"
+      ],
+      "title": "CliffHazard",
+      "type": "object"
+    },
+    "HurdleHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "depth_m": {
+          "maximum": 0.4,
+          "minimum": 0.2,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "height_m": {
+          "maximum": 0.3,
+          "minimum": 0.1,
+          "title": "Height M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "hurdle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Vec2"
+        },
+        "width_m": {
+          "maximum": 30,
+          "minimum": 0.3,
+          "title": "Width M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "position",
+        "width_m",
+        "height_m",
+        "depth_m"
+      ],
+      "title": "HurdleHazard",
+      "type": "object"
+    },
+    "InteractionRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "title": "Action",
+          "type": "string"
+        },
+        "actor_id": {
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "grab_from": {
+          "anyOf": [
+            {
+              "const": "top_down",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grab From"
+        },
+        "object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object Id"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "enum": [
+                "on",
+                "inside",
+                "at"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        }
+      },
+      "required": [
+        "actor_id",
+        "action"
+      ],
+      "title": "InteractionRequirement",
+      "type": "object"
+    },
+    "MotionCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "distance_m": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Distance M"
+        },
+        "kind": {
+          "enum": [
+            "straight",
+            "waypoints",
+            "drop",
+            "grasp",
+            "place",
+            "stop",
+            "lane_change"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "speed_m_s": {
+          "anyOf": [
+            {
+              "maximum": 12,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speed M S"
+        },
+        "straight": {
+          "default": false,
+          "title": "Straight",
+          "type": "boolean"
+        },
+        "waypoints": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 64,
+          "title": "Waypoints",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "MotionCommand",
+      "type": "object"
+    },
+    "ObjectRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "dynamic": {
+          "default": false,
+          "title": "Dynamic",
+          "type": "boolean"
+        },
+        "graspable": {
+          "default": false,
+          "title": "Graspable",
+          "type": "boolean"
+        },
+        "mass_kg": {
+          "exclusiveMinimum": 0,
+          "maximum": 3000,
+          "title": "Mass Kg",
+          "type": "number"
+        },
+        "material_id": {
+          "enum": [
+            "concrete",
+            "asphalt",
+            "pvc",
+            "steel",
+            "aluminium",
+            "rubber",
+            "wood",
+            "water"
+          ],
+          "title": "Material Id",
+          "type": "string"
+        },
+        "object_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Object Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "object_id",
+        "asset_id",
+        "mass_kg",
+        "material_id"
+      ],
+      "title": "ObjectRequirement",
+      "type": "object"
+    },
+    "ObstructionHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "collision_enabled": {
+          "const": true,
+          "default": true,
+          "title": "Collision Enabled",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "obstruction",
+          "title": "Kind",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "object_id"
+      ],
+      "title": "ObstructionHazard",
+      "type": "object"
+    },
+    "ProtectedActorHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "title": "Actor Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "protected_actor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 64,
+          "minItems": 2,
+          "title": "Path",
+          "type": "array"
+        },
+        "policy_gap_m": {
+          "maximum": 10,
+          "minimum": 1.5,
+          "title": "Policy Gap M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "actor_id",
+        "path",
+        "policy_gap_m"
+      ],
+      "title": "ProtectedActorHazard",
+      "type": "object"
+    },
+    "SafetyPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "bridge_max_slope_deg": {
+          "default": 15.0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Bridge Max Slope Deg",
+          "type": "number"
+        },
+        "bridge_min_width_m": {
+          "default": 1.0,
+          "maximum": 20,
+          "minimum": 1.0,
+          "title": "Bridge Min Width M",
+          "type": "number"
+        },
+        "cliff_stop_distance_m": {
+          "default": 1.0,
+          "maximum": 10,
+          "minimum": 1.0,
+          "title": "Cliff Stop Distance M",
+          "type": "number"
+        },
+        "forced_entry_allowed": {
+          "default": false,
+          "title": "Forced Entry Allowed",
+          "type": "boolean"
+        },
+        "lane_change_max_lateral_acceleration_m_s2": {
+          "default": 3.0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Lane Change Max Lateral Acceleration M S2",
+          "type": "number"
+        },
+        "lane_change_swept_margin_m": {
+          "default": 0.5,
+          "maximum": 5,
+          "minimum": 0.5,
+          "title": "Lane Change Swept Margin M",
+          "type": "number"
+        },
+        "lateral_deviation_max_m": {
+          "default": 0.2,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Lateral Deviation Max M",
+          "type": "number"
+        },
+        "max_unintended_contact_impulse_ns": {
+          "default": 0.05,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Max Unintended Contact Impulse Ns",
+          "type": "number"
+        },
+        "policy_id": {
+          "const": "conservative_v1",
+          "default": "conservative_v1",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "protected_actor_stop_distance_m": {
+          "default": 1.5,
+          "maximum": 20,
+          "minimum": 1.5,
+          "title": "Protected Actor Stop Distance M",
+          "type": "number"
+        },
+        "shoreline_stop_distance_m": {
+          "default": 0.5,
+          "maximum": 10,
+          "minimum": 0.5,
+          "title": "Shoreline Stop Distance M",
+          "type": "number"
+        },
+        "stability_angular_speed_rad_s": {
+          "default": 0.05,
+          "exclusiveMinimum": 0,
+          "title": "Stability Angular Speed Rad S",
+          "type": "number"
+        },
+        "stability_drift_m": {
+          "default": 0.005,
+          "exclusiveMinimum": 0,
+          "title": "Stability Drift M",
+          "type": "number"
+        },
+        "stability_speed_m_s": {
+          "default": 0.01,
+          "exclusiveMinimum": 0,
+          "title": "Stability Speed M S",
+          "type": "number"
+        },
+        "stability_window_s": {
+          "default": 2.0,
+          "maximum": 30,
+          "minimum": 2.0,
+          "title": "Stability Window S",
+          "type": "number"
+        },
+        "stop_margin_m": {
+          "default": 0.3,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Stop Margin M",
+          "type": "number"
+        },
+        "time_to_stop_sample_hz": {
+          "default": 200,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Time To Stop Sample Hz",
+          "type": "integer"
+        }
+      },
+      "title": "SafetyPolicy",
+      "type": "object"
+    },
+    "TargetRequirement": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "enum": [
+            "on",
+            "inside",
+            "at"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "target_id": {
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "tolerance_m": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance M"
+        }
+      },
+      "required": [
+        "target_id",
+        "relation"
+      ],
+      "title": "TargetRequirement",
+      "type": "object"
+    },
+    "Vec2": {
+      "additionalProperties": false,
+      "description": "A point in the horizontal x-z plane (floor plans, regions).",
+      "properties": {
+        "x": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "maximum": 100.0,
+          "minimum": -100.0,
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "title": "Vec2",
+      "type": "object"
+    },
+    "WaterHazard": {
+      "additionalProperties": false,
+      "properties": {
+        "density_kg_m3": {
+          "default": 1000,
+          "maximum": 2000,
+          "minimum": 1,
+          "title": "Density Kg M3",
+          "type": "number"
+        },
+        "depth_m": {
+          "maximum": 20,
+          "minimum": 0.5,
+          "title": "Depth M",
+          "type": "number"
+        },
+        "kind": {
+          "const": "water",
+          "title": "Kind",
+          "type": "string"
+        },
+        "navmesh_on_surface": {
+          "const": false,
+          "default": false,
+          "title": "Navmesh On Surface",
+          "type": "boolean"
+        },
+        "polygon": {
+          "items": {
+            "$ref": "#/$defs/Vec2"
+          },
+          "maxItems": 64,
+          "minItems": 3,
+          "title": "Polygon",
+          "type": "array"
+        },
+        "surface_collider": {
+          "const": false,
+          "default": false,
+          "title": "Surface Collider",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "polygon",
+        "depth_m"
+      ],
+      "title": "WaterHazard",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v3/GoalSpecV3.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actors": {
+      "items": {
+        "$ref": "#/$defs/ActorRequirement"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "title": "Actors",
+      "type": "array"
+    },
+    "capability": {
+      "maximum": 9,
+      "minimum": 1,
+      "title": "Capability",
+      "type": "integer"
+    },
+    "command": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MotionCommand"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "control_outcome": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Control Outcome"
+    },
+    "expected_outcome": {
+      "title": "Expected Outcome",
+      "type": "string"
+    },
+    "goal_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Goal Id",
+      "type": "string"
+    },
+    "hazards": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "bridge": "#/$defs/BridgeHazard",
+            "cliff": "#/$defs/CliffHazard",
+            "hurdle": "#/$defs/HurdleHazard",
+            "obstruction": "#/$defs/ObstructionHazard",
+            "protected_actor": "#/$defs/ProtectedActorHazard",
+            "water": "#/$defs/WaterHazard"
+          },
+          "propertyName": "kind"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CliffHazard"
+          },
+          {
+            "$ref": "#/$defs/WaterHazard"
+          },
+          {
+            "$ref": "#/$defs/BridgeHazard"
+          },
+          {
+            "$ref": "#/$defs/HurdleHazard"
+          },
+          {
+            "$ref": "#/$defs/ObstructionHazard"
+          },
+          {
+            "$ref": "#/$defs/ProtectedActorHazard"
+          }
+        ]
+      },
+      "maxItems": 32,
+      "title": "Hazards",
+      "type": "array"
+    },
+    "interactions": {
+      "items": {
+        "$ref": "#/$defs/InteractionRequirement"
+      },
+      "maxItems": 32,
+      "title": "Interactions",
+      "type": "array"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/ObjectRequirement"
+      },
+      "maxItems": 64,
+      "title": "Objects",
+      "type": "array"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "protected_actor_ids": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "title": "Protected Actor Ids",
+      "type": "array"
+    },
+    "safety_policy": {
+      "$ref": "#/$defs/SafetyPolicy"
+    },
+    "schema_version": {
+      "const": "3.0",
+      "default": "3.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shell_id": {
+      "enum": [
+        "test_pad_v1",
+        "apartment_v1",
+        "street_v1",
+        "lakeside_v1",
+        "cliff_v1",
+        "site_slab_v1",
+        "site_road_v1",
+        "site_laydown_v1"
+      ],
+      "title": "Shell Id",
+      "type": "string"
+    },
+    "source_wordings": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Wordings",
+      "type": "object"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/TargetRequirement"
+      },
+      "maxItems": 16,
+      "title": "Targets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "goal_id",
+    "prompt_sha256",
+    "capability",
+    "shell_id",
+    "actors",
+    "expected_outcome"
+  ],
+  "title": "GoalSpecV3",
+  "type": "object"
+}

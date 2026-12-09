@@ -1,0 +1,23 @@
+{
+  "attention_reasons": [
+    "harness_defect"
+  ],
+  "functional_policy": "everything_else_is_functional_and_final",
+  "max_retries": 2,
+  "policy_id": "stage31_infra_policy_v1",
+  "resume_from_last_completed_step": true,
+  "retryable_reasons": [
+    "display_unavailable",
+    "provider_outage",
+    "suite_timeout",
+    "unity_crash",
+    "worker_fault"
+  ],
+  "schema": "scenelab.stage31.infra-policy/v1",
+  "watchdog": {
+    "job_timeout_s": 230.7,
+    "load_s": 104.1,
+    "rule": "p99.9 x 1.5",
+    "status": "frozen"
+  }
+}

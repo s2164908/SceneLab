@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "Retrieved": {
+      "additionalProperties": false,
+      "properties": {
+        "exemplar_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Exemplar Id",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 200,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "exemplar_id",
+        "score",
+        "rationale"
+      ],
+      "title": "Retrieved",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/TemplateRetrieval.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "03 §12's ``TemplateRetrieval``: the arm, the fragments in the order shown (EX-ret: most similar\nlast) and an abstention when the pool has fewer than ``k`` fragments.",
+  "properties": {
+    "abstain": {
+      "default": false,
+      "title": "Abstain",
+      "type": "boolean"
+    },
+    "arm": {
+      "enum": [
+        "EX-none",
+        "EX-rand",
+        "EX-ret"
+      ],
+      "title": "Arm",
+      "type": "string"
+    },
+    "exemplars": {
+      "items": {
+        "$ref": "#/$defs/Retrieved"
+      },
+      "maxItems": 16,
+      "title": "Exemplars",
+      "type": "array"
+    }
+  },
+  "required": [
+    "arm",
+    "exemplars"
+  ],
+  "title": "TemplateRetrieval",
+  "type": "object"
+}

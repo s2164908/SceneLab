@@ -1,0 +1,57 @@
+{
+  "depends_on_the_freeze": "the layout and catalogue hashes of the reference (W4, G1c); everything else is the reference's",
+  "derived_from": {
+    "catalogue": "catalogue/street_yard_v1/catalogue.json",
+    "catalogue_sha256": "88188a5d26542034c2454343d26719f616a23647c5450b1841f7643a614e0fa9",
+    "goal": "catalogue/street_yard_v1/reference/goal.json",
+    "goal_sha256": "1d500da5bbfd4cc756c44a74afd9eb2cbc6c6cfb5553e69d5802a928582e0958",
+    "scene": "catalogue/street_yard_v1/reference/scene.json",
+    "scene_sha256": "6f0786d02cc8f5328eb117271090e951eff4186afc7d008192e83c7992ed58a2"
+  },
+  "operations": [
+    {
+      "op": "add",
+      "path": "/objects/lamp_rr2",
+      "target": "scene",
+      "value": {
+        "asset_id": "street_light",
+        "motion": {
+          "keyframes": [],
+          "kind": "none"
+        },
+        "nav": {
+          "role": "obstacle_static"
+        },
+        "physics": {
+          "mass_kg": 80.0,
+          "material": "metal_v1",
+          "role": "static"
+        },
+        "render": {
+          "cast_shadows": "on",
+          "material_variant": "default",
+          "receive_shadows": true
+        },
+        "support": {
+          "kind": "floor",
+          "ref_id": null
+        },
+        "transform": {
+          "position": {
+            "x": 6.548,
+            "y": 0.0,
+            "z": 7.452
+          },
+          "uniform_scale": 1.0,
+          "yaw_deg": 135.0
+        },
+        "zone_id": "z_yard"
+      },
+      "why": "05 section 9.2's D11 numbers, as the plan writes them: the post's box face nearest the turn vertex (6.0, 8.0) is 0.3 m from it, towards the turn's outside (south-east, yaw 135, its 0.95 m side pointing away), so it is 0.30 m from both legs (outside the 0.26 m straight corridor) and inside the 0.334 m in-place turn sweep; fixed without any run. At the Jackal's 0.455 m NavMesh radius (DEC-46, after the plan's numbers) a baked post 0.30 m from the vertex puts the waypoint inside its erosion: whether this control still plans through the vertex is not known, since a held-out fixture is not run before the end"
+    }
+  ],
+  "purpose": "RR2 (reserve, D11's class, held out): a lamp post near the first turn vertex; this variant bakes it (the control), the seeded root leaves it out of the bake",
+  "scene_sha256": "7350ae38115e8a379bd7097792c41ba725e674863b1ce8691bfbac5e60cf4745",
+  "schema_version": "1.0",
+  "variant": "lamppost"
+}

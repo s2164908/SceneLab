@@ -1,0 +1,155 @@
+{
+  "before_kill": {
+    "editors": [
+      {
+        "args": "/home/user/Unity/Hub/Editor/6000.3.25f1/Editor/Unity -force-vulkan -batchmode -quit -projectPath /home/user/Dev/proj",
+        "pgid": 948532,
+        "pid": 948532,
+        "sid": 948532
+      }
+    ],
+    "guards": [
+      {
+        "args": "/home/user/Dev/projects/SceneLab/.claude/worktrees/a2/.venv/bin/python -I /home/user/Dev/projects/SceneLab/.claude/w",
+        "pgid": 948533,
+        "pid": 948533,
+        "sid": 948533
+      }
+    ],
+    "jobs": [
+      {
+        "attempt": 1,
+        "committed": false,
+        "error_code": null,
+        "fencing_token": 1,
+        "id": "e6fa3161-a70b-5717-a38e-20d0ee66f4d8",
+        "kind": "reference",
+        "lease_expires_at": "2026-10-14T13:55:15.871216+11:00",
+        "lease_owner": "pipeline-worker-01",
+        "manifest_attempt": null,
+        "manifest_token": null,
+        "seed": 11,
+        "status": "RUNNING"
+      }
+    ]
+  },
+  "check": "WS2 item 9: the driver of a real run is killed (SIGKILL) while its editor runs",
+  "jobs_final": [
+    {
+      "attempt": 2,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 3,
+      "id": "e6fa3161-a70b-5717-a38e-20d0ee66f4d8",
+      "kind": "reference",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "2",
+      "manifest_token": "3",
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "91b37283-43bb-4c81-84aa-23d9dc531df7",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 11,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "e12238b2-1d3a-4994-a4f6-94fba6c4cefc",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 22,
+      "status": "SUCCEEDED"
+    },
+    {
+      "attempt": 1,
+      "committed": true,
+      "error_code": null,
+      "fencing_token": 1,
+      "id": "6de20648-10ab-4b65-87d8-d7276a1b5e1b",
+      "kind": "final_replay",
+      "lease_expires_at": null,
+      "lease_owner": null,
+      "manifest_attempt": "1",
+      "manifest_token": "1",
+      "seed": 33,
+      "status": "SUCCEEDED"
+    }
+  ],
+  "no_orphaned_editor": true,
+  "run_final": {
+    "cancel_requested": false,
+    "created_at": "2026-10-14T13:54:30.655750+11:00",
+    "id": "bea17505-9c48-43ec-8685-be33aae0e529",
+    "status": "ACCEPTED",
+    "terminal_reason": null
+  },
+  "run_id": "bea17505-9c48-43ec-8685-be33aae0e529",
+  "timeline": [
+    {
+      "at": "2026-10-14T02:54:29.696535+00:00",
+      "driver_pid": 948503,
+      "event": "driver started",
+      "uv_pid": 948497
+    },
+    {
+      "at": "2026-10-14T02:54:31.037501+00:00",
+      "editors": [
+        {
+          "args": "/home/user/Unity/Hub/Editor/6000.3.25f1/Editor/Unity -force-vulkan -batchmode -quit -projectPath /home/user/Dev/proj",
+          "pgid": 948532,
+          "pid": 948532,
+          "sid": 948532
+        }
+      ],
+      "event": "editor running",
+      "guards": [
+        {
+          "args": "/home/user/Dev/projects/SceneLab/.claude/worktrees/a2/.venv/bin/python -I /home/user/Dev/projects/SceneLab/.claude/w",
+          "pgid": 948533,
+          "pid": 948533,
+          "sid": 948533
+        }
+      ],
+      "run_id": "bea17505-9c48-43ec-8685-be33aae0e529"
+    },
+    {
+      "at": "2026-10-14T02:54:46.119112+00:00",
+      "event": "driver SIGKILL",
+      "pid": 948503
+    },
+    {
+      "at": "2026-10-14T02:54:48.174470+00:00",
+      "editors": [],
+      "event": "editors after the kill",
+      "guards": [],
+      "stopped": true
+    },
+    {
+      "at": "2026-10-14T02:55:28.224149+00:00",
+      "code": 0,
+      "event": "recover-run started (exit code recorded when it finished)"
+    },
+    {
+      "at": "2026-10-14T03:03:51.366131+00:00",
+      "code": 0,
+      "event": "run --resume exit"
+    }
+  ]
+}

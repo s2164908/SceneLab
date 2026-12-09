@@ -1,0 +1,329 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13146,
+      "output_tokens": 8353,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/jackal\",\"required_views\":[\"doorway_fixed\"],\"protected_ids\":[\"jackal_0\",\"cart_a\",\"cart_b\"],\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"jackal_0\",\"collection\":\"robots\"},{\"kind\":\"required_entity\",\"id\":\"kitchen\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"hall\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"store_room\",\"collection\":\"rooms\"},{\"kind\":\"required_entity\",\"id\":\"kitchen_east_window\",\"collection\":\"openings\"},{\"kind\":\"required_entity\",\"id\":\"fridge\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_fridge_large\"]},{\"kind\":\"required_entity\",\"id\":\"stove\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_stove\"]},{\"kind\":\"required_entity\",\"id\":\"kitchen_cabinet\",\"collection\":\"objects\",\"asset_ids\":[\"kitchen_cabinet_drawer\"]},{\"kind\":\"required_entity\",\"id\":\"trashcan\",\"collection\":\"objects\",\"asset_ids\":[\"trashcan\"]},{\"kind\":\"required_entity\",\"id\":\"bookcase_low\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_open_low\"]},{\"kind\":\"required_entity\",\"id\":\"plant\",\"collection\":\"objects\",\"asset_ids\":[\"plant_small1\"]},{\"kind\":\"required_entity\",\"id\":\"box_a\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"box_b\",\"collection\":\"objects\",\"asset_ids\":[\"cardboard_box_open\"]},{\"kind\":\"required_entity\",\"id\":\"cart_a\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]},{\"kind\":\"required_entity\",\"id\":\"cart_b\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]}],\"relations\":[{\"kind\":\"near\",\"a\":\"jackal_0\",\"b\":\"fridge\"},{\"kind\":\"near\",\"a\":\"stove\",\"b\":\"kitchen_cabinet\"},{\"kind\":\"near\",\"a\":\"box_a\",\"b\":\"box_b\"},{\"kind\":\"on\",\"a\":\"plant\",\"b\":\"bookcase_low\"}],\"relation_wordings\":[\"by\",\"next to\",\"side by side\",\"on top\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"prefab_id\":\"jackal_ab_v1\",\"start_region\":{\"min_x\":0.5,\"min_z\":0.5,\"max_x\":1.5,\"max_z\":1.5},\"goal_region\":{\"min_x\":13.0,\"min_z\":0.5,\"max_x\":15.0,\"max_z\":2.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"cart_a\",\"cart_b\"],\"params\":{\"robot_id\":\"jackal_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"trashcan\",\"bookcase_low\"],\"params\":{\"robot_id\":\"jackal_0\",\"max_distance_m\":0.68,\"min_count\":2}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":90,\"elevation_deg\":30}}},{\"id\":\"OB-SHADOW\",\"subject_ids\":[\"jackal_0\"],\"params\":{\"camera\":\"doorway_fixed\"}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"jackal_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]},{\"kind\":\"shadow_visible\",\"subject_ids\":[\"jackal_0\"],\"camera\":\"doorway_fixed\"}]}",
+      "usd": "0.005492"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "jackal_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      },
+      {
+        "camera": "doorway_fixed",
+        "kind": "shadow_visible",
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "39b68dcd-a87e-4d72-ba75-64e61fea2fd4",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "jackal_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "kitchen",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "hall",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "store_room",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "kitchen_east_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_fridge_large"
+        ],
+        "collection": "objects",
+        "id": "fridge",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_stove"
+        ],
+        "collection": "objects",
+        "id": "stove",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "kitchen_cabinet_drawer"
+        ],
+        "collection": "objects",
+        "id": "kitchen_cabinet",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "trashcan"
+        ],
+        "collection": "objects",
+        "id": "trashcan",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_open_low"
+        ],
+        "collection": "objects",
+        "id": "bookcase_low",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "plant_small1"
+        ],
+        "collection": "objects",
+        "id": "plant",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_open"
+        ],
+        "collection": "objects",
+        "id": "box_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cardboard_box_open"
+        ],
+        "collection": "objects",
+        "id": "box_b",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cart_a",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cart_b",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 15.0,
+            "max_z": 2.5,
+            "min_x": 13.0,
+            "min_z": 0.5
+          },
+          "payload_required": false,
+          "prefab_id": "jackal_ab_v1",
+          "start_region": {
+            "max_x": 1.5,
+            "max_z": 1.5,
+            "min_x": 0.5,
+            "min_z": 0.5
+          }
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "cart_a",
+          "cart_b"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.68,
+          "min_count": 2,
+          "robot_id": "jackal_0"
+        },
+        "subject_ids": [
+          "trashcan",
+          "bookcase_low"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 90.0,
+            "elevation_deg": 30.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      },
+      {
+        "id": "OB-SHADOW",
+        "params": {
+          "camera": "doorway_fixed"
+        },
+        "subject_ids": [
+          "jackal_0"
+        ]
+      }
+    ],
+    "prompt_sha256": "649e8c374e182596d0fc70ca252bb40e3fd9d70c2b89e62fcf651025127f0988",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "jackal_0",
+      "cart_a",
+      "cart_b"
+    ],
+    "relations": [
+      {
+        "a": "jackal_0",
+        "b": "fridge",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "stove",
+        "b": "kitchen_cabinet",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "box_a",
+        "b": "box_b",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "plant",
+        "b": "bookcase_low",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "doorway_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/jackal"
+  },
+  "input_tokens": 13146,
+  "label": "G-AJ-05",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "doorway"
+    }
+  ],
+  "output_tokens": 8353,
+  "placeholders": [
+    {
+      "path": "/obligations/2/params/max_distance_m",
+      "placeholder_for": "operator item 19: OB-PROX's close-pass distance for objects",
+      "value": 0.68
+    }
+  ],
+  "relations_from_table": [
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 0,
+      "wording": "by"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "next to"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "side by side"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 3,
+      "wording": "on top"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "On a bright morning, with sun pouring through the east window of the kitchen, the Jackal leaves its charging spot by the fridge and drives through the hall to the store room at the back. Two cleaning carts are on the move: one rolls out of the store room and across the hall, the other crosses the kitchen behind the robot. The kitchen has the fridge and a stove next to a kitchen cabinet with drawers; the hall is lined with a trash can and a low open bookcase with a small plant on top; in the store room two open cardboard boxes sit side by side. The robot has to pass close to the trash can and the low bookcase, and its shadow should be visible from the doorway camera.",
+  "task_prompt_sha256": "649e8c374e182596d0fc70ca252bb40e3fd9d70c2b89e62fcf651025127f0988",
+  "usd": "0.005492"
+}

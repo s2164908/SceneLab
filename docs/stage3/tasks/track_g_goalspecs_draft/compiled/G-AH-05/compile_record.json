@@ -1,0 +1,364 @@
+{
+  "attempts": [
+    {
+      "error": null,
+      "input_tokens": 13125,
+      "output_tokens": 11764,
+      "raw": "{\"schema_version\":\"2.0\",\"family\":\"apartment_v1\",\"test_profile\":\"room/humanoid\",\"required_views\":[\"room_fixed\"],\"protected_ids\":[\"hum_0\",\"cleaning_cart\",\"entry_ramp\"],\"protected_feature_ranges\":{},\"hard_constraints\":[{\"kind\":\"required_entity\",\"id\":\"living_room\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"study\",\"collection\":\"rooms\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"nw_window\",\"collection\":\"openings\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"hum_0\",\"collection\":\"robots\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"entry_ramp\",\"collection\":\"features\",\"asset_ids\":[]},{\"kind\":\"required_entity\",\"id\":\"lounge_sofa\",\"collection\":\"objects\",\"asset_ids\":[\"lounge_sofa\"]},{\"kind\":\"required_entity\",\"id\":\"armchair\",\"collection\":\"objects\",\"asset_ids\":[\"armchair_01\"]},{\"kind\":\"required_entity\",\"id\":\"round_table\",\"collection\":\"objects\",\"asset_ids\":[\"table_round\"]},{\"kind\":\"required_entity\",\"id\":\"round_table_chair_1\",\"collection\":\"objects\",\"asset_ids\":[\"chair\"]},{\"kind\":\"required_entity\",\"id\":\"round_table_chair_2\",\"collection\":\"objects\",\"asset_ids\":[\"chair\"]},{\"kind\":\"required_entity\",\"id\":\"television\",\"collection\":\"objects\",\"asset_ids\":[\"television_modern\"]},{\"kind\":\"required_entity\",\"id\":\"tv_cabinet\",\"collection\":\"objects\",\"asset_ids\":[\"cabinet_television\"]},{\"kind\":\"required_entity\",\"id\":\"living_rug\",\"collection\":\"objects\",\"asset_ids\":[\"rug_rectangle\",\"rug_round\"]},{\"kind\":\"required_entity\",\"id\":\"study_desk\",\"collection\":\"objects\",\"asset_ids\":[\"desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_chair\",\"collection\":\"objects\",\"asset_ids\":[\"chair_desk\"]},{\"kind\":\"required_entity\",\"id\":\"desk_lamp\",\"collection\":\"objects\",\"asset_ids\":[\"lamp_square_table\"]},{\"kind\":\"required_entity\",\"id\":\"wide_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_closed_wide\"]},{\"kind\":\"required_entity\",\"id\":\"open_bookcase\",\"collection\":\"objects\",\"asset_ids\":[\"bookcase_open\"]},{\"kind\":\"required_entity\",\"id\":\"planter_box\",\"collection\":\"objects\",\"asset_ids\":[\"planter_box_01\"]},{\"kind\":\"required_entity\",\"id\":\"cleaning_cart\",\"collection\":\"objects\",\"asset_ids\":[\"cleaning_cart\"]}],\"relations\":[{\"kind\":\"on\",\"a\":\"television\",\"b\":\"tv_cabinet\"},{\"kind\":\"near\",\"a\":\"round_table_chair_1\",\"b\":\"round_table\"},{\"kind\":\"near\",\"a\":\"round_table_chair_2\",\"b\":\"round_table\"},{\"kind\":\"near\",\"a\":\"desk_chair\",\"b\":\"study_desk\"},{\"kind\":\"on\",\"a\":\"desk_lamp\",\"b\":\"study_desk\"}],\"relation_wordings\":[\"on\",\"with\",\"with\",\"with\",\"with\"],\"obligations\":[{\"id\":\"OB-ROBOT\",\"subject_ids\":[\"hum_0\"],\"params\":{\"prefab_id\":\"humanoid_kin_v1\",\"start_region\":{\"min_x\":0.5,\"min_z\":0.5,\"max_x\":1.5,\"max_z\":1.5},\"goal_region\":{\"min_x\":6.0,\"min_z\":0.5,\"max_x\":7.0,\"max_z\":1.5},\"payload_required\":false}},{\"id\":\"OB-MOVE\",\"subject_ids\":[\"cleaning_cart\"],\"params\":{\"robot_id\":\"hum_0\"}},{\"id\":\"OB-PROX\",\"subject_ids\":[\"entry_ramp\"],\"params\":{\"robot_id\":\"hum_0\",\"max_distance_m\":0,\"min_count\":1}},{\"id\":\"OB-LIGHT\",\"subject_ids\":[\"sun\"],\"params\":{\"sun\":{\"azimuth_deg\":315,\"elevation_deg\":35}}}],\"dynamic_requirements\":[{\"kind\":\"arrival\",\"robot_id\":\"hum_0\",\"within_s\":30.0},{\"kind\":\"light_fixed\",\"light_ids\":[\"sun\"]}]}",
+      "usd": "0.007195"
+    }
+  ],
+  "catalogue_sha256": "c0ec94ccf390c0dcb32dbb095cc0c3246b79d8d7bb56dda66373a7df3fddc5cc",
+  "entity_index": null,
+  "goal": {
+    "dynamic_requirements": [
+      {
+        "kind": "arrival",
+        "robot_id": "hum_0",
+        "within_s": 30.0
+      },
+      {
+        "kind": "light_fixed",
+        "light_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "family": "apartment_v1",
+    "goal_id": "a099e8df-3e47-4108-aadf-18ff56941214",
+    "hard_constraints": [
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "living_room",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "rooms",
+        "id": "study",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "openings",
+        "id": "nw_window",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "robots",
+        "id": "hum_0",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [],
+        "collection": "features",
+        "id": "entry_ramp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lounge_sofa"
+        ],
+        "collection": "objects",
+        "id": "lounge_sofa",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "armchair_01"
+        ],
+        "collection": "objects",
+        "id": "armchair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "table_round"
+        ],
+        "collection": "objects",
+        "id": "round_table",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "round_table_chair_1",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair"
+        ],
+        "collection": "objects",
+        "id": "round_table_chair_2",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "television_modern"
+        ],
+        "collection": "objects",
+        "id": "television",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cabinet_television"
+        ],
+        "collection": "objects",
+        "id": "tv_cabinet",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "rug_rectangle",
+          "rug_round"
+        ],
+        "collection": "objects",
+        "id": "living_rug",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "desk"
+        ],
+        "collection": "objects",
+        "id": "study_desk",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "chair_desk"
+        ],
+        "collection": "objects",
+        "id": "desk_chair",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "lamp_square_table"
+        ],
+        "collection": "objects",
+        "id": "desk_lamp",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_closed_wide"
+        ],
+        "collection": "objects",
+        "id": "wide_bookcase",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "bookcase_open"
+        ],
+        "collection": "objects",
+        "id": "open_bookcase",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "planter_box_01"
+        ],
+        "collection": "objects",
+        "id": "planter_box",
+        "kind": "required_entity"
+      },
+      {
+        "asset_ids": [
+          "cleaning_cart"
+        ],
+        "collection": "objects",
+        "id": "cleaning_cart",
+        "kind": "required_entity"
+      }
+    ],
+    "obligations": [
+      {
+        "id": "OB-ROBOT",
+        "params": {
+          "goal_region": {
+            "max_x": 7.0,
+            "max_z": 1.5,
+            "min_x": 6.0,
+            "min_z": 0.5
+          },
+          "payload_required": false,
+          "prefab_id": "humanoid_kin_v1",
+          "start_region": {
+            "max_x": 1.5,
+            "max_z": 1.5,
+            "min_x": 0.5,
+            "min_z": 0.5
+          }
+        },
+        "subject_ids": [
+          "hum_0"
+        ]
+      },
+      {
+        "id": "OB-MOVE",
+        "params": {
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "cleaning_cart"
+        ]
+      },
+      {
+        "id": "OB-PROX",
+        "params": {
+          "max_distance_m": 0.0,
+          "min_count": 1,
+          "robot_id": "hum_0"
+        },
+        "subject_ids": [
+          "entry_ramp"
+        ]
+      },
+      {
+        "id": "OB-LIGHT",
+        "params": {
+          "light_poses": {},
+          "sun": {
+            "azimuth_deg": 315.0,
+            "elevation_deg": 35.0
+          }
+        },
+        "subject_ids": [
+          "sun"
+        ]
+      }
+    ],
+    "prompt_sha256": "e26257ec4ca74694b2c645f1ef1df878124e092a7017352f45b83576353d94ae",
+    "protected_feature_ranges": {},
+    "protected_ids": [
+      "hum_0",
+      "cleaning_cart",
+      "entry_ramp"
+    ],
+    "relations": [
+      {
+        "a": "television",
+        "b": "tv_cabinet",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "round_table_chair_1",
+        "b": "round_table",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "round_table_chair_2",
+        "b": "round_table",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "desk_chair",
+        "b": "study_desk",
+        "c": null,
+        "kind": "near",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": 0.3,
+          "min_clearance_m": null
+        }
+      },
+      {
+        "a": "desk_lamp",
+        "b": "study_desk",
+        "c": null,
+        "kind": "on",
+        "params": {
+          "max_angle_deg": null,
+          "max_distance_m": null,
+          "min_clearance_m": null
+        }
+      }
+    ],
+    "required_views": [
+      "room_fixed"
+    ],
+    "schema_version": "2.0",
+    "test_profile": "room/humanoid"
+  },
+  "input_tokens": 13125,
+  "label": "G-AH-05",
+  "model_id": "claude-haiku-5-5",
+  "named_unrequired": [
+    {
+      "id": "",
+      "phrase": "north west window"
+    }
+  ],
+  "output_tokens": 11764,
+  "placeholders": [],
+  "relations_from_table": [
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 0,
+      "wording": "on"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 1,
+      "wording": "with"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 2,
+      "wording": "with"
+    },
+    {
+      "bound": 0.3,
+      "class": "adjacent",
+      "kind": "near",
+      "relation": 3,
+      "wording": "with"
+    },
+    {
+      "bound": null,
+      "class": "support",
+      "kind": "on",
+      "relation": 4,
+      "wording": "with"
+    }
+  ],
+  "role": "goal_compiler",
+  "role_prompt_sha256": "f15947e9158365e168d834c078031612631a1176b7d40b9310137be5a826b4a0",
+  "schema_version": "1.0",
+  "status": "DRAFT for human review (03 section 6.1: RB for Track R, the operator for Track G)",
+  "task_prompt": "In early-afternoon sun from the north-west window, with the desk lamp on in the study, the humanoid walks from the living room into the study, up and over a short ramp on the way, and stops at the wide bookcase. The living room has a lounge sofa, an armchair, a round table with two chairs, a television on its cabinet and a rug; the study has a desk with a desk chair and a lamp, the wide closed bookcase, an open bookcase and a planter box beside the ramp. A cleaning cart crosses just before the ramp as the humanoid gets there, and it walks close past the armchair and the planter box.",
+  "task_prompt_sha256": "e26257ec4ca74694b2c645f1ef1df878124e092a7017352f45b83576353d94ae",
+  "usd": "0.007195"
+}

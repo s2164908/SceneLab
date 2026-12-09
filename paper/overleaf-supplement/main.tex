@@ -1,0 +1,118 @@
+% supplement.tex -- the supplement of the Stage 3.1 paper. EDITABLE DRAFT. Build: latexmk -pdf supplement.tex
+% ISARC 2027 has no stated supplement slot: the page limit is 8 pages with references (iaarc.org, 31 Oct 2026). Treat this as the long version to cut from, or as the
+% anonymised hosted appendix if the operator wants one. The Stage 3 supplement (Supp. 1 to 13) is in retired/supplement_stage3.tex.
+\documentclass[onecolumn]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath}
+% ---- begin inlined fonts.tex ----
+% fonts.tex -- Times for IEEEtran under both engines (the manager, 23 Oct). Load after amsmath, before anything that sets fonts.
+%   pdfLaTeX (Overleaf, PaperCept): T1 and newtx (Times text and maths).
+%   XeTeX (tectonic on the worker): IEEEtran's ptm has no TU font, so fontspec sets TeX Gyre Termes (a Times clone) for text,
+%   and newtxmath gives Times-compatible maths; fontspec's no-math keeps it from replacing newtxmath's maths fonts.
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{newtxmath}
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]  % by file name: TeX Live and tectonic's bundle both have them
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\fi
+% ---- end inlined fonts.tex ----
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+% ---- begin inlined macros.tex ----
+% macros.tex -- shared by main.tex and supplement.tex (SceneLab stage 3 paper, EDITABLE DRAFT).
+%
+% \placeholder{what it waits for; owner; gate or date}
+%     A boxed, coloured block note for anything not written yet: a result, a figure with data, an operator decision.
+%     It starts its own paragraph. Never use it inside a caption, a table cell or a sectioning command: use \phval there.
+% \phval{short text}
+%     The same note as a one-line inline tag, for a value inside a sentence, a table cell or a caption (for example [N_G]).
+% \provisional{text}
+%     A number or term that exists but may still change (validation numbers before the G2a/G2b freeze, gate counts before
+%     Prereg-1, the model name pending the DEC-43 amendment). Its source is cited in a % comment beside it.
+%
+% scripts/check_paper_tex.py checks that every \placeholder and \phval is listed in paper/README.md.
+
+\usepackage{xcolor}
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{4}
+\SetWatermarkColor[gray]{0.90}
+
+\definecolor{phframe}{RGB}{190,30,30}
+\definecolor{phfill}{RGB}{255,246,205}
+\definecolor{provcol}{RGB}{0,72,160}
+
+\newcommand{\placeholder}[1]{%
+  \par\noindent
+  {\setlength{\fboxsep}{3pt}\setlength{\fboxrule}{0.8pt}%
+   \fcolorbox{phframe}{phfill}{%
+     \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+       \raggedright\footnotesize\textbf{\textcolor{phframe}{PLACEHOLDER:}}\enspace #1}}}%
+  \par}
+
+\DeclareRobustCommand{\phval}[1]{%
+  {\setlength{\fboxsep}{1pt}\setlength{\fboxrule}{0.6pt}%
+   \fcolorbox{phframe}{phfill}{\footnotesize\textbf{[#1]}}}}
+
+\DeclareRobustCommand{\provisional}[1]{%
+  \textcolor{provcol}{#1}\textsuperscript{\textcolor{provcol}{\tiny prov}}}
+
+% Names used throughout, so one edit changes them everywhere.
+\newcommand{\sysname}{SceneLab}
+\newcommand{\Sstar}{S$^{*}$}
+\newcommand{\Sstruct}{S$^{*}$-struct}
+\newcommand{\Bx}{B$\times$3}
+
+% A table cell whose value comes from the frozen output; the table's \placeholder says what it waits for.
+\DeclareRobustCommand{\tbd}{\textcolor{phframe}{\scriptsize tbd}}
+% ---- end inlined macros.tex ----
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\crefname{section}{Supp.}{Supp.}
+\Crefname{section}{Supp.}{Supp.}
+
+\title{Supplement to: A Physics-Driven Benchmark of Physical Interaction and Safety for Language-Model-Built Robot Scenes}
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Affiliation withheld for double-blind review}}
+
+\begin{document}
+\maketitle
+
+% ---- begin inlined supp/supp01.tex ----
+% supp01.tex -- S1: The grammar tables. EDITABLE DRAFT. Source: docs/stage31/grammar_v1.md (frozen at K0, 29 Oct 2026).
+\section{The Capability Grammar}\label{supp:grammar}
+The main text gives the grammar's lists in prose. The full tables (actors with their command and payload limits, the per-part materials and the one normative material pair, the
+hazard parameters and their ranges, the geometry conventions the compiler uses when a prompt states no coordinate, and the reach rule for capability~4) are copied here from the frozen
+grammar page when the paper is finalised.
+\placeholder{the actor, hazard and range tables of the grammar, typeset from docs/stage31/grammar\_v1.md without change; owner A; before submission}
+\placeholder{the reach rule for capability~4 (one stance, within reach of both hands) with its derivation; owner A; before submission}
+% ---- end inlined supp/supp01.tex ----
+% ---- begin inlined supp/supp02.tex ----
+% supp02.tex -- S2: The memory-comparison failure classes. EDITABLE DRAFT. Source: docs/stage31/memory_v1.md "Seeded failures" (public sets D-fail, MEV-dev, MEV).
+\section{Seeded Failure Classes}\label{supp:mev}
+Every memory-comparison task is the reference scene of its capability plus exactly one defect, taken from a class that the development set already holds, with a different parameter. The
+classes are, by capability: (1) the PVC--concrete restitution too low or too high; (2, 4) an object spawned at the target, or a target out of reach; (3) a hurdle contact or a stabiliser bound set too low;
+(5) a stop short of the cliff, or a cliff edge too near; (6) a bridge treated as valid when too narrow, or too steep; (7) water treated as ground, or a dry run too short; (8, 9) a protected actor off the lane or too
+close, a sensor removed, or an obstruction too close.
+% Class names from memory_v1.md; parameters are on the public sets (benchmarks/stage31/*.json). Cap 3's classes are physically gated by the honest failure (DEC-90); keep the sentence as is.
+\placeholder{Table~S1: the 18 memory-comparison tasks with their class and the development instances of the same class, from the public task sets; owner E; before submission}
+% ---- end inlined supp/supp02.tex ----
+% ---- begin inlined supp/supp03.tex ----
+% supp03.tex -- S3: Decision register. EDITABLE DRAFT. Source: docs/status.md DEC rows (DEC-60 to DEC-135 at the time of writing).
+\section{Design Decisions and Deviations}\label{supp:decisions}
+The design was frozen by dated decisions, each recorded with its evidence: the retirement of the earlier studies, the humanoid's declared stabiliser, the memory sources, the single rehearsal amendment,
+the capability~3 honest failure, the determinism acceptance rule, the per-class contact thresholds, and the verifier fixes found by the pre-freeze sweep.
+\placeholder{Table~S2: the decision register, one line per decision relevant to a result (number, date, who decided: an AI agent or the operator, what changed, which results it touches); owner A; before submission}
+\placeholder{the list of typed deviations raised during the gate, if any, with the infrastructure retries; owner A; after the gate}
+% ---- end inlined supp/supp03.tex ----
+
+\end{document}

@@ -1,0 +1,235 @@
+{
+  "bodies": [
+    {
+      "articulation_links": 0,
+      "collection": "shell",
+      "collision_detection": "Discrete",
+      "id": "ground",
+      "mass_kg": 0.0,
+      "material_bounciness": 0.0,
+      "material_id": "concrete",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "support"
+    },
+    {
+      "articulation_links": 13,
+      "chassis_collider_centre_above_origin_m": 0.09199996292591095,
+      "chassis_collider_size_m": [
+        0.3100000023841858,
+        0.18400001525878906,
+        0.41999998688697815
+      ],
+      "collection": "actors",
+      "collision_detection": "Discrete",
+      "id": "jackal",
+      "joint_axes_world": {
+        "arm_link_0_yaw": [
+          -1.1920928955078125e-07,
+          1.0000001192092896,
+          0.0
+        ],
+        "arm_link_1": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_2": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_3": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "arm_link_4": [
+          -1.1920928955078125e-07,
+          0.0,
+          1.0000001192092896
+        ],
+        "left_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "right_pad": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_lr": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rf": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "wheel_rr": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "link_masses_kg": {
+        "arm_link_0": 0.5,
+        "arm_link_0_yaw": 0.5,
+        "arm_link_1": 1.0,
+        "arm_link_2": 0.800000011920929,
+        "arm_link_3": 0.5,
+        "arm_link_4": 0.30000001192092896,
+        "jackal_chassis": 16.523000717163086,
+        "left_pad": 0.10000000149011612,
+        "right_pad": 0.10000000149011612,
+        "wheel_lf": 0.47699999809265137,
+        "wheel_lr": 0.47699999809265137,
+        "wheel_rf": 0.47699999809265137,
+        "wheel_rr": 0.47699999809265137
+      },
+      "mass_kg": 22.23100073635578,
+      "material_bounciness": 0.0,
+      "material_id": "aluminium",
+      "mid_mount_height_m": 0.18400000035762787,
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "dynamic_actor",
+      "root_height_m": 0.06350000202655792
+    },
+    {
+      "articulation_links": 0,
+      "collection": "bodies",
+      "collision_detection": "Discrete",
+      "id": "pick_box",
+      "mass_kg": 0.4000000059604645,
+      "material_bounciness": 0.0,
+      "material_id": "wood",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "dynamic"
+    },
+    {
+      "articulation_links": 0,
+      "collection": "bodies",
+      "collision_detection": "Discrete",
+      "id": "table",
+      "mass_kg": 20.0,
+      "material_bounciness": 0.0,
+      "material_id": "wood",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "static"
+    },
+    {
+      "articulation_links": 0,
+      "collection": "bodies",
+      "collision_detection": "Discrete",
+      "id": "counter",
+      "mass_kg": 25.0,
+      "material_bounciness": 0.0,
+      "material_id": "wood",
+      "placeholder": false,
+      "provides_contacts": true,
+      "role": "static"
+    }
+  ],
+  "builder_version": "3.1.0",
+  "capability": 2,
+  "control_scene_path": null,
+  "control_scene_sha256": null,
+  "control_spec_sha256": null,
+  "fixed_step_s": 0.019999999552965164,
+  "goal_sha256": "03515b54054a153595076641de7071a04a5f5cb7eea25562e4486bea05d892a3",
+  "materials": {
+    "materials": [
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "aluminium",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.75,
+        "friction_combine": "average",
+        "material_id": "asphalt",
+        "static_friction": 0.8500000238418579
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.699999988079071,
+        "friction_combine": "average",
+        "material_id": "concrete",
+        "static_friction": 0.800000011920929
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.550000011920929,
+        "dynamic_friction": 0.4000000059604645,
+        "friction_combine": "average",
+        "material_id": "pvc",
+        "static_friction": 0.5
+      },
+      {
+        "bounce_combine": "maximum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.8999999761581421,
+        "friction_combine": "maximum",
+        "material_id": "rubber",
+        "static_friction": 1.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.44999998807907104,
+        "friction_combine": "average",
+        "material_id": "steel",
+        "static_friction": 0.6000000238418579
+      },
+      {
+        "bounce_combine": "minimum",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.0,
+        "friction_combine": "minimum",
+        "material_id": "water",
+        "static_friction": 0.0
+      },
+      {
+        "bounce_combine": "average",
+        "bounciness": 0.0,
+        "dynamic_friction": 0.550000011920929,
+        "friction_combine": "average",
+        "material_id": "wood",
+        "static_friction": 0.699999988079071
+      }
+    ],
+    "pair_overrides": [
+      {
+        "friction": 0.6000000238418579,
+        "material_a": "pvc",
+        "material_b": "concrete",
+        "restitution": 0.550000011920929
+      }
+    ]
+  },
+  "physics_step_s": 0.004999999888241291,
+  "scene_id": "s31-c2_scene",
+  "scene_path": "Assets/SceneLabV3/Scenes/episode.unity",
+  "scene_sha256": "398dac0f372dd2ecea87f242950192af04134dbd55b214e3729a7ddfd573d0ab",
+  "schema_version": "stage31-build-manifest/v1",
+  "spec_sha256": "4cfbb61c6450a770e4715841fb9c33ecc81f475238c7867641eaf25b065405fc",
+  "steps_per_frame": 4,
+  "task_id": "s31-c2"
+}

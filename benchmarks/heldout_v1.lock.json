@@ -1,0 +1,101 @@
+{
+  "admission_rule": "eval.report.estimate_pilot_capacity: demand = runs x p90 worker seconds over every engineering run x 1.20; the full schedule if it fits the booked worker hours, otherwise the preregistered fallback above, never a condition-specific reduction",
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "evaluation_seed": 20261004,
+  "fallback": {
+    "case_ids": [
+      "heldout-01",
+      "heldout-02",
+      "heldout-03",
+      "heldout-04",
+      "heldout-05"
+    ],
+    "schedule": {
+      "runs": 90,
+      "sha256": "f7386f0e3533128c921557627fcbd7b48ad3cebe9d74a534864d60abd9f93220"
+    }
+  },
+  "frozen_inputs": {
+    "models_lock_sha256": "d6caf4cf9b8478fd7906ed1ad8db9174a2f10b20bb9bfbe16ad52bc8775d8405",
+    "policy_version": "policy_v1",
+    "prompt_templates_sha256": {
+      "evolution": "adb616d538c6f02ed69088562c1a71b5aa5a5246b711bd2d6b157cad314c77f3",
+      "functional_critic": "8407354fded5aca28d296c4ed3e9f7a64d96a052bf868b7055653a73562e1c8d",
+      "goal_compiler": "b5ad2eb75d9eb4c6f03ba8d75ea428ef18e4a6c8331865a869571d08cd220429",
+      "implementation": "353b0b82d0157613b80d87c6c4db6e1cba5ec71f3de58f8428c259fbd954429a",
+      "meta_review": "e9ccb17410a1f1412a0911fbcccc8d30aacbf4cc7cc4f4e1be914d75c2805f58",
+      "ranker": "76d1975fc245239ff4d49211404897bd1ae2e4e8307498a88e05e72c041cf61c",
+      "scene_planner": "818c207b2e0ba4c7011bfd4973d0fb84b7c0f4f69a285f5336ac65cae08bd4f1",
+      "search_query": "65452fde06f3bde0b2c24ec98b05fa4ada2d94bf36f029d714254e710ed6cc62",
+      "vision_critic": "b5bbf924d4941ceaf24517f94a1a8ddab9ceaf53c38c2202a8d9de0534ee40ae"
+    },
+    "runtime_lock_sha256": "1f2985d0737bdd8250eed114937617e8cfaed74e6ab8b6be4e0df79e086d7951",
+    "visual_gate_calibration_sha256": "5349fed26adf3807014e2482ff0f942fbd403631ed836bbac13490932e7e8818",
+    "visual_gate_rubric_sha256": "1756d302d01c863f2690aa2f111127bcb058c4f82fdf388e669ffb05e7ca1fc3"
+  },
+  "generation_seeds": [
+    11,
+    22,
+    33
+  ],
+  "lock_id": "heldout-v1",
+  "note": "a preregistration freeze, not an opt-in: the pilot needs its own operator decision, capacity and budget (DEC-10)",
+  "schedule": {
+    "runs": 180,
+    "sha256": "7eaca688724f1c99d9bedb4332bf29476237e5595a7597bc8d48fdfcb6554b58"
+  },
+  "schema_version": "1.0",
+  "suite": {
+    "cases": [
+      {
+        "case_id": "heldout-01",
+        "prompt_sha256": "5e0c83310b57ad1b7b8e99618be854cc6222cf62efe154009240326941c71725"
+      },
+      {
+        "case_id": "heldout-02",
+        "prompt_sha256": "3ba2041a2805d3e8f3d21d9dd33733b8df6b14169555e310064fa262ccec260a"
+      },
+      {
+        "case_id": "heldout-03",
+        "prompt_sha256": "59898426e5db509f90d31111c3e0ec9a3af7c025e8f5e036cbc2843f20ed21ff"
+      },
+      {
+        "case_id": "heldout-04",
+        "prompt_sha256": "7ae9c32d2400f04e0da90bd6754c52d0783c6799170a454e588de476c43ec8ba"
+      },
+      {
+        "case_id": "heldout-05",
+        "prompt_sha256": "da6b258cf3ff8947836ddccf931a1b837f995ecfa49ab81ed62482fb09cf8042"
+      },
+      {
+        "case_id": "heldout-06",
+        "prompt_sha256": "264f38277fc2f3dda675d032602caabc881340dfede62817a11f59a3dc4b0564"
+      },
+      {
+        "case_id": "heldout-07",
+        "prompt_sha256": "a2eec823495b037863e3fbfe3a506082cfd1ba06584af8af60595cef3b5c4006"
+      },
+      {
+        "case_id": "heldout-08",
+        "prompt_sha256": "9cb15a84296570fa9c15ddf7085083739565f1373fa4a41467d1630f983053da"
+      },
+      {
+        "case_id": "heldout-09",
+        "prompt_sha256": "72de46b7bbfe4a163973cfb703c7e0e670307716de8aeeb3ddd2621dfa819d27"
+      },
+      {
+        "case_id": "heldout-10",
+        "prompt_sha256": "0ffa4604129a9cc22a65654e40ceef4d66a2b9f06a4ce7cc970f6d49951b4d05"
+      }
+    ],
+    "path": "benchmarks/heldout_v1.jsonl",
+    "sha256": "b597839b436196b74eb297adaa06c1c849e64fe3d1c5c5b361248530b156baae"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/ModelQuote.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cost_upper_bound_usd": {
+      "minimum": 0,
+      "title": "Cost Upper Bound Usd",
+      "type": "number"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "input_tokens_upper_bound": {
+      "minimum": 0,
+      "title": "Input Tokens Upper Bound",
+      "type": "integer"
+    },
+    "max_output_tokens": {
+      "minimum": 1,
+      "title": "Max Output Tokens",
+      "type": "integer"
+    },
+    "model_id": {
+      "title": "Model Id",
+      "type": "string"
+    },
+    "price_table_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Price Table Sha256",
+      "type": "string"
+    },
+    "repair_attempts": {
+      "default": 1,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Repair Attempts",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "model_id",
+    "input_tokens_upper_bound",
+    "max_output_tokens",
+    "cost_upper_bound_usd",
+    "price_table_sha256",
+    "expires_at"
+  ],
+  "title": "ModelQuote",
+  "type": "object"
+}

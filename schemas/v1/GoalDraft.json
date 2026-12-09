@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "Constraint": {
+      "additionalProperties": false,
+      "properties": {
+        "constraint_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Constraint Id",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/HardGateMetric"
+        },
+        "operator": {
+          "enum": [
+            "eq",
+            "gte",
+            "lte",
+            "approx"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "source_span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "target": {
+          "title": "Target",
+          "type": "number"
+        },
+        "tolerance": {
+          "minimum": 0,
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "unit": {
+          "maxLength": 16,
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "constraint_id",
+        "metric",
+        "operator",
+        "target",
+        "tolerance",
+        "unit",
+        "source_span"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "HardGateMetric": {
+      "description": "Allowed constraint metrics: the global hard gates, never executable expressions.",
+      "enum": [
+        "compile_ok",
+        "missing_script_count",
+        "required_objects_present",
+        "editmode_tests_passed",
+        "playmode_tests_passed",
+        "pipe_length_m",
+        "robot_max_z_m",
+        "goal_reached_time_s",
+        "wall_contact_count",
+        "max_wall_penetration_m",
+        "min_envelope_clearance_m",
+        "unhandled_exception_count",
+        "fixed_timestep_s",
+        "evidence_complete"
+      ],
+      "title": "HardGateMetric",
+      "type": "string"
+    },
+    "Preference": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "metric": {
+          "$ref": "#/$defs/SoftMetric"
+        },
+        "preference_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Preference Id",
+          "type": "string"
+        },
+        "source_span": {
+          "$ref": "#/$defs/SourceSpan"
+        },
+        "target": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Target",
+          "type": "number"
+        },
+        "weight": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "preference_id",
+        "description",
+        "metric",
+        "target",
+        "weight",
+        "source_span"
+      ],
+      "title": "Preference",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "clarification",
+          "enum": [
+            "clarification",
+            "deferred_scope",
+            "assumption"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "question_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "source_span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceSpan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "question_id",
+        "text"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "SoftMetric": {
+      "description": "Dimensions of the fixed rank score Q (plan T13).",
+      "enum": [
+        "prompt_adherence",
+        "lighting_contrast",
+        "expected_view_robot_visibility",
+        "composition",
+        "material_plausibility"
+      ],
+      "title": "SoftMetric",
+      "type": "string"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "description": "Half-open ``[start, end)`` character offsets into the original prompt.",
+      "properties": {
+        "end": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "start": {
+          "maximum": 100000,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/GoalDraft.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "hard_constraints": {
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Hard Constraints",
+      "type": "array"
+    },
+    "soft_preferences": {
+      "items": {
+        "$ref": "#/$defs/Preference"
+      },
+      "maxItems": 16,
+      "title": "Soft Preferences",
+      "type": "array"
+    },
+    "uncertainties": {
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "maxItems": 32,
+      "title": "Uncertainties",
+      "type": "array"
+    }
+  },
+  "required": [
+    "hard_constraints"
+  ],
+  "title": "GoalDraft",
+  "type": "object"
+}

@@ -1,0 +1,137 @@
+{
+  "schema_version": "2.0",
+  "goal_id": "7c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+  "family": "street_yard_v1",
+  "prompt_sha256": "cfbdae7f17139d9dea68dd64f750e10e3e4419e0c9062a7846b6fc5b4c59879d",
+  "hard_constraints": [
+    {
+      "kind": "required_entity",
+      "id": "jackal_0",
+      "collection": "robots",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "pedestrian_01",
+      "collection": "objects",
+      "asset_ids": [
+        "pedestrian"
+      ]
+    },
+    {
+      "kind": "required_entity",
+      "id": "curb_west",
+      "collection": "features",
+      "asset_ids": []
+    },
+    {
+      "kind": "required_entity",
+      "id": "curb_east",
+      "collection": "features",
+      "asset_ids": []
+    }
+  ],
+  "relations": [],
+  "protected_ids": [
+    "jackal_0",
+    "pedestrian_01",
+    "curb_west",
+    "curb_east"
+  ],
+  "protected_feature_ranges": {
+    "curb_west": {
+      "min": 0.0,
+      "max": 0.08
+    },
+    "curb_east": {
+      "min": 0.0,
+      "max": 0.08
+    }
+  },
+  "dynamic_requirements": [
+    {
+      "kind": "arrival",
+      "robot_id": "jackal_0",
+      "within_s": 30.0
+    },
+    {
+      "kind": "light_fixed",
+      "light_ids": [
+        "sun"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "id": "OB-MOVE",
+      "subject_ids": [
+        "pedestrian_01"
+      ],
+      "params": {
+        "robot_id": "jackal_0"
+      }
+    },
+    {
+      "id": "OB-LIGHT",
+      "subject_ids": [
+        "sun"
+      ],
+      "params": {
+        "light_poses": {},
+        "sun": {
+          "azimuth_deg": 135.0,
+          "elevation_deg": 40.0
+        }
+      }
+    },
+    {
+      "id": "OB-SHADOW",
+      "subject_ids": [
+        "jackal_0",
+        "pedestrian_01"
+      ],
+      "params": {
+        "camera": "yard_fixed"
+      }
+    },
+    {
+      "id": "OB-PROX",
+      "subject_ids": [
+        "curb_west"
+      ],
+      "params": {
+        "robot_id": "jackal_0",
+        "max_distance_m": 0.0,
+        "min_count": 1
+      }
+    },
+    {
+      "id": "OB-ROBOT",
+      "subject_ids": [
+        "jackal_0"
+      ],
+      "params": {
+        "prefab_id": "jackal_ab_v1",
+        "start_region": {
+          "min_x": 1.0,
+          "min_z": 7.0,
+          "max_x": 3.0,
+          "max_z": 9.0
+        },
+        "goal_region": {
+          "min_x": 13.0,
+          "min_z": 13.0,
+          "max_x": 15.0,
+          "max_z": 15.0
+        },
+        "payload_required": true
+      }
+    }
+  ],
+  "test_profile": "yard/jackal",
+  "required_views": [
+    "yard_fixed",
+    "gate_fixed",
+    "chase"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pointer_hints": {
+    "blocked_at_start": [
+      "/objects/<k>/nav",
+      "/navigation",
+      "/shell/openings"
+    ],
+    "collision": [
+      "/objects/<k>/transform",
+      "/robots/<r>/waypoints",
+      "/robots/<r>/max_speed_m_s"
+    ],
+    "feet": [
+      "/robots/<r>/params/base_offset_m"
+    ],
+    "light_pose": [
+      "/lighting/sun/attach_to",
+      "/lighting/sun"
+    ],
+    "light_pose_light": [
+      "/lighting/lights/<l>/attach_to",
+      "/lighting/lights/<l>/pose"
+    ],
+    "obligation": [
+      "<subject>"
+    ],
+    "shadow_caster_off": [
+      "/objects/<k>/render/cast_shadows"
+    ],
+    "shadow_faded": [
+      "/lighting/urp/shadow_distance_m"
+    ],
+    "stuck_at_feature": [
+      "/robots/<r>/params",
+      "/robots/<r>/payload",
+      "/shell/features/<f>"
+    ],
+    "stuck_by_mover": [
+      "/objects/<k>/nav/role",
+      "/objects/<k>/motion"
+    ],
+    "turn_unbaked": [
+      "/objects/<k>/nav/role",
+      "/objects/<k>/transform"
+    ]
+  },
+  "routing_rule": "a finding goes to each role that owns, under the organisation's RoleWriteMap with zone- or object-scoped resolution, a prefix of one of its pointer hints",
+  "schema_version": "2.0"
+}

@@ -1,0 +1,65 @@
+{
+  "version": "lgate_v2",
+  "notes": [
+    "Match exemptions only (L-gate v2 has no whole-surface exemptions); each names the surface, the family and the exact text around the hit, and was reviewed by the manager lane (an AI agent) on 2026-10-21 for the Prereg-1 leakage audit, which the operator signs.",
+    "Schema bounds, catalogue values and cell caps are not hits by rule (src/scenelab/eval/lgate_v2.py); the report lists each with the constant it equals, for the same review.",
+    "exemplar_pools (S3-B37): false until the Prereg-2 freeze. The Study 3b pools are drafts until G3b and every fragment passes the same constant scan when its pool is built (scripts/study3_pools.py); setting it true makes each pool a surface of this gate, scanned against its family with the fragment audit's rule."
+  ],
+  "exemptions": [
+    {
+      "id": "shell-grid-scenespec-apartment_v1",
+      "surface": "schema:SceneSpec",
+      "family": "apartment_v1",
+      "scope": "match",
+      "match": "A room's floor polygon (vertices on the 0.1 m grid, either winding)",
+      "category": "format_rule",
+      "reason": "RoomSpec's docstring states the shell grid the shared validator enforces on room polygons (0.1 m vertices), a format rule of the schema; it is not the prop-displacement threshold or a defect value that happens to equal 0.1."
+    },
+    {
+      "id": "shell-grid-scenespec-street_yard_v1",
+      "surface": "schema:SceneSpec",
+      "family": "street_yard_v1",
+      "scope": "match",
+      "match": "A room's floor polygon (vertices on the 0.1 m grid, either winding)",
+      "category": "format_rule",
+      "reason": "RoomSpec's docstring states the shell grid the shared validator enforces on room polygons (0.1 m vertices), a format rule of the schema; it is not the prop-displacement threshold or a defect value that happens to equal 0.1."
+    },
+    {
+      "id": "shell-grid-plannerreply-apartment_v1",
+      "surface": "schema:reply:PlannerReply",
+      "family": "apartment_v1",
+      "scope": "match",
+      "match": "A room's floor polygon (vertices on the 0.1 m grid, either winding)",
+      "category": "format_rule",
+      "reason": "RoomSpec's docstring states the shell grid the shared validator enforces on room polygons (0.1 m vertices), a format rule of the schema; it is not the prop-displacement threshold or a defect value that happens to equal 0.1."
+    },
+    {
+      "id": "shell-grid-plannerreply-street_yard_v1",
+      "surface": "schema:reply:PlannerReply",
+      "family": "street_yard_v1",
+      "scope": "match",
+      "match": "A room's floor polygon (vertices on the 0.1 m grid, either winding)",
+      "category": "format_rule",
+      "reason": "RoomSpec's docstring states the shell grid the shared validator enforces on room polygons (0.1 m vertices), a format rule of the schema; it is not the prop-displacement threshold or a defect value that happens to equal 0.1."
+    },
+    {
+      "id": "read-logs-truncation-apartment_v1",
+      "surface": "single_agent:tools",
+      "family": "apartment_v1",
+      "scope": "match",
+      "match": "truncated to about 4k tokens",
+      "category": "tool_limit",
+      "reason": "read_logs' description states how much of a log the tool returns (about 4k tokens, single_agent.LOG_CHARS); a tool limit, not visual-gate-v2's exit luminance or a defect value."
+    },
+    {
+      "id": "read-logs-truncation-street_yard_v1",
+      "surface": "single_agent:tools",
+      "family": "street_yard_v1",
+      "scope": "match",
+      "match": "truncated to about 4k tokens",
+      "category": "tool_limit",
+      "reason": "read_logs' description states how much of a log the tool returns (about 4k tokens, single_agent.LOG_CHARS); a tool limit, not visual-gate-v2's exit luminance or a defect value."
+    }
+  ],
+  "exemplar_pools": false
+}

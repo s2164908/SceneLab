@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "SizeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "max_m": {
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Max M",
+          "type": "number"
+        },
+        "min_m": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Min M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "min_m",
+        "max_m"
+      ],
+      "title": "SizeRange",
+      "type": "object"
+    },
+    "SizeRangeM": {
+      "additionalProperties": false,
+      "description": "Per-axis bounds on the asset's box (x width, y height, z depth); an axis left null is free.",
+      "properties": {
+        "x": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SizeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "y": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SizeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "z": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SizeRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "SizeRangeM",
+      "type": "object"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v2/AssetNeed.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "03 §11.3 step 1: ``AssetNeed{category, size_range_m, polycount_cap, collider_kind, rig,\nlicence_min_tier}``, with the need's id, family and the text every arm is given.",
+  "properties": {
+    "category": {
+      "enum": [
+        "furniture",
+        "prop",
+        "vehicle",
+        "robot",
+        "material",
+        "character",
+        "structure",
+        "vegetation"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "collider_kind": {
+      "enum": [
+        "box",
+        "convex",
+        "compound",
+        "any"
+      ],
+      "title": "Collider Kind",
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "apartment_v1",
+        "street_yard_v1"
+      ],
+      "title": "Family",
+      "type": "string"
+    },
+    "licence_min_tier": {
+      "enum": [
+        "tier1",
+        "tier2"
+      ],
+      "title": "Licence Min Tier",
+      "type": "string"
+    },
+    "need_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "polycount_cap": {
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Polycount Cap",
+      "type": "integer"
+    },
+    "rig": {
+      "enum": [
+        "none",
+        "humanoid",
+        "urdf"
+      ],
+      "title": "Rig",
+      "type": "string"
+    },
+    "size_range_m": {
+      "$ref": "#/$defs/SizeRangeM"
+    },
+    "text": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "need_id",
+    "family",
+    "category",
+    "text",
+    "size_range_m",
+    "polycount_cap",
+    "collider_kind",
+    "rig",
+    "licence_min_tier"
+  ],
+  "title": "AssetNeed",
+  "type": "object"
+}

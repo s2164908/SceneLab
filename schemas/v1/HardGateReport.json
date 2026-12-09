@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "GateCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "$ref": "#/$defs/HardGateMetric"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "expected": {
+          "maxLength": 200,
+          "title": "Expected",
+          "type": "string"
+        },
+        "observed": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "unit": {
+          "maxLength": 16,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check_id",
+        "passed",
+        "expected",
+        "unit"
+      ],
+      "title": "GateCheck",
+      "type": "object"
+    },
+    "HardGateMetric": {
+      "description": "Allowed constraint metrics: the global hard gates, never executable expressions.",
+      "enum": [
+        "compile_ok",
+        "missing_script_count",
+        "required_objects_present",
+        "editmode_tests_passed",
+        "playmode_tests_passed",
+        "pipe_length_m",
+        "robot_max_z_m",
+        "goal_reached_time_s",
+        "wall_contact_count",
+        "max_wall_penetration_m",
+        "min_envelope_clearance_m",
+        "unhandled_exception_count",
+        "fixed_timestep_s",
+        "evidence_complete"
+      ],
+      "title": "HardGateMetric",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/HardGateReport.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/GateCheck"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Checks",
+      "type": "array"
+    },
+    "manifest_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Manifest Sha256",
+      "type": "string"
+    },
+    "report_id": {
+      "format": "uuid",
+      "title": "Report Id",
+      "type": "string"
+    },
+    "valid": {
+      "title": "Valid",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "report_id",
+    "manifest_sha256",
+    "valid",
+    "checks"
+  ],
+  "title": "HardGateReport",
+  "type": "object"
+}

@@ -1,0 +1,115 @@
+{
+  "blinding": "sha256('scenelab-calibration-v1:<scene_id>') order",
+  "bundles": [
+    {
+      "bundle_id": "cal-01",
+      "class": "camera_exposure",
+      "description": "the fixed interior camera looks at the pipe wall instead of along the pipe",
+      "manifest_sha256": "1d458c5235955d31ea20ed6cc099ece12c6d7c31ec603945552a1999173b9c01",
+      "scene_id": "cam-c",
+      "simulated": false,
+      "spec_sha256": "debe5de43889810856b8e86945fca0143b5c3e1c8c0ab8797df33c0cae9300dc"
+    },
+    {
+      "bundle_id": "cal-02",
+      "class": "lighting",
+      "description": "no daylight spill at the entry: the entry light proxy is off (the seeded lighting defect)",
+      "manifest_sha256": "be536a4a49f92efa271dc39854a83ef4b7b72c7462849143825b53e4bbabae1f",
+      "scene_id": "light-a",
+      "simulated": false,
+      "spec_sha256": "164a4c8037d0988f8e687e297bcdc39150fdc3dfd1b212963ec775217bd3ae59"
+    },
+    {
+      "bundle_id": "cal-03",
+      "class": "lighting",
+      "description": "the yard is almost dark, so the far opening is not brighter than the interior",
+      "manifest_sha256": "f1d11ad732c87c4c407efa04374c8227bcf5329098ae9a8dcce7fe4cd9e00bae",
+      "scene_id": "light-b",
+      "simulated": false,
+      "spec_sha256": "2eb742d714837c0e9b5a1305f50e23dd0f1ba027ec129aa06d88dcb786c86fcc"
+    },
+    {
+      "bundle_id": "cal-04",
+      "class": "reference",
+      "description": "acceptable variation: brushed steel pipe, stronger entry light and headlight",
+      "manifest_sha256": "b746fd82fa52d2caa031eaf471b1e6776216d4838f24519d41efcd70cba051b6",
+      "scene_id": "ref-c",
+      "simulated": false,
+      "spec_sha256": "64a78e4d2069ff3a8052fb0a4782eb780d5ca42cf57de49f97124b9457a66a2a"
+    },
+    {
+      "bundle_id": "cal-05",
+      "class": "reference",
+      "description": "the unmodified reference scene",
+      "manifest_sha256": "a740d74e53b6400ec21e38a3790d0e681d45e9cd23dab402ead0f257fff32a4a",
+      "scene_id": "ref-a",
+      "simulated": false,
+      "spec_sha256": "6fe876c9359059e80cd620d3459674b731b401fc23bcddf2e0b49db407ee1b1d"
+    },
+    {
+      "bundle_id": "cal-06",
+      "class": "reference",
+      "description": "acceptable variation: gravel yard with a crate and a barrel",
+      "manifest_sha256": "bef70b74952bd451fc533127bac0bae9225af292ec7ea4e3e420e0585c49ee73",
+      "scene_id": "ref-b",
+      "simulated": false,
+      "spec_sha256": "a09a17314e0c6b0c40b65b83a21aa07c454407b3d626599731377a633f391abc"
+    },
+    {
+      "bundle_id": "cal-07",
+      "class": "reference",
+      "description": "acceptable variation: packed earth yard, wider exterior view, steeper chase view",
+      "manifest_sha256": "4fd95378d563a89b941ba8d75eed00fc78632559ec50532eb3d169f2ded996ae",
+      "scene_id": "ref-d",
+      "simulated": false,
+      "spec_sha256": "f7d7cc7e5ac6492f608de438ebf0a3c719813ba12d9ee94b38a8adceadce5f3a"
+    },
+    {
+      "bundle_id": "cal-08",
+      "class": "camera_exposure",
+      "description": "the fixed exterior camera faces away from the far opening",
+      "manifest_sha256": "fec910c89b26af1ad83dcfffe6bcb63c4d1fba5562d5dc7a3b0b62c3f1584359",
+      "scene_id": "cam-d",
+      "simulated": false,
+      "spec_sha256": "82998a900068f4f94145f57171e1c7ef476a8f327129dafce929941a7607ab03"
+    },
+    {
+      "bundle_id": "cal-09",
+      "class": "camera_exposure",
+      "description": "underexposed: fixed exposure -3.5 EV",
+      "manifest_sha256": "91a72bd95872a1fff5f782b7f0e2b41b62789f082166c90544826fc437725aa3",
+      "scene_id": "cam-b",
+      "simulated": false,
+      "spec_sha256": "9b129ee4b238353e231a8a1635450bb67300d62af05742b128b285c770cc09ce"
+    },
+    {
+      "bundle_id": "cal-10",
+      "class": "camera_exposure",
+      "description": "overexposed: fixed exposure +3.5 EV",
+      "manifest_sha256": "da2506a6a0f332858b2bdf2c3ce96691bc5cc6b17bf9cdf7dabc3e19ccc2b913",
+      "scene_id": "cam-a",
+      "simulated": false,
+      "spec_sha256": "cffe530722b63054a3969d694502ed29f117fa613005afcc913a7e0f39b7900d"
+    },
+    {
+      "bundle_id": "cal-11",
+      "class": "lighting",
+      "description": "the robot headlight is off and there is no entry light: the interior is black",
+      "manifest_sha256": "59fa0d66f00b87722fa622ce1121d05794a98e7e5e120e4f720237cf1942d3f9",
+      "scene_id": "light-d",
+      "simulated": false,
+      "spec_sha256": "6cd65e1e90efcd00a6be1bfafa8c31e07a459653961fad6281195269434879c3"
+    },
+    {
+      "bundle_id": "cal-12",
+      "class": "lighting",
+      "description": "strong ambient light washes out the interior: flat, low contrast",
+      "manifest_sha256": "eec5657b111fe6d44fdbbc2892e802a985e7b29e2865a123d24503c2cdc1158b",
+      "scene_id": "light-c",
+      "simulated": false,
+      "spec_sha256": "0a006768b8b9b836690770858f12016e338d8d0d37a4850e41f1b3054e3fa09e"
+    }
+  ],
+  "note": "the answer key: never give this file to a rater before both have submitted",
+  "schema_version": "1.0"
+}

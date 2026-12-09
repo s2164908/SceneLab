@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "kind": "real_host_worker_loss_and_recovery",
+  "recorded_at": "2026-10-06",
+  "run_id": "7f08bf3d-b527-486b-b0a1-c86caadc9661",
+  "scenario": "The run's worker process (scenelab run --resume) was killed while its first reference job was RUNNING; Unity was its child in the supervised Job Object.",
+  "observed": {
+    "job_before": {
+      "kind": "reference",
+      "status": "RUNNING",
+      "attempt": 1,
+      "fencing_token": 1,
+      "lease_owner": "pipeline-worker-01"
+    },
+    "containment": "the Unity editor process died with its worker; no orphaned editor survived to hold the licence",
+    "recovery_command": "scenelab recover-run --run-id 7f08bf3d-... --out artifacts/recovery/7f08bf3d-recovered.json",
+    "recovery_summary": {
+      "jobs_reaped": 1,
+      "jobs_reconciled": 0,
+      "events_applied": 0,
+      "invocations_recovered": 0,
+      "hints_published": 0,
+      "terminal": false
+    },
+    "job_after_recovery": {
+      "kind": "reference",
+      "status": "READY",
+      "attempt": 2,
+      "fencing_token": 2
+    },
+    "resume_command": "scenelab run --resume 7f08bf3d-... --executor unity --out artifacts/t17-recovery",
+    "final": {
+      "status": "ACCEPTED",
+      "accepted": true,
+      "jobs": 4,
+      "reference_attempt": 2,
+      "reference_fencing_token": 3,
+      "worker_seconds": 655.7,
+      "v_calibrated": false,
+      "note": "real Unity evidence; the offline critic model was used, so ACCEPTED is a pipeline outcome, not a calibrated research acceptance"
+    }
+  },
+  "evidence_files": [
+    "artifacts/recovery/7f08bf3d-recovered.json",
+    "artifacts/t17-recovery/run.json"
+  ]
+}

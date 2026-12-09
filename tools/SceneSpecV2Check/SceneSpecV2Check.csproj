@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline check of the Unity v2 template's pure C# (JSON, SceneSpec v2 DTO, template hash, telemetry table and trace log):
+       compiled from the same source files, so CI catches drift between schemas/v2 and the DTO
+       without Unity. LangVersion 9 matches what Unity 6000.3 compiles. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>SceneSpecV2Check</AssemblyName>
+    <RootNamespace>SceneLab.V2.Check</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Json/*.cs" />
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Spec/*.cs" />
+    <!-- S3-B27: the telemetry table and the trace log have no UnityEngine dependency; the runner does. -->
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Episode/TelemetryTable.cs" />
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Episode/TraceLog.cs" />
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Episode/KeyframeMath.cs" />
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Episode/GateMirrors.cs" />
+    <!-- S3-B35: the reader of in/episode.json, checked against the bytes Python writes. -->
+    <Compile Include="../../UnityProjectV2/Assets/SceneLabV2/Runtime/Episode/EpisodeInputs.cs" />
+  </ItemGroup>
+</Project>

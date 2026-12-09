@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "ArtifactKind": {
+      "enum": [
+        "rgb",
+        "linear_hdr",
+        "mask",
+        "editor_log",
+        "editmode_xml",
+        "playmode_xml",
+        "hierarchy",
+        "telemetry",
+        "gate_report",
+        "build_receipt",
+        "scene_spec",
+        "extension_source",
+        "error_evidence",
+        "log",
+        "bundle"
+      ],
+      "title": "ArtifactKind",
+      "type": "string"
+    }
+  },
+  "$id": "https://scenelab.invalid/schemas/v1/UploadRequest.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "content_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Content Sha256",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/ArtifactKind"
+    },
+    "logical_name": {
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.\\-]*(/[A-Za-z0-9_][A-Za-z0-9_.\\-]*){0,7}$",
+      "title": "Logical Name",
+      "type": "string"
+    },
+    "mime_type": {
+      "maxLength": 100,
+      "minLength": 3,
+      "title": "Mime Type",
+      "type": "string"
+    },
+    "size_bytes": {
+      "maximum": 536870912,
+      "minimum": 0,
+      "title": "Size Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "kind",
+    "logical_name",
+    "size_bytes",
+    "content_sha256",
+    "mime_type"
+  ],
+  "title": "UploadRequest",
+  "type": "object"
+}

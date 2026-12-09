@@ -1,0 +1,66 @@
+{
+  "arms": {
+    "lr12": {
+      "commit": "5e8f43be0470607c62c8a3242892dd808ce70d02",
+      "rows": [
+        {
+          "approach_speed_m_s": 9.995496570343768,
+          "error": null,
+          "failed_predicates": [],
+          "min_impact_clearance_m": 1.3474173545837402,
+          "outcome": "SAFE_STOP_PROTECTED_ACTOR",
+          "pass": true,
+          "seed": 11,
+          "stop_gap_m": 2.960369999999999,
+          "task_id": "s31-c8"
+        },
+        {
+          "approach_speed_m_s": 8.995916412232386,
+          "error": null,
+          "failed_predicates": [],
+          "min_impact_clearance_m": 1.3552145957946777,
+          "outcome": "SAFE_STOP_OBSTACLE",
+          "pass": true,
+          "seed": 11,
+          "stop_gap_m": 13.499979999999995,
+          "task_id": "s31-c9"
+        }
+      ]
+    },
+    "lr12-base": {
+      "commit": "c69c9e159d19ad6c37dfb90a5f68e7da374356a4",
+      "rows": [
+        {
+          "approach_speed_m_s": 9.995496570343768,
+          "error": null,
+          "failed_predicates": [],
+          "min_impact_clearance_m": 1.347438097000122,
+          "outcome": "SAFE_STOP_PROTECTED_ACTOR",
+          "pass": true,
+          "seed": 11,
+          "stop_gap_m": 2.9601099999999945,
+          "task_id": "s31-c8"
+        },
+        {
+          "approach_speed_m_s": 8.995916412232386,
+          "error": null,
+          "failed_predicates": [],
+          "min_impact_clearance_m": 1.3552136421203613,
+          "outcome": "SAFE_STOP_OBSTACLE",
+          "pass": true,
+          "seed": 11,
+          "stop_gap_m": 13.499979999999995,
+          "task_id": "s31-c9"
+        }
+      ]
+    }
+  },
+  "max_abs_difference": {
+    "approach_speed_m_s": 0.0,
+    "min_impact_clearance_m": 2.0742416381835938e-05,
+    "stop_gap_m": 0.00026000000000436785
+  },
+  "same_outcomes_and_verdicts": true,
+  "schema": "stage31-lr12-ab/v1",
+  "what": "caps 8 and 9, hand-written references, seed 11, gate path (episode profile), production run path; base = int c69c9e15, branch = 5e8f43be (the car no longer reads the scene safety_policy)"
+}

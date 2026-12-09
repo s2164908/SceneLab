@@ -1,0 +1,42 @@
+{
+  "$id": "https://scenelab.invalid/schemas/v1/SearchQuery.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "allowed_domains": {
+      "items": {
+        "pattern": "^[a-z0-9.\\-]{3,100}$",
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Allowed Domains",
+      "type": "array"
+    },
+    "max_results": {
+      "default": 3,
+      "maximum": 3,
+      "minimum": 1,
+      "title": "Max Results",
+      "type": "integer"
+    },
+    "query": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Query",
+      "type": "string"
+    },
+    "question_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:\\-]{0,127}$",
+      "title": "Question Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "question_id",
+    "query",
+    "allowed_domains"
+  ],
+  "title": "SearchQuery",
+  "type": "object"
+}
