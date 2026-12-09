@@ -1,0 +1,186 @@
+# Clip manifest of the ISARC27 video lane (plan: 2026-11-03-video-plan-worker.md, D36).
+#
+# Top-level `clips:` = the 8 single clips, tier 1..3, in the plan's table order (read by
+# video.manifest.load_clips). `final:` = the overall demo, a separate block (not a clip).
+#
+# Everything here is data about WHERE a clip comes from and HOW it is laid out. Text and
+# numbers that appear on screen are never typed here: they are read from records (run record,
+# gate record, readout, data/derived/*.json) through `overlays`, which stay empty until the
+# record fields are known (field specs: a dotted path, or [label, path]; see video.overlay).
+# `window` = [start, end] seconds into the replay, null = decided at production.
+# `speed` = playback speed (1.0 = real time); a speed-up must be labelled on screen.
+
+clips:
+  - id: pipe_a_vs_d
+    tier: 1
+    rq: RQ1
+    source:
+      kind: pipe_pilot
+      scene: heldout-01
+      block: 2
+      seed: 33
+      backup_blocks: [3, 6]
+      a:
+        run_id: b4ac7551-76f2-4ccb-983d-82cc23dcf2bf
+        candidate: final candidate of the A run
+      d:
+        run_id: c73196cc-35a0-4df6-97d1-6a5a1f98dc2d
+        candidate: winning candidate of the D run
+    layout:
+      kind: side_by_side
+      camera: chase
+      labels: [A, D]
+      annotate: [condition, hard_gate_result, visual_verdict]
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: pipe_d_lineage
+    tier: 1
+    rq: RQ1
+    source:
+      kind: pipe_pilot
+      run_id: c73196cc-35a0-4df6-97d1-6a5a1f98dc2d
+      candidates: [root candidate, accepted descendant]
+    layout:
+      kind: side_by_side
+      labels: [root, descendant]
+      annotate: [mutation_reason]
+      quote: verbatim from the record
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: physics_montage
+    tier: 1
+    rq: RQ2
+    source:
+      kind: stage31_demo_frames
+      frames_dir: /data/scenelab-tmp/demo-media/stage31-demo-r1/
+      existing_cells: [c1, c2, c3, c4, c5, c6, c8, c9]
+      rerecord_cells:
+        - cell: c7
+          from: formal-run cell c07/C/11, run s31-d6e72dbdceb187eece8a (V2's verified replay)
+      # c4 and c8 use the existing frames as they are (U3); captions follow demo-report.json
+      # literally, except c7: its title is demo-report item 7's, but its status and outcome_code
+      # (and its source line) come from the formal-run record (U11), because the demo run's own
+      # c7 item failed before any scene was built.
+      caption_source: demo-report.json
+    layout:
+      kind: montage
+      segments: 9
+      segment_seconds: [5, 8]
+      annotate: [capability_name, outcome_code]
+      note: the cap 3 fall is kept in as recorded
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: site_tasks
+    tier: 1
+    rq: RQ2
+    source:
+      kind: site_formal_run
+      selection: selected candidates of the formal run's passed cells (U4)
+      tasks: 3
+      with_background_machinery: true  # added by Task 17
+      not_used: existing site-ref/media* (recorded before the background machinery was added)
+    layout:
+      kind: per_task_pair
+      per_task: [hazard scene, control scene]
+      end_note: Background machinery is static; only its appearance changes.
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: physics_fix
+    tier: 2
+    rq: RQ2
+    source:
+      kind: stage31_formal_run
+      cell_selection: first cell in matrix order with selection.execution_index > 0
+      capability_preference: [5, 8, 6, 2]
+      same_seed: true
+      note: the site tasks have no such cell (all passed on the first execution)
+    layout:
+      kind: side_by_side
+      left: execution 0
+      right: finally selected candidate
+      annotate: [failed_predicate]
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: adversarial
+    tier: 2  # promoted from tier 3
+    rq: RQ3
+    source:  # U8 and U10 replace the plan's synthetic cap 3 kinematic case
+      kind: stage31_forged_evidence
+      record: s31-2be17464046a773db9ac  # formal cell s31-c8/C/11, selected execution 0, passed
+      recipe: the paper's c8-protected-actor-moved (closure._protected_moved, no repair), on a copy
+      versus: the Unity replay of the same execution, judged unforged
+    layout:
+      kind: side_by_side
+      left: formal run (Unity replay), verify_v3 passed
+      right: the same frames, verify_v3 on the forged log fails protected_actor_on_declared_path
+      annotate: [failed_predicate, overall_tally]  # tally from data/derived/stage31.json (U19 text)
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: system_walkthrough
+    tier: 2
+    rq: all
+    source:
+      kind: reuse
+      clips: [pipe_a_vs_d, pipe_d_lineage]
+      candidate_graph_statistics:
+        run_id: c73196cc-35a0-4df6-97d1-6a5a1f98dc2d
+        from: pilot database, read-only
+    layout:
+      kind: text_cards_and_clips
+      duration_seconds: [60, 90]
+    window: null
+    speed: 1.0
+    overlays: []
+
+  - id: memory
+    tier: 3
+    rq: RQ1
+    source:
+      kind: mev_memory_ablation
+      selection: a task fixed with memory off and not fixed with memory on
+      consistent_with_overall: "7 vs 11 (direction only; the number on screen comes from the record)"
+    layout:
+      kind: side_by_side
+      annotate: [overall_numbers]
+    window: null
+    speed: 1.0
+    overlays: []
+
+# The overall demo (3-5 minutes): the clips above plus text cards. Section order is fixed by
+# the plan. Placement of `memory` (tier 3) is not fixed by the plan; decide it at production if
+# the clip is made.
+final:
+  id: overall_demo
+  duration_minutes: [3, 5]
+  sections:
+    - id: construction_need
+      kind: text_card
+      topic: construction need (VR safety training, etc.)
+    - id: system
+      clips: [system_walkthrough]
+    - id: rq1
+      rq: RQ1
+      clips: [pipe_a_vs_d, pipe_d_lineage]
+    - id: rq2
+      rq: RQ2
+      clips: [physics_montage, site_tasks, physics_fix]
+    - id: rq3
+      rq: RQ3
+      clips: [adversarial]
+    - id: results_card
+      kind: numbers_card
+      source: data/derived/*.json
+    - id: ending
+      kind: text_card

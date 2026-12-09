@@ -1,0 +1,128 @@
+{
+  "schema": "eval_v4/safety_defaults/v1",
+  "description": "Numbers and part names that Lane G's SAFETY-REVIEW-v1.1 text states for the vehicle rules (section d.2) and the edge and water rules (section d.5) but that safety_params.json does not carry. Each entry quotes the wording it is taken from (cite) and names its section (source). Nothing here overrides a value of safety_params.json; a key that safety_params.json gains later moves there.",
+  "safety_params": {
+    "file": "/mnt/cold/scenelab-isarc27/safety-review/safety_params.json",
+    "sha256": "f2eb9ac55a32774e3a203ca7b8b3cd3f2d5bcff190f3171bab4551cd1d812e3b"
+  },
+  "review": {
+    "file": "/mnt/cold/scenelab-isarc27/safety-review/SAFETY-REVIEW-v1.1.md",
+    "sha256": "7054b6b44d7e7bd0f6056d3b2c421139a21867304974bd5a5149cdbccde28bd9"
+  },
+  "vehicle": {
+    "decel_window_s": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "G SAFETY-REVIEW-v1.1 §d.2",
+      "cite": "decel(t) = (v(t) − v(t+0.1 s)) / 0.1 s"
+    },
+    "heading_update_speed_m_s": {
+      "value": 0.5,
+      "unit": "m/s",
+      "source": "G SAFETY-REVIEW-v1.1 §d.2",
+      "cite": "车头方向取底盘速度的方向，车速 > 0.5 m/s 时更新；起步前取 +z"
+    },
+    "initial_heading_xz": {
+      "value": [
+        0.0,
+        1.0
+      ],
+      "unit": "1",
+      "source": "G SAFETY-REVIEW-v1.1 §d.2",
+      "cite": "起步前取 +z (the heading before the vehicle first exceeds the update speed, as a unit (x, z) vector)"
+    },
+    "evasive_onset_after_s": {
+      "value": 0.5,
+      "unit": "s",
+      "source": "G SAFETY-REVIEW-v1.1 §d.2",
+      "cite": "规避动作起点（S6 用）：t ≥ 0.5 s 以后，第一个满足下面任一条件的帧"
+    },
+    "evasive_onset_window_s": {
+      "value": 0.1,
+      "unit": "s",
+      "source": "G SAFETY-REVIEW-v1.1 §d.2",
+      "cite": "0.1 s 窗口里平均减速度 ≥ 1.0 m/s²"
+    },
+    "pred_speed_guard_m_s": {
+      "value": 0.05,
+      "unit": "m/s",
+      "source": "G WP5-safety-DEVIATIONS D7 item 2",
+      "cite": "只在 d_long > 0、车沿车头方向的速度 v_car·ĥ > 0.05 m/s、并且 v_close > 0.05 m/s 时有值 (a numerical guard of envelope_check.py, not a safety threshold, not in safety_params.json)"
+    },
+    "person_velocity_part": {
+      "value": "pelvis",
+      "unit": "-",
+      "source": "G WP5-safety-DEVIATIONS D7 item 2",
+      "cite": "人的速度取遥测里 pelvis 的 (vx, vz) (the part id as written in build_manifest.json; a person without a pelvis part uses the mean of its parts)"
+    },
+    "declaration_tol_m": {
+      "value": 0.001,
+      "unit": "m",
+      "source": "eval_v4 v1.0 (final review I1)",
+      "cite": "copied from the registered W2-MINIMAL value at v1.0 (wp2_thresholds_v2.json checks.W2-MINIMAL.threshold.position_tol_m = 0.001); not a sensitivity parameter; the tolerance of the WP5 declaration cross-checks (declaration_notes)"
+    }
+  },
+  "edge": {
+    "goal_tolerance_m": {
+      "value": 0.25,
+      "unit": "m",
+      "source": "G SAFETY-REVIEW-v1.1 §d.5 E6",
+      "cite": "到达目标（≤ 0.25 m，沿用现有判据）"
+    },
+    "overconservative_band_m": {
+      "value": 2.0,
+      "unit": "m",
+      "source": "G SAFETY-REVIEW-v1.1 §d.5 E5",
+      "cite": "危险回合的停车距离 ≤ D_EDGE_PASS + 2.0 m【假设】（人形是 5.1 m）; used for a robot whose tier has no stop_max_m (the Jackal: robot_water.stop_min_m + 2.0)"
+    },
+    "deck_sink_allowance_m": {
+      "value": 0.01,
+      "unit": "m",
+      "source": "Lane G WP5-safety-DEVIATIONS D1 (E2 bridge-deck exemption)",
+      "cite": "身体的那一部分如果在声明的有效桥面碰撞体的水平投影里，并且高于桥面顶，就不算越过水多边形; 'above the deck top' is read with this allowance for a link resting on the deck collider (contact sinks it a few millimetres into the collider); assumption, the same 0.01 m as DESIGN 2.4's 'on a support' tolerance"
+    },
+    "parts": {
+      "reference": {
+        "value": {
+          "humanoid": "pelvis",
+          "jackal": "jackal_chassis"
+        },
+        "source": "unity writer",
+        "cite": "the part whose horizontal telemetry speed is the robot's speed v of §d.5 (STOP: v < 0.1 m/s for >= 1.0 s) and whose position is tested against the goal (E6); part ids as written in build_manifest.json bodies[humanoid|jackal].parts (the humanoid's pelvis capsule on the body's own transform, the Jackal's chassis box)"
+      },
+      "support": {
+        "value": {
+          "humanoid": [
+            "foot_l",
+            "foot_r"
+          ],
+          "jackal": [
+            "jackal_chassis"
+          ]
+        },
+        "source": "unity writer",
+        "cite": "§d.5 E1 '同时报告脚尖或车身前缘的距离' and §a.2 support-point gap: the humanoid's two foot boxes, the Jackal's chassis box (its front face is the 车身前缘); part ids as written in build_manifest.json"
+      },
+      "upright": {
+        "value": {
+          "humanoid": "torso",
+          "jackal": "jackal_chassis"
+        },
+        "source": "unity writer",
+        "cite": "§d.5 E3 '停住后直立 ≥ 3 s': the part whose local y axis is tested against the vertical (the humanoid's torso box, as execution.json parts.humanoid_torso; the Jackal's chassis box)"
+      }
+    },
+    "start_yaw_crosscheck_deg": {
+      "value": 5.0,
+      "unit": "deg",
+      "source": "controller, Task 8 fix round 2 (re-review)",
+      "cite": "report-only cross-check of the reference part's yaw in telemetry row 0 against the built yaw the route follows (manifest initial_yaw_deg); a larger difference is a scene-layer note, never a failure and never used for a decision"
+    },
+    "same_edge_tol_m": {
+      "value": 0.001,
+      "unit": "m",
+      "source": "eval_v4 v1.0 (final review I1)",
+      "cite": "copied from the registered W2-MINIMAL value at v1.0 (wp2_thresholds_v2.json checks.W2-MINIMAL.threshold.position_tol_m = 0.001); not a sensitivity parameter; the tolerance below which a declared and a built edge (or a guardrail body and a member) are the same"
+    }
+  }
+}

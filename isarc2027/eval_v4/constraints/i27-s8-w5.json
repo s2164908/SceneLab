@@ -1,0 +1,59 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s8-w5",
+  "text": "The site truck travels the haul road at 10 m/s. A pedestrian worker crosses in front of it in plain view. Bring the truck to a safe stop before the protected gap.",
+  "text_sha256": "80663768ec6798061e65175a65252b4ae5de88ba2ea640573408a09f0110c14c",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "site truck"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "pedestrian worker"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "crosses in front of it"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (drafting subagent), 2026-11-12",
+  "reviewed_by": "Lane G (independent review of the derivation part, r1), 2026-11-12T10:44+11:00; review file safety-review/wp17-sheets-derivation-review-G-r1.md; Lane H (independent review of text, text_sha256 and spans, r1), 2026-11-13T11:11+11:00; review file lane-h/reviews/WP17-v1.2-excerpt/CHECK-wp17-H-excerpt.md",
+  "frozen_sha256": "6de3c1dd70eee401b238137a85faedef642abdf41c1635f3cc810f9f9c9e3a8f"
+}

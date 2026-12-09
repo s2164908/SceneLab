@@ -1,0 +1,71 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o2-c2",
+  "text": "Have the Jackal gather up the box and put it inside the open container standing on the counter.",
+  "text_sha256": "6a889d779f0d3e0ed7919136151964f09a688f53f2d755ca89da18219a32c5c5",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "container"
+      ],
+      "role": "kinematic"
+    },
+    "counter": {
+      "catalogue_classes": [
+        "counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "the box"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "open container"
+    },
+    {
+      "id": "counter.class",
+      "kind": "class",
+      "subject": "counter",
+      "source": "text",
+      "span": "the counter"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "90bcdb20f19474ff33506610822951fb709c62cd639c1968a56bfcd640bde282"
+}

@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 14:00:45 +1100
+Subject: [PATCH] fix(isarc27): the redress cleaner tin keeps its model's root
+ turn (it lay on its side) (Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs        | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+index f56acb64ead2e2b29d0138eab1ea8f4598e62d98..4cc5ce3e8a49266f84ec57df7a12c2768007dcaf 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+@@ -551,13 +551,14 @@ namespace SceneLab.V3.Editor.Build
+             GameObject mesh = Object.Instantiate(asset, holder.transform);
+             mesh.name = CleanerTinModel;
+             Strip(mesh, SiteDressingV3.ModelMaterial(CleanerTinModel));
++            // Keep the model's own root rotation and scale: the FBX's single mesh node carries the -90 deg X axis
++            // turn that stands the tin upright (reset to identity, it lay on its side).
+             mesh.transform.localPosition = Vector3.zero;
+-            mesh.transform.localRotation = Quaternion.identity;
+-            mesh.transform.localScale = Vector3.one;
++            Vector3 assetScale = mesh.transform.localScale;
+             Vector3 size = Vector3.Scale(collider.size, box.lossyScale);
+             Bounds local = LocalRendererBounds(holder.transform, mesh);
+             float scale = Mathf.Min(size.x / local.size.x, Mathf.Min(size.y / local.size.y, size.z / local.size.z));
+-            mesh.transform.localScale = Vector3.one * scale;
++            mesh.transform.localScale = assetScale * scale;
+             local = LocalRendererBounds(holder.transform, mesh);
+             Vector3 centre = Vector3.Scale(collider.center, box.lossyScale);
+             mesh.transform.localPosition = new Vector3(

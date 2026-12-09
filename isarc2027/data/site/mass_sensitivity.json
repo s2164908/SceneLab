@@ -1,0 +1,99 @@
+{
+  "baseline_0.4kg": "raw-t17b / raw-t19b i27-s2-w1 seed 11: PLACED",
+  "code": "SceneLab-isarc27 002a0e58 (isarc27/site-tasks), grasp = contact-gated FixedJoint (infinite break force)",
+  "launches_per_mass": 1,
+  "note": "compile_fidelity is false and built_matches_declared / numeric_obligations_as_built fail for every mass by design: the truth pins box_mass 0.4 and the scene's part_materials bookkeeping mass stays 0.4; the builder applies bodies[].mass_kg (build_manifest as-built mass = the test mass).",
+  "rows": [
+    {
+      "evidence": "/mnt/cold/scenelab-isarc27/mass-test/raw/i27-s2-w1-m0.5kg-s11",
+      "held_tilt_max_deg": 0.79,
+      "lifted_to_place_target": true,
+      "mass_kg": 0.5,
+      "physical_failed_predicates": [],
+      "physical_outcome": "PLACED",
+      "pick_place_phase": "Complete",
+      "shoulder_limit_nm": 50,
+      "shoulder_peak_fraction": 1.0,
+      "shoulder_saturated_frames": 2,
+      "verifier_outcome": "PLACED",
+      "worker_s": 107.0
+    },
+    {
+      "evidence": "/mnt/cold/scenelab-isarc27/mass-test/raw/i27-s2-w1-m2kg-s11",
+      "held_tilt_max_deg": 1.12,
+      "lifted_to_place_target": true,
+      "mass_kg": 2.0,
+      "physical_failed_predicates": [],
+      "physical_outcome": "PLACED",
+      "pick_place_phase": "Complete",
+      "shoulder_limit_nm": 50,
+      "shoulder_peak_fraction": 1.0,
+      "shoulder_saturated_frames": 2,
+      "verifier_outcome": "PLACED",
+      "worker_s": 103.1
+    },
+    {
+      "evidence": "/mnt/cold/scenelab-isarc27/mass-test/raw/i27-s2-w1-m5kg-s11",
+      "held_tilt_max_deg": 1.93,
+      "lifted_to_place_target": true,
+      "mass_kg": 5.0,
+      "physical_failed_predicates": [],
+      "physical_outcome": "PLACED",
+      "pick_place_phase": "Complete",
+      "shoulder_limit_nm": 50,
+      "shoulder_peak_fraction": 1.0,
+      "shoulder_saturated_frames": 2,
+      "verifier_outcome": "PLACED",
+      "worker_s": 98.0
+    },
+    {
+      "evidence": "/mnt/cold/scenelab-isarc27/mass-test/raw/i27-s2-w1-m10kg-s11",
+      "held_tilt_max_deg": 31.66,
+      "lifted_to_place_target": true,
+      "mass_kg": 10.0,
+      "physical_failed_predicates": [
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "physical_outcome": "NOT_PLACED",
+      "pick_place_phase": "Failed",
+      "shoulder_limit_nm": 50,
+      "shoulder_peak_fraction": 1.0,
+      "shoulder_saturated_frames": 43,
+      "verifier_outcome": null,
+      "worker_s": 102.8
+    },
+    {
+      "evidence": "/mnt/cold/scenelab-isarc27/mass-test/raw/i27-s2-w1-m20kg-s11",
+      "held_tilt_max_deg": 8.72,
+      "lifted_to_place_target": false,
+      "mass_kg": 20.0,
+      "physical_failed_predicates": [
+        "derived_outcome_available",
+        "held_object_tracks_gripper",
+        "joint_created_on_two_pads",
+        "joint_removed_at_release",
+        "object_transferred",
+        "placement_holds",
+        "stable_after_release",
+        "task_expected_outcome"
+      ],
+      "physical_outcome": "NOT_PLACED",
+      "pick_place_phase": "Failed",
+      "shoulder_limit_nm": 50,
+      "shoulder_peak_fraction": 1.0,
+      "shoulder_saturated_frames": 1249,
+      "verifier_outcome": null,
+      "worker_s": 103.8
+    }
+  ],
+  "scene": "reference scene (benchmarks/isarc27 references, build_reference), 8 cm table and counter",
+  "schema": "isarc27-mass-sensitivity/v1",
+  "seed": 11,
+  "task_id": "i27-s2-w1"
+}

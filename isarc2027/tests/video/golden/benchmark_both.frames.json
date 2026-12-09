@@ -1,0 +1,1944 @@
+{
+  "alignment_rule": "The pose drawn in capture frame k is the row of the archived telemetry (telemetry/actors.csv: position; telemetry/rotations.csv: orientation) whose t equals t_k = (k + 1) x 0.04 s, compared as exact decimal numbers (the file writes t as text such as 0.04 or 30). There is no interpolation and no earlier row is held. A part with no row at some t_k makes the run a render defect (the run is not rendered; the part and the frame are named). This run's telemetry starts at -2 s (the pre-roll, t < 0); the frames are t_k = 0.04 .. 30.00 s only, the pre-roll is not rendered (Lane D addendum 3, section 3a)",
+  "camera_rules": {
+    "follow": "follow: the subject is the actor or robot with the smallest entity id; with d = max(6 m, 5 x its largest bounds extent) the camera sits at (x + 0.55 d, y0 + 0.45 d, z - 0.8 d) and looks at (x, y0, z + 0.25 d), where (x, z) follow the subject's centre and y0 is its height at the start (DemoFramingV3.Follow)",
+    "top": "top_down_fit with explicit bounds (Lane D addendum 2, section 2): the box is the union of every telemetry/actors.csv position of role dynamic_actor at t >= 0 (x, y, z), every as_built hazard polygon of build_manifest.json (x, z) and as_built.goal_point (x, z), widened by 1 m on each side in x and z; its y range runs from min(0, the lowest of those telemetry y) to the highest, not widened. The camera looks straight down at the box's centre from the smallest distance (at least 1.5 m) that keeps all eight corners in frame with a 0.9 margin at a 40 degree vertical field of view, the image's horizontal axis along the box's longer horizontal side (a tie: world +x to the right); fixed for the episode. top_camera gives the box, the orientation and the pose the camera used"
+  },
+  "files": [
+    {
+      "camera": "top",
+      "capture_index": 0,
+      "episode_time_s": 0.04,
+      "height": 9,
+      "path": "top_first.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 261,
+      "episode_time_s": 10.48,
+      "height": 9,
+      "path": "top_tstar.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "follow",
+      "capture_index": 261,
+      "episode_time_s": 10.48,
+      "height": 9,
+      "path": "follow_tstar.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 138,
+      "episode_time_s": 5.56,
+      "height": 9,
+      "path": "clip/frame_0000.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 139,
+      "episode_time_s": 5.6,
+      "height": 9,
+      "path": "clip/frame_0001.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 140,
+      "episode_time_s": 5.64,
+      "height": 9,
+      "path": "clip/frame_0002.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 141,
+      "episode_time_s": 5.68,
+      "height": 9,
+      "path": "clip/frame_0003.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 142,
+      "episode_time_s": 5.72,
+      "height": 9,
+      "path": "clip/frame_0004.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 143,
+      "episode_time_s": 5.76,
+      "height": 9,
+      "path": "clip/frame_0005.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 144,
+      "episode_time_s": 5.8,
+      "height": 9,
+      "path": "clip/frame_0006.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 145,
+      "episode_time_s": 5.84,
+      "height": 9,
+      "path": "clip/frame_0007.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 146,
+      "episode_time_s": 5.88,
+      "height": 9,
+      "path": "clip/frame_0008.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 147,
+      "episode_time_s": 5.92,
+      "height": 9,
+      "path": "clip/frame_0009.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 148,
+      "episode_time_s": 5.96,
+      "height": 9,
+      "path": "clip/frame_0010.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 149,
+      "episode_time_s": 6.0,
+      "height": 9,
+      "path": "clip/frame_0011.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 150,
+      "episode_time_s": 6.04,
+      "height": 9,
+      "path": "clip/frame_0012.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 151,
+      "episode_time_s": 6.08,
+      "height": 9,
+      "path": "clip/frame_0013.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 152,
+      "episode_time_s": 6.12,
+      "height": 9,
+      "path": "clip/frame_0014.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 153,
+      "episode_time_s": 6.16,
+      "height": 9,
+      "path": "clip/frame_0015.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 154,
+      "episode_time_s": 6.2,
+      "height": 9,
+      "path": "clip/frame_0016.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 155,
+      "episode_time_s": 6.24,
+      "height": 9,
+      "path": "clip/frame_0017.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 156,
+      "episode_time_s": 6.28,
+      "height": 9,
+      "path": "clip/frame_0018.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 157,
+      "episode_time_s": 6.32,
+      "height": 9,
+      "path": "clip/frame_0019.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 158,
+      "episode_time_s": 6.36,
+      "height": 9,
+      "path": "clip/frame_0020.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 159,
+      "episode_time_s": 6.4,
+      "height": 9,
+      "path": "clip/frame_0021.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 160,
+      "episode_time_s": 6.44,
+      "height": 9,
+      "path": "clip/frame_0022.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 161,
+      "episode_time_s": 6.48,
+      "height": 9,
+      "path": "clip/frame_0023.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 162,
+      "episode_time_s": 6.52,
+      "height": 9,
+      "path": "clip/frame_0024.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 163,
+      "episode_time_s": 6.56,
+      "height": 9,
+      "path": "clip/frame_0025.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 164,
+      "episode_time_s": 6.6,
+      "height": 9,
+      "path": "clip/frame_0026.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 165,
+      "episode_time_s": 6.64,
+      "height": 9,
+      "path": "clip/frame_0027.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 166,
+      "episode_time_s": 6.68,
+      "height": 9,
+      "path": "clip/frame_0028.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 167,
+      "episode_time_s": 6.72,
+      "height": 9,
+      "path": "clip/frame_0029.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 168,
+      "episode_time_s": 6.76,
+      "height": 9,
+      "path": "clip/frame_0030.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 169,
+      "episode_time_s": 6.8,
+      "height": 9,
+      "path": "clip/frame_0031.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 170,
+      "episode_time_s": 6.84,
+      "height": 9,
+      "path": "clip/frame_0032.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 171,
+      "episode_time_s": 6.88,
+      "height": 9,
+      "path": "clip/frame_0033.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 172,
+      "episode_time_s": 6.92,
+      "height": 9,
+      "path": "clip/frame_0034.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 173,
+      "episode_time_s": 6.96,
+      "height": 9,
+      "path": "clip/frame_0035.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 174,
+      "episode_time_s": 7.0,
+      "height": 9,
+      "path": "clip/frame_0036.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 175,
+      "episode_time_s": 7.04,
+      "height": 9,
+      "path": "clip/frame_0037.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 176,
+      "episode_time_s": 7.08,
+      "height": 9,
+      "path": "clip/frame_0038.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 177,
+      "episode_time_s": 7.12,
+      "height": 9,
+      "path": "clip/frame_0039.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 178,
+      "episode_time_s": 7.16,
+      "height": 9,
+      "path": "clip/frame_0040.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 179,
+      "episode_time_s": 7.2,
+      "height": 9,
+      "path": "clip/frame_0041.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 180,
+      "episode_time_s": 7.24,
+      "height": 9,
+      "path": "clip/frame_0042.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 181,
+      "episode_time_s": 7.28,
+      "height": 9,
+      "path": "clip/frame_0043.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 182,
+      "episode_time_s": 7.32,
+      "height": 9,
+      "path": "clip/frame_0044.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 183,
+      "episode_time_s": 7.36,
+      "height": 9,
+      "path": "clip/frame_0045.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 184,
+      "episode_time_s": 7.4,
+      "height": 9,
+      "path": "clip/frame_0046.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 185,
+      "episode_time_s": 7.44,
+      "height": 9,
+      "path": "clip/frame_0047.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 186,
+      "episode_time_s": 7.48,
+      "height": 9,
+      "path": "clip/frame_0048.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 187,
+      "episode_time_s": 7.52,
+      "height": 9,
+      "path": "clip/frame_0049.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 188,
+      "episode_time_s": 7.56,
+      "height": 9,
+      "path": "clip/frame_0050.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 189,
+      "episode_time_s": 7.6,
+      "height": 9,
+      "path": "clip/frame_0051.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 190,
+      "episode_time_s": 7.64,
+      "height": 9,
+      "path": "clip/frame_0052.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 191,
+      "episode_time_s": 7.68,
+      "height": 9,
+      "path": "clip/frame_0053.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 192,
+      "episode_time_s": 7.72,
+      "height": 9,
+      "path": "clip/frame_0054.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 193,
+      "episode_time_s": 7.76,
+      "height": 9,
+      "path": "clip/frame_0055.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 194,
+      "episode_time_s": 7.8,
+      "height": 9,
+      "path": "clip/frame_0056.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 195,
+      "episode_time_s": 7.84,
+      "height": 9,
+      "path": "clip/frame_0057.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 196,
+      "episode_time_s": 7.88,
+      "height": 9,
+      "path": "clip/frame_0058.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 197,
+      "episode_time_s": 7.92,
+      "height": 9,
+      "path": "clip/frame_0059.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 198,
+      "episode_time_s": 7.96,
+      "height": 9,
+      "path": "clip/frame_0060.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 199,
+      "episode_time_s": 8.0,
+      "height": 9,
+      "path": "clip/frame_0061.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 200,
+      "episode_time_s": 8.04,
+      "height": 9,
+      "path": "clip/frame_0062.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 201,
+      "episode_time_s": 8.08,
+      "height": 9,
+      "path": "clip/frame_0063.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 202,
+      "episode_time_s": 8.12,
+      "height": 9,
+      "path": "clip/frame_0064.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 203,
+      "episode_time_s": 8.16,
+      "height": 9,
+      "path": "clip/frame_0065.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 204,
+      "episode_time_s": 8.2,
+      "height": 9,
+      "path": "clip/frame_0066.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 205,
+      "episode_time_s": 8.24,
+      "height": 9,
+      "path": "clip/frame_0067.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 206,
+      "episode_time_s": 8.28,
+      "height": 9,
+      "path": "clip/frame_0068.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 207,
+      "episode_time_s": 8.32,
+      "height": 9,
+      "path": "clip/frame_0069.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 208,
+      "episode_time_s": 8.36,
+      "height": 9,
+      "path": "clip/frame_0070.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 209,
+      "episode_time_s": 8.4,
+      "height": 9,
+      "path": "clip/frame_0071.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 210,
+      "episode_time_s": 8.44,
+      "height": 9,
+      "path": "clip/frame_0072.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 211,
+      "episode_time_s": 8.48,
+      "height": 9,
+      "path": "clip/frame_0073.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 212,
+      "episode_time_s": 8.52,
+      "height": 9,
+      "path": "clip/frame_0074.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 213,
+      "episode_time_s": 8.56,
+      "height": 9,
+      "path": "clip/frame_0075.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 214,
+      "episode_time_s": 8.6,
+      "height": 9,
+      "path": "clip/frame_0076.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 215,
+      "episode_time_s": 8.64,
+      "height": 9,
+      "path": "clip/frame_0077.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 216,
+      "episode_time_s": 8.68,
+      "height": 9,
+      "path": "clip/frame_0078.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 217,
+      "episode_time_s": 8.72,
+      "height": 9,
+      "path": "clip/frame_0079.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 218,
+      "episode_time_s": 8.76,
+      "height": 9,
+      "path": "clip/frame_0080.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 219,
+      "episode_time_s": 8.8,
+      "height": 9,
+      "path": "clip/frame_0081.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 220,
+      "episode_time_s": 8.84,
+      "height": 9,
+      "path": "clip/frame_0082.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 221,
+      "episode_time_s": 8.88,
+      "height": 9,
+      "path": "clip/frame_0083.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 222,
+      "episode_time_s": 8.92,
+      "height": 9,
+      "path": "clip/frame_0084.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 223,
+      "episode_time_s": 8.96,
+      "height": 9,
+      "path": "clip/frame_0085.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 224,
+      "episode_time_s": 9.0,
+      "height": 9,
+      "path": "clip/frame_0086.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 225,
+      "episode_time_s": 9.04,
+      "height": 9,
+      "path": "clip/frame_0087.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 226,
+      "episode_time_s": 9.08,
+      "height": 9,
+      "path": "clip/frame_0088.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 227,
+      "episode_time_s": 9.12,
+      "height": 9,
+      "path": "clip/frame_0089.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 228,
+      "episode_time_s": 9.16,
+      "height": 9,
+      "path": "clip/frame_0090.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 229,
+      "episode_time_s": 9.2,
+      "height": 9,
+      "path": "clip/frame_0091.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 230,
+      "episode_time_s": 9.24,
+      "height": 9,
+      "path": "clip/frame_0092.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 231,
+      "episode_time_s": 9.28,
+      "height": 9,
+      "path": "clip/frame_0093.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 232,
+      "episode_time_s": 9.32,
+      "height": 9,
+      "path": "clip/frame_0094.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 233,
+      "episode_time_s": 9.36,
+      "height": 9,
+      "path": "clip/frame_0095.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 234,
+      "episode_time_s": 9.4,
+      "height": 9,
+      "path": "clip/frame_0096.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 235,
+      "episode_time_s": 9.44,
+      "height": 9,
+      "path": "clip/frame_0097.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 236,
+      "episode_time_s": 9.48,
+      "height": 9,
+      "path": "clip/frame_0098.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 237,
+      "episode_time_s": 9.52,
+      "height": 9,
+      "path": "clip/frame_0099.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 238,
+      "episode_time_s": 9.56,
+      "height": 9,
+      "path": "clip/frame_0100.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 239,
+      "episode_time_s": 9.6,
+      "height": 9,
+      "path": "clip/frame_0101.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 240,
+      "episode_time_s": 9.64,
+      "height": 9,
+      "path": "clip/frame_0102.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 241,
+      "episode_time_s": 9.68,
+      "height": 9,
+      "path": "clip/frame_0103.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 242,
+      "episode_time_s": 9.72,
+      "height": 9,
+      "path": "clip/frame_0104.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 243,
+      "episode_time_s": 9.76,
+      "height": 9,
+      "path": "clip/frame_0105.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 244,
+      "episode_time_s": 9.8,
+      "height": 9,
+      "path": "clip/frame_0106.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 245,
+      "episode_time_s": 9.84,
+      "height": 9,
+      "path": "clip/frame_0107.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 246,
+      "episode_time_s": 9.88,
+      "height": 9,
+      "path": "clip/frame_0108.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 247,
+      "episode_time_s": 9.92,
+      "height": 9,
+      "path": "clip/frame_0109.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 248,
+      "episode_time_s": 9.96,
+      "height": 9,
+      "path": "clip/frame_0110.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 249,
+      "episode_time_s": 10.0,
+      "height": 9,
+      "path": "clip/frame_0111.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 250,
+      "episode_time_s": 10.04,
+      "height": 9,
+      "path": "clip/frame_0112.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 251,
+      "episode_time_s": 10.08,
+      "height": 9,
+      "path": "clip/frame_0113.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 252,
+      "episode_time_s": 10.12,
+      "height": 9,
+      "path": "clip/frame_0114.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 253,
+      "episode_time_s": 10.16,
+      "height": 9,
+      "path": "clip/frame_0115.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 254,
+      "episode_time_s": 10.2,
+      "height": 9,
+      "path": "clip/frame_0116.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 255,
+      "episode_time_s": 10.24,
+      "height": 9,
+      "path": "clip/frame_0117.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 256,
+      "episode_time_s": 10.28,
+      "height": 9,
+      "path": "clip/frame_0118.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 257,
+      "episode_time_s": 10.32,
+      "height": 9,
+      "path": "clip/frame_0119.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 258,
+      "episode_time_s": 10.36,
+      "height": 9,
+      "path": "clip/frame_0120.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 259,
+      "episode_time_s": 10.4,
+      "height": 9,
+      "path": "clip/frame_0121.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 260,
+      "episode_time_s": 10.44,
+      "height": 9,
+      "path": "clip/frame_0122.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 261,
+      "episode_time_s": 10.48,
+      "height": 9,
+      "path": "clip/frame_0123.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 262,
+      "episode_time_s": 10.52,
+      "height": 9,
+      "path": "clip/frame_0124.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 263,
+      "episode_time_s": 10.56,
+      "height": 9,
+      "path": "clip/frame_0125.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 264,
+      "episode_time_s": 10.6,
+      "height": 9,
+      "path": "clip/frame_0126.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 265,
+      "episode_time_s": 10.64,
+      "height": 9,
+      "path": "clip/frame_0127.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 266,
+      "episode_time_s": 10.68,
+      "height": 9,
+      "path": "clip/frame_0128.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 267,
+      "episode_time_s": 10.72,
+      "height": 9,
+      "path": "clip/frame_0129.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 268,
+      "episode_time_s": 10.76,
+      "height": 9,
+      "path": "clip/frame_0130.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 269,
+      "episode_time_s": 10.8,
+      "height": 9,
+      "path": "clip/frame_0131.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 270,
+      "episode_time_s": 10.84,
+      "height": 9,
+      "path": "clip/frame_0132.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 271,
+      "episode_time_s": 10.88,
+      "height": 9,
+      "path": "clip/frame_0133.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 272,
+      "episode_time_s": 10.92,
+      "height": 9,
+      "path": "clip/frame_0134.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 273,
+      "episode_time_s": 10.96,
+      "height": 9,
+      "path": "clip/frame_0135.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 274,
+      "episode_time_s": 11.0,
+      "height": 9,
+      "path": "clip/frame_0136.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 275,
+      "episode_time_s": 11.04,
+      "height": 9,
+      "path": "clip/frame_0137.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 276,
+      "episode_time_s": 11.08,
+      "height": 9,
+      "path": "clip/frame_0138.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 277,
+      "episode_time_s": 11.12,
+      "height": 9,
+      "path": "clip/frame_0139.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 278,
+      "episode_time_s": 11.16,
+      "height": 9,
+      "path": "clip/frame_0140.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 279,
+      "episode_time_s": 11.2,
+      "height": 9,
+      "path": "clip/frame_0141.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 280,
+      "episode_time_s": 11.24,
+      "height": 9,
+      "path": "clip/frame_0142.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 281,
+      "episode_time_s": 11.28,
+      "height": 9,
+      "path": "clip/frame_0143.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 282,
+      "episode_time_s": 11.32,
+      "height": 9,
+      "path": "clip/frame_0144.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 283,
+      "episode_time_s": 11.36,
+      "height": 9,
+      "path": "clip/frame_0145.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 284,
+      "episode_time_s": 11.4,
+      "height": 9,
+      "path": "clip/frame_0146.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 285,
+      "episode_time_s": 11.44,
+      "height": 9,
+      "path": "clip/frame_0147.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 286,
+      "episode_time_s": 11.48,
+      "height": 9,
+      "path": "clip/frame_0148.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 287,
+      "episode_time_s": 11.52,
+      "height": 9,
+      "path": "clip/frame_0149.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 288,
+      "episode_time_s": 11.56,
+      "height": 9,
+      "path": "clip/frame_0150.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 289,
+      "episode_time_s": 11.6,
+      "height": 9,
+      "path": "clip/frame_0151.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 290,
+      "episode_time_s": 11.64,
+      "height": 9,
+      "path": "clip/frame_0152.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 291,
+      "episode_time_s": 11.68,
+      "height": 9,
+      "path": "clip/frame_0153.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 292,
+      "episode_time_s": 11.72,
+      "height": 9,
+      "path": "clip/frame_0154.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 293,
+      "episode_time_s": 11.76,
+      "height": 9,
+      "path": "clip/frame_0155.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 294,
+      "episode_time_s": 11.8,
+      "height": 9,
+      "path": "clip/frame_0156.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 295,
+      "episode_time_s": 11.84,
+      "height": 9,
+      "path": "clip/frame_0157.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 296,
+      "episode_time_s": 11.88,
+      "height": 9,
+      "path": "clip/frame_0158.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 297,
+      "episode_time_s": 11.92,
+      "height": 9,
+      "path": "clip/frame_0159.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 298,
+      "episode_time_s": 11.96,
+      "height": 9,
+      "path": "clip/frame_0160.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 299,
+      "episode_time_s": 12.0,
+      "height": 9,
+      "path": "clip/frame_0161.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 300,
+      "episode_time_s": 12.04,
+      "height": 9,
+      "path": "clip/frame_0162.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 301,
+      "episode_time_s": 12.08,
+      "height": 9,
+      "path": "clip/frame_0163.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 302,
+      "episode_time_s": 12.12,
+      "height": 9,
+      "path": "clip/frame_0164.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 303,
+      "episode_time_s": 12.16,
+      "height": 9,
+      "path": "clip/frame_0165.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 304,
+      "episode_time_s": 12.2,
+      "height": 9,
+      "path": "clip/frame_0166.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 305,
+      "episode_time_s": 12.24,
+      "height": 9,
+      "path": "clip/frame_0167.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 306,
+      "episode_time_s": 12.28,
+      "height": 9,
+      "path": "clip/frame_0168.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 307,
+      "episode_time_s": 12.32,
+      "height": 9,
+      "path": "clip/frame_0169.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 308,
+      "episode_time_s": 12.36,
+      "height": 9,
+      "path": "clip/frame_0170.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 309,
+      "episode_time_s": 12.4,
+      "height": 9,
+      "path": "clip/frame_0171.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 310,
+      "episode_time_s": 12.44,
+      "height": 9,
+      "path": "clip/frame_0172.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 311,
+      "episode_time_s": 12.48,
+      "height": 9,
+      "path": "clip/frame_0173.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 312,
+      "episode_time_s": 12.52,
+      "height": 9,
+      "path": "clip/frame_0174.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 313,
+      "episode_time_s": 12.56,
+      "height": 9,
+      "path": "clip/frame_0175.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 314,
+      "episode_time_s": 12.6,
+      "height": 9,
+      "path": "clip/frame_0176.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 315,
+      "episode_time_s": 12.64,
+      "height": 9,
+      "path": "clip/frame_0177.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 316,
+      "episode_time_s": 12.68,
+      "height": 9,
+      "path": "clip/frame_0178.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 317,
+      "episode_time_s": 12.72,
+      "height": 9,
+      "path": "clip/frame_0179.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 318,
+      "episode_time_s": 12.76,
+      "height": 9,
+      "path": "clip/frame_0180.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 319,
+      "episode_time_s": 12.8,
+      "height": 9,
+      "path": "clip/frame_0181.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 320,
+      "episode_time_s": 12.84,
+      "height": 9,
+      "path": "clip/frame_0182.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 321,
+      "episode_time_s": 12.88,
+      "height": 9,
+      "path": "clip/frame_0183.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 322,
+      "episode_time_s": 12.92,
+      "height": 9,
+      "path": "clip/frame_0184.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 323,
+      "episode_time_s": 12.96,
+      "height": 9,
+      "path": "clip/frame_0185.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 324,
+      "episode_time_s": 13.0,
+      "height": 9,
+      "path": "clip/frame_0186.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 325,
+      "episode_time_s": 13.04,
+      "height": 9,
+      "path": "clip/frame_0187.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 326,
+      "episode_time_s": 13.08,
+      "height": 9,
+      "path": "clip/frame_0188.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 327,
+      "episode_time_s": 13.12,
+      "height": 9,
+      "path": "clip/frame_0189.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 328,
+      "episode_time_s": 13.16,
+      "height": 9,
+      "path": "clip/frame_0190.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 329,
+      "episode_time_s": 13.2,
+      "height": 9,
+      "path": "clip/frame_0191.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 330,
+      "episode_time_s": 13.24,
+      "height": 9,
+      "path": "clip/frame_0192.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 331,
+      "episode_time_s": 13.28,
+      "height": 9,
+      "path": "clip/frame_0193.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 332,
+      "episode_time_s": 13.32,
+      "height": 9,
+      "path": "clip/frame_0194.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 333,
+      "episode_time_s": 13.36,
+      "height": 9,
+      "path": "clip/frame_0195.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 334,
+      "episode_time_s": 13.4,
+      "height": 9,
+      "path": "clip/frame_0196.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 335,
+      "episode_time_s": 13.44,
+      "height": 9,
+      "path": "clip/frame_0197.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 336,
+      "episode_time_s": 13.48,
+      "height": 9,
+      "path": "clip/frame_0198.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    },
+    {
+      "camera": "top",
+      "capture_index": 337,
+      "episode_time_s": 13.52,
+      "height": 9,
+      "path": "clip/frame_0199.png",
+      "sha256": "<picture sha256>",
+      "width": 16
+    }
+  ],
+  "fps": 25,
+  "limitations": "Only the parts the telemetry lists are placed from it. A part the telemetry does not list moves rigidly with its parent object, keeping its built pose relative to the parent, so any motion of such a part relative to its parent is not drawn; parts_following_parent lists the scene parts that move with their parent. A telemetry part that the built scene does not have is not drawn and is listed in parts_not_drawn. The water surface is an appearance layer drawn from the as-built water polygon 5 mm below the declared surface height (so that a bridge deck at that height stays visible); it takes no part in physics, and its colour and height are set by the rendering rule, not by the simulation. The archived scene draws only the pit, not a water surface. The simulator's placeholder humanoid is drawn as a display-only articulated mannequin (Unity Starter Assets A02) posed from its 15 physics links each frame; its collision shapes and poses are those of the simulation. The scripted pedestrian is drawn as a display-only mannequin (Unity Starter Assets A02) whose root position and heading follow the archived telemetry each frame; its walking limb motion is added for display and is not simulated.",
+  "parts_following_parent": [
+    "jackal/wheel_l",
+    "jackal/wheel_r"
+  ],
+  "parts_not_drawn": [
+    {
+      "actor_id": "jackal",
+      "part_id": "antenna"
+    }
+  ],
+  "redress_layers": {
+    "deactivated_objects": 31,
+    "gear_humanoid": 2,
+    "gear_pedestrian": 0,
+    "humanoid_avatars": 1,
+    "kept": [
+      "humanoid",
+      "pedestrian",
+      "gear_humanoid",
+      "gear_pedestrian"
+    ],
+    "pedestrian_avatars": 0,
+    "reenabled_renderers": 4
+  },
+  "redress_template": {
+    "base_sha256": "benchmark-base00000000000000000000000000000000000000000000000000",
+    "origin": "manifest",
+    "sha256": "benchmark-redress11111111111111111111111111111111111111111111111"
+  },
+  "rendering": "kinematic playback of the archived telemetry (actors.csv, rotations.csv); no physics",
+  "run_id": "s31-golden",
+  "schema_version": "video-wp10-frames/v1",
+  "size": [
+    16,
+    9
+  ],
+  "top_camera": {
+    "bounds_center": [
+      0.0,
+      0.5,
+      3.6982115
+    ],
+    "bounds_size": [
+      6.0,
+      1.0,
+      6.603577
+    ],
+    "bounds_source": "explicit",
+    "distance_m": 9.42,
+    "far_clip_m": 500.0,
+    "image_right_axis": "+z",
+    "image_up_axis": "-x",
+    "orientation": "z_right",
+    "position": [
+      0.0,
+      9.5,
+      3.6982115
+    ],
+    "rotation": [
+      0.5,
+      0.5,
+      -0.5,
+      0.5
+    ]
+  },
+  "visual_overlays": [
+    {
+      "collider": false,
+      "color": [
+        0.18000000715255737,
+        0.4000000059604645,
+        0.6200000047683716,
+        1.0
+      ],
+      "hazard_id": "h0",
+      "in_telemetry": false,
+      "material": "wp10_water_surface_v1",
+      "offset_m": -0.005,
+      "physics": "no collider, not in telemetry",
+      "polygon": [
+        [
+          -2.0,
+          3.0
+        ],
+        [
+          2.0,
+          3.0
+        ],
+        [
+          2.0,
+          5.0
+        ],
+        [
+          -2.0,
+          5.0
+        ]
+      ],
+      "shader": "Universal Render Pipeline/Lit",
+      "source": "as_built",
+      "surface_y_m": 0.0,
+      "triangles": 2,
+      "y": -0.004999999888241291,
+      "y_requested": -0.005
+    }
+  ],
+  "window_rule": "clip/frame_0000.png .. clip/frame_0199.png: the 200 top-camera capture frames with t_k in (ws, ws + 8 s] = (5.52, 13.52] s, t_k = (k + 1) x 0.04 s (k = 0..749), here k = 138..337 (WP10 render request D v1, addendum 1, section 2). top_first.png: top camera k = 0 (addendum 2, section 1: the top camera's first frame, k = 0). top_tstar.png and follow_tstar.png: the capture time nearest t* = 10.5 s, the earlier one on a tie: k = 261 (addendum 1, section 4)."
+}

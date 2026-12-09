@@ -1,0 +1,81 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o2-c8",
+  "text": "Drive the car straight along the road at 11.4 m/s. Someone crosses in front of it, going from 3.5 m to its left to 5 m to its right. The car should brake to a stop well before reaching the pedestrian.",
+  "text_sha256": "b473d0e3d5433c1e7d50d9c52701d9adec91b7e5005b2c7c173623ce01a720a2",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "the car"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "the pedestrian"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "Someone crosses in front of it"
+    },
+    {
+      "id": "pedestrian.start_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -3.5,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "3.5 m to its left",
+      "measure": "lateral"
+    },
+    {
+      "id": "pedestrian.end_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": 5.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "5 m to its right",
+      "measure": "lateral"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "079208e96885cb3e5b9564113202f7bd84a19598062d228ff9eda5635713fde1"
+}

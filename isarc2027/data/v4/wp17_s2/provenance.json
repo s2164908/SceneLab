@@ -1,0 +1,402 @@
+{
+ "cost": {
+  "batch_usd": "0.389808",
+  "rows_cost_usd": "0.376916",
+  "rule": "cost_usd per attempt is the sum of its runner tries' calls.jsonl (C's exporter); smoke and batch are the driver's spend.actual_cumulative in DONE.site.smoke and DONE.site.counted (the guard's before/after difference, per C); rows + smoke = batch",
+  "smoke_attempts": 1,
+  "smoke_usd": "0.012892"
+ },
+ "derived": {
+  "infeasible": [
+   "s2/W4/11",
+   "s2/W4/22",
+   "s2/W4/33",
+   "s2/W5/11",
+   "s2/W5/22",
+   "s2/W5/33",
+   "s2/W6/11",
+   "s2/W6/22",
+   "s2/W6/33",
+   "s2/W7/11",
+   "s2/W7/22",
+   "s2/W7/33",
+   "s2/W8/22",
+   "s2/W8/33",
+   "s2/W9/11",
+   "s2/W9/22",
+   "s2/W10/11",
+   "s2/W10/22",
+   "s2/W10/33"
+  ],
+  "no_evidence": [
+   "s2/W4/11",
+   "s2/W5/11",
+   "s2/W5/22",
+   "s2/W5/33",
+   "s2/W6/22",
+   "s2/W6/33",
+   "s2/W8/22",
+   "s2/W8/33",
+   "s2/W9/11",
+   "s2/W9/22",
+   "s2/W10/11",
+   "s2/W10/22",
+   "s2/W10/33"
+  ],
+  "refusal": [
+   "s2/W8/11",
+   "s2/W9/33"
+  ],
+  "with_evidence": [
+   "s2/W4/22",
+   "s2/W4/33",
+   "s2/W6/11",
+   "s2/W7/11",
+   "s2/W7/22",
+   "s2/W7/33"
+  ]
+ },
+ "eval_v4_scoring": {
+  "driver_pin": "the export's eval_v4 block (eval-v4-v1.2) is the driver's pin at run time, not the version that will score these runs",
+  "status": "pending (Lane D, eval-v4-v1.3)"
+ },
+ "evidence_launch": {
+  "s2/W10/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W10/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W10/33": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W4/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W4/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W4/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W5/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W5/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W5/33": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W6/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W6/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W6/33": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W7/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W7/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W7/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W8/11": {
+   "status": "no-op",
+   "tries": null
+  },
+  "s2/W8/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W8/33": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W9/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W9/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W9/33": {
+   "status": "no-op",
+   "tries": null
+  }
+ },
+ "git_checks": {
+  "files_changed": {
+   "241d0d26b5bbbde7b33393dccdf1e54161cc7851": [
+    "src/scenelab/isarc27_v4/wp17s2.py",
+    "src/scenelab/isarc27_v4/wp6.py",
+    "tests/isarc27_v4/test_wp17s2.py"
+   ],
+   "2670db8c2763afeab3edc11ffcaf15de7422f22e": [
+    "src/scenelab/isarc27_v4/wp6.py",
+    "tests/isarc27_v4/fixtures/proc_mounts_ready",
+    "tests/isarc27_v4/test_wp17s2.py",
+    "tests/isarc27_v4/test_wp6_lib.py"
+   ],
+   "439e6a3df3cee958da370a2b82fb268537e1ca21": [
+    "scripts/v4_wp6_export.py",
+    "tests/isarc27_v4/test_wp6_export.py"
+   ],
+   "9208dc00bc832e1847b050c18a6958d16ca2dd89": [
+    "scripts/v4_wp6_cell.sh",
+    "scripts/v4_wp6_driver.py",
+    "src/scenelab/isarc27_v4/wp6_driver.py",
+    "tests/isarc27_v4/test_wp17s2_driver.py",
+    "tests/isarc27_v4/test_wp6_driver.py"
+   ],
+   "a9dd7846657f31ba57b7a73b33c9917694cfd0b6": [
+    "scripts/v4_wp6_export.py",
+    "tests/isarc27_v4/test_wp6_export.py"
+   ]
+  },
+  "listed": 5,
+  "range": "1fd389667482594e9f39b609675918701724d657..9208dc00bc832e1847b050c18a6958d16ca2dd89",
+  "reference_and_base_are_ancestors_of_head": true,
+  "repo": "SceneLab-isarc27 (old repository)",
+  "rev_list_count": 5,
+  "runtime_paths_untouched": [
+   "src/scenelab/stage31/",
+   "UnityProjectV3/",
+   "config/",
+   "benchmarks/"
+  ],
+  "since_paths": [
+   "src",
+   "config",
+   "UnityProjectV3",
+   "benchmarks",
+   "scripts"
+  ],
+  "unlisted_only_tests": [],
+  "unlisted_only_under": "tests/"
+ },
+ "pins": {
+  "cited": {
+   "no_evidence_note_c": "/mnt/cold/scenelab-isarc27/v4/wp17-s2/no-evidence-13-note-C.md"
+  },
+  "deviations": {
+   "also_starts_with": {
+    "bytes": 9495,
+    "sha256": "b3119b02140a52a3117f70f0e133a8c697b3b4db49840a9bd4fa86f0f0da7f87",
+    "through": "D3"
+   },
+   "bytes": 24022,
+   "file": "WP17-wordings-DEVIATIONS.md",
+   "pin": "prefix (append-only file)",
+   "sha256": "61359169c5486b8303f66c57d2b04c1e403fc2837d2a4fc9d5057b4ba456d62f",
+   "sha256_at_export": "61359169c5486b8303f66c57d2b04c1e403fc2837d2a4fc9d5057b4ba456d62f",
+   "through": "D4"
+  },
+  "eval_v4_tag": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "tag": "eval-v4-v1.2",
+   "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+  },
+  "exporter": {
+   "checkout_head": "9945ec4e9e6b1095854aab61ab4908ea3c2368dd",
+   "commit": "f47918e252e42bd16c8b04b9a50c4fa56fb4f6c8",
+   "path": "scripts/v4_wp6_export.py",
+   "repo": "SceneLab-isarc27 (old repository)",
+   "sha256": "34150c7288b819394353c751e9b025c9cf962e4ad18e4b85af81aa4b202853b0"
+  },
+  "registration_files": {
+   "WP17-wordings-v1/WP17-wordings-v1.md": {
+    "read": "hashed only (sealed)",
+    "sha256": "d9949d4b55c9967a0b3dc17fb018a7a9b765c0469a05af5309ef52f4d80e3f84"
+   },
+   "WP17-wordings-v2/WP17-wordings-v2.md": {
+    "read": "hashed only (sealed)",
+    "sha256": "6f1599e153459bb37011684702c3bba918ac5e5817d8004c6d4528a526606078"
+   },
+   "WP17-wordings-v2/site-wp17-v2.json": {
+    "read": "hashed only (sealed)",
+    "sha256": "0e3c83dd69579a4f8ceaedc0c5978805d168d54a4251513a40882085d8810560"
+   }
+  },
+  "source": {
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/DONE.site.counted": "5ca3297a10b7287a6305ce3aa3e2ba658bf77c336d7029e47b385f76fab20560",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/DONE.site.smoke": "3b1276b496e5e6a95d0f15fe0661b799be6499c97d53d6848bb0d80904cc14de",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/attempts.jsonl": "a6354ac46034e3bfa6b42ddc2ebc28c280c5004533205f39b06d0d3bd88715b4",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/export-notes-R315.txt": "ea121bc13da95716e0351017141b8642fa61276f60afaecab23c8ac485c9b638",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/export/SHA256SUMS": "999ed49a85ea5454f8c02fa936968fb58fb6ee774ef2b68152f8568cd13fd789",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/export/wp17s2-runs-v1.json": "172dc370fe91ac2019cc4bff5bdf48867db60a59eeb51225eb2edcbc62971c5a",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/no-evidence-13-note-C.md": "09618706bff768f2e0988b60d87e65548d716f85c5b0acec84a464117fb4ee13",
+   "/mnt/cold/scenelab-isarc27/v4/wp17-s2/site/run_info.json": "c11d43fcc0e8e547afb5cf8bd3578203fa64902f5a4f041400d9f020ae231f37"
+  },
+  "wp6_import": {
+   "header": "data/v4/wp6/header.json",
+   "provenance": "data/v4/wp6/provenance.json",
+   "reference_checkout": "1fd389667482594e9f39b609675918701724d657"
+  }
+ },
+ "r315_no_evidence": {
+  "s2/W10/11": "s31-474908dd76f0a6469a17",
+  "s2/W10/22": "s31-2a9c20b308558b0bc5a5",
+  "s2/W10/33": "s31-6343ec90db2bec80bb72",
+  "s2/W4/11": "s31-cd57da99b2bfcd3ae7c1",
+  "s2/W5/11": "s31-4544762aa430b5e61852",
+  "s2/W5/22": "s31-bfbd017fece6f50afd18",
+  "s2/W5/33": "s31-6a0abedaecb35b555d2d",
+  "s2/W6/22": "s31-c03aee4056db7bfbf6c7",
+  "s2/W6/33": "s31-90eca6d1ac541f2d56a1",
+  "s2/W8/22": "s31-953de37b43ea99db928f",
+  "s2/W8/33": "s31-84eca75b39a09442dbed",
+  "s2/W9/11": "s31-d5632027d7c011cb7cb8",
+  "s2/W9/22": "s31-bd0f5ebae399ff75d253"
+ },
+ "run_info": {
+  "base": "a9dd7846657f31ba57b7a73b33c9917694cfd0b6",
+  "branch": "isarc27/v4-frozen-wp17s2",
+  "budget": {
+   "clearance": "v4-3b",
+   "key": "01",
+   "release": "3.50",
+   "stop_loss": "1.50",
+   "v4_spent_before": "3.671068"
+  },
+  "budget_usd_per_run": "2",
+  "cells": [
+   "c02/W4/11",
+   "c02/W4/22",
+   "c02/W4/33",
+   "c02/W5/11",
+   "c02/W5/22",
+   "c02/W5/33",
+   "c02/W6/11",
+   "c02/W6/22",
+   "c02/W6/33",
+   "c02/W7/11",
+   "c02/W7/22",
+   "c02/W7/33",
+   "c02/W8/11",
+   "c02/W8/22",
+   "c02/W8/33",
+   "c02/W9/11",
+   "c02/W9/22",
+   "c02/W9/33",
+   "c02/W10/11",
+   "c02/W10/22",
+   "c02/W10/33"
+  ],
+  "commits_since_wp6_checkout": [
+   {
+    "sha": "9208dc00bc832e1847b050c18a6958d16ca2dd89",
+    "subject": "feat(isarc27-v4): the WP6 driver, its CLI and the cell script take the experiment; --experiment wp17-s2 runs the 21 sealed s2 cells"
+   },
+   {
+    "sha": "2670db8c2763afeab3edc11ffcaf15de7422f22e",
+    "subject": "fix(isarc27-v4): Task 1 review: bind_probes rebinds an already bound default probe; the WP6 test worlds use a fake /proc/mounts"
+   },
+   {
+    "sha": "241d0d26b5bbbde7b33393dccdf1e54161cc7851",
+    "subject": "feat(isarc27-v4): the WP6 library takes an experiment profile; WP17_S2 is the 21 sealed W4-W10 s2 runs"
+   },
+   {
+    "sha": "a9dd7846657f31ba57b7a73b33c9917694cfd0b6",
+    "subject": "feat(isarc27-v4): the WP6 export takes verbatim --note lines and says the evidence launch tries are not infra retries"
+   },
+   {
+    "sha": "439e6a3df3cee958da370a2b82fb268537e1ca21",
+    "subject": "fix(isarc27-v4): the WP6 export's hook counts cover every row of a family, errored attempts included (Lane A)"
+   }
+  ],
+  "eval_v4": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "tag": "eval-v4-v1.2",
+   "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+  },
+  "feasibility_hook": {
+   "commit": "23006fefccfdece6a96b6df5ff1be4b09b6a0bc4",
+   "flag": "--feasibility-hook",
+   "source": "src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook"
+  },
+  "git_head": "9208dc00bc832e1847b050c18a6958d16ca2dd89",
+  "memory": "off",
+  "model_configuration": "haiku-benchmark-v1",
+  "models_lock_sha256": "b36653b7e59096c2c9b5140aab8885920552ae5a442f24760d31bc2d66a92915",
+  "order_sha256": "37424ad9b0be772cf58a11f47c5832754519fba7f8dcf7030c64f38b34c5658c",
+  "physics_lock": true,
+  "pm_go": {
+   "counted": "R312",
+   "unity_slot": "R312"
+  },
+  "registration": {
+   "deviation_entries": [
+    "D3",
+    "D4"
+   ],
+   "deviations": {
+    "file": "WP17-wordings-DEVIATIONS.md",
+    "sha256": "61359169c5486b8303f66c57d2b04c1e403fc2837d2a4fc9d5057b4ba456d62f"
+   },
+   "files": [
+    {
+     "file": "WP17-wordings-v2/site-wp17-v2.json",
+     "sha256": "0e3c83dd69579a4f8ceaedc0c5978805d168d54a4251513a40882085d8810560"
+    },
+    {
+     "file": "WP17-wordings-v2/WP17-wordings-v2.md",
+     "sha256": "6f1599e153459bb37011684702c3bba918ac5e5817d8004c6d4528a526606078"
+    },
+    {
+     "file": "WP17-wordings-v1/WP17-wordings-v1.md",
+     "sha256": "d9949d4b55c9967a0b3dc17fb018a7a9b765c0469a05af5309ef52f4d80e3f84"
+    }
+   ],
+   "reference_checkout": "1fd389667482594e9f39b609675918701724d657"
+  },
+  "run_id_salt": "wp17-s2-v1",
+  "runtime_lock_sha256": "a69a42c47b9e5c5e3e3293cf9d4a362c4ec8a99d47b42df2e092bb07e48e553d",
+  "task_set_sha256": "4985dd384f2556012657ac3419f7f126ddc1d363c82c66554ccee8a7cccccd11",
+  "template_switch": {
+   "commit": "911caa56c59c1f3cea82f39d0293b7456328ad0d",
+   "flag": "--real-table-heights",
+   "follow_up_commits": [
+    "a546bf34bf7ca7e495f5148be70949bf1f8d113b",
+    "1e24c6023f5f5c155000dccbd9abc12da84611fe"
+   ],
+   "kwarg": "real_heights"
+  },
+  "water_rule": "(ii) in base",
+  "wp6_flags": {
+   "feasibility_hook": true,
+   "real_table_heights": true
+  },
+  "written_at": "2026-11-19T00:43:47+11:00"
+ },
+ "schema": "isarc27-v4-wp17s2-import-provenance/v1",
+ "smoke": {
+  "cell": "c02/W4/11",
+  "counted": false,
+  "evidence_launch": "launched",
+  "export_cell": "s2/W4/11",
+  "run_id": "s31-4e60411d174606cbc838",
+  "spend": "0.012892"
+ }
+}

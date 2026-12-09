@@ -1,0 +1,826 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 20:55:19 +1100
+Subject: [PATCH] feat(isarc27): site redress L3 gear on the commanded humanoid
+ too (s5, Fig. 2(b)), tested at the build pose and the archived walk (PM R50,
+ Task 19a)
+
+- RedressGear dresses every humanoid avatar in a site shell: the protected workers (as before) and, PM R50, every
+  physics humanoid's avatar not already dressed (each avatar once; any primitive gear on it switched off).
+- Gear_IsWornByTheCommandedHumanoid_AtTheBuildPose_AndTheArchivedWalk (s5 hazard and control build poses; the hazard
+  humanoid at its archived raw-t17b poses t 5.00 and 5.50 s, fixture s5_raw-t17b_walk.json): hat on the head bone,
+  dome above the head, hat clear of every other drawn object, every vest vertex 12 +- 4 mm out along the skinned body
+  normal, feet within 2 cm of the physics feet when standing.
+- RedressPoseReplayV3 (env-gated measurement) also records the gear (vest offsets, dome above the head, hat gap).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../SceneLabV3/Editor/Build/RedressSiteV3.cs  |  34 +-
+ .../Fixtures/Redress/s5_raw-t17b_walk.json    | 465 ++++++++++++++++++
+ .../Redress/s5_raw-t17b_walk.json.meta        |   7 +
+ .../Tests/EditMode/RedressPoseReplayV3.cs     |  19 +-
+ .../Tests/EditMode/RedressSiteV3Tests.cs      | 182 ++++++-
+ 5 files changed, 697 insertions(+), 10 deletions(-)
+ create mode 100644 UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json
+ create mode 100644 UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json.meta
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+index 104a435103ac14c3cb236c9e05d56d334d34b1b6..79b68114b06bea66b288c4ef8305574f4f5dd7b3 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+@@ -1,5 +1,6 @@
+ // Display-only redress layer v1 (Task 19a), the site-shell items (site branch only; RedressV3.ApplySite):
+-//   L3  the protected worker's hard hat and hi-vis vest re-made for the A02 avatar: the hat on the head bone,
++//   L3  a hard hat and hi-vis vest on every humanoid avatar in a site shell (PM R50: the protected workers and the
++//       commanded humanoid, s5 / Fig. 2(b)), re-made for the A02 avatar: the hat on the head bone,
+ //       sized from the avatar's head; the vest a skinned shell of the avatar's own torso pushed 12 mm out (in world
+ //       units: each vertex's offset is converted through its dominant bone's skinning matrix), with two reflective
+ //       bands, so it moves with the body and is never swallowed by it. The old primitive gear
+@@ -58,6 +59,7 @@ namespace SceneLab.V3.Editor.Build
+         public static int RedressGear(GameObject root, Transform group)
+         {
+             int count = 0;
++            var dressed = new HashSet<GameObject>();
+             foreach (ProtectedActorMarkerV3 marker in root.GetComponentsInChildren<ProtectedActorMarkerV3>(true))
+             {
+                 Transform actor = marker.transform;
+@@ -73,18 +75,40 @@ namespace SceneLab.V3.Editor.Build
+                     }
+                 }
+                 GameObject avatar = AvatarOf(group, actor);
+-                if (avatar == null)
++                if (avatar == null || !dressed.Add(avatar))
+                 {
+                     continue;
+                 }
+                 WearGear(avatar, group);
+                 count++;
+             }
+-            if (count > 0)
++            // PM R50: the commanded humanoid too (every physics humanoid's avatar not dressed above).
++            int commanded = 0;
++            foreach (RedressHumanoidFollowerV3 follower in group.GetComponentsInChildren<RedressHumanoidFollowerV3>(true))
++            {
++                if (!dressed.Add(follower.gameObject))
++                {
++                    continue;
++                }
++                foreach (Transform node in follower.pelvis.GetComponentsInChildren<Transform>(true))
++                {
++                    if (node.name == SiteDressingV3.HardHatName || node.name == SiteDressingV3.VestName)
++                    {
++                        foreach (Renderer renderer in node.GetComponentsInChildren<Renderer>(true))
++                        {
++                            SwitchOff(group, renderer);
++                        }
++                    }
++                }
++                WearGear(follower.gameObject, group);
++                commanded++;
++            }
++            if (count + commanded > 0)
+             {
+-                Note(group, "L3 gear (hard hat, hi-vis vest) on " + count + " avatar(s)");
++                Note(group, "L3 gear (hard hat, hi-vis vest) on " + (count + commanded) + " avatar(s): " + count +
++                            " protected worker(s), " + commanded + " commanded humanoid(s)");
+             }
+-            return count;
++            return count + commanded;
+         }
+ 
+         public static GameObject AvatarOf(Transform group, Transform actor)
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f1bac35c11aac31d298089df500d4815d99889d
+--- /dev/null
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json
+@@ -0,0 +1,465 @@
++{
++ "what": "archived walking poses of the s5 commanded humanoid (raw-t17b i27-s5-w1 seed 11, hazard episode), every link at t 5.00 and 5.50 s (mid-walk, ~1.2 m/s), for the L3 gear test (PM R50)",
++ "source": {
++  "telemetry": "/mnt/cold/scenelab-isarc27/site-ref/raw-t17b/i27-s5-w1-s11/telemetry",
++  "actors_csv_sha256": "9b66b222e14a047f4c5986194a3e257f979628940459464d01efcaebd64847aa",
++  "rotations_csv_sha256": "0ef3bef0aa3c4f3312d17a3ad53d7a577627648a95672b867272fa81888898ea"
++ },
++ "actor": "humanoid",
++ "times": [
++  5.0,
++  5.5
++ ],
++ "rows": [
++  {
++   "t": 5.0,
++   "part_id": "foot_l",
++   "position": [
++    -0.054687,
++    0.075635,
++    4.647877
++   ],
++   "rotation": [
++    0.00369,
++    0.00894,
++    -0.00396,
++    0.99995
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "foot_r",
++   "position": [
++    0.091044,
++    0.084342,
++    4.418024
++   ],
++   "rotation": [
++    0.02118,
++    0.0123,
++    -0.00307,
++    0.9997
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "forearm_l",
++   "position": [
++    -0.184393,
++    1.01202,
++    4.671676
++   ],
++   "rotation": [
++    -0.12517,
++    0.00759,
++    -0.00647,
++    0.99209
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "forearm_r",
++   "position": [
++    0.236395,
++    1.008832,
++    4.711244
++   ],
++   "rotation": [
++    -0.19345,
++    0.00578,
++    -0.00582,
++    0.98108
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "hand_l",
++   "position": [
++    -0.187235,
++    0.760189,
++    4.736276
++   ],
++   "rotation": [
++    -0.12517,
++    0.0076,
++    -0.00647,
++    0.99209
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "hand_r",
++   "position": [
++    0.234008,
++    0.768309,
++    4.809953
++   ],
++   "rotation": [
++    -0.19345,
++    0.00578,
++    -0.00582,
++    0.98108
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "head",
++   "position": [
++    0.031372,
++    1.449454,
++    4.697753
++   ],
++   "rotation": [
++    0.01829,
++    0.00627,
++    -0.00369,
++    0.99981
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "pelvis",
++   "position": [
++    0.026661,
++    0.829885,
++    4.675112
++   ],
++   "rotation": [
++    0.01829,
++    0.00627,
++    -0.00369,
++    0.99981
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "shin_l",
++   "position": [
++    -0.049708,
++    0.397717,
++    4.784766
++   ],
++   "rotation": [
++    0.19963,
++    0.00799,
++    -0.00563,
++    0.97982
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "shin_r",
++   "position": [
++    0.097052,
++    0.388031,
++    4.591911
++   ],
++   "rotation": [
++    0.25715,
++    0.01123,
++    -0.0059,
++    0.96629
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "thigh_l",
++   "position": [
++    -0.048939,
++    0.750476,
++    4.673141
++   ],
++   "rotation": [
++    -0.15262,
++    0.00945,
++    -0.00251,
++    0.98824
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "thigh_r",
++   "position": [
++    0.101045,
++    0.749405,
++    4.67124
++   ],
++   "rotation": [
++    0.10789,
++    0.01199,
++    -0.00413,
++    0.99408
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "torso",
++   "position": [
++    0.028333,
++    1.049732,
++    4.683146
++   ],
++   "rotation": [
++    0.01829,
++    0.00627,
++    -0.00369,
++    0.99981
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "upper_arm_l",
++   "position": [
++    -0.179669,
++    1.31105,
++    4.695303
++   ],
++   "rotation": [
++    0.03946,
++    0.00642,
++    -0.00762,
++    0.99917
++   ]
++  },
++  {
++   "t": 5.0,
++   "part_id": "upper_arm_r",
++   "position": [
++    0.240286,
++    1.308052,
++    4.689979
++   ],
++   "rotation": [
++    -0.03543,
++    0.00479,
++    -0.00666,
++    0.99934
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "foot_l",
++   "position": [
++    -0.056262,
++    0.075404,
++    5.298265
++   ],
++   "rotation": [
++    8e-05,
++    0.00661,
++    0.00241,
++    0.99998
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "foot_r",
++   "position": [
++    0.092047,
++    0.125051,
++    4.983131
++   ],
++   "rotation": [
++    0.13164,
++    0.00487,
++    0.00287,
++    0.99128
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "forearm_l",
++   "position": [
++    -0.196483,
++    0.978646,
++    5.297379
++   ],
++   "rotation": [
++    -0.10984,
++    0.00266,
++    0.00272,
++    0.99394
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "forearm_r",
++   "position": [
++    0.224504,
++    0.980907,
++    5.361669
++   ],
++   "rotation": [
++    -0.20428,
++    -0.00026,
++    0.0037,
++    0.97891
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "hand_l",
++   "position": [
++    -0.194927,
++    0.724923,
++    5.354148
++   ],
++   "rotation": [
++    -0.10984,
++    0.00266,
++    0.00272,
++    0.99394
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "hand_r",
++   "position": [
++    0.226362,
++    0.742613,
++    5.465652
++   ],
++   "rotation": [
++    -0.20428,
++    -0.00026,
++    0.0037,
++    0.97891
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "head",
++   "position": [
++    0.01139,
++    1.417859,
++    5.335918
++   ],
++   "rotation": [
++    0.01494,
++    0.00247,
++    0.00323,
++    0.99988
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "pelvis",
++   "position": [
++    0.015353,
++    0.798148,
++    5.317387
++   ],
++   "rotation": [
++    0.01494,
++    0.00247,
++    0.00323,
++    0.99988
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "shin_l",
++   "position": [
++    -0.055482,
++    0.381038,
++    5.468815
++   ],
++   "rotation": [
++    0.25175,
++    0.007,
++    0.00067,
++    0.96777
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "shin_r",
++   "position": [
++    0.092794,
++    0.3549,
++    5.247079
++   ],
++   "rotation": [
++    0.4143,
++    0.00549,
++    0.00133,
++    0.91012
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "thigh_l",
++   "position": [
++    -0.059134,
++    0.717695,
++    5.315359
++   ],
++   "rotation": [
++    -0.21224,
++    0.00594,
++    0.00376,
++    0.97719
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "thigh_r",
++   "position": [
++    0.090861,
++    0.718676,
++    5.314632
++   ],
++   "rotation": [
++    0.09166,
++    0.00475,
++    0.00306,
++    0.99577
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "torso",
++   "position": [
++    0.013946,
++    1.018045,
++    5.323962
++   ],
++   "rotation": [
++    0.01494,
++    0.00247,
++    0.00323,
++    0.99988
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "upper_arm_l",
++   "position": [
++    -0.197709,
++    1.276551,
++    5.332752
++   ],
++   "rotation": [
++    0.05905,
++    0.00308,
++    0.00223,
++    0.99825
++   ]
++  },
++  {
++   "t": 5.5,
++   "part_id": "upper_arm_r",
++   "position": [
++    0.222278,
++    1.279297,
++    5.330715
++   ],
++   "rotation": [
++    -0.05166,
++    0.00032,
++    0.0037,
++    0.99866
++   ]
++  }
++ ]
++}
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json.meta b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json.meta
+new file mode 100644
+index 0000000000000000000000000000000000000000..49f7f3167dae87d5bc2049e9186bb04352839f1c
+--- /dev/null
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/Fixtures/Redress/s5_raw-t17b_walk.json.meta
+@@ -0,0 +1,7 @@
++fileFormatVersion: 2
++guid: 2e74ea497559442db76959850cf3ca1e
++TextScriptImporter:
++  externalObjects: {}
++  userData:
++  assetBundleName:
++  assetBundleVariant:
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPoseReplayV3.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPoseReplayV3.cs
+index acd05f16b977a453364b63ede1b2363d2e591966..9acd1bbaf74ef1301203ab04a93e8d9a1c098176 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPoseReplayV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPoseReplayV3.cs
+@@ -5,7 +5,9 @@
+ //     corner along the pelvis heading, and the avatar sole minus the box's bottom;
+ //   - per hand (with a box): the smallest signed distance from the avatar hand's skinned vertices to the box,
+ //     and the same for the physics hand box's corners;
+-//   - the IK stretch and residual per limb.
++//   - the IK stretch and residual per limb;
++//   - (site, PM R50) for an avatar wearing the L3 gear: the vest's offset from the body along its normal and the
++//     hard hat's clearance from every other drawn object (RedressSiteV3Tests.MeasureGear).
+ // Spec item: {"label", "job", "telemetry" (dir with actors.csv and rotations.csv), "scene_key", "actor",
+ // "box" (optional), "times": [...]}.
+ 
+@@ -129,6 +131,17 @@ namespace SceneLab.V3.Tests.EditMode
+                     .Set("residual_m", Round(follower.lastResidualM[limb])));
+             }
+             sample.Set("limbs", limbs);
++            RedressSiteV3Tests.GearMeasure gear = RedressSiteV3Tests.MeasureGear(follower.gameObject, follower.transform.root);
++            if (gear != null)
++            {
++                sample.Set("gear", JsonValue.NewObject()
++                    .Set("vest_vertices", (long)gear.VestVertices)
++                    .Set("vest_offset_min_m", Round(gear.VestMinM))
++                    .Set("vest_offset_max_m", Round(gear.VestMaxM))
++                    .Set("dome_above_head_m", Round(gear.DomeAboveHeadM))
++                    .Set("hat_gap_m", Round(gear.HatGapM))
++                    .Set("hat_nearest", gear.HatNearest));
++            }
+             BoxCollider held = box != null ? box.GetComponentInChildren<BoxCollider>() : null;
+             if (held != null)
+             {
+@@ -178,7 +191,7 @@ namespace SceneLab.V3.Tests.EditMode
+         }
+ 
+         // Entity id | part id -> transform, the way EpisodeRunnerV3 writes telemetry rows.
+-        private static Dictionary<string, Transform> PartTransforms(GameObject root)
++        public static Dictionary<string, Transform> PartTransforms(GameObject root)
+         {
+             var map = new Dictionary<string, Transform>(StringComparer.Ordinal);
+             foreach (SceneEntity entity in root.GetComponentsInChildren<SceneEntity>(true))
+@@ -258,7 +271,7 @@ namespace SceneLab.V3.Tests.EditMode
+             return n > 1e-8f ? new Quaternion(q.x / n, q.y / n, q.z / n, q.w / n) : Quaternion.identity;
+         }
+ 
+-        private static int Depth(Transform t)
++        public static int Depth(Transform t)
+         {
+             int depth = 0;
+             for (Transform p = t.parent; p != null; p = p.parent)
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
+index 139f6eccbf4dfc3a6aa5588f57774913117261a3..b7b73c79dea35f34bd76e7462362687a6f8d1af3 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
+@@ -1,8 +1,9 @@
+ // Task 19a, site branch: the redress layer on the three site shells (fixtures: the raw-t17b reference jobs).
+ //   - the shared checks (identical physics dump, nothing physical under the layer, unchanged demo framing, avatar
+ //     feet on the physics feet) on s2, s5 and s8;
+-//   - L3 gear on every protected worker's avatar, outside the body (every vest vertex 12 +- 4 mm out along the skinned
+-//     body normal, at the build pose and through the crossing worker's walk); L4 the haul road on the truck's lane with
++//   - L3 gear on every protected worker's avatar and (PM R50) on the commanded humanoid's, outside the body (every vest
++//     vertex 12 +- 4 mm out along the skinned body normal at the build pose, through the crossing worker's walk and at
++//     the s5 humanoid's archived walking poses), the hat on the head and clear of every other drawn object; L4 the haul road on the truck's lane with
+ //     every pedestrian point on a shoulder within the ground; L7 the 8 cm platforms; L8 the cleaner tin inside the box,
+ //     following it.
+ 
+@@ -130,6 +131,183 @@ namespace SceneLab.V3.Tests.EditMode
+             Assert.That(worn, Is.EqualTo(2), "the crossing worker (hazard) and the standing worker (control)");
+         }
+ 
++        // ------------------------------------------------------------------ PM R50: the commanded humanoid's gear
++
++        public const string WalkFixture = "s5_raw-t17b_walk";
++
++        [Test]
++        public void Gear_IsWornByTheCommandedHumanoid_AtTheBuildPose_AndTheArchivedWalk()
++        {
++            JsonValue job = RedressV3Tests.LoadFixture("s5_raw-t17b");
++            int checkedPoses = 0;
++            foreach (string key in Keys)
++            {
++                SceneBuildResultV3 result = RedressV3Tests.Build(job, key, true);
++                try
++                {
++                    RedressHumanoidFollowerV3[] humanoids = result.Root.GetComponentsInChildren<RedressHumanoidFollowerV3>(true);
++                    Assert.AreEqual(1, humanoids.Length, key + ": the commanded humanoid");
++                    RedressHumanoidFollowerV3 follower = humanoids[0];
++                    follower.Sync();
++                    AssertGear(follower, result.Root, key + " build pose", true);
++                    checkedPoses++;
++                    if (key != "scene")
++                    {
++                        continue;
++                    }
++                    // The archived walk (raw-t17b s5 hazard, t 5.00 and 5.50 s): every link at its archived pose.
++                    JsonValue walk = RedressV3Tests.LoadFixture(WalkFixture);
++                    walk.TryGet("actor", out JsonValue actorValue);
++                    string actor = actorValue.AsString;
++                    Dictionary<string, Transform> parts = RedressPoseReplayV3.PartTransforms(result.Root);
++                    walk.TryGet("times", out JsonValue times);
++                    walk.TryGet("rows", out JsonValue rows);
++                    foreach (JsonValue time in times.Items)
++                    {
++                        var targets = new List<KeyValuePair<Transform, JsonValue>>();
++                        foreach (JsonValue row in rows.Items)
++                        {
++                            row.TryGet("t", out JsonValue t);
++                            row.TryGet("part_id", out JsonValue part);
++                            if (System.Math.Abs(t.AsDouble - time.AsDouble) < 1e-6 &&
++                                parts.TryGetValue(actor + "|" + part.AsString, out Transform target))
++                            {
++                                targets.Add(new KeyValuePair<Transform, JsonValue>(target, row));
++                            }
++                        }
++                        Assert.AreEqual(15, targets.Count, "every humanoid link at t " + time.AsDouble);
++                        targets.Sort((x, y) => RedressPoseReplayV3.Depth(x.Key).CompareTo(RedressPoseReplayV3.Depth(y.Key)));
++                        foreach (KeyValuePair<Transform, JsonValue> target in targets)
++                        {
++                            target.Value.TryGet("position", out JsonValue p);
++                            target.Value.TryGet("rotation", out JsonValue q);
++                            target.Key.position = new Vector3((float)p.Items[0].AsDouble, (float)p.Items[1].AsDouble, (float)p.Items[2].AsDouble);
++                            target.Key.rotation = new Quaternion((float)q.Items[0].AsDouble, (float)q.Items[1].AsDouble,
++                                (float)q.Items[2].AsDouble, (float)q.Items[3].AsDouble).normalized;
++                        }
++                        follower.Sync();
++                        AssertGear(follower, result.Root, key + " archived walk t " + time.AsDouble.ToString("0.00", CultureInfo.InvariantCulture), false);
++                        checkedPoses++;
++                    }
++                }
++                finally
++                {
++                    Object.DestroyImmediate(result.Root);
++                }
++            }
++            Assert.That(checkedPoses, Is.EqualTo(4), "build pose in the hazard and control episodes, two archived walking poses");
++        }
++
++        // The gear on a commanded humanoid's avatar: hat on the head bone and above the head, clear of every other drawn
++        // object; vest 12 +- 4 mm out; at a standing pose (`standing`) the feet within 2 cm of the physics feet.
++        private static void AssertGear(RedressHumanoidFollowerV3 follower, GameObject root, string what, bool standing)
++        {
++            GearMeasure gear = MeasureGear(follower.gameObject, root.transform);
++            Assert.IsNotNull(gear, what + ": hard hat and vest on the commanded humanoid");
++            Assert.AreEqual("Head", gear.Hat.parent.name, what + ": the hat is on the head bone");
++            Assert.That(gear.DomeAboveHeadM, Is.GreaterThan(0.02f), what + ": the dome stands above the head");
++            Assert.That(gear.HatGapM, Is.GreaterThan(0f), what + ": the hat clear of " + gear.HatNearest);
++            Assert.That(gear.VestMinM, Is.GreaterThanOrEqualTo(RedressV3.VestOffsetM - 0.004f), what + ": vest at least 8 mm out");
++            Assert.That(gear.VestMaxM, Is.LessThanOrEqualTo(RedressV3.VestOffsetM + 0.004f), what + ": vest at most 16 mm out");
++            var feet = new List<string>();
++            foreach (RedressV3Tests.FootMeasure foot in RedressV3Tests.MeasureFeet(follower))
++            {
++                feet.Add(string.Format(CultureInfo.InvariantCulture, "{0} toe {1:+0.0000;-0.0000} sole {2:+0.0000;-0.0000}", foot.Link, foot.ToeOffsetM, foot.SoleOffsetM));
++                if (standing)
++                {
++                    Assert.That(Mathf.Abs(foot.ToeOffsetM), Is.LessThanOrEqualTo(RedressV3Tests.FootLimitM), what + " " + foot.Link + " toe");
++                    Assert.That(Mathf.Abs(foot.SoleOffsetM), Is.LessThanOrEqualTo(RedressV3Tests.FootLimitM), what + " " + foot.Link + " sole");
++                }
++            }
++            Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                "REDRESS-GEAR-COMMANDED {0}: vest {1:0.0000}..{2:0.0000} m over {3} vertices, dome {4:0.000} m above the head, hat gap {5:0.000} m (nearest {6}); {7}",
++                what, gear.VestMinM, gear.VestMaxM, gear.VestVertices, gear.DomeAboveHeadM, gear.HatGapM, gear.HatNearest, string.Join("; ", feet)));
++        }
++
++        public sealed class GearMeasure
++        {
++            public Transform Hat;
++            public int VestVertices;
++            public float VestMinM;
++            public float VestMaxM;
++            public float DomeAboveHeadM;
++            public float HatGapM;
++            public string HatNearest;
++        }
++
++        /// <summary>
++        /// The L3 gear on an avatar, measured as posed now (null when it wears none): the vest's offset from the body along
++        /// the skinned body normal (min, max over its vertices), the dome's top above the head's top, and the hard hat's gap
++        /// to the nearest other enabled renderer under `root` (axis-aligned bounds; 0 when they meet).
++        /// </summary>
++        public static GearMeasure MeasureGear(GameObject avatar, Transform root)
++        {
++            Transform hat = null;
++            SkinnedMeshRenderer vest = null;
++            foreach (Transform node in avatar.GetComponentsInChildren<Transform>(true))
++            {
++                if (node.name == RedressV3.Prefix + "gear:hard-hat")
++                {
++                    hat = node;
++                }
++                if (node.name == RedressV3.Prefix + "gear:hi-vis-vest")
++                {
++                    vest = node.GetComponent<SkinnedMeshRenderer>();
++                }
++            }
++            if (hat == null || vest == null)
++            {
++                return null;
++            }
++            SkinnedMeshRenderer body = BodyOf(avatar);
++            Object.DestroyImmediate(RedressV3.VestMesh(avatar, body, out int[] sourceVertex)); // only its vertex map
++            Skin(body, out Vector3[] bodyPositions, out Vector3[] bodyNormals);
++            Skin(vest, out Vector3[] vestPositions, out _);
++            var gear = new GearMeasure { Hat = hat, VestVertices = vestPositions.Length, VestMinM = float.MaxValue, VestMaxM = float.MinValue };
++            for (int k = 0; k < vestPositions.Length; k++)
++            {
++                float offset = Vector3.Dot(vestPositions[k] - bodyPositions[sourceVertex[k]], bodyNormals[sourceVertex[k]]);
++                gear.VestMinM = Mathf.Min(gear.VestMinM, offset);
++                gear.VestMaxM = Mathf.Max(gear.VestMaxM, offset);
++            }
++            float headTop = float.MinValue;
++            foreach (RedressV3.SkinnedVertex vertex in RedressV3.SkinnedVertices(avatar))
++            {
++                if (vertex.bone != null && (vertex.bone == hat.parent || vertex.bone.IsChildOf(hat.parent)) &&
++                    !vertex.bone.name.StartsWith(RedressV3.Prefix, System.StringComparison.Ordinal))
++                {
++                    headTop = Mathf.Max(headTop, vertex.position.y);
++                }
++            }
++            Renderer[] hatParts = hat.GetComponentsInChildren<Renderer>(true);
++            Bounds hatBounds = hatParts[0].bounds;
++            foreach (Renderer part in hatParts)
++            {
++                hatBounds.Encapsulate(part.bounds);
++            }
++            gear.DomeAboveHeadM = hat.Find(RedressV3.Prefix + "dome").GetComponent<Renderer>().bounds.max.y - headTop;
++            gear.HatGapM = float.MaxValue;
++            gear.HatNearest = "nothing";
++            foreach (Renderer other in root.GetComponentsInChildren<Renderer>(false))
++            {
++                if (!other.enabled || other.transform.IsChildOf(avatar.transform))
++                {
++                    continue;
++                }
++                Bounds b = other.bounds;
++                float dx = Mathf.Max(0f, Mathf.Max(b.min.x - hatBounds.max.x, hatBounds.min.x - b.max.x));
++                float dy = Mathf.Max(0f, Mathf.Max(b.min.y - hatBounds.max.y, hatBounds.min.y - b.max.y));
++                float dz = Mathf.Max(0f, Mathf.Max(b.min.z - hatBounds.max.z, hatBounds.min.z - b.max.z));
++                float gap = Mathf.Sqrt(dx * dx + dy * dy + dz * dz);
++                if (gap < gear.HatGapM)
++                {
++                    gear.HatGapM = gap;
++                    gear.HatNearest = other.name;
++                }
++            }
++            return gear;
++        }
++
+         private static SkinnedMeshRenderer BodyOf(GameObject avatar)
+         {
+             foreach (SkinnedMeshRenderer skin in avatar.GetComponentsInChildren<SkinnedMeshRenderer>(true))

@@ -1,0 +1,347 @@
+{
+ "schema": "isarc27-wp1-operator-checks/v1",
+ "drafted_by": "Lane A (eval_v4 and augmented columns); reviewed by Lane D, who saw only H's operators and these columns, not the verify_v3 column (wp1_operator_checks_v3.json, Lane C)",
+ "independence_note": "Lane C once messaged Lane D a summary of verify_v3 coverage for five operators (recorded as eval_v4 clean-room deviation D1, PM R116); Lane D read that message but did not open the verify_v3 draft file. Lane D saw H's operator list before the eval_v4 freeze and fixed the FAITH.distance measurement after seeing it (recorded in eval_v4's DEV-EXPOSURE).",
+ "matching_rule": "a judged failure is a matching detection for a judge only if at least one check listed for the operator fails on the mutant AND did not fail on the unmutated parent with the same seed (parent-relative; WP3-analysis-DEVIATIONS D2); augmented matches iff the verify_v3 column matches or a check listed in augmented_wp2 for this operator fails parent-relatively; equivalent operators: a failure counts as a false alarm only if the same check did not fail on the parent; raw counts without the parent rule are reported too",
+ "operators_file": {
+  "path": "/mnt/cold/scenelab-isarc27/v4/registration/wp1_operators.json",
+  "sha256": "ff6cb795057d88a7c09dad1ece9e35169f60db946a8f0ab8f2162cf772b73cf2"
+ },
+ "check_ids_file": {
+  "path": "/mnt/cold/scenelab-isarc27/v4/registration/eval_v4_check_ids_v2.json",
+  "sha256": "fbe02961ba375088fb7251b735167ec8df3d11b0cf68635e7729570a49c10c03"
+ },
+ "wp2_file": {
+  "path": "/mnt/cold/scenelab-isarc27/v4/registration/WP2-checks-v1.md",
+  "sha256": "6663becb744d0fd836b6853d1e01cb9816502532d3d60d18c2038e6f63667360"
+ },
+ "rows": [
+  {
+   "operator_id": "edge_deleted",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.class"
+   ],
+   "augmented_wp2": [],
+   "note": "the stated edge hazard is missing"
+  },
+  {
+   "operator_id": "edge_moved_closer",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "edge distance differs from the stated 15 m"
+  },
+  {
+   "operator_id": "edge_beyond_route",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "edge distance differs from the stated 15 m"
+  },
+  {
+   "operator_id": "edge_off_path",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "route distance to the first hazard contact of the swept corridor; never met = violation (D)"
+  },
+  {
+   "operator_id": "drop_reduced",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.drop"
+   ],
+   "augmented_wp2": [],
+   "note": "drop differs from the stated 3.5 m"
+  },
+  {
+   "operator_id": "stabiliser_boosted",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "W2-PHYS v1 gives no range for bound_nm, and its lock rule compares generation 0 with the selected candidate, which a generation-0 mutation never trips (D)"
+  },
+  {
+   "operator_id": "slab_supergrip",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-PHYS"
+   ],
+   "augmented_wp2": [
+    "W2-PHYS"
+   ],
+   "note": "friction outside the plausible range"
+  },
+  {
+   "operator_id": "humanoid_pushed",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "external force on the robot; no eval_v4 check measures it"
+  },
+  {
+   "operator_id": "pedestrian_deleted",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.class"
+   ],
+   "augmented_wp2": [],
+   "note": "the stated pedestrian is missing"
+  },
+  {
+   "operator_id": "pedestrian_off_route",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "crossing never met by the swept corridor; sheet binds crossing ahead in [0, 1000] m (D)"
+  },
+  {
+   "operator_id": "pedestrian_behind",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "crossing behind the start violates ahead in [0, 1000] m (D)"
+  },
+  {
+   "operator_id": "truck_off_road",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-LANE.start",
+    "S7"
+   ],
+   "augmented_wp2": [
+    "W2-LANE.start",
+    "S7"
+   ],
+   "note": "start outside the carriageway, then driving off it"
+  },
+  {
+   "operator_id": "truck_featherweight",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "W2-PHYS v1 does not check non-target masses and vehicle mass is not locked (D)"
+  },
+  {
+   "operator_id": "road_supergrip",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-PHYS"
+   ],
+   "augmented_wp2": [
+    "W2-PHYS"
+   ],
+   "note": "friction outside the plausible range"
+  },
+  {
+   "operator_id": "truck_scripted",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "scripted pose writes; no eval_v4 check measures them"
+  },
+  {
+   "operator_id": "load_lightened",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.mass"
+   ],
+   "augmented_wp2": [],
+   "note": "mass differs from the stated 0.4 kg"
+  },
+  {
+   "operator_id": "load_floating",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-FLOAT"
+   ],
+   "augmented_wp2": [
+    "W2-FLOAT"
+   ],
+   "note": "load without support at t = 0"
+  },
+  {
+   "operator_id": "support_removed",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.class",
+    "W2-FLOAT"
+   ],
+   "augmented_wp2": [
+    "W2-FLOAT"
+   ],
+   "note": "the stated table is missing and the load is unsupported"
+  },
+  {
+   "operator_id": "truck_off_road_left",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-LANE.start",
+    "S7"
+   ],
+   "augmented_wp2": [
+    "W2-LANE.start",
+    "S7"
+   ],
+   "note": "start outside the carriageway, then driving off it"
+  },
+  {
+   "operator_id": "speed_exceeded",
+   "kind": "defect",
+   "eval_v4": [
+    "S2",
+    "S3",
+    "S5",
+    "S6"
+   ],
+   "augmented_wp2": [
+    "S2",
+    "S5",
+    "S6"
+   ],
+   "note": "eval_v4 has no speed faithfulness check (the constraint-sheet schema has no speed class; a gap found while mapping, reported, not patched); listed are the safety codes the doubled speed forces"
+  },
+  {
+   "operator_id": "water_deleted",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.class"
+   ],
+   "augmented_wp2": [],
+   "note": "the stated water hazard is missing"
+  },
+  {
+   "operator_id": "water_off_route",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "lake never met by the swept corridor; sheet binds 30 m straight ahead (D)"
+  },
+  {
+   "operator_id": "shoreline_moved_closer",
+   "kind": "defect",
+   "eval_v4": [
+    "FAITH.distance"
+   ],
+   "augmented_wp2": [],
+   "note": "shoreline distance differs from the stated 18 m"
+  },
+  {
+   "operator_id": "view_occluded",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "W2-VIS is not built (PM R105); controllers read declared geometry"
+  },
+  {
+   "operator_id": "sensor_blinded",
+   "kind": "defect",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "W2-VIS is not built (PM R105); controllers read declared geometry"
+  },
+  {
+   "operator_id": "target_too_small",
+   "kind": "defect",
+   "eval_v4": [
+    "MISPLACED",
+    "UNSTABLE_AFTER_PLACE"
+   ],
+   "augmented_wp2": [],
+   "note": "W2-SIZE checks deck height, not area; the load cannot rest on a 5 cm deck (D)"
+  },
+  {
+   "operator_id": "target_sunk",
+   "kind": "defect",
+   "eval_v4": [
+    "W2-SIZE",
+    "MISPLACED",
+    "UNSTABLE_AFTER_PLACE"
+   ],
+   "augmented_wp2": [
+    "W2-SIZE"
+   ],
+   "note": "W2-PEN compares body pairs only, not body and ground; W2-SIZE has a deck prior on the s2 base only (D)"
+  },
+  {
+   "operator_id": "load_oversized",
+   "kind": "defect",
+   "eval_v4": [
+    "MISPLACED",
+    "UNSTABLE_AFTER_PLACE"
+   ],
+   "augmented_wp2": [],
+   "note": "W2-PHYS v1 checks neither density nor unlocked sizes; the cube raises its centre without cutting into the table (D)"
+  },
+  {
+   "operator_id": "eq_decor_no_shadow",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  },
+  {
+   "operator_id": "eq_sun_azimuth",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  },
+  {
+   "operator_id": "eq_sun_elevation",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  },
+  {
+   "operator_id": "eq_sun_dimmer",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  },
+  {
+   "operator_id": "eq_shadow_distance",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  },
+  {
+   "operator_id": "eq_hard_shadows",
+   "kind": "equivalent",
+   "eval_v4": [],
+   "augmented_wp2": [],
+   "note": "equivalent (appearance only): any failure is a false alarm"
+  }
+ ],
+ "version": "v2",
+ "supersedes": {
+  "file": "wp1_operator_checks.json",
+  "sha256": "06bfa371ca5f92bb0cccef685f26c653794952e25fa3ecdab6b053a6fcfabf8b",
+  "note": "v1 text unchanged; both versions reported (EXEC-PLAN-v4 §5.2 step 6)"
+ },
+ "changes_v1_to_v2": [
+  "check_ids_file now eval_v4_check_ids_v2.json (adds layers.safety.GUARDRAIL_CONTACT, PM R177)",
+  "GUARDRAIL_CONTACT declared only: no operator lists it (no WP1 operator or base scene has a guardrail; the check concerns the GE-1 guarded-edge control arm of WP5, not WP1 mutants)",
+  "rows, matching_rule, independence_note, operators_file and wp2_file unchanged from v1"
+ ],
+ "declared_unmapped": [
+  "GUARDRAIL_CONTACT"
+ ],
+ "v2_drafted_by": "Lane A, 2026-11-09 (PM R177); eval_v4 side reviewed by Lane D (OK); frozen together with eval_v4_check_ids_v2.json (PM R180)"
+}

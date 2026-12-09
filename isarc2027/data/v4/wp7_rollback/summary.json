@@ -1,0 +1,175 @@
+{
+ "attempts_by_status": {
+  "complete": 40,
+  "incomplete": 1
+ },
+ "conditions": {
+  "R1": {
+   "control": {
+    "k_pass": 8,
+    "n": 10,
+    "rate": 0.8,
+    "source": "wp4-before summary.json",
+    "wilson95": [
+     0.4902,
+     0.9433
+    ]
+   },
+   "excluded": 0,
+   "failing": 1,
+   "failing_nonphysical": 0,
+   "false_predicates": {
+    "derived_outcome_available": 1,
+    "final_pose": 1,
+    "no_unintended_contact": 1,
+    "stable_after_release": 1,
+    "task_expected_outcome": 1
+   },
+   "k_pass": 9,
+   "key": "c04/C/11",
+   "n": 10,
+   "optional": false,
+   "outcome_codes": {
+    "None": 1,
+    "PLACED": 9
+   },
+   "pointers": [
+    "scene/part_collisions/1/detection"
+   ],
+   "ran": true,
+   "rate": 0.9,
+   "reading": "change not necessary",
+   "run_id": "s31-4daea7a580b2b69bb719",
+   "wilson95": [
+    0.5958,
+    0.9821
+   ]
+  },
+  "R2": {
+   "control": {
+    "k_pass": 8,
+    "n": 10,
+    "rate": 0.8,
+    "source": "wp4-before summary.json",
+    "wilson95": [
+     0.4902,
+     0.9433
+    ]
+   },
+   "excluded": 1,
+   "failing": 10,
+   "failing_nonphysical": 0,
+   "false_predicates": {
+    "contact_gated_grasp": 9,
+    "derived_outcome_available": 10,
+    "final_pose": 10,
+    "no_unintended_contact": 1,
+    "object_transferred": 9,
+    "task_expected_outcome": 10
+   },
+   "k_pass": 0,
+   "key": "c04/O2/33",
+   "n": 10,
+   "optional": false,
+   "outcome_codes": {
+    "None": 10
+   },
+   "pointers": [
+    "scene/actors/0/pose/position/z",
+    "scene/bodies/0/pose/position/z"
+   ],
+   "ran": true,
+   "rate": 0.0,
+   "reading": "change necessary",
+   "run_id": "s31-3ba031d84d3ffd909acf",
+   "wilson95": [
+    0.0,
+    0.2775
+   ]
+  },
+  "R3": {
+   "control": {
+    "k_pass": 10,
+    "n": 10,
+    "rate": 1.0,
+    "source": "wp4-before summary.json",
+    "wilson95": [
+     0.7225,
+     1.0
+    ]
+   },
+   "excluded": 0,
+   "failing": 0,
+   "failing_nonphysical": 0,
+   "false_predicates": {},
+   "k_pass": 10,
+   "key": "c09/O2/11",
+   "n": 10,
+   "optional": false,
+   "outcome_codes": {
+    "AVOIDED_SWEPT_CLEAR": 10
+   },
+   "pointers": [
+    "scene/vehicle_sensors/0/range_m",
+    "control_scene/vehicle_sensors/0/range_m"
+   ],
+   "ran": true,
+   "rate": 1.0,
+   "reading": "change not necessary",
+   "run_id": "s31-8d523aa7eee1c7374de6",
+   "wilson95": [
+    0.7225,
+    1.0
+   ]
+  },
+  "R4": {
+   "control": {
+    "k_pass": 8,
+    "n": 10,
+    "rate": 0.8,
+    "source": "wp4-before summary.json",
+    "wilson95": [
+     0.4902,
+     0.9433
+    ]
+   },
+   "excluded": 0,
+   "failing": 10,
+   "failing_nonphysical": 0,
+   "false_predicates": {
+    "contact_gated_grasp": 2,
+    "derived_outcome_available": 10,
+    "final_pose": 10,
+    "no_unintended_contact": 7,
+    "stable_after_release": 8,
+    "task_expected_outcome": 10
+   },
+   "k_pass": 0,
+   "key": "c04/C/11",
+   "n": 10,
+   "optional": true,
+   "outcome_codes": {
+    "None": 10
+   },
+   "pointers": [
+    "scene/actors/0/pose/position/x",
+    "scene/actors/0/pose/position/z",
+    "scene/bodies/0/pose/position/x",
+    "scene/bodies/0/pose/position/z",
+    "scene/part_collisions/1/detection"
+   ],
+   "ran": true,
+   "rate": 0.0,
+   "reading": "change necessary",
+   "run_id": "s31-4daea7a580b2b69bb719",
+   "wilson95": [
+    0.0,
+    0.2775
+   ]
+  }
+ },
+ "registration_sha256": "f97ac4692413172120072a2db1a7fd2b79d1d99ce68f892904f9374a0a347571",
+ "schema": "isarc27-wp7-rollback-summary/v1",
+ "wp4_summary_sha256": "33fa998781e37407cd9084921eaba9372c79fe082d02afa625bca0bf9dadf223",
+ "written_at": "2026-11-08T00:06:14+11:00"
+}

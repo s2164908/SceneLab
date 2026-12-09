@@ -1,0 +1,81 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c8",
+  "text": "At 8.4 m/s the car follows a straight lane. A pedestrian steps off the left sidewalk, 5 m from the car's line, and walks over to a spot 3.5 m on its right side, crossing ahead of the car. The car is expected to stop in good time.",
+  "text_sha256": "b1f6941b203d440130aaa787e750eb3ed25addf298d28dc8beef9d4415ddfa18",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "the car"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "A pedestrian"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "crossing ahead of the car"
+    },
+    {
+      "id": "pedestrian.start_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -5.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "steps off the left sidewalk, 5 m from the car's line",
+      "measure": "lateral"
+    },
+    {
+      "id": "pedestrian.end_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": 3.5,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "3.5 m on its right side",
+      "measure": "lateral"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "eb7c79a70c3c4e87eef3607677ad98249983bcba7c3280c142a3916ece53fe9f"
+}

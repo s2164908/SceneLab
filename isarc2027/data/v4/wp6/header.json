@@ -1,0 +1,103 @@
+{
+ "header": {
+  "branch": {
+   "site": "isarc27/v4-frozen-wp6",
+   "stage31": "isarc27/v4-frozen-rc3-wp6"
+  },
+  "counts": {
+   "counted_runs": 27,
+   "errored_attempts": 0,
+   "hook_ended_runs": 16,
+   "hook_not_judged": 0,
+   "hook_not_run": 2,
+   "per_family": {
+    "c02": {
+     "counted": 9,
+     "errored": 0,
+     "hook": {
+      "judged": 9,
+      "not_judged": 0,
+      "not_run": 0
+     },
+     "hook_ended": 9
+    },
+    "c06": {
+     "counted": 9,
+     "errored": 0,
+     "hook": {
+      "judged": 0,
+      "not_judged": 0,
+      "not_run": 9
+     },
+     "hook_ended": 0
+    },
+    "s2": {
+     "counted": 9,
+     "errored": 0,
+     "hook": {
+      "judged": 7,
+      "not_judged": 0,
+      "not_run": 2
+     },
+     "hook_ended": 7
+    }
+   }
+  },
+  "eval_v4": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "tag": "eval-v4-v1.2",
+   "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+  },
+  "exporter": {
+   "checkout_head": "a9dd7846657f31ba57b7a73b33c9917694cfd0b6",
+   "commit": "a9dd7846657f31ba57b7a73b33c9917694cfd0b6",
+   "sha256": "f6126ac8a09eacdbad074893fd4961e0d327f2cbce8bf3195b553220ad4b00bf"
+  },
+  "head": {
+   "site": "1fd389667482594e9f39b609675918701724d657",
+   "stage31": "14df0713ee0b8b0fdb6a67d8335b19bf0d922a07"
+  },
+  "models_lock_sha256": {
+   "site": "b36653b7e59096c2c9b5140aab8885920552ae5a442f24760d31bc2d66a92915",
+   "stage31": "486dcced4b21ee45ddf85847eb15a04860532b941e78a67ae27ddd9126bcf00b"
+  },
+  "notes": [
+   "selected_execution: exec_index is the position in the record's executions list, from 0 (the evidence directory execution-<i>; the replay is last and has the purpose replay). role selected: the record has a selection and exec_index is selection.execution_index. Without a selection, the last execution with the purpose hazard is read: role final, or role gen0 when that is execution 0 (D9). A run the feasibility hook ended has no execution: when its evidence-launch marker exists it reads as role gen0, exec_index 0 (the evidence launch is generation 0); without a marker (evidence-launch.missing.json) or with no execution at all (for example MODEL_REFUSAL at compile) it is null. Errored rows are read the same way from their own record, when there is one.",
+   "cost_usd is the sum of usd over the evidence/pipeline/calls.jsonl of every run directory of the attempt: one per id in the driver's run_ids (the tries that failed on the infrastructure and were retried included), a renamed directory where the attempt's was renamed; 0.0 when there is no calls file. The run record's cost.usd is not used: on the Stage 3.1 branch it double-counts (the rc3 double count). The rows' cost_usd, the smoke runs and the renamed interrupted directories add up to the WP6 actual spend over the raw directories (the exporter refuses otherwise).",
+   "infra_retries = in-run InfraPolicy retries (record.retries) plus ledger-level retries (normally 0). The in-run retries are the infrastructure failures the run's loop retried inside the run: the record lists them, and a third failure ends the run with the record status attention, so an escalation after 3 failed tries is 2. The ledger-level retries are the infra_failed ledger rows that a later try's row followed (a new run id per try, listed in run_ids); they exist only when the evaluator itself raised. It is a count of retries performed, not of failed tries. The exporter recomputes it from the record, the ledger and the run_ids and refuses on a mismatch with the driver's log. infra_retries counts only retries of failures that InfraPolicy classifies as infrastructure failures (in-run record.retries plus ledger infra_failed retries); the evidence launch's own tries (scripts/v4_wp6_evidence_launch.py, up to 3; a scene that fails to build is a returned functional failure, which InfraPolicy is not asked about) are not in it — see evidence-launch.missing.json.",
+   "INFEASIBLE_FOR_ROBOT is a run-level result, not an eval_v4 verdict (it is the feasibility hook's verdict on the Jackal arm's reach).",
+   "Template switch --real-table-heights (kwarg real_heights), commits: stage31 688c03d8470ccb49f757aca79f97378a7aa8a922, site 911caa56c59c1f3cea82f39d0293b7456328ad0d; follow-up fixes: stage31 2cff4bcb2fa8be685b7dba1ff7af01ff363fd8f5; site a546bf34bf7ca7e495f5148be70949bf1f8d113b, 1e24c6023f5f5c155000dccbd9abc12da84611fe. Feasibility hook src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook, commits: stage31 a43a4309895f41580ce89f05c91422206b179e66, site 23006fefccfdece6a96b6df5ff1be4b09b6a0bc4; an evidence-launch marker's hook.source is that source followed by @ and the first 12 hex characters of the head of the same experiment.",
+   "hook_judged (D2), from the hook's sidecar only: true when it judged, false when it could not read the scene (the run went on and counted normally), null when there is no sidecar (c06, a run that ended before the hook, an attempt that did not reach it). beyond_l_carry is the sidecar's {pick, place} when hook_judged is true, else null. The three margins come from the sidecar and are null when hook_judged is not true and on a side beyond L_carry; worst_margin_m is null iff a side is beyond L_carry.",
+   "old_record_sha256 is the sha256 of the blob bytes of <root>/<stage31|site>/records/<old_run_id>.json at the commit of Lane A's repository named by the top-level old_record_source {root, commit}: root data, commit 3e05b01e97a7b90e585081414df4a25e1db26d6b. The blobs are read with git show (nothing is checked out).",
+   "attempt is the driver's number 1 to 3. Smoke attempts and interrupted units are not exported (D3, D4). Every attempt row of the driver's log lists run_ids, every runner try of the unit oldest first, and its run_id is the last try's. An errored attempt that left no ledger attempt row shares its run_id with the next attempt (D4): its run directory was renamed <run_id>.errored-<n>-<time> and kept, and evidence_dir points there. Of rows that share a run_id every row but the last has a renamed directory (the export is refused otherwise). evidence_dir is null only when the last try's directory never existed. Rows that share a run_id have different evidence_dir values, and at most one is not errored: the counted row.",
+   "counts: counted_runs and errored_attempts count rows; hook_ended_runs counts counted rows whose result is INFEASIBLE_FOR_ROBOT; per_family has counted, errored and hook_ended per family. per_family hook {judged, not_judged, not_run} counts ALL the family's rows, counted and errored (an errored attempt carries hook_judged too): the rows whose hook_judged is true, false and null, which add up to the family's row count (c06 has no hook: all its rows are not_run). hook_not_judged and hook_not_run are the sums of not_judged and not_run over c02 and s2, the families with a hook. A cell with 3 errored attempts and no counted run has no valid run and is in none of the counted counts.",
+   "s2/W1/11 s31-cb8c859650613e6a85c9：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W1/22 s31-ffaa7150d50929b523b4：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W1/33 s31-eec72e220d5f2f46bdd6：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W3/11 s31-780b56c4d2155ceb4462：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。"
+  ],
+  "old_record_source": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "root": "data"
+  },
+  "physics_lock": true,
+  "registration": {
+   "deviations": {
+    "file": "WP6-rerun-DEVIATIONS.md",
+    "sha256": "ed812b3936c90bb313b02aca638e931ae4ae24fdf47bb8cbe4a9a997ea68d163"
+   },
+   "file": "WP6-rerun-v1.md",
+   "sha256": "78e6f3aaf6312cbebb3c3e68b949b717e0ad083ae8fe7fbcf22b5e4b8467b9ff"
+  },
+  "runtime_lock_sha256": {
+   "site": "a69a42c47b9e5c5e3e3293cf9d4a362c4ec8a99d47b42df2e092bb07e48e553d",
+   "stage31": "26787548ef1f1a05d5522aa1000885018d8071623cbd0f5fd39bdf4781e8fe79"
+  },
+  "schema_version": "isarc27-v4-wp6-runs/v1",
+  "unity_project_clean": {
+   "site": true,
+   "stage31": true
+  }
+ },
+ "schema": "isarc27-v4-wp6-import-header/v1"
+}

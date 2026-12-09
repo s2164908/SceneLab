@@ -1,0 +1,114 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 13:03:32 +1100
+Subject: [PATCH] fix(isarc27): redress street has the car's one lane wherever
+ there is a pedestrian (hazard and control draw the same road); clearance test
+ checks the standalone scenery (Task 19a)
+
+Each scene knows only its own pedestrian points, so a second lane chosen per scene put c9's and s8's hazard and
+control episodes on different roads. The trajectory-clearance test now checks the street and haul-road scenery
+only: furniture, platforms and the held tin are drawn over their own physical bodies, so a body resting on them
+"meets" them by construction.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Editor/Build/RedressSceneryV3.cs          | 32 ++++++++++++-------
+ .../Tests/EditMode/RedressSceneryV3Tests.cs   | 18 ++++++++---
+ 2 files changed, 34 insertions(+), 16 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+index db1189f6b925c67159c09e90bed63455c278d2a1..9410a05180d5b25ba32330b0177c824919e2faf6 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+@@ -101,8 +101,10 @@ namespace SceneLab.V3.Editor.Build
+                 layout.ZMin = Mathf.Max(layout.ZMin, ground.yMin);
+                 layout.ZMax = Mathf.Min(layout.ZMax, ground.yMax);
+             }
+-            // The car's lane is centred on the car. A second lane goes to the right, else to the left, where no
+-            // pedestrian start, end or standing point lies on it; else the street has the one lane.
++            // The car's lane is centred on the car. With a pedestrian in the scene the street has that one lane (a
++            // second lane would put the hazard and the control episode's standing point on different roads, as each
++            // scene knows only its own points); otherwise a second lane goes to the right, else to the left, where no
++            // other point lies on it.
+             layout.LaneMinX = start.x - LaneWidthM * 0.5f;
+             layout.LaneMaxX = start.x + LaneWidthM * 0.5f;
+             var options = new[]
+@@ -111,15 +113,7 @@ namespace SceneLab.V3.Editor.Build
+                 new Vector2(layout.LaneMinX - LaneWidthM, layout.LaneMaxX),
+                 new Vector2(layout.LaneMinX, layout.LaneMaxX),
+             };
+-            Vector2 chosen = options[2];
+-            foreach (Vector2 option in options)
+-            {
+-                if (OffRoad(points, option, layout))
+-                {
+-                    chosen = option;
+-                    break;
+-                }
+-            }
++            Vector2 chosen = ChooseLanes(points, options, layout);
+             if (!OffRoad(points, chosen, layout))
+             {
+                 Note(group, "L4 street: a pedestrian point lies on the car's own lane");
+@@ -252,6 +246,22 @@ namespace SceneLab.V3.Editor.Build
+             return layout;
+         }
+ 
++        private static Vector2 ChooseLanes(List<Vector2> points, Vector2[] options, StreetLayout layout)
++        {
++            if (points.Count > 0)
++            {
++                return options[2];
++            }
++            foreach (Vector2 option in options)
++            {
++                if (OffRoad(points, option, layout))
++                {
++                    return option;
++                }
++            }
++            return options[2];
++        }
++
+         private static bool OffRoad(List<Vector2> points, Vector2 road, StreetLayout layout)
+         {
+             foreach (Vector2 point in points)
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+index 11675a06ad2ddd426c893fcf7fb649fee0d28bb5..c35828c34f8015af4ae4e18f74c987211908f85c 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+@@ -305,21 +305,29 @@ namespace SceneLab.V3.Tests.EditMode
+             Assert.IsEmpty(failures, string.Join("\n", failures));
+         }
+ 
+-        // Every redress object that stands up (not a ground-level slab or the water surface, not an avatar or the
+-        // gripper palm, which follow an actor) against every telemetry row: humanoid and robot parts as 0.25 m
++        // Every standalone redress object that stands up (not a ground-level slab) against every telemetry row: humanoid and robot parts as 0.25 m
+         // spheres, the car as its 1.8 x 1.56 x 4.2 m body turned by its yaw.
+         private static JsonValue Clearance(GameObject root, string telemetry, out List<string> hits)
+         {
+             hits = new List<string>();
+             Transform group = root.transform.Find(RedressV3.GroupName);
+             var solids = new List<KeyValuePair<string, Bounds>>();
+-            foreach (Renderer renderer in group.GetComponentsInChildren<Renderer>(true))
++            // Only the standalone scenery (the street, the haul road and their props); what the layer draws over a
++            // physical body (furniture, platforms, the held tin) or with an actor (avatars, gear, the palm) is where
++            // that body or actor is.
++            foreach (Transform scenery in group)
+             {
+-                if (renderer.GetComponentInParent<RedressFollowerV3>() != null || renderer.bounds.size.y < 0.05f)
++                if (scenery.name != RedressV3.Prefix + "street" && scenery.name != RedressV3.Prefix + "haul-road")
+                 {
+                     continue;
+                 }
+-                solids.Add(new KeyValuePair<string, Bounds>(renderer.name, renderer.bounds));
++                foreach (Renderer renderer in scenery.GetComponentsInChildren<Renderer>(true))
++                {
++                    if (renderer.bounds.size.y >= 0.05f)
++                    {
++                        solids.Add(new KeyValuePair<string, Bounds>(renderer.name, renderer.bounds));
++                    }
++                }
+             }
+             var yaw = new Dictionary<string, float>(StringComparer.Ordinal);
+             foreach (string[] columns in Rows(Path.Combine(telemetry, "rotations.csv"), out Dictionary<string, int> rIndex))

@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 23:58:49 +1100
+Subject: [PATCH] chore(isarc27): re-pin runtime.v3.lock.json for the redress
+ site template after the R50 gear (dd01ffc6, shader cache cff2b807)
+
+Written by write_runtime_v3_lock.py --write --gate RC0 in the t19a-v2 turn after site EditMode 314/314;
+--check --gate RC0 ok. Only template_sha256 and the shader cache entry change (PM R40, local branch, never pushed).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ config/runtime.v3.lock.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/config/runtime.v3.lock.json b/config/runtime.v3.lock.json
+index 6b64fdd88e237ddc22642d787a055220c1a39393..a078df9cb471b99b5ddfadcb7377b2b518d1a23c 100644
+--- a/config/runtime.v3.lock.json
++++ b/config/runtime.v3.lock.json
+@@ -14,18 +14,18 @@
+   "schema_version": "1.0",
+   "shader_caches": [
+     {
+-      "cache_sha256": "f11f9f3d5db5eda92611d8cc3a987d35448901a65cbb58d89fd543eb2856245e",
++      "cache_sha256": "cff2b807465c63067ea12caf0e73eb29ac4eec90073068d1e4e517dcd620ee58",
+       "key": {
+         "catalogue_sha256": "03d92eb3025abbbf6177ca49cc08ca1f800278ad67258bdd8017370bab79da5f",
+         "graphics_api": "Vulkan",
+-        "template_sha256": "ae1ffe2bc73bd580316acaa485b55eeb3f21c5e2c167b378c072463e13aaba11",
++        "template_sha256": "dd01ffc6d8b7b8932aaf11688ae2e6ecb8e5693429d7a40c2cc3734a61d1fd97",
+         "unity_version": "6000.3.25f1"
+       },
+-      "key_id": "4b16fca1f0f63b7066bfa6f0a5fbf3b8"
++      "key_id": "467a55f847e2da338140f90e3d61be9e"
+     }
+   ],
+   "template_dir": "UnityProjectV3",
+-  "template_sha256": "ae1ffe2bc73bd580316acaa485b55eeb3f21c5e2c167b378c072463e13aaba11",
++  "template_sha256": "dd01ffc6d8b7b8932aaf11688ae2e6ecb8e5693429d7a40c2cc3734a61d1fd97",
+   "test_framework_version": "1.6.0",
+   "urp_version": "17.3.0",
+   "warm_library_snapshots": []

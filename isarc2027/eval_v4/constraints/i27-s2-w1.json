@@ -1,0 +1,106 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s2-w1",
+  "text": "In the laydown area, use the Jackal arm to take the 0.4 kg oil can from the material table and set it on the tool cart counter.",
+  "text_sha256": "8ac3bb97781a6d341948c7826cf68157dd16271887061a08af7493bda4a68d92",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "counter",
+        "tool_cart_counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal arm"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "oil can"
+    },
+    {
+      "id": "pick_object.mass",
+      "kind": "mass",
+      "subject": "pick_object",
+      "value": 0.4,
+      "tol": 0.05,
+      "unit": "kg",
+      "source": "text",
+      "span": "0.4 kg"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "material table"
+    },
+    {
+      "id": "source_support.top_height",
+      "kind": "size",
+      "subject": "source_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "tool cart counter"
+    },
+    {
+      "id": "target_support.top_height",
+      "kind": "size",
+      "subject": "target_support",
+      "range": [
+        0.8,
+        1.0
+      ],
+      "unit": "m",
+      "source": "default:tool_cart_deck"
+    }
+  ],
+  "locked_physics": [
+    "pick_object.mass"
+  ],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "dc97cadc8213fb01f103a8ae880813a11962228badd806cb7c8703576575f448"
+}

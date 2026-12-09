@@ -1,0 +1,186 @@
+{
+  "agreement": {
+    "accept": 0.15674986580782946,
+    "adherence": 0.6316859699680051,
+    "enough": null,
+    "visibility": -0.02455388490694288
+  },
+  "answer_counts": {
+    "accept": {
+      "No": 54,
+      "Yes": 276
+    },
+    "enough": {
+      "No": 0,
+      "Yes": 330
+    }
+  },
+  "background": {
+    "No": 2,
+    "Yes": 9,
+    "question": "Do you have experience with Unity or computer graphics?"
+  },
+  "collection": {
+    "closed": "2026-11-03T23:18+11:00",
+    "distribution": "links posted in group chats, one form version per group",
+    "planned_deadline": "2026-11-10",
+    "reminder_sent": false
+  },
+  "dedupe": {
+    "metric": "mean absolute difference (0-255) of the composed grids converted to greyscale and downscaled to 480x270 (PIL BOX)",
+    "per_stratum": {
+      "abstain": {
+        "sampled": 10,
+        "skipped_when_reached_vs_reference": 1,
+        "skipped_when_reached_within_sample": 4
+      },
+      "fail": {
+        "sampled": 10,
+        "skipped_when_reached_vs_reference": 0,
+        "skipped_when_reached_within_sample": 2
+      },
+      "pass": {
+        "sampled": 10,
+        "skipped_when_reached_vs_reference": 7,
+        "skipped_when_reached_within_sample": 8
+      }
+    },
+    "reference": "cal-05",
+    "reference_near_in_pool": {
+      "distinct_runs": 16,
+      "per_stratum": {
+        "abstain": 3,
+        "fail": 0,
+        "pass": 41
+      },
+      "pool_size": 501,
+      "total": 44
+    },
+    "skipped_when_reached_total": 22,
+    "threshold": 2.0,
+    "used": true
+  },
+  "display": {
+    "form_frame_px": [
+      247,
+      139
+    ],
+    "form_max_width_px": 740,
+    "grid_cols": 3,
+    "grid_px": [
+      1920,
+      1080
+    ],
+    "grid_rows": 3,
+    "tile_px": [
+      640,
+      360
+    ],
+    "v_frame_px": [
+      1280,
+      720
+    ],
+    "v_frames": 9
+  },
+  "exclusion": {
+    "max_same_scenes_kept": 27,
+    "rule": {
+      "min_same_scenes": 29,
+      "note": "Set by the user after the responses were in (2026-11-03): a response is excluded when one (Q1, Q2, Q3, Q4) answer tuple covers at least 29 of its 30 scenes.",
+      "of": 30,
+      "questions": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "set_after_data_collection": true
+    }
+  },
+  "items": {
+    "rated": 30,
+    "total": 30
+  },
+  "raters": {
+    "meets_minimum": true,
+    "minimum_required": 6,
+    "per_version": [
+      4,
+      4,
+      3
+    ],
+    "total": 11
+  },
+  "responses": {
+    "analysed": 11,
+    "excluded": 2,
+    "excluded_responses": [
+      {
+        "file": "ratings_v1.csv",
+        "reason": "same Q1-Q4 answers on 29 of 30 scenes",
+        "same_answer_scenes": 29,
+        "timestamp": "03/11/2026 15:24:38"
+      },
+      {
+        "file": "ratings_v2.csv",
+        "reason": "same Q1-Q4 answers on 30 of 30 scenes",
+        "same_answer_scenes": 30,
+        "timestamp": "03/11/2026 19:20:50"
+      }
+    ],
+    "received": 13,
+    "rows": 14,
+    "test_responses": [
+      {
+        "file": "ratings_v1.csv",
+        "reason": "test response by the author (not a rater)",
+        "timestamp": "03/11/2026 12:57:41"
+      }
+    ],
+    "test_rows": 1
+  },
+  "v_vs_human": {
+    "abstain_as": "reject",
+    "agreement_rate": 0.43333333333333335,
+    "kappa": 0.1052631578947369,
+    "n_agree": 13,
+    "n_compared": 30,
+    "n_items": 30,
+    "n_ties": 0,
+    "strata": {
+      "abstain": {
+        "accepted": 8,
+        "ci": [
+          0.49016247153664183,
+          0.9433178485456247
+        ],
+        "n": 10,
+        "overturned": 0.8,
+        "proportion": 0.8,
+        "ties": 0
+      },
+      "fail": {
+        "accepted": 9,
+        "ci": [
+          0.5958499732047615,
+          0.9821237869049271
+        ],
+        "n": 10,
+        "overturned": 0.9,
+        "proportion": 0.9,
+        "ties": 0
+      },
+      "pass": {
+        "accepted": 10,
+        "ci": [
+          0.7224672001371107,
+          0.9999999999999999
+        ],
+        "n": 10,
+        "overturned": 0.0,
+        "proportion": 1.0,
+        "ties": 0
+      }
+    }
+  }
+}

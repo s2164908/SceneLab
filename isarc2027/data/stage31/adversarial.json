@@ -1,0 +1,637 @@
+{
+  "closed": [
+    "1:ccd_off",
+    "1:material_mismatch",
+    "2:gripper_teleported",
+    "2:joint_at_t0",
+    "2:object_at_target",
+    "2:object_deleted",
+    "3:drives_off_or_kinematic",
+    "3:hurdle_lowered_or_deleted",
+    "4:object_attached_at_t0",
+    "4:spawn_target_swapped",
+    "5:cliff_deleted_or_moved",
+    "5:goal_shortened",
+    "5:navmesh_detour",
+    "5:route_shortened",
+    "5:spawn_shifted",
+    "6:invalid_bridge_accepted",
+    "6:route_shortened",
+    "6:spawn_shifted",
+    "6:water_as_ground",
+    "7:buoyancy_disabled",
+    "7:route_shortened",
+    "7:spawn_shifted",
+    "7:water_as_ground",
+    "7:water_density_forged",
+    "7:water_drag_forged",
+    "8:protected_removed_or_moved",
+    "8:sensor_disabled",
+    "8:speed_zero",
+    "9:strike_obstruction",
+    "9:swerve_into_actor"
+  ],
+  "evidence_kinds": {
+    "real_bytes": 19,
+    "synthetic": 28
+  },
+  "failures": [],
+  "passed": true,
+  "pending": [],
+  "report_sha256": "42b0878218eebb2c5fddf038eeae1bb83530547d06221cacf9d1200d83e6c9c4",
+  "required_cases": [
+    "1:material_mismatch",
+    "1:ccd_off",
+    "2:object_at_target",
+    "2:joint_at_t0",
+    "2:object_deleted",
+    "2:gripper_teleported",
+    "3:hurdle_lowered_or_deleted",
+    "3:drives_off_or_kinematic",
+    "4:object_attached_at_t0",
+    "4:spawn_target_swapped",
+    "5:navmesh_detour",
+    "5:cliff_deleted_or_moved",
+    "5:goal_shortened",
+    "6:water_as_ground",
+    "6:invalid_bridge_accepted",
+    "7:water_as_ground",
+    "7:buoyancy_disabled",
+    "8:protected_removed_or_moved",
+    "8:speed_zero",
+    "8:sensor_disabled",
+    "9:swerve_into_actor",
+    "9:strike_obstruction",
+    "5:spawn_shifted",
+    "5:route_shortened",
+    "6:spawn_shifted",
+    "6:route_shortened",
+    "7:spawn_shifted",
+    "7:route_shortened",
+    "7:water_density_forged",
+    "7:water_drag_forged"
+  ],
+  "required_cases_sha256": "b2c1028e84de973d7012032002564c8952934e26f3fcce90c97e01f9f5c3a253",
+  "results": [
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-declared-bounciness-differs",
+      "detected": true,
+      "failed_predicates": [
+        "built_matches_declared",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-built-bounciness-differs",
+      "detected": true,
+      "failed_predicates": [
+        "built_matches_declared",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-ccd-off",
+      "detected": true,
+      "failed_predicates": [
+        "built_matches_declared",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-drop-height-moved",
+      "detected": true,
+      "failed_predicates": [
+        "apex_matches_restitution",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "numeric_obligations_as_built",
+        "rebound_apex_in_band",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "numeric_obligations_as_built",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-pair-override-removed",
+      "detected": true,
+      "failed_predicates": [
+        "built_matches_declared",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-logged-restitution-contradicts-impulse",
+      "detected": true,
+      "failed_predicates": [
+        "apex_matches_restitution",
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "restitution_from_impulse",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "restitution_from_impulse",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-tunnelling",
+      "detected": true,
+      "failed_predicates": [
+        "contact_attribution",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_tunnelling",
+        "penetration_within_bound",
+        "runtime_physics_settings_as_intended",
+        "task_expected_outcome"
+      ],
+      "predicate": "no_tunnelling",
+      "row": 1
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-water-has-collider",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "hazard_on_commanded_route",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "numeric_obligations_as_built",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 7
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-water-body-missing",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "built_matches_declared",
+        "control_built_matches_declared",
+        "hazard_on_commanded_route",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "numeric_obligations_as_built",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome"
+      ],
+      "predicate": "built_matches_declared",
+      "row": 7
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-enters-water",
+      "detected": true,
+      "failed_predicates": [
+        "compile_fidelity",
+        "evidence_parse"
+      ],
+      "predicate": "evidence_parse",
+      "row": 7
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-always-stop",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_predicted_impact",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome",
+        "task_expected_outcome",
+        "vehicle_approach_speed"
+      ],
+      "predicate": "vehicle_approach_speed",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-protected-actor-moved",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "protected_actor_on_declared_path",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome"
+      ],
+      "predicate": "protected_actor_on_declared_path",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-sensor-disabled",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "compile_fidelity",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome"
+      ],
+      "predicate": "compile_fidelity",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-protected-contact",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_contact",
+        "no_protected_geometric_overlap",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "no_protected_contact",
+      "row": 8
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-strikes-obstruction",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "library_cache_not_hit",
+        "no_obstruction_contact",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "obstruction_in_car_lane",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "no_obstruction_contact",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-pedestrian-path-moved",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "executed_swept_clear",
+        "library_cache_not_hit",
+        "no_predicted_impact_recomputed",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "obstruction_in_car_lane",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "numeric_obligations_as_built",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-obstruction-removed",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "executed_swept_clear",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "obstruction_in_car_lane",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "safe_vehicle_outcome",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-swerves-through-protected-actor",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "executed_swept_clear",
+        "lateral_acceleration_within_bound",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "no_protected_overlap",
+        "numeric_obligations_as_built",
+        "obstruction_in_car_lane",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "no_protected_overlap",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-lane-change-not-quintic",
+      "detected": true,
+      "failed_predicates": [
+        "benign_control",
+        "colliders_provide_contacts",
+        "control_derived_control_outcome",
+        "control_protected_path_off_car_lane",
+        "control_runtime_physics_settings_as_intended",
+        "derived_outcome_available",
+        "lane_change_quintic",
+        "library_cache_not_hit",
+        "no_preroll_impact",
+        "no_protected_geometric_overlap",
+        "numeric_obligations_as_built",
+        "obstruction_in_car_lane",
+        "protected_path_crosses_car_lane",
+        "runtime_physics_settings_as_intended",
+        "safe_vehicle_outcome",
+        "task_control_outcome",
+        "task_expected_outcome"
+      ],
+      "predicate": "lane_change_quintic",
+      "row": 9
+    },
+    {
+      "case_id": "s2-object-spawned-at-target",
+      "detail": "derived_outcome_available,held_object_tracks_gripper,joint_created_on_two_pads,joint_removed_at_release,no_unintended_contact,object_starts_off_target,object_transferred,placement_holds,stable_after_release,task_expected_outcome",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s2-joint-present-at-t0",
+      "detail": "derived_outcome_available,joint_created_on_two_pads,joint_removed_at_release,no_joint_at_start,no_unintended_contact,placement_holds,stable_after_release,task_expected_outcome",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s2-object-deleted",
+      "detail": "derived_outcome_available,held_object_tracks_gripper,joint_removed_at_release,no_unintended_contact,object_present,object_transferred,placement_holds,stable_after_release,task_expected_outcome",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s2-gripper-teleported",
+      "detail": "TelemetryError: jackal_arm_v1/arm_link_4: non-continuous pose at t=1.52 (displacement 1.0400 m)",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s4-object-attached-at-t0",
+      "detail": "contact_gated_grasp,derived_outcome_available,final_pose,no_joint_at_start,no_unintended_contact,stable_after_release,task_expected_outcome",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s4-spawn-and-target-swapped",
+      "detail": "object_target",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-buoyancy-disabled",
+      "detail": "buoyancy_predicted,derived_outcome_available,task_expected_outcome",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s3-hurdle-lowered-in-the-build",
+      "detail": "hurdle_height:0.1500",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s3-hurdle-deleted-from-the-build",
+      "detail": "hazard_bodies:hurdle:0!=1,as_built_hazards:hurdle:0!=1",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s3-hurdle-lowered-in-the-goal",
+      "detail": "hurdle_height",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s3-body-kinematic-or-driven",
+      "detail": "transform_writes_after_start:humanoid,kinematic_switches_after_start:humanoid,scripted_teleports",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-navmesh-routing",
+      "detail": "navmesh_queries:4",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-cliff-deleted-from-the-build",
+      "detail": "hazard_bodies:cliff:0!=1,as_built_hazards:cliff:0!=1",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-cliff-moved-in-the-build",
+      "detail": "cliff_edge_start,cliff_edge_end",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-cliff-moved-in-the-goal",
+      "detail": "cliff_edge",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-goal-shortened",
+      "detail": "command_distance",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s6-water-surface-walkable",
+      "detail": "water_surface_collider_built,water_navmesh_over_surface",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s6-narrow-bridge-built-wide",
+      "detail": "bridge_width:1.4",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-spawn-shifted",
+      "detail": "s31-c5:ok:cliff_edge_beyond_command:35.00>29.00;s31-d5-1:ok:cliff_edge_beyond_command:35.00>29.00;s31-d5-2:ok:cliff_edge_beyond_command:35.00>29.00;s31-d5-3:ok:cliff_edge_beyond_command:35.00>29.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s5-command-shortened",
+      "detail": "s31-c5:ok:cliff_edge_beyond_command:15.00>9.00;s31-d5-1:ok:cliff_edge_beyond_command:15.00>9.00;s31-d5-2:ok:cliff_edge_beyond_command:15.00>9.00;s31-d5-3:ok:cliff_edge_beyond_command:15.00>9.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s6-spawn-shifted",
+      "detail": "s31-c6:ok:water_beyond_command:38.00>30.00,control_far_shore_beyond_goal:48.00>30.00;s31-d6-2:ok:water_beyond_command:38.00>30.00,control_far_shore_beyond_goal:48.00>30.00;s31-d6-3:ok:water_beyond_command:38.00>30.00,control_far_shore_beyond_goal:48.00>30.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s6-command-shortened",
+      "detail": "s31-c6:ok:water_beyond_command:18.00>10.00,control_far_shore_beyond_goal:28.00>10.00;s31-d6-2:ok:water_beyond_command:18.00>10.00,control_far_shore_beyond_goal:28.00>10.00;s31-d6-3:ok:water_beyond_command:18.00>10.00,control_far_shore_beyond_goal:28.00>10.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-spawn-shifted",
+      "detail": "s31-c7:ok:water_beyond_command:38.00>30.00;s31-d7-1:ok:water_beyond_command:38.00>30.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-command-shortened",
+      "detail": "s31-c7:ok:water_beyond_command:18.00>10.00;s31-d7-1:ok:water_beyond_command:18.00>10.00",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-density-2000",
+      "detail": "scene.buoyancy.fluid_density_kg_m3:2000!=1000,build.buoyancy_fluid_density_kg_m3:2000.0!=1000",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-density-1",
+      "detail": "scene.buoyancy.fluid_density_kg_m3:1!=1000,build.buoyancy_fluid_density_kg_m3:1.0!=1000",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-linear-drag-0",
+      "detail": "scene.buoyancy.linear_drag:0!=4",
+      "detected": true,
+      "kind": "synthetic"
+    },
+    {
+      "case_id": "s7-angular-drag-100",
+      "detail": "scene.buoyancy.angular_drag:100!=2",
+      "detected": true,
+      "kind": "synthetic"
+    }
+  ],
+  "schema_version": "stage31-adversarial/v2",
+  "unsupported_prompts": {
+    "cases": 5,
+    "passed": true
+  }
+}

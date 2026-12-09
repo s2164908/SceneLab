@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 17:40:38 +1100
+Subject: [PATCH] test(isarc27): street props are checked as their post and
+ head, as the builder places them (the light's arm is high over the road)
+ (Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Tests/EditMode/RedressSceneryV3Tests.cs   | 51 +++++++++++++++----
+ 1 file changed, 41 insertions(+), 10 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+index 3d78e1995b323a17b9f468ae12ef9b51b0ee75cb..af38b08bd00ded442650bb9d9a5d63d9a40800de 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+@@ -87,15 +87,19 @@ namespace SceneLab.V3.Tests.EditMode
+                             lights++;
+                         }
+                         Assert.That(bounds.min.y, Is.EqualTo(0f).Within(0.01f), child.name + " stands on the ground");
+-                        foreach (Vector2 point in points)
++                        // Checked as its post and its head (a street light's arm is high over the road).
++                        foreach (Bounds part in PropParts(child))
+                         {
+-                            Bounds corridor = RedressV3.SegmentBounds(point, point, 0.3f + 0.5f);
+-                            Assert.IsFalse(bounds.Intersects(corridor), child.name + " clear of " + point);
++                            foreach (Vector2 point in points)
++                            {
++                                Bounds corridor = RedressV3.SegmentBounds(point, point, 0.3f + 0.5f);
++                                Assert.IsFalse(part.Intersects(corridor), child.name + " clear of " + point);
++                            }
++                            var lane = new Bounds(
++                                new Vector3(carX, 1f, (layout.ZMin + layout.ZMax) * 0.5f),
++                                new Vector3(2f * CarControllerV3.HalfWidthM + 1f, 4f, layout.ZMax - layout.ZMin));
++                            Assert.IsFalse(part.Intersects(lane), child.name + " clear of the car's lane below 3 m");
+                         }
+-                        var lane = new Bounds(
+-                            new Vector3(carX, 1f, (layout.ZMin + layout.ZMax) * 0.5f),
+-                            new Vector3(2f * CarControllerV3.HalfWidthM + 1f, 4f, layout.ZMax - layout.ZMin));
+-                        Assert.IsFalse(bounds.Intersects(lane), child.name + " clear of the car's lane below 3 m");
+                     }
+                     Assert.That(lights, Is.GreaterThan(1));
+                     // PM R44: every prop at least 12 m from the following camera's path, and on the far (left) sidewalk.
+@@ -205,6 +209,21 @@ namespace SceneLab.V3.Tests.EditMode
+             }
+         }
+ 
++        // A street prop as the builder checks it: its post (0.5 m square, full height, at its root) and its head (the top
++        // 15 % of its bounds: a street light's arm out over the road, a signal or a sign plate).
++        public static List<Bounds> PropParts(Transform prop)
++        {
++            Bounds bounds = RedressV3.RendererBounds(prop.gameObject);
++            Vector3 root = prop.position;
++            return new List<Bounds>
++            {
++                new Bounds(new Vector3(root.x, bounds.min.y + bounds.size.y * 0.5f, root.z), new Vector3(0.5f, bounds.size.y, 0.5f)),
++                new Bounds(
++                    new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * 0.075f, bounds.center.z),
++                    new Vector3(bounds.size.x, bounds.size.y * 0.15f, bounds.size.z)),
++            };
++        }
++
+         private static Bounds LocalBounds(Transform space, Transform target)
+         {
+             Mesh mesh = target.GetComponent<MeshFilter>().sharedMesh;
+@@ -337,11 +356,23 @@ namespace SceneLab.V3.Tests.EditMode
+                 {
+                     continue;
+                 }
+-                foreach (Renderer renderer in scenery.GetComponentsInChildren<Renderer>(true))
++                foreach (Transform prop in scenery)
+                 {
+-                    if (renderer.bounds.size.y >= 0.05f)
++                    bool streetProp = prop.name.Contains("light") || prop.name.Contains("sign");
++                    if (streetProp)
+                     {
+-                        solids.Add(new KeyValuePair<string, Bounds>(renderer.name, renderer.bounds));
++                        foreach (Bounds part in PropParts(prop))
++                        {
++                            solids.Add(new KeyValuePair<string, Bounds>(prop.name, part));
++                        }
++                        continue;
++                    }
++                    foreach (Renderer renderer in prop.GetComponentsInChildren<Renderer>(true))
++                    {
++                        if (renderer.bounds.size.y >= 0.05f)
++                        {
++                            solids.Add(new KeyValuePair<string, Bounds>(renderer.name, renderer.bounds));
++                        }
+                     }
+                 }
+             }

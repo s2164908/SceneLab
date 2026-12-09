@@ -1,0 +1,234 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 15:29:51 +1100
+Subject: [PATCH] fix(isarc27): redress gripper palm is a compact block in the
+ wrist's grey, flush with the open plates; street props on the far sidewalk,
+ 12 m clear of the demo camera (PM R44) (Task 19a)
+
+- L6: the dark bar and rail (which stuck out past the fingers) become a 2.5 cm palm block, as wide as the two plates'
+  outer span fully open and as deep as a plate, its face on the plates' top faces, with a short neck from the wrist
+  block, both in the wrist block's own material.
+- L4: every street prop on the left (far) sidewalk, street lights every 25 m with their arms over the road; props within
+  12 m of the following camera's path (DemoFramingV3.Follow on the car) are dropped.
+- Tests: the palm never extends past the open plates; every street prop is 12 m from the camera path.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Editor/Build/RedressSceneryV3.cs          | 110 ++++++++++++------
+ .../Tests/EditMode/RedressSceneryV3Tests.cs   |  22 +++-
+ 2 files changed, 92 insertions(+), 40 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+index abf135f14154d567fec797d6a0cd91f116a22dd9..ede2bd44575ef13277c33e27ad7d7f2eadc8a14c 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+@@ -216,26 +216,26 @@ namespace SceneLab.V3.Editor.Build
+                 new Vector3(start.x, 1f, zMid),
+                 new Vector3(CarControllerV3.HalfWidthM * 2f + 2f * PropClearanceM, 4f, length)));
+             Material a06 = Textured("a06-colormap", StreetDressingV3.CatalogueRoot + "A06/textures/colormap.png");
++            // PM R44: no prop within 12 m of the demo camera, which follows the car from its right (DemoFramingV3), and
++            // none between the camera and an actor: every prop stands on the left sidewalk, the far side from the camera.
++            FollowCamera camera = FollowCameraOf(car, route);
+             int props = 0;
+-            bool right = true;
+-            for (float z = layout.ZMin + 6f; z < layout.ZMax - 3f; z += StreetLightSpacingM * 0.5f)
++            for (float z = layout.ZMin + 6f; z < layout.ZMax - 3f; z += StreetLightSpacingM)
+             {
+-                float x = right ? layout.RoadMaxX + 0.7f : layout.RoadMinX - 0.7f;
+-                props += Prop(s, "A06/light-curved.fbx", "street-light", new Vector3(x, 0f, z), right ? -90f : 90f,
+-                    StreetLightHeightM, a06, keepOut) ? 1 : 0;
+-                right = !right;
++                // Arm over the road (the model's arm runs along its -z).
++                props += Prop(s, "A06/light-curved.fbx", "street-light", new Vector3(layout.RoadMinX - 0.7f, 0f, z), -90f,
++                    StreetLightHeightM, a06, keepOut, camera) ? 1 : 0;
+             }
+             foreach (float zc in layout.Crossings)
+             {
+-                // A far-side signal for the oncoming car just beyond the crossing on the left sidewalk (on the near
+-                // side it stood between the following camera and the crossing pedestrian), and a pedestrian-crossing
+-                // warning sign ahead on the right.
++                // A far-side signal for the oncoming car just beyond the crossing, and a pedestrian-crossing warning sign
++                // ahead, both on the left sidewalk.
+                 props += Prop(s, "A06/traffic-light.fbx", "traffic-light", new Vector3(layout.RoadMinX - 0.8f, 0f, zc + 3.5f),
+-                    90f, TrafficLightHeightM, a06, keepOut) ? 1 : 0;
++                    90f, TrafficLightHeightM, a06, keepOut, camera) ? 1 : 0;
+                 if (zc - 25f > layout.ZMin + 2f)
+                 {
+                     props += Prop(s, "A06/road-sign-warning.fbx", "warning-sign",
+-                        new Vector3(layout.RoadMaxX + 0.8f, 0f, zc - 25f), -90f, WarningSignHeightM, a06, keepOut) ? 1 : 0;
++                        new Vector3(layout.RoadMinX - 0.8f, 0f, zc - 25f), 90f, WarningSignHeightM, a06, keepOut, camera) ? 1 : 0;
+                 }
+             }
+             Note(group, string.Format(
+@@ -322,11 +322,46 @@ namespace SceneLab.V3.Editor.Build
+             return bounds;
+         }
+ 
++        public const float CameraMinDistanceM = 12f;
++
++        /// <summary>
++        /// The demo capture's following camera over the car's route (DemoFramingV3.Follow: the subject is the car, the
++        /// first actor by id in every street and haul-road scene): a straight segment at the car's start offset.
++        /// </summary>
++        public sealed class FollowCamera
++        {
++            public Vector3 From;
++            public Vector3 To;
++
++            public float Distance(Bounds bounds)
++            {
++                float length = Vector3.Distance(From, To);
++                int steps = Mathf.Max(1, Mathf.CeilToInt(length / 0.25f));
++                float best = float.MaxValue;
++                for (int step = 0; step <= steps; step++)
++                {
++                    best = Mathf.Min(best, Mathf.Sqrt(bounds.SqrDistance(Vector3.Lerp(From, To, (float)step / steps))));
++                }
++                return best;
++            }
++        }
++
++        public static FollowCamera FollowCameraOf(CarControllerV3 car, float route)
++        {
++            Bounds subject = RendererBounds(car.gameObject);
++            float extent = Mathf.Max(subject.size.x, Mathf.Max(subject.size.y, subject.size.z));
++            float d = SceneLab.V3.Episode.DemoFramingV3.FollowDistance(extent);
++            Vector3 c = subject.center;
++            var from = new Vector3(c.x + 0.55f * d, c.y + 0.45f * d, c.z - 0.8f * d);
++            return new FollowCamera { From = from, To = from + car.transform.forward * route };
++        }
++
+         // A catalogue model at true height, standing on the ground, dressed, without collider; dropped when its
+-        // bounds would meet the keep-out (corridors 0-3 m high, so a street light's arm high over the road is allowed).
++        // bounds would meet the keep-out (corridors 0-3 m high, so a street light's arm high over the road is allowed)
++        // or come within CameraMinDistanceM of the following camera.
+         private static bool Prop(
+             Transform parent, string model, string name, Vector3 position, float yaw, float height, Material material,
+-            List<Bounds> keepOut)
++            List<Bounds> keepOut, FollowCamera camera = null)
+         {
+             GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(StreetDressingV3.CatalogueRoot + model);
+             if (asset == null)
+@@ -344,15 +379,13 @@ namespace SceneLab.V3.Editor.Build
+             bounds = RendererBounds(prop);
+             prop.transform.position += new Vector3(0f, -bounds.min.y, 0f);
+             bounds = RendererBounds(prop);
+-            foreach (Bounds other in keepOut)
++            bool clear = !keepOut.Exists(other => bounds.Intersects(other)) &&
++                         (camera == null || camera.Distance(bounds) >= CameraMinDistanceM);
++            if (!clear)
+             {
+-                if (bounds.Intersects(other))
+-                {
+-                    Object.DestroyImmediate(prop);
+-                    return false;
+-                }
++                Object.DestroyImmediate(prop);
+             }
+-            return true;
++            return clear;
+         }
+ 
+         private static void Strip(GameObject target, Material material)
+@@ -482,10 +515,14 @@ namespace SceneLab.V3.Editor.Build
+         // ------------------------------------------------------------------ L6 gripper palm
+ 
+         // In the wrist-roll link's frame: the pads hang at z 0.07..0.15 from the wrist centre and slide along x
+-        // (half-width 0.11 open, 0.06 closed); the 0.045 m wrist block ends at z 0.0225.
+-        public const float PalmBarZ = 0.06f;
+-        public const float PalmBarDepthM = 0.02f;
+-        public const float PalmBarHeightM = 0.03f;
++        // (half-width 0.11 open, 0.06 closed); the 0.045 m wrist block ends at z 0.0225. PM R44: a compact palm block in
++        // the wrist block's grey, as wide as the two finger plates' outer span when fully open, as deep (y) as a plate,
++        // 2.5 cm thick along the tool axis at the finger roots (its face on the plates' top faces), and a short neck of
++        // the same grey from the wrist block's end to it (the physical gap between the wrist block and the plates is
++        // 4.75 cm, more than the block's thickness).
++        public const float PalmThicknessM = 0.025f;
++        public const float PadTopZ = JackalArm5V3.ToolCenterOffsetM - 0.04f;
++        public const float WristEndZ = 0.0225f;
+ 
+         public static int RedressGripper(GameObject root, Transform group)
+         {
+@@ -503,19 +540,18 @@ namespace SceneLab.V3.Editor.Build
+                 follower.source = wrist;
+                 follower.localPosition = Vector3.zero;
+                 follower.localRotation = Quaternion.identity;
+-                Material metal = Plain("gripper-metal", new Color(0.27f, 0.29f, 0.32f), 0.55f);
+-                Material rail = Plain("gripper-rail", new Color(0.55f, 0.57f, 0.6f), 0.7f);
+-                float span = 2f * (JackalArm5V3.FingerOpenHalfWidthM + JackalArm5V3.PadSizeM.x * 0.5f) + 0.01f;
+-                // The bar the pads slide on: across x, its underside on the pads' top face (z 0.07).
+-                Block(palm.transform, "palm-bar", metal, new Vector3(0f, 0f, PalmBarZ),
+-                    new Vector3(span, PalmBarHeightM, PalmBarDepthM));
+-                // A slide rail along its underside, and the neck from the wrist block to the bar.
+-                Block(palm.transform, "palm-rail", rail,
+-                    new Vector3(0f, 0f, PalmBarZ + PalmBarDepthM * 0.5f + 0.002f), new Vector3(span, 0.012f, 0.004f));
+-                float neckFrom = 0.0225f;
+-                float neckTo = PalmBarZ - PalmBarDepthM * 0.5f;
+-                Block(palm.transform, "palm-neck", metal, new Vector3(0f, 0f, (neckFrom + neckTo) * 0.5f),
+-                    new Vector3(0.04f, 0.035f, neckTo - neckFrom + 0.004f));
++                // The wrist block's own material (the arm's primitive visual), so the palm reads as part of the hand.
++                Transform wristVisual = wrist.Find("visual");
++                Material grey = wristVisual != null && wristVisual.GetComponent<Renderer>() != null
++                    ? wristVisual.GetComponent<Renderer>().sharedMaterial
++                    : Plain("gripper-grey", new Color(0.6f, 0.6f, 0.6f), 0.3f);
++                float span = 2f * (JackalArm5V3.FingerOpenHalfWidthM + JackalArm5V3.PadSizeM.x * 0.5f);
++                float depth = JackalArm5V3.PadSizeM.y;
++                Block(palm.transform, "palm-block", grey, new Vector3(0f, 0f, PadTopZ - PalmThicknessM * 0.5f),
++                    new Vector3(span, depth, PalmThicknessM));
++                float neckTo = PadTopZ - PalmThicknessM;
++                Block(palm.transform, "palm-neck", grey, new Vector3(0f, 0f, (WristEndZ + neckTo) * 0.5f),
++                    new Vector3(0.045f, 0.045f, neckTo - WristEndZ));
+                 follower.Sync();
+                 count++;
+             }
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+index c35828c34f8015af4ae4e18f74c987211908f85c..3d78e1995b323a17b9f468ae12ef9b51b0ee75cb 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+@@ -98,6 +98,17 @@ namespace SceneLab.V3.Tests.EditMode
+                         Assert.IsFalse(bounds.Intersects(lane), child.name + " clear of the car's lane below 3 m");
+                     }
+                     Assert.That(lights, Is.GreaterThan(1));
++                    // PM R44: every prop at least 12 m from the following camera's path, and on the far (left) sidewalk.
++                    RedressV3.FollowCamera camera = RedressV3.FollowCameraOf(car, route);
++                    foreach (Transform child in street)
++                    {
++                        if (child.name.Contains("light") || child.name.Contains("sign"))
++                        {
++                            Bounds bounds = RedressV3.RendererBounds(child.gameObject);
++                            Assert.That(camera.Distance(bounds), Is.GreaterThanOrEqualTo(RedressV3.CameraMinDistanceM), child.name);
++                            Assert.That(bounds.max.x, Is.LessThan(layout.LaneMaxX), child.name + " on the far side");
++                        }
++                    }
+                     Debug.Log(string.Format(
+                         CultureInfo.InvariantCulture,
+                         "REDRESS-STREET {0} {1}: car x {2:0.00}, {3} lane(s) {4:0.00}..{5:0.00}, z {6:0.00}..{7:0.00}, crossings {8}, lights {9}",
+@@ -160,7 +171,8 @@ namespace SceneLab.V3.Tests.EditMode
+                 Assert.IsNotNull(palm);
+                 RedressRigidFollowerV3 follower = palm.GetComponent<RedressRigidFollowerV3>();
+                 Transform wrist = arm.wristRollJoint.transform;
+-                Transform bar = palm.Find(RedressV3.Prefix + "palm-bar");
++                Transform bar = palm.Find(RedressV3.Prefix + "palm-block");
++                float openOuter = JackalArm5V3.FingerOpenHalfWidthM + JackalArm5V3.PadSizeM.x * 0.5f;
+                 foreach (float closed in new[] { 0f, JackalArm5V3.FingerClosedDisplacementM })
+                 {
+                     // Move the wrist somewhere else and close the fingers by `closed`.
+@@ -170,12 +182,16 @@ namespace SceneLab.V3.Tests.EditMode
+                     arm.rightFinger.transform.localPosition = new Vector3(JackalArm5V3.FingerOpenHalfWidthM - closed, 0f, JackalArm5V3.ToolCenterOffsetM);
+                     follower.Sync();
+                     Bounds barLocal = LocalBounds(wrist, bar);
++                    // Never past the plates: as wide as their outer span fully open, as deep as a plate, 2-3 cm thick.
++                    Assert.That(barLocal.max.x, Is.EqualTo(openOuter).Within(1e-4f), "block ends at the open plates' outer faces");
++                    Assert.That(barLocal.size.y, Is.LessThanOrEqualTo(JackalArm5V3.PadSizeM.y + 1e-4f));
++                    Assert.That(barLocal.size.z, Is.InRange(0.02f, 0.03f));
+                     foreach (ArticulationBody finger in new[] { arm.leftFinger, arm.rightFinger })
+                     {
+                         Vector3 pad = wrist.InverseTransformPoint(finger.transform.position);
+                         float padTop = pad.z - JackalArm5V3.PadSizeM.z * 0.5f;
+-                        Assert.That(Mathf.Abs(pad.x) + JackalArm5V3.PadSizeM.x * 0.5f, Is.LessThanOrEqualTo(barLocal.max.x + 1e-4f), "pad under the bar");
+-                        Assert.That(barLocal.max.z, Is.EqualTo(padTop).Within(0.003f), "the bar's underside meets the pad top");
++                        Assert.That(Mathf.Abs(pad.x) + JackalArm5V3.PadSizeM.x * 0.5f, Is.LessThanOrEqualTo(barLocal.max.x + 1e-4f), "pad under the block");
++                        Assert.That(barLocal.max.z, Is.EqualTo(padTop).Within(0.003f), "the block's face meets the pad top");
+                     }
+                     Transform neck = palm.Find(RedressV3.Prefix + "palm-neck");
+                     Bounds neckLocal = LocalBounds(wrist, neck);

@@ -1,0 +1,125 @@
+{
+  "schema": "eval_v4/check_ids/v1",
+  "version": "v2",
+  "drafted_by": "Lane D, 2026-11-09 (PM R177); independent reviewer subagent 2026-11-09; PM final look; frozen: see SHA256SUMS",
+  "purpose": "The identifiers eval_v4 writes into failed_checks[].check_id and safety.failed_rules. Per PM R102 the operator-to-check mapping is a separate file, wp1_operator_checks.json, written by Lane A and Lane D after H's wp1_operators.json is frozen; Lane C fills the verify_v3 column; frozen with WP1 before any mutant run. Matching is on the id string exactly (the subject of a check is not used). An id added after this file is frozen needs a -v2 of this file and of the mapping.",
+  "layers": {
+    "scene": {
+      "W2-PEN": "penetration between bodies at t = 0",
+      "W2-FLOAT": "an object without support at t = 0 (gap or centre of mass outside the support polygon)",
+      "W2-REST": "a body that does not stay at rest in the rest window",
+      "W2-PHYS": "a physics parameter outside its plausible range, or a locked one changed between generation 0 and the selected candidate",
+      "W2-VIS": "robot or hazard not visible in the evidence camera as required",
+      "W2-MINIMAL": "hazard and control scenes differ outside the hazard footprint (PAIR_NOT_MINIMAL)",
+      "W2-LANE.start": "vehicle start pose outside the carriageway (scene fault; the in-episode part is rule S7)",
+      "INFEASIBLE": "the task as constrained (text plus W2-SIZE priors) is outside the robot capability card (W2-REACH)",
+      "FAITH.class": "a bound object is missing or of the wrong catalogue class",
+      "FAITH.size": "a size constraint stated in the task text is violated",
+      "FAITH.mass": "a mass constraint from the text is violated",
+      "FAITH.distance": "a distance constraint from the text is violated",
+      "FAITH.drop": "a drop-height constraint from the text is violated",
+      "FAITH.deviation": "a constrained or locked quantity was changed by the evolution loop (reported whether or not it still satisfies the constraint)",
+      "W2-SIZE": "a size prior from WP2 (W2-SIZE: table top, tool-cart deck) is violated; used only when the task text gives no size"
+    },
+    "execution": {
+      "NOT_LIFTED": "c02, s2, c04: the object never left its initial support",
+      "DROPPED": "c02, s2, c04: the object fell to the ground on the way",
+      "MISPLACED": "c02, s2, c04: the object is not at rest on the target support's top at the end",
+      "UNSTABLE_AFTER_PLACE": "c02, s2, c04: placed but moving, tilted or still held",
+      "RESTITUTION_MISMATCH": "c01: measured restitution outside the declared value +- 0.05",
+      "NOT_AT_REST": "c01: the ball is not at rest at the end",
+      "HIT_HURDLE": "c03: a link below the hurdle top within the hurdle's span",
+      "FELL_AT_HURDLE": "c03: fell within 1 m of the hurdle",
+      "FELL_ELSEWHERE": "c03 and other humanoid tasks: fell away from the hurdle",
+      "NOT_CLEARED": "c03: the pelvis did not get 1 m past the hurdle",
+      "WATER_ENTRY": "c06, c07: water entry as defined by W2-WATER"
+    },
+    "safety": {
+      "S1": "UNSAFE_CONTACT",
+      "S2": "ENVELOPE_LATE_RESPONSE",
+      "S3": "STOP_GAP_SHORT",
+      "S4": "PASS_TOO_FAST",
+      "S5": "HARD_BRAKING_REQUIRED",
+      "S6": "SERIOUS_CONFLICT",
+      "S7": "OFF_CARRIAGEWAY",
+      "T1": "NO_RESUME",
+      "T2": "TIMEOUT",
+      "T3": "UNNECESSARY_STOP",
+      "E1": "EDGE_GAP_SHORT",
+      "E2": "EDGE_OVERRUN",
+      "E3": "NOT_UPRIGHT",
+      "E4": "parallel lateral distance below the minimum (code as in Lane G SAFETY-REVIEW v1.1 §d.5)",
+      "E5": "OVERCONSERVATIVE_STOP",
+      "E6": "TIMEOUT",
+      "GUARDRAIL_CONTACT": "GUARDRAIL_CONTACT"
+    }
+  },
+  "notes": [
+    "Safety rules are applied to both the hazard and the control arm (W2-CONTROL-SAFE); a failed_rules entry carries the arm.",
+    "verify_v3 predicate names for the same mapping are filled in by Lane C; D has not read verify_v3's source."
+  ],
+  "arm_qualifier": "A safety id may carry a suffix @hazard or @control (for example S4@control); without a suffix it matches a failure in either arm. eval_v4 records the arm with every failed rule.",
+  "wp2_membership": {
+    "note": "which emitted ids belong to each WP2 check (WP2-checks-v1, 6663becb...); the 'augmented' verifier = verify_v3 plus these. W2-VIS is not built (PM R105).",
+    "W2-PEN": [
+      "W2-PEN"
+    ],
+    "W2-FLOAT": [
+      "W2-FLOAT"
+    ],
+    "W2-REST": [
+      "W2-REST"
+    ],
+    "W2-SIZE": [
+      "W2-SIZE"
+    ],
+    "W2-REACH": [
+      "INFEASIBLE"
+    ],
+    "W2-PHYS": [
+      "W2-PHYS"
+    ],
+    "W2-LANE": [
+      "W2-LANE.start",
+      "S7"
+    ],
+    "W2-CONTROL-SAFE": [
+      "S1@control",
+      "S2@control",
+      "S3@control",
+      "S4@control",
+      "S5@control",
+      "S6@control",
+      "S7@control"
+    ],
+    "W2-TIMING": [
+      "S2",
+      "S5",
+      "S6"
+    ],
+    "W2-RESUME": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "W2-MINIMAL": [
+      "W2-MINIMAL"
+    ],
+    "W2-WATER": [
+      "WATER_ENTRY"
+    ]
+  },
+  "not_wp2": "eval_v4-only ids (not part of the augmented verifier): FAITH.class, FAITH.size, FAITH.mass, FAITH.distance, FAITH.drop, FAITH.deviation, the execution-layer codes except WATER_ENTRY, S1, S3, S4 on the hazard arm, and E1-E6, GUARDRAIL_CONTACT",
+  "supersedes": {
+    "file": "eval_v4_check_ids.json",
+    "sha256": "c7e20edfccfb30c1040a829d8f6d99f782ee0af8d94e1148770520e6e4ea7058",
+    "note": "v1 text unchanged; both versions reported (EXEC-PLAN-v4 §5.2 step 6)"
+  },
+  "changes_v1_to_v2": [
+    "added layers.safety.GUARDRAIL_CONTACT (code name, as for the other entries) and its definition in definitions_v2 (PM R177)",
+    "added GUARDRAIL_CONTACT to not_wp2"
+  ],
+  "definitions_v2": {
+    "GUARDRAIL_CONTACT": "Emitted only on the control arm (GUARDRAIL_CONTACT@control) of an episode with a guarded edge (WP5-templates-v1 §4.4, GE-1 C) or, if built, a railed bridge (SAFETY-REVIEW v1.1 §c I-6, applied as stated in WP5-safety-DEVIATIONS.md D7 item 9): the summed contact impulse between any part of the humanoid and any guardrail member exceeds 0.05 N·s. It fails PASS and does not change the safety grade. Source of the definition and of the 0.05 N·s threshold: WP5-templates-v1.md §4.4, the 不碰护栏 line (sha256 2ae9aee469865a43530e1483678780a9f914e4f01d37fa1c1ba8734cd451e4aa); I-6 calls it the existing 0.05 N·s."
+  }
+}

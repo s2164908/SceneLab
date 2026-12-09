@@ -1,0 +1,82 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c2",
+  "text": "Ask the Jackal to move the box from the table to the marked point on the counter, setting it down within ten centimetres of the mark.",
+  "text_sha256": "4116da2e469c056c21da230861d9835a79a69498840b29d8343a299c94572b4e",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "the box"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "the table"
+    },
+    {
+      "id": "source_support.top_height",
+      "kind": "size",
+      "subject": "source_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "the counter"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "e519922e82905b28f3c904d40c91414ad082b9f4ad8a81cd01103b4d847167d4"
+}

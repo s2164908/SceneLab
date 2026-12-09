@@ -1,0 +1,69 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c4",
+  "text": "With both hands, the humanoid picks the box up and puts it down on the table.",
+  "text_sha256": "d17017b2cc7a18f366798fa01207c8a30bb50f75b3ac1bd153b10395dbf08fd2",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "the box"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "the table"
+    },
+    {
+      "id": "target_support.top_height",
+      "kind": "size",
+      "subject": "target_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "a8435bb824f6f7f6904a63a53e5b263e674983386b38dedadf3e27ac7006116e"
+}

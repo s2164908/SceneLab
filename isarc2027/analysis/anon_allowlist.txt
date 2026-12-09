@@ -1,0 +1,372 @@
+# Allow-list of the anonymous export (A38; design v4a-a38-design.md section 1.6, PM R332/R333). Private: never exported.
+#
+# Read by analysis/export_anon.py. One directive per line; "#" starts a comment; blank lines are ignored.
+#   include  GLOB           a tracked file (git ls-files of HEAD) that matches ships, unless an exclude matches it
+#   exclude  GLOB           never ships (exclude beats include)
+#   excluded PATH  REASON   reviewed exclusion: a tracked file left out on purpose, with the reason (reported)
+#   closure-drop PATH REASON  a reviewed drop of the import-closure rule (an unreviewed drop fails the export)
+#   closure-keep PATH REASON  a reviewed test that ships although it imports an unshipped module (PM R428 (3))
+#   deferred GLOB           tracked, allow-listed, but not read before the evidence freeze (sha only until then)
+#   withheld GLOB           tracked, never ships, listed with its sha256 only
+#   store    NAME           a registration file read by exact path under the store root (never listed)
+#   store-deferred NAME     a store file that is not read before the evidence freeze (sha only until then)
+#   reviewed-failure<TAB>NODE<TAB>PATH<TAB>TYPE[@LINE]<TAB>REASON   (tab-separated; review M10)
+#                           a bundle test (pytest node id) that the rule files as "replacement", reviewed as a stale pin.
+#                           Accepted only if PATH is a file the table changed, the exported failure's exception type is
+#                           TYPE, and the failure's message / E lines name PATH (or, with @LINE, for a test that prints no
+#                           path, the failure passes through that line of its test file). It still ships and is listed
+#                           in tests/NEEDS_CAMERA_READY_DATA.txt. With @LINE, PATH may also be the test file itself or a
+#                           helper module of the tests (tests/, not test_*.py) whose replaced value the test uses
+#                           (category reviewed-value; A-7, PM R430 (1a): a synthetic zone name)
+# GLOB: "*" and "?" stay inside one path segment, "**" crosses segments.
+
+# --- code and its tests
+include analysis/*.py                            # analysis code
+include eval_v4/**                               # eval_v4 code, defaults, geometry, registration, constraints (sheets: deferred)
+include tools/eval_v4_adapters/**                # eval_v4 adapters
+include tools/safety_g/**                        # safety grading tools
+include tools/wp8v2/**                           # WP8v2 rays tool
+include tools/wp17_sheets/**                     # derives the WP17 sheets (R332 (2): ships)
+include study/__init__.py                        # study import closure
+include study/sample.py                          # study import closure
+include study/composite.py                       # study import closure
+include study/build_items.py                     # study import closure
+include study/blind/__init__.py                  # study import closure
+include study/blind/build_package.py             # study import closure
+include study/blind/package.py                   # study import closure
+include study/blind/leak.py                      # study import closure
+include study/wp10/__init__.py                   # study import closure (R332 (1): checked by the PM, no key content)
+include study/wp10/sample_pages.py               # study import closure (R332 (1))
+include study/wp10/anchors.py                    # study import closure (R332 (1))
+include study/author_check/**                    # the author check: code, pages (Chinese, through the table), facts (A-7 item 6)
+include tests/**                                 # filtered by the excludes and the closure rule
+
+# --- data
+include data/derived/**                          # generated tables, notes, review_v1.json, figures
+include data/figures/fig2/**                     # figure 2 sources
+include data/MANIFEST.json                       # data manifest (original-byte pins), rewritten
+include data/v4/**                               # per-run rows from imports
+include data/stage31/*.json                      # stage31 summaries
+include data/stage31/*.md                        # stage31 notes
+include data/site/*.json                         # site summaries
+include data/pilot_v1/*.json                     # pilot summaries
+include data/pilot_v1/slots.csv                  # pilot per-slot rows
+include data/pilot_rerun/runs.csv                # pilot rerun rows
+include data/pilot_rerun/run_info.json           # pilot rerun info
+include data/safety_v1/*.json                    # safety summaries
+include data/blind_v1/*                          # blind review aggregate
+
+# --- the submission source (A-7 item 4): main.tex is cut after \end{document} by the exporter (SOURCE_TRANSFORMS)
+include overleaf/main.tex                        # the paper's source
+include overleaf/references.bib                  # its bibliography
+include overleaf/ISARC.sty                       # the conference style
+
+# --- environment
+include pyproject.toml                           # env (project name and description through the table)
+include uv.lock                                  # env
+include .python-version                          # env
+
+# --- out
+exclude data/v4/wp7_locked/*/records/**          # raw run records
+exclude data/v4/wp7_locked/*/physics_lock/**     # raw lock logs
+exclude data/v4/wp7_locked/*/ledger.jsonl        # raw ledger
+exclude data/stage31/records/**                  # raw run records
+exclude tests/video/**                           # video code is not shipped
+exclude data/derived/macros.tsv                  # PM R426 (c): the macros' values and descriptions do not ship
+exclude analysis/check_paper.py                  # Lane B anonymity checker: holds the denylist names
+exclude analysis/export_anon.py                  # this export: holds the replacement table
+exclude tests/test_export_anon.py                # tests of this export: hold the table's samples
+exclude tests/test_check_paper.py                # mirrors the real denylist (names, university, account ids)
+exclude tests/test_paper_layout.py               # paper layout (overleaf/main.tex, docs/): Lane B
+exclude tests/test_wp10_form.py                  # study/wp10 form builder: not shipped
+exclude tests/test_wp10_key_sealed.py            # sealed expert-key test: not shipped
+exclude tests/fixtures/wp10_form_harness.js      # study/wp10 form harness: not shipped
+
+# --- reviewed exclusions (R332 (4)): a file that fails on logic after the replacement
+excluded tests/test_wp10.py  R332 (4): test_timestamps passes naive_tz="Australia/Sydney", which the table turns into "<tz>"; ZoneInfo("<tz>") raises ZoneInfoNotFoundError in the bundle (a logic failure, checked: the other 330 tests of test_wp10.py and test_wp10_sample_pages.py pass there)
+
+excluded tests/test_main_tex_generated_clean.py  A-7: test_the_patterns_catch_internal_usage[/home/x-/home/] turns into [<path>-<path>/]: the table makes the text '<path>' and the pattern '<path>/', so the pattern no longer finds the text (a logic failure of the replacement, as for tests/test_wp10.py; the file's other tests read main.tex's parked blocks or data/derived/macros.tsv, which do not ship)
+
+# --- reviewed closure drops (section 1.1): a shipped .py that imports an unshipped module;
+# closure-keep PATH REASON: a test that ships anyway (its failures are missing inputs, skipped by the generated conftest)
+closure-drop tests/test_blind_sample.py  imports study.blind.sample (not shipped: draws the blind-review sample)
+closure-drop tests/test_wp10_intake_renders.py  imports study.wp10.intake_renders and study.wp10.form (not shipped: the WP10 form and intake)
+closure-keep tests/test_supplement.py  imports supplement (not shipped, PM R428 (3)): its tests fail as a missing input and are skipped
+closure-keep tests/test_paper_numbers.py  one test imports supplement.render (not shipped, PM R428 (3)): that test is skipped, the others run
+closure-keep tests/test_wp10_expert.py  imports supplement.render in some tests (not shipped, PM R428 (3)): those are skipped, the others run
+closure-drop tests/test_registration_translations.py  imports analysis.check_paper (not shipped: it holds the denylist names); the translations ship
+
+# --- deferred until the 11/25 evidence freeze (PM R332 (2), R333): sha only, never read before the tag
+deferred eval_v4/constraints/i27-*                # the 30 WP17 sheets (the hard-rule pathspec; DEFERRED_UNTIL_FREEZE in the code)
+deferred eval_v4/constraints/README.md           # sheet-adjacent
+deferred eval_v4/constraints/SOURCES.md          # sheet-adjacent
+deferred eval_v4/constraints/SHA256SUMS          # sheet-adjacent
+
+# --- withheld: sha only (R332 (5))
+withheld data/human/*                            # rater responses, exclusions, item key
+
+# --- registration files on the store, read by exact path (design section 5; the 14 unpinned SHA256SUMS names are out);
+# they ship replaced: the registration entries (the translations' stand-ins, PM R426 (a)), then the table
+store WP1-operators-v1.md
+store wp1_operators.json
+store wp1_operator_checks_v2.json
+store wp1_operator_checks_v3.json
+store WP2-sensitivity-v1.md
+store WP2-checks-v1.md
+store WP2-checks-v2.md
+store WP2-DEVIATIONS.md
+store wp2_thresholds_v2.json
+store eval_v4_check_ids_v2.json
+store WP3-analysis-v1.md
+store WP3-analysis-DEVIATIONS.md
+store WP4-before.md
+store WP4-before-DEVIATIONS.md
+store WP4-after.md
+store WP4-after-DEVIATIONS.md
+store WP5-safety-v3.md
+store WP5-safety-DEVIATIONS.md
+store WP5-templates-v1.md
+store WP5-templates-DEVIATIONS.md
+store wp5_templates_labels_v2.json
+store wp5_px1_screen_v2.py
+store WP6-rerun-v1.md
+store WP6-rerun-DEVIATIONS.md
+store WP7-v1.md
+store WP7-v1-DEVIATIONS.md
+store WP8-sweep-v1.md
+store WP8-sweep-v2.md
+store WP8-sweep-DEVIATIONS.md
+store WP8-sweep-v2-DEVIATIONS.md
+store wp8v2_rays.json
+store WP10-expert-v1.md
+store WP10-expert-DEVIATIONS.md
+store WP16-table-v1.md
+store SHA256SUMS
+store-deferred WP17-wordings-v1/WP17-wordings-v1.md
+store-deferred WP17-wordings-v2/WP17-wordings-v2.md
+store-deferred WP17-wordings-v2/site-wp17-v2.json
+store-deferred WP17-wordings-DEVIATIONS.md
+
+# --- reviewed bundle-test failures (review I3, fix round 1): the rule files them as "replacement" because the unreplaced
+# copy passes and the failure text holds no sha256 value; each one is an exporter or a test refusing a file the table
+# rewrote (data/MANIFEST.json and the tests pin the original bytes), i.e. a stale pin. Checked one by one on the
+# exported copy under the same bwrap sandbox; the named files all differ from their HEAD blob.
+reviewed-failure	tests/test_export_wp17.py::test_the_five_reviewed_run_info_strings_are_pinned_by_sha256	data/v4/wp17_s58/provenance.json	AssertionError@663	stale pin: the test pins the sha256 of five run_info strings of the committed provenance.json, which the table rewrites
+reviewed-failure	tests/test_rebuilds_v4.py::test_a_missing_manifest_entry_is_a_rebuilds_error_and_a_review_error	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_refuses_a_copy_the_manifest_does_not_record	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_refuses_a_wp4_summary_of_another_manifest	data/v4/wp7_rollback/manifest.json	AssertionError	stale pin: data/v4/wp7_rollback/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_refuses_a_wp7_summary_of_another_wp4_summary	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_refuses_files_that_are_not_json	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_refuses_files_that_do_not_belong_together	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_rebuilds_v4.py::test_the_arm_file_copy_must_be_the_one_the_manifest_records	data/v4/wp4_before/manifest.json	AssertionError	stale pin: data/v4/wp4_before/manifest.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_outside_groups_lists_the_five_unselected_cap6_runs	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_per_run_differences	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_reproduction_gives_exactly_the_registered_flip_points	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_rule_text_states_the_two_conventions	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_supplementary_flip_points_from_eval_v4	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_table_q	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_wp10_reads_the_supplementary_points	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp10_t9.py::test_wp10_summary_takes_the_points_as_supplementary_only	data/v4/wp5_sensitivity/sweep.json	WpT9Error	stale pin: data/v4/wp5_sensitivity/sweep.json: the file does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_a35_import_time_marker_is_kept_and_superseded	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_a_no_evidence_row_with_a_result_stops	data/v4/wp17_s2/eval_v4.json	AssertionError	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_a_null_row_that_is_not_unscored_stops	data/v4/wp17_s2/eval_v4.json	AssertionError	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_a_selected_execution_without_a_result_stops	data/v4/wp17_s2/eval_v4.json	AssertionError	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_a_unit_without_three_cells_stops	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_counts_that_do_not_add_up_stop	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_eval_numbers_must_add_up	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_eval_v4_cell_kinds	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_evidence_split_that_does_not_add_up_stops	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_macros_are_the_six_run_level_counts	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_notes_say_what_the_pm_lines_say	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_numbers_on_the_real_data	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_rows_marks_and_eval_v4_column	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_tables_md	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_the_slot_is_required_and_louder_when_the_manifest_lists_it	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_unit_kinds_that_do_not_make_all_units_stop	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_units_k_of_3	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_unknown_result_code_stops	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp17_s2.py::test_wp6_block_is_separate_and_labelled	data/v4/wp17_s2/eval_v4.json	Wp17S2Error	stale pin: data/v4/wp17_s2/eval_v4.json: sha256 is not the MANIFEST's; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp1_eval_v4.py::test_a_missing_key_raises_the_module_error	data/v4/wp1_eval_v4/provenance.json	Wp1EvalV4Error	stale pin: data/v4/wp1_eval_v4/provenance.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp1_eval_v4.py::test_a_provenance_that_disagrees_with_the_copies_is_refused	data/v4/wp1_eval_v4/wp1_operator_checks_v2.json	AssertionError	stale pin: data/v4/wp1_eval_v4/wp1_operator_checks_v2.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp1_v3.py::test_a_manifest_made_from_another_operators_file_is_refused	data/v4/wp1_batch1/mutants_results.json	AssertionError	stale pin: data/v4/wp1_batch1/mutants_results.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp1_v3.py::test_launch_records_from_another_commit_are_refused	data/v4/wp1_batch1/mutants_results.json	AssertionError	stale pin: data/v4/wp1_batch1/mutants_results.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp4_after.py::test_a_changed_copy_recorded_in_the_manifest_is_refused_by_the_recomputation	data/v4/wp4_after/launches.csv	AssertionError	stale pin: data/v4/wp4_after/launches.csv: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp4_after.py::test_refuses_copies_from_two_exports	data/v4/wp4_after/launches.csv	AssertionError	stale pin: data/v4/wp4_after/launches.csv: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp4_after.py::test_tables_p	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: data/v4/wp4_after/launches.csv: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_sweep_data.py::test_the_file_is_registered_and_written_by_the_runner	data/v4/wp5_sensitivity/sweep.json	AssertionError	stale pin: verify_manifest reports the sha256 mismatch of data/v4/wp5_sensitivity/sweep.json, which the table rewrites
+reviewed-failure	tests/test_wp5_templates.py::test_a_changed_import_file_is_refused	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_f_px1_t1_hazard_split_and_lane_d_note	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_imports_with_different_pins_are_refused	data/v4/wp5_templates/fpx1.json	AssertionError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_real_matrices_and_counts	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_real_pm_lists	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_table_s	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp5_templates.py::test_the_counted_reading_is_labelled_post_hoc_with_its_own_pass_counts	data/v4/wp5_templates/fpx1.json	Wp5TemplatesError	stale pin: data/v4/wp5_templates/fpx1.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8.py::test_a_grades_copy_that_is_not_the_manifests_is_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@760	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_a_grades_import_of_another_arm_is_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@774	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_a_grades_import_without_a_launch_is_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@767	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_a_measure_file_of_other_results_is_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@814	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_a_run_with_another_latency_is_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@795	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_different_registration_pins_in_the_manifest_are_refused	data/v4/wp8_frozen/brakecal.results.json	AssertionError@831	stale pin: AssertionError refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8_control.py::test_a_changed_import_file_is_refused	data/v4/wp8_eval_v4/frozen/grades.json	Wp8ControlError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_control.py::test_real_control_arm_counts	data/v4/wp8_eval_v4/frozen/grades.json	Wp8ControlError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_control.py::test_table_r_prime_has_the_note_and_no_safety_word	data/v4/wp8_eval_v4/frozen/grades.json	Wp8ControlError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_a_changed_import_is_refused	data/v4/wp8_eval_v4/frozen/grades.json	Wp8PmListsError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_pm_r225_tool_false_positives_and_the_contact_note	data/v4/wp8_eval_v4/frozen/grades.json	Wp8PmListsError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_real_grade_existing_lists	data/v4/wp8_eval_v4/frozen/grades.json	Wp8PmListsError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_real_s7_list	data/v4/wp8_eval_v4/frozen/grades.json	Wp8PmListsError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_table_r_double_prime	data/v4/wp8_eval_v4/frozen/grades.json	Wp8PmListsError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8_pm_lists.py::test_the_pm_sentence_is_refused_when_a_departure_comes_before_the_contact	data/v4/wp8_eval_v4/frozen/grades.json	AssertionError	stale pin: data/v4/wp8_eval_v4/frozen/grades.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_a_changed_import_file_is_refused	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_a_partly_graded_series_stays_pending_through_the_reader	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_c_crosscheck_lists_a_disagreement	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_d6_replication_is_clean_and_the_lists_are_reported	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_d7_main_count_is_38_with_its_split	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_figures_are_the_section_4_6_set_and_deterministic	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_grade_based_outputs_come_from_eval_v4	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_lane_c_summary_items_all_agree	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_lists_for_pm_s1_and_grade_existing	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_measured_pins_are_checked	data/v4/wp8v2/rays_only/grid.json	AssertionError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_r220_main_reading_and_the_post_hoc_sensitivity_in_r2b	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_table_r_has_the_sections_and_notes	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_table_rows_have_as_many_cells_as_their_header	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_import_is_analysed_with_its_pins	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_r3_d7_paragraph_names_the_deviation_once	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_restart_note_checks_every_run_for_contact_and_sideways_share	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_restart_note_is_refused_when_a_claim_fails	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_restart_note_is_written_with_the_numbers_from_the_import	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_the_wording_note_is_pm_s_sentence_with_the_counts_everywhere	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+reviewed-failure	tests/test_wp8v2_review.py::test_without_the_grade_files_everything_graded_stays_pending	data/v4/wp8v2/rays_only/grid.json	Wp8v2ReviewError	stale pin: data/v4/wp8v2/rays_only/grid.json: the copy does not have the sha256 the MANIFEST records; data/MANIFEST.json pins the original bytes
+
+# --- fix round 2 (re-review M9): stale pins that the rule no longer sees once only the message and E lines count
+# (their pinned hex sat in --showlocals locals); each names the refused file (or, for brakecal.results.json, which the
+# message names without its directory, the test-file line) and the exception.
+reviewed-failure	tests/test_rebuilds_v4.py::test_a_condition_without_launches_was_not_run	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_a_missing_key_in_the_wp7_inputs_is_a_rebuilds_error	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_all_arms_on_the_real_data	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_fewer_than_eight_launches_is_unclear	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_rebuilds_summary_reads_the_files	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_rule_five_by_evidence_predicates_and_errors	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_rule_five_fires_when_more_than_half_of_the_failures_are_not_physical	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_the_arm_file_sources_come_from_the_manifest	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_the_job_keys_rule_covers_excluded_launches_and_ignores_order	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_the_real_launch_list	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_the_results_are_strict_json	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_trajectory_and_verdict_on_the_real_data	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp4_candidates_follow_the_manifest	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp4_expected_values	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp4_groups_carry_the_registered_group_items	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp4_per_candidate_items_of_registration_section_six	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp4_sources_and_registration_come_from_the_manifest	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_controls_carry_the_outcome_codes_and_false_predicates_of_the_wp4_launches	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_controls_come_from_our_wp4_result	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_expected_values	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_duplicated_condition	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-scene;scene_sha256;summary_path;control_scene]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-scene;scene_sha256;summary_path;scene]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-scene;scene_sha256;summary_path;seed]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-scene;scene_sha256]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R1-scene;summary_path]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R2-scene;scene_sha256;summary_path;candidate_id]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R3-control_scene;scene;scene_sha256]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R3-scene;scene_sha256;summary_path]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_job_that_differs_in_other_keys[R4-scene;scene_sha256;summary_path;control_scene]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_missing_job_keys_column	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_missing_a_condition	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path0-unclear-R2.reading]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path1-9-R3.control.k_pass]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path10-41-attempts_by_status.complete]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path11-x-wp7 summary.schema]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path2-10-R1.k_pass]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path3-0.1-R1.wilson95[0]]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path4-0-R2.excluded]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path5-9-R4.false_predicates.final_pose]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path6-False-R4.optional]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path7-elsewhere-control.source]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path8-1-R1.failing_nonphysical]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_a_summary_that_disagrees[path9-0000000000000000000000000000000000000000000000000000000000000000-registration_sha256]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-a counted launch has status]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-a second counted launch of R1 round 1]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-compile_fidelity: '' is not]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-condition 'R9' is not in the manifest]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-counted]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-error_present]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-key and run differ0]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-key and run differ1]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-neither counted nor excluded]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-no column]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-passed: 'yes' is not 'True' or 'False']	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_bad_rows[<lambda>-round 11 is outside 1 to 10]	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_rebuilds_v4.py::test_wp7_refuses_changed_rows_even_when_the_summary_is_untouched	data/v4/wp4_before/manifest.json	RebuildsError	stale pin: RebuildsError refuses data/v4/wp4_before/manifest.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_d10_citation_the_r131_note_and_the_parents_wording_are_in_the_tables	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_infeasible_equivalent_runs_are_labelled_as_the_known_error_base_ones_and_the_marks_name_their_sources	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_augmented_column	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_columns_are_deterministic_and_the_tables_carry_them	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_eval_v4_column	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_mcnemar_r131_and_lists	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_not_evaluable_and_infeasible_readings	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_eval_v4.py::test_the_real_verify_v3_column_is_untouched	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_d3_table_has_the_eight_operators_all_blocked	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_c_rows	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_matching_readings_are_those_of_d4	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_parents	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_per_mutant_rows	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_rulings	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_sources	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_totals_are_what_the_data_defines	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_real_w_totals_are_consistent	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp1_v3.py::test_the_summary_is_deterministic	data/v4/wp1_batch1/mutants_results.json	Wp1Error	stale pin: Wp1Error refuses data/v4/wp1_batch1/mutants_results.json (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_mechanism_rebuild_deterministic_over_all_arms	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_stability_and_archive_are_reported_apart	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_the_paired_comparison	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_the_reading_is_partly_effective_in_the_registrations_words	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_the_results_are_strict_json	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_the_seven_before_flips	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_the_wp4_before_section_is_not_touched	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_trajectory_among_before_and_provenance	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp4_after.py::test_trajectory_decides_the_verdict_both_batches	data/v4/wp4_after/launches.csv	Wp4AfterError	stale pin: Wp4AfterError refuses data/v4/wp4_after/launches.csv (its sha256 is not the one data/MANIFEST.json records for the original bytes)
+reviewed-failure	tests/test_wp8.py::test_an_errored_results_row_is_counted_as_no_verdict	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@728	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_a_max_used_is_the_calibrated_mean_or_the_linear_interpolation	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_grade_based_outputs_from_eval_v4	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_per_speed_agrees_with_its_runs	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_registration_pins_are_the_manifests	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_start_geometry_is_per_run_data	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_table_m_carries_the_window_caveat_on_the_boundary_row	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_text_counts_agree_with_the_runs	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_real_totals	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_the_copy_gives_the_same_summary	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_the_real_figures_are_reproducible_svg	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@592	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+reviewed-failure	tests/test_wp8.py::test_without_the_grades_import_every_grade_based_output_stays_pending	data/v4/wp8_frozen/brakecal.results.json	Wp8Error@783	stale pin: Wp8Error refuses brakecal.results.json (named without its directory, so @LINE) = data/v4/wp8_frozen/brakecal.results.json, whose sha256 is not the one data/MANIFEST.json records
+
+# --- A-7 dry run (PM R426): the per-check tests (A8, 11/25) refuse the rewritten provenance.json in their fixture
+reviewed-failure	tests/test_per_check.py::test_a_broken_identity_raises	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_single_id_rows_are_their_id_and_counts_never_exceed_their_universe	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_co_occurrence_the_descriptions_state_is_checked	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_committed_json_holds_what_the_function_computes	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_judges_totals	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_lane_predicate_as_read	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_layer_counts_the_descriptions_state_are_checked	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_rows_are_whole_added_checks_and_the_dagger_rows_partition_the_rest	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_the_w9_split_without_minimal_is_checked	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_triggered_and_failed_differ_only_for_the_edge_rules	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_w8_clean_parents_by_check	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_w9_old_runs_by_check	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+reviewed-failure	tests/test_per_check.py::test_whole_checks_caught_defects_the_subsets_hid	data/v4/wp1_eval_v4/provenance.json	ReviewError	stale pin: ReviewError refuses data/v4/wp1_eval_v4/provenance.json (its sha256 is not the one data/MANIFEST.json records; the table rewrote it), in the per-check fixture (A-7 dry run)
+
+# --- PM R428: a value the table replaced in the test itself (the self-file @LINE form)
+reviewed-failure	tests/test_wp10_expert.py::test_import_now_is_recorded_in_utc_to_the_second_and_the_check_uses_what_is_recorded	tests/test_wp10_expert.py	ZoneInfoNotFoundError@476	the table turns ZoneInfo("Australia/Sydney") at line 476 into ZoneInfo("<tz>"), as for tests/test_wp10.py (excluded); the unreplaced copy passes
+
+# --- PM R430 (1a): tests/wp10_synth.py's synthetic zone name is replaced (<tz>); the tests that read naive stamps in it
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_maps_rows_to_unit_ids	tests/wp10_synth.py	Wp10Error@102	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 102 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows0-not a non-empty text box]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows1-no data row 99]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows2-box]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows3-unknown code]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows4-no code]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows5-twice]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows6-twice]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows7-columns]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_coding_sheet_refusals[rows8-row]	tests/wp10_synth.py	AssertionError@131	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 131 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_en_gb_naive_timestamps_on_both_sides_of_the_x5_cutoff	tests/wp10_synth.py	Wp10Error@54	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 54 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_naive_local_times_in_a_dst_change_are_refused	tests/wp10_synth.py	ZoneInfoNotFoundError@86	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 86 (naive en_GB stamps need the real zone's DST rules)
+reviewed-failure	tests/test_wp10_expert.py::test_pages_carry_hazard_family_and_an_uncomputed_gear_slot	tests/wp10_synth.py	Wp10Error@41	PM R430 (1a): the table turns tests/wp10_synth.py's synthetic NAIVE_TZ (a region zone name) into <tz>; the test reads it through line 41 (naive en_GB stamps need the real zone's DST rules)

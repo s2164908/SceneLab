@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=20mm,headheight=15pt,footskip=10mm]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,xcolor,tikz,float,enumitem,hyperref,xurl,listings,fancyhdr,needspace}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.symbols,calc}
+\definecolor{navy}{HTML}{16324F}\definecolor{teal}{HTML}{087F8C}
+\definecolor{pale}{HTML}{EAF4F5}\definecolor{muted}{HTML}{526475}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,pdftitle={SceneLab: Multi-Agent Unity Scene Generation Proposal}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.17}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\setcounter{tocdepth}{1}\raggedbottom\setlength{\intextsep}{8pt}
+\makeatletter\def\subsection{\@startsection{subsection}{2}\z@{9pt plus 2pt}{4pt}{\normalfont\bfseries\color{teal}}}\makeatother
+\newcommand{\source}[1]{\par{\footnotesize\raggedright\color{muted}Evidence: #1.\par}\par}
+\newcommand{\proposal}{\textbf{Proposed design.}\ }
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\tikzset{box/.style={draw=teal,fill=pale,rounded corners=3pt,align=center,inner sep=6pt,font=\small},decision/.style={diamond,aspect=2.2,draw=navy,fill=white,align=center,inner sep=2pt,font=\small},arr/.style={-{Stealth[length=2mm]},thick,draw=teal},feedback/.style={arr,dashed,draw=navy},edgeLabel/.style={font=\scriptsize,fill=white,inner sep=2pt,midway}}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,frame=single,rulecolor=\color{pale},showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textcolor{navy}{SceneLab research proposal}}
+\fancyhead[R]{\small\textcolor{muted}{4 October 2026}}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title[SceneLab research proposal]{SceneLab: A Multi-Agent System for\newline Feedback-Driven Unity Scene Generation}
+\author{Research and Implementation Proposal}
+\date{4 October 2026}
+\begin{document}
+\begin{abstract}
+SceneLab is proposed as a bounded experimental platform that turns natural-language scene requirements into executable Unity scenes, observes their behaviour and appearance, and uses that evidence to select and improve alternative candidates. The supplied Co-Scientist, Robin, AI Scientist and UniGen sources provide complementary patterns for asynchronous coordination, empirical feedback, experimental tree search and Unity automation. The proposal combines these patterns through a typed scene specification, a persistent candidate tree, specialised reasoning agents and deterministic Unity workers. The initial benchmark is a mobile inspection robot traversing a dark metallic pipe toward a bright outdoor exit. A six-week, two-engineer MVP is followed by optional controlled research sprints. All SceneLab thresholds, budgets and predicted benefits in this report are design choices or hypotheses; no SceneLab implementation or experimental result is claimed.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Executive proposal and project background}
+The recommended implementation has three layers: n8n handles run intake and delivery; a persistent Python service owns asynchronous agent tasks and candidate search; isolated Unity workers compile, simulate and render each candidate. This preserves the central idea in \code{idea.md}: reasoning must respond to execution evidence and explore alternatives, rather than ending after a single sequence of generated scripts.
+
+The unit of progress is a \emph{candidate experiment}. A candidate contains a scene specification, an immutable project snapshot, its parent and mutation rationale, and references to measured evidence and critiques. An attractive image cannot compensate for a robot that collides with the pipe or an unplayable project. Acceptance therefore requires functional gates first, visual assessment second, and fresh replay before delivery.
+
+\source{I1, headings ``Core architectural recommendation'', ``Proposed experimental system'', ``Experimental design and acceptance criterion''}
+
+The initial task is to generate a 20\,m industrial pipe with a mobile inspection robot. Its interior is dark and metallic, lit primarily by a weak robot lamp; a bright maintenance environment beyond the exit produces visible light near the opening. The robot must reach the exit without side-wall contact. Chase, interior-fixed and exterior-fixed views must expose both scene appearance and behaviour. This is a useful bounded experiment because geometry, navigation, lighting and camera quality can each be measured and deliberately perturbed.
+
+\subsection{Scope, evidence boundary and assumptions}
+The review uses four supplied papers, four local orchestration summaries and three supplied code repositories. The paper PDFs are primary evidence; local Markdown diagrams are explanatory reconstructions; repository code establishes implemented control flow but does not prove reproduced performance. All source workflows below are conceptual reconstructions, drawn natively in TikZ with Mermaid-style boxes, decisions and feedback arrows. Original Mermaid definitions from the summaries are preserved in the companion \code{workflows/} directory and indexed in \code{workflow_atlas.md}.
+
+The linked \code{SceneLab_Multi_Agent_Unity_Proposal.md} in I1 is a stale sandbox reference and is not present in this project. The text of I1 is used directly; inaccessible file-citation tokens in it are replaced by local source locators. Generated biomedical candidate files, historical example outputs, prompt-template boilerplate and build metadata are inventoried but excluded from the architectural evidence set. This report does not claim to have independently audited every generated drug hypothesis. The per-file reading and exclusion ledger is \code{source_coverage.csv}.
+
+\proposal The delivery estimate assumes two engineers, one experienced with Unity and one with Python services, an available licensed GPU-capable Unity worker, and access to a text model plus a vision model. The MVP uses primitive geometry, a fixed asset catalogue, URP and a waypoint-controlled robot. ROS integration, HDRP, unrestricted asset acquisition and arbitrary free-form 3D modelling are later experiments. These constraints isolate the research question: does evidence-driven agent collaboration improve successful scene generation at a fixed resource budget?
+
+\section{Literature review}
+\subsection{Co-Scientist: asynchronous hypothesis competition}
+Gottweis et al. describe a compound multi-agent scientific reasoning system. A Supervisor manages asynchronous tasks and computation across Generation, Reflection, Ranking, Proximity, Evolution and Meta-review. Generation explores literature and assumptions; Reflection investigates weaknesses; Proximity structures related hypotheses; Ranking uses pairwise comparisons and an Elo tournament; Evolution produces new hypotheses while preserving originals. Meta-review extracts recurring lessons and feeds them into subsequent prompts without training the underlying model.
+
+This architecture offers a strong model for allocating work across a changing scene-search space. A Unity scene candidate corresponds to a testable hypothesis about how geometry, lighting and control satisfy a goal. Reflection becomes functional and visual criticism, while Evolution becomes a bounded scene mutation. Similarity can suppress duplicated scene configurations and select meaningful comparisons. Elo ratings are relative prioritisation signals, not calibrated probabilities that a scene is correct.
+
+The paper reports evaluations and biomedical validations, including acute myeloid leukaemia drug-repurposing and combination hypotheses. These establish evidence in the reported domains, not expected Unity performance. Experimental execution and iterative wet-lab integration are distinct from the described hypothesis-search core; automated closed-loop experimental learning is discussed as future work. The proprietary implementation is not supplied, so its exact scheduler and schemas cannot be reproduced from the paper alone.
+\source{S1, PDF pp.~1--3, 9, 11--14; S5, sections 2--9 and 16--17}
+
+\subsection{Robin: experimental observations change the next cycle}
+Ghareeb et al. describe Robin as a coordinator combining literature tools with data analysis. Crow performs broad discovery, Robin synthesises therapeutic candidates, Falcon builds deeper evidence reports, and Finch conducts independent analysis trajectories with tool use and code. The local summary labels the base-model generation role Owl; this is not a separate paper-level Finch-like analysis tool. Robin ranks proposed candidates and assays, human scientists perform experiments, and the resulting data enter analysis and further hypothesis generation. The reported dry age-related macular degeneration case links proposed compounds, in-vitro results and RNA-sequencing analysis to a subsequent mechanistic hypothesis.
+
+Robin fits Bradley--Terry--Luce strengths from pairwise comparisons, rather than Co-Scientist's Elo updates. The transferable contribution is the explicit observation boundary: proposed explanations are checked against empirical data before the next cycle. In SceneLab, the Unity worker is that boundary. Independent critics can help expose inconsistent conclusions, but their agreement is not independent validation if they share models, prompts or defective input evidence.
+
+A material implementation distinction is that the authors converted a largely stable tool sequence into a deterministic notebook for robustness. The paper describes eight Finch trajectories, whereas the local \code{analyses.py} sets \code{PARALLEL_ANALYSIS = 5}. Thus the public code default must not be presented as the paper's experimental configuration. Robin is a model for feedback and consensus, not evidence that every stage requires unrestricted asynchronous scheduling.
+\source{S2, PDF pp.~1--3, 10--11; S6, sections 2--6; R1, analyses.py, multitrajectory\_runner.py}
+
+\subsection{AI Scientist: staged, branching computational experiments}
+Lu et al. examine template-based and template-free automation of AI research, spanning ideation, code, experiments, plots, manuscripts and review. The supplied v2 repository is especially relevant to the template-free mode: experimental search branches across drafts, debugging, refinement and hyperparameter changes, with a progress manager coordinating stages. Promising outputs receive replication and aggregation; generated plots can be inspected by a vision-language model and influence subsequent work.
+
+SceneLab can adopt the distinction between fixing an invalid candidate, refining a valid one, and replaying an unchanged candidate. It can also reuse the principle that visual outputs are evidence for the reasoning loop. The transfer is conceptual: reviewing a scientific plot is different from judging a moving robot in a dark scene. Unity needs synchronised views, masks, trajectory telemetry and explicit physical assertions.
+
+The paper reports one of three human-selected generated manuscripts passing the first round of review at a workshop with a 70\% acceptance rate; all three were withdrawn according to the evaluation protocol. This is a narrow reported outcome, not a general claim of research quality. Automated reviewer scores and benefits of more test-time compute remain imperfect proxies; SceneLab must measure objective success, human assessment and cost separately. Local v2 code is a reference implementation, not proof that all Nature-paper configurations were run from this exact checkout.
+\source{S3, PDF pp.~1--5, 7--8; S7, sections 4--8 and 14; R2, launcher, agent\_manager.py, parallel\_agent.py}
+
+\subsection{UniGen: an executable Unity baseline}
+Yang et al. describe a sequential collaboration among four roles: Planning turns natural language into blueprints and logic descriptions; Generation creates runtime C\#; Automation creates Editor scripts to build scenes and bind components; Debugging supports conversational corrections across files. Primitive-first geometry, named dependencies and Editor/Runtime separation make it the closest implementation baseline for this proposal.
+
+The paper reports functional completeness of 15/15, 15/16 and 17/19 binary gameplay interactions on three prototypes, corresponding to 100.0\%, 93.8\% and 89.5\%. These are interaction-level results after the reported development process, not percentages of independently sampled prompts completed autonomously. The abstract reports a 91.4\% development-time reduction under its comparison. The small demonstration set and human-described debugging limit how broadly those results can be generalised.
+
+The local pipeline corroborates blueprint-driven script and Editor-helper generation. It should not be described as implementing autonomous render criticism, parallel search or automatic test-to-debug feedback unless those mechanisms are added and verified. The supplied PDF retains placeholder ACM year and DOI fields; it is cited by its arXiv identifier, 2509.26161v1, rather than treating those placeholders as valid publication metadata.
+\source{S4, PDF pp.~1--4, especially p.~3; S8, sections 2--11 and 15--16; R3, blue\_pipeline.py and gpt\_interface.py}
+
+\subsection{Comparison and research gap}
+\par{\small\begin{tabularx}{\linewidth}{@{}P{2.5cm}YYY@{}}
+\toprule System & Search and coordination & Evidence used for feedback & Main transfer / limitation \\\midrule
+Co-Scientist & Asynchronous specialists; tournament evolution & Literature, reviews, debates and tournament history & Dynamic allocation and preservation of parents; empirical loop not automated in core architecture.\\
+Robin & Coordinator and specialised tools; stable notebook sequence & Human-run experiments; independent analysis trajectories & Observation-driven revision; consensus can share errors.\\
+AI Scientist & Stage manager and experimental search tree & Execution, metrics, plots and VLM critique & Debug/refine/replicate branches; reviewer scores are proxies.\\
+UniGen & Planning $\to$ generation $\to$ automation; debugging & Executable game plus conversational issue reports & Practical Unity automation baseline; lacks demonstrated autonomous evidence search loop.\\
+\bottomrule\end{tabularx}}\par
+
+The sources jointly motivate a testable integration hypothesis: controlled candidate search, grounded in Unity execution and multimodal evidence, will improve the fraction of scenes meeting both behavioural and visual requirements per unit of compute. None of these sources demonstrates that combination for the robot-in-pipe task. That gap defines the proposed contribution.
+
+\subsection{Strength and comparability of the evidence}
+The reported outcomes use different units of success. Scientific hypothesis ratings, biological assays, machine-learning reviewer scores and gameplay interactions cannot be pooled into a single architecture ranking. The following anchors show what each source actually measured.
+
+\par{\small\begin{tabularx}{\linewidth}{@{}P{2.5cm}YY@{}}
+\toprule Source & Reported evaluation scope & Implication for this proposal \\\midrule
+Co-Scientist & Temporal tournament analysis across 203 research goals; a separate 15-goal expert-curated comparison. & Later hypotheses improve internal Elo proxies; this motivates compute-sensitive search, not a predicted Unity completion rate.\\
+Robin / Finch & 170 questions in 38 BixBench capsules; three runs; accuracy $22.8\pm1.7\%$ (mean $\pm$ SEM). & Finch has data and code tools while the base comparator receives question text. Tool access and architecture are not isolated effects.\\
+AI Scientist & Experiment budgets of 5, 10, 15 and 30 nodes; 30 outputs per budget in the plotted reviewer-score comparison. & More compute improves an automated quality surrogate in this setting; objective scene success and cost must be measured separately.\\
+UniGen & Three prototypes with 15, 16 and 19 specified gameplay interactions. & Interaction completeness is valuable but differs from success on a held-out distribution of autonomous scene requests.\\
+\bottomrule\end{tabularx}}\par
+\source{S1, PDF pp.~4--5, Fig.~2; S2, PDF pp.~7, 10; S3, PDF p.~5, Fig.~3c; S4, PDF pp.~3--4, Table 1}
+
+The common lesson is to make the evaluation boundary explicit. A planner's plausible specification, an LLM judge's preference and an engine's observed behaviour are different evidence types. For SceneLab, only the executor can establish that a scene compiled and the robot reached the exit; image metrics and calibrated judgement establish a separate, narrower visual claim. Repeating model critiques on the same frames is not equivalent to obtaining another simulated trajectory or another held-out task.
+
+The sources also show why resource accounting belongs in the research design. A branching system can receive more attempts, more reviews or more tools than its baseline. SceneLab's comparison must record those opportunities and match the resource caps, while separately reporting first-pass and best-within-budget results. Human selection, calibration and interventions must remain visible so that ``autonomous completion'' has a stable meaning.
+
+\Needspace{14cm}\section{Findings: source workflows and their application}
+\subsection{Co-Scientist workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.4cm] (goal) at (0,0) {Scientist: goal, evidence, constraints};
+\node[box,text width=3.4cm] (sup) at (0,-1.6) {Supervisor\ asynchronous task queue};
+\node[box,text width=3.4cm] (gen) at (-5,-3.4) {Generation\ literature, debate, assumptions};
+\node[box,text width=3.4cm] (ref) at (0,-3.4) {Reflection\ screening and deep review};
+\node[box,text width=3.4cm] (prox) at (5,-3.4) {Proximity\ similarity and diversity};
+\node[box,text width=3.4cm] (rank) at (0,-5.4) {Ranking\ pairwise debate; Elo tournament};
+\node[box,text width=3.4cm] (evo) at (-5,-7.4) {Evolution\ new hypotheses; retain parents};
+\node[box,text width=3.4cm] (meta) at (5,-7.4) {Meta-review\ recurring lessons and overview};
+\node[box,text width=3.4cm] (out) at (0,-9.4) {Ranked hypotheses\ scientist-led validation};
+\draw[arr] (goal) -- (sup);
+\draw[arr] (sup) -- (gen);
+\draw[arr] (sup) -- (ref);
+\draw[arr] (sup) -- (prox);
+\draw[arr] (gen) -- (ref);
+\draw[arr] (ref) -- (rank);
+\draw[arr] (prox) -- (rank);
+\draw[arr] (rank) -- (evo);
+\draw[arr] (rank) -- (meta);
+\draw[feedback] (evo) to[bend left=25] (ref);
+\draw[feedback] (meta) to[bend right=25] (ref);
+\draw[feedback] (meta) to[bend right=48] node[edgeLabel] {reschedule} (sup);
+\draw[arr] (rank) -- (out);
+\draw[arr] (meta) -- (out);
+\end{tikzpicture}
+\caption{Co-Scientist: asynchronous hypothesis search. All agents exchange persistent context; dashed arrows denote feedback. Experimental validation is led by scientists.}
+\label{fig:coscientist}
+\source{S1, PDF pp.~2--3 (Fig.~1), 11--14; S5, sections 2--12}
+\end{figure}
+The source's generation modes are alternatives, and its deeper review modes form a toolkit; they are not mandatory serial stages for every candidate. For SceneLab, the Supervisor should dispatch work according to missing evidence, failure type and remaining budget. A new scene enters comparison only after hard validity checks. Proximity becomes deterministic scene-signature deduplication in the MVP; an embedding-based diversity service can follow if duplication proves costly. Meta-review should summarise patterns such as repeated glare or inadequate exit clearance, rather than merely restating the latest critic message.
+
+\subsection{Robin workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.7cm] (goal) at (0,0) {Research question\ disease and constraints};
+\node[box,text width=3.7cm] (crow) at (0,-1.6) {Crow\ broad literature reconnaissance};
+\node[box,text width=3.7cm] (robin) at (0,-3.2) {Robin coordinator\ derive and select assays};
+\node[box,text width=3.7cm] (cand) at (-4.6,-5) {Robin proposes candidates\ Falcon deeply reviews evidence};
+\node[box,text width=3.7cm] (rank) at (4.6,-5) {Robin ranks\ pairwise Bradley--Terry comparisons};
+\node[box,text width=3.7cm] (lab) at (4.6,-7) {Human scientists\ execute chosen experiments};
+\node[box,text width=3.7cm] (finch) at (-4.6,-7) {Finch: independent analysis trajectories\ tools, code, self-review};
+\node[box,text width=3.7cm] (cons) at (-4.6,-9) {Consensus summary\ disagreements and conclusions};
+\node[box,text width=3.7cm] (next) at (4.6,-9) {Updated hypotheses\ next experimental cycle};
+\draw[arr] (goal) -- (crow);
+\draw[arr] (crow) -- (robin);
+\draw[arr] (robin) -- (cand);
+\draw[arr] (cand) -- (rank);
+\draw[arr] (rank) -- (lab);
+\draw[arr] (lab) -- node[edgeLabel] {data} (finch);
+\draw[arr] (finch) -- (cons);
+\draw[arr] (cons) -- (next);
+\draw[feedback] (next) to[bend right=46] (robin);
+\end{tikzpicture}
+\caption{Robin: literature and hypothesis tools followed by empirical analysis and a further hypothesis cycle. The wet-lab boundary remains human. Released notebook orchestration is predominantly deterministic.}
+\label{fig:robin}
+\source{S2, PDF pp.~2--3, 10--11; S6, sections 2--6; R1, analyses.py and notebooks}
+\end{figure}
+The Robin subworkflow inside each analysis trajectory is: question and supplied data $\to$ plan $\to$ execute tool/code $\to$ inspect outputs $\to$ self-review $\to$ revise or return. Independent trajectories then converge through a summary that retains disagreement. In SceneLab this becomes evidence ingestion, independent functional/vision assessment, and a consolidated critique with exact frame and telemetry locators. The consensus cannot alter measured collisions or substitute for fresh simulation.
+
+\subsection{AI Scientist workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.7cm] (idea) at (0,0) {Ideation + literature search\ novelty filter};
+\node[box,text width=3.7cm] (mgr) at (0,-1.6) {Progress manager\ select stage and checkpoint};
+\node[box,text width=3.7cm] (tree) at (0,-3.2) {Parallel agentic tree search\ draft, debug, refine, tune};
+\node[box,text width=3.7cm] (exec) at (-4.6,-5) {Execute experiment\ code, metrics, artifacts};
+\node[box,text width=3.7cm] (vlm) at (4.6,-5) {Plotting + VLM critique\ diagnose visual evidence};
+\node[box,text width=3.7cm] (rep) at (0,-7) {Replication and aggregation\ repeat promising results};
+\node[box,text width=3.7cm] (write) at (-4.6,-9) {Write manuscript\ retrieve citations; reflect};
+\node[box,text width=3.7cm] (review) at (4.6,-9) {Automated reviewer ensemble\ scores and review};
+\draw[arr] (idea) -- (mgr);
+\draw[arr] (mgr) -- (tree);
+\draw[arr] (tree) -- (exec);
+\draw[arr] (exec) -- (vlm);
+\draw[feedback] (vlm) to[bend right=30] (tree);
+\draw[feedback] (exec) to[bend left=30] (tree);
+\draw[arr] (tree) to[bend right=35] node[edgeLabel] {selected checkpoint} (rep);
+\draw[feedback] (tree) to[bend right=25] node[edgeLabel] {stage result} (mgr);
+\draw[arr] (rep) -- (write);
+\draw[arr] (write) -- (review);
+\end{tikzpicture}
+\caption{AI Scientist template-free mode and v2 reference: staged experimental tree search, visual critique, replication, and reporting. Stage progression selects a checkpoint rather than advancing every branch.}
+\label{fig:aiscientist}
+\source{S3, PDF pp.~2--5, 7--9; S7, sections 3--11; R2, agent\_manager.py and parallel\_agent.py}
+\end{figure}
+Its key experimental subworkflow is node selection $\to$ implement experiment $\to$ execute $\to$ parse metrics and errors $\to$ code/visual critique $\to$ record node $\to$ choose a debug, refinement or replication action. SceneLab should preserve each node's code/spec hash, runtime evidence and ancestry. Replication must rerun the same candidate with changed seeds rather than creating a supposedly improved scene. Report-generation agents should consume locked evidence instead of modifying the experimental record.
+
+\subsection{UniGen workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.8cm] (user) at (0,0) {User request\ gameplay and scene requirements};
+\node[box,text width=3.8cm] (plan) at (0,-1.6) {Planning Agent\ blueprint + detailed logic};
+\node[box,text width=3.8cm] (code) at (0,-3.2) {Generation Agent\ runtime C\# scripts};
+\node[box,text width=3.8cm] (auto) at (0,-4.8) {Automation Agent\ Editor scripts, binding, hierarchy};
+\node[box,text width=3.8cm] (unity) at (0,-6.4) {Unity executable scene\ developer observes issue};
+\node[box,text width=3.8cm] (debug) at (5,-4.8) {Debugging Agent\ conversational multi-file corrections};
+\draw[arr] (user) -- (plan);
+\draw[arr] (plan) -- (code);
+\draw[arr] (plan) to[bend right=40] node[edgeLabel] {blueprint} (auto);
+\draw[arr] (code) -- (auto);
+\draw[arr] (auto) -- (unity);
+\draw[arr] (unity) to[bend right=20] node[edgeLabel] {issue} (debug);
+\draw[feedback] (debug) to[bend right=20] node[edgeLabel] {runtime file patch} (code);
+\draw[feedback] (debug) -- node[edgeLabel] {Editor file patch} (auto);
+\end{tikzpicture}
+\caption{UniGen: sequential planning, generation and scene automation, with conversational debugging. This is the appropriate baseline for evaluating SceneLab feedback-driven search.}
+\label{fig:unigen}
+\source{S4, PDF pp.~2--3 (Fig.~1); S8, sections 2--11; R3, blue\_pipeline.py}
+\end{figure}
+For SceneLab, the blueprint becomes an authoritative \code{SceneSpec}; generated Editor automation becomes a deterministic \code{SceneBuilder}; bounded generated code remains available for runtime behaviours outside the catalogue. Debugging receives structured compiler/test evidence automatically. This creates a defensible baseline: use the same builder, model, task fixtures and measurement harness while disabling runtime and visual feedback and branching in the sequential arm, while permitting bounded compiler-only repair.
+
+\subsection{Implementation findings that constrain reuse}
+The inspected source code is useful reference material, but it is not a ready-made SceneLab service. Robin's full notebook sets paper-sized assay/candidate counts while its analysis module still defaults to five trajectories and its shared configured model also judges rankings. Its paper describes eight analysis trajectories and a distinct judge configuration. The candidate module can save experimentally informed reports to a suffixed folder while ranking reads the original report folder; the RNA prompt and downloaded-result filename also differ. These are static observations, not reproduced runtime failures. They support using explicit evidence IDs and modality-specific schemas in SceneLab rather than transplanting wrappers unchanged.
+\source{R1, configuration.py:242--325; candidates.py:317--336; analyses.py:13, 55--77; prompts.py:317--327; robin\_full.ipynb, cells 3, 6, 8, 13, 15}
+
+AI Scientist's paper describes a five-review ensemble, but the inspected launcher uses a review function whose default is one review. A plot-only failure is stored in a separate \code{is_buggy_plots} flag, whereas debug selection examines \code{is_buggy}; the checkpoint selector can consider all good nodes rather than only leaves. Those distinctions motivate explicit repair routing and a single authoritative gate contract in SceneLab. The Nature paper and downloaded README/LICENSE also name different licenses, so this report uses architectural patterns as reference and makes no claim that code can be reused under the paper's stated license.
+\source{R2, perform\_llm\_review.py:125--150; parallel\_agent.py:894; journal.py:385--420; agent\_manager.py:538; README and LICENSE; S3, PDF pp.~7--9}
+
+UniGen's \code{run_full_pipeline} generates files; it does not launch Unity, execute its menu command, run tests or capture evidence. Its debugger reads human-selected paths and pasted issues, then overwrites scripts. Its blueprint validation is lighter than the proposed typed specification. The efficiency comparison reports 140 minutes to at most 12 minutes and 75 manual operations to at most five, but does not give enough timing repetitions or test detail to reproduce its reported significance; the introduction's under-ten-minute wording differs from the table. These results justify a baseline implementation, not a six-week delivery guarantee.
+\source{R3, blue\_pipeline.py:339--405, 717--829, 942; S4, PDF pp.~1, 3--4, Table 2}
+
+\subsection{Source-to-design decisions}
+\par{\small\begin{tabularx}{\linewidth}{@{}P{3cm}YY@{}}
+\toprule Finding & SceneLab implementation decision & Required evidence of benefit \\\midrule
+Asynchronous specialists (S1) & Persistent task graph; bounded parallelism; role-specific contracts & Queue recovery and lower idle time without lost or duplicate work.\\
+Empirical feedback (S2) & Sealed Unity evidence returned to agents after every candidate & Seeded physics / geometry failures trigger reproducible repairs.\\
+Tree search and VLM (S3) & Immutable debug/refine branches; canonical visual critique; replay & Compare pass rate, visual quality and cost against sequential baseline.\\
+Blueprint-to-Unity (S4) & Typed JSON plus deterministic builder; controlled C\# extension & Idempotent scene construction; no missing bindings; repeatable capture.\\
+Relative ranking (S1) & Hard-gate eligibility followed by pairwise visual arbitration & Reverse-order comparisons and blinded human checks expose judge bias.\\
+Multi-trajectory analysis (S2) & A second critic only on ambiguity in MVP; ensemble research arm later & Reduced unresolved critic disagreement at matched cost.\\
+\bottomrule\end{tabularx}}\par
+
+\section{Main proposal: architecture and collaboration}
+\subsection{Choice among feasible architectures}
+Three practical options are available. A larger n8n-only workflow is quick to demonstrate but puts the evolving candidate state into increasingly complex workflow branches. A general open-ended agent framework maximises flexibility but enlarges the untested surface of tools and generated code. The recommended third option is a typed Python scheduler with n8n as the operational shell and Unity as a deterministic execution service. It supports explicit recovery, reproducible comparisons and bounded autonomy with a smaller initial implementation.
+
+Unity 6.3 LTS is the preferred editor family. Its exact patch, URP package, Test Framework package, OS and GPU driver are pinned only after the first license/compile/render smoke test. Unity identifies 6.3 as an LTS release supported through December 2027; this does not establish compatibility of a particular worker environment. The project must lock the successful tuple and change it only through a new smoke test.
+\source{W1, Unity release-support page; consulted 4 October 2026}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.8cm] (user) at (0,0) {Human research owner\ objectives and release decision};
+\node[box,text width=3.8cm] (n8n) at (0,-1.6) {n8n control plane\ intake, callbacks, artifact links};
+\node[box,text width=3.8cm] (sup) at (0,-3.2) {Supervisor / Goal Compiler\ goal, budget, task decisions};
+\node[box,text width=3.8cm] (create) at (-4.6,-5) {Creation group\ Search, Planner, Implementation};
+\node[box,text width=3.8cm] (assess) at (4.6,-5) {Assessment group\ Functional, Vision, Ranker};
+\node[box,text width=3.8cm] (learn) at (0,-6.8) {Adaptation group\ Evolution, Meta-review / Stop};
+\node[box,text width=3.8cm] (state) at (0,-8.6) {Persistent state + typed events\ candidate tree and evidence store};
+\node[box,text width=3.8cm] (worker) at (0,-10.4) {Deterministic Unity Executor\ isolated compile, simulate, render};
+\draw[arr] (user) -- (n8n);
+\draw[arr] (n8n) -- (sup);
+\draw[arr] (sup) -- (create);
+\draw[arr] (sup) -- (assess);
+\draw[arr] (sup) -- (learn);
+\draw[arr] (create) -- (state);
+\draw[arr] (assess) -- (state);
+\draw[arr] (learn) -- (state);
+\draw[arr] (state) -- (worker);
+\draw[feedback] (worker) to[bend right=22] (state);
+\end{tikzpicture}
+\caption{SceneLab hierarchy. The scheduler executes bounded Supervisor decisions. Collaboration happens through typed artifacts and persisted events; worker code supplies observed evidence.}
+\label{fig:hierarchy}
+\source{Proposed design derived from I1 and findings in S1--S4}
+\end{figure}
+
+The hierarchy has authority, not a rigid chain of conversational personas. The human owner sets the research objective and may revise the goal. The Supervisor/Goal Compiler converts it into typed requirements and proposes tasks. Deterministic scheduler code enforces deadlines, leases, dependency readiness and spend reservations. Creation, assessment and adaptation agents receive only the artifacts their task requires. They collaborate through a shared persisted record rather than editing each other's projects or passing unbounded chat transcripts.
+
+\subsection{Control plane, reasoning service and Unity workers}
+n8n receives the prompt, calls \code{POST /v1/runs}, records the run ID, waits for a completion callback or polls status, and returns an artifact manifest. A single n8n instance is sufficient for the MVP. Its official hosting example separates PostgreSQL, Redis and worker processes, supporting later operational scaling. SceneLab's internal candidate scheduling remains separate from n8n execution queues. Large frames and projects are stored in SceneLab's artifact store; n8n carries identifiers and URLs.
+\source{W2, official n8n-hosting PostgreSQL/worker example}
+
+The Python/FastAPI service owns PostgreSQL records for runs, candidates, tasks, leases, evidence, critiques, comparisons, events and model usage. PostgreSQL is authoritative; Redis supplies wakeups or transport and may be reconstructed from pending database tasks. Artifacts are content-addressed in a local store for early development, then an S3-compatible store. Metadata records the hash, media type, dimensions, capture time, camera, seed and source candidate.
+
+Unity runs in a separate workspace for each leased candidate. No two processes open the same Unity project directory. A trusted builder constructs objects, components and references from validated specifications. Generated C\# is confined to approved extension files and reviewed by path, dependency and capability rules before execution. Disposable directories provide isolation of assets; operating-system accounts or VMs provide isolation of generated code. A directory alone is not a security sandbox.
+
+Unity's command-line interface supports \code{-batchmode} and \code{-executeMethod}; the Test Framework exposes command-line test execution. Render jobs must have a graphics device: \code{-nographics} disables graphics initialisation and cannot be used to validate visual output. A batch command returning exit code zero is insufficient evidence of success; expected test XML and a complete capture manifest must also be verified.
+\source{W3, Unity 6.3 Editor command-line reference; W4, Test Framework command-line reference}
+
+\subsection{Desired end-to-end workflow}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.7cm] (goal) at (0,0) {Prompt $\rightarrow$ GoalSpec\ tests, priorities, budgets};
+\node[box,text width=3.7cm] (seeds) at (0,-1.6) {Scene Planner\ initial alternative SceneSpecs};
+\node[box,text width=3.7cm] (impl) at (0,-3.2) {Implementation + validation\ immutable candidate snapshot};
+\node[box,text width=3.7cm] (unity) at (0,-4.8) {Unity workers\ compile, tests, simulation, renders};
+\node[box,text width=3.7cm] (fun) at (-4.6,-6.6) {Functional Critic\ hard gates and failure category};
+\node[box,text width=3.7cm] (vis) at (4.6,-6.6) {Vision Critic\ evidence-backed soft scores};
+\node[box,text width=3.7cm] (evo) at (-4.6,-8.6) {Evolution Agent\ debug or targeted refinement};
+\node[box,text width=3.7cm] (rank) at (4.6,-8.6) {Ranker + Meta-review\ compare eligible candidates};
+\node[box,text width=3.7cm] (accept) at (4.6,-10.6) {Fresh replay + stop decision\ accepted or best-effort package};
+\draw[arr] (goal) -- (seeds);
+\draw[arr] (seeds) -- (impl);
+\draw[arr] (impl) -- (unity);
+\draw[arr] (unity) -- (fun);
+\draw[arr] (unity) -- (vis);
+\draw[arr] (fun) -- node[edgeLabel] {failed gates} (evo);
+\draw[arr] (fun) -- node[edgeLabel] {passed gates} (rank);
+\draw[arr] (vis) -- (rank);
+\draw[feedback] (rank) -- node[edgeLabel] {continue} (evo);
+\draw[feedback] (evo) to[bend left=45] (impl);
+\draw[arr] (rank) -- (accept);
+\end{tikzpicture}
+\caption{Desired SceneLab workflow. Both critics consume the same sealed evidence. Invalid candidates are repaired or archived; only eligible candidates enter visual tournaments.}
+\label{fig:main}
+\source{Proposed architecture; E1--E10 agent definitions below}
+\end{figure}
+
+At first, the Planner emits a single conservative seed. Once deterministic execution works, it can emit up to three distinct seeds differing in allowable lighting or camera strategy. Each candidate is independently built and observed. Both critics receive the same sealed evidence bundle and cannot mutate it. A failed functional gate invokes a debugging child; a valid candidate can receive a targeted refinement. The Ranker compares only eligible candidates, while Meta-review uses repeated results to guide the next round or recommend stopping.
+
+External search is triggered by a specific uncertainty, such as a version-specific API or lighting capability, and returns a cited \code{EvidenceNote}. Search is not a mandatory expensive stage for every iteration. New evidence can change a proposed mutation but never rewrite the historical candidate or its observations.
+
+\subsection{Candidate graph, typed memory and messaging}
+The run-level structure is a task DAG over a candidate tree. Candidate parentage is a tree in the MVP; comparisons reference pairs without adding parent edges. Each child has one primary parent, a new spec/patch hash and a mutation record. A later combination operator can preserve multiple provenance links, but is outside the MVP. Replays attach separate evidence records to an unchanged candidate.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=3.8cm] (root) at (0,0) {Run root\ GoalSpec revision 1};
+\node[box,text width=3.8cm] (a) at (-4.6,-2) {Candidate A\ conservative lighting};
+\node[box,text width=3.8cm] (b) at (4.6,-2) {Candidate B\ stronger entry-light proxy};
+\node[box,text width=3.8cm] (ad) at (-4.6,-4) {A1: debugging child\ repair collider configuration};
+\node[box,text width=3.8cm] (br) at (4.6,-4) {B1: refinement child\ reduce glare, preserve visibility};
+\node[box,text width=3.8cm] (rep) at (4.6,-6) {B1 replay: seeds 11, 22, 33\ independent evidence records};
+\draw[arr] (root) -- (a);
+\draw[arr] (root) -- (b);
+\draw[arr] (a) -- (ad);
+\draw[arr] (b) -- (br);
+\draw[arr] (br) -- (rep);
+\end{tikzpicture}
+\caption{Illustrative candidate tree. A mutation creates a child; a replay creates an evidence record for an unchanged candidate. No quality improvement is implied by this example.}
+\label{fig:candidate}
+\source{Proposed data model; inspired by S1 evolution and R2 journal / search nodes}
+\end{figure}
+
+\par{\small\begin{tabularx}{\linewidth}{@{}P{2.8cm}YY@{}}
+\toprule Object & Required information & Authority / validation \\\midrule
+GoalSpec & Prompt revision; units; hard assertions; soft rubric; limits & Goal Compiler proposes; schema and human-origin requirements constrain it.\\
+SceneSpec & Geometry; robot; lamps; cameras; materials; approved assets; seed & Planner proposes; deterministic preflight validates.\\
+MutationProposal & Parent; diagnosis; one main hypothesis; allowed paths; predicted effect & Evolution proposes; scheduler validates limits and uniqueness.\\
+EvidenceBundle & Snapshot hash; engine tuple; job; seed; tests; logs; telemetry; frame hashes & Unity worker produces; ingestion seals and verifies completeness.\\
+Critique / GateReport & Candidate/evidence IDs; severity; assertions; frame/time locators; uncertainty & Critics propose interpretations; deterministic gates decide eligibility.\\
+Comparison / Feedback & Compared evidence IDs; order; winner/tie; rationale; versioned next-task advice & Ranker and Meta-review; cannot alter prior evidence.\\
+\bottomrule\end{tabularx}}\par
+
+Every message carries \code{schema_version}, \code{event_id}, \code{run_id}, \code{candidate_id}, \code{task_id}, \code{attempt}, \code{causation_id}, \code{correlation_id} and artifact references as applicable. Events use at-least-once delivery, with uniqueness constraints and transactional updates making repeated completion notifications idempotent. A worker's heartbeat renews a lease; an expired attempt cannot commit its output after another attempt acquires the task. Only validated, sealed completion records unlock dependent tasks.
+
+Candidate lifecycle is \code{PROPOSED -> VALIDATED -> QUEUED -> EXECUTING -> EVIDENCE_READY -> CRITIQUED -> ELIGIBLE/INELIGIBLE -> RANKED -> SELECTED/DISCARDED}. An invalid parent's repair is a new candidate. Job failures retain typed error codes; infrastructure retries do not mutate snapshots, whereas semantic repairs consume candidate slots. Run outcomes distinguish \code{ACCEPTED}, \code{FAILED}, \code{STOPPED_BUDGET}, \code{CANCELLED} and \code{NEEDS_OPERATOR}. A terminal best-effort package is explicitly marked not accepted; it is not an alternative success state.
+
+\subsection{Scheduling and collaboration rules}
+\proposal Scheduler priorities are: seal completed evidence; finish prerequisite critique; recover failed infrastructure; debug hard failures within depth limits; replay an acceptance candidate; refine promising valid candidates; explore a diverse new seed. A dependency-ready task receives a reservation for expected inference cost and worker time before dispatch. Parallel candidates never patch a common project. An agent output that exceeds its contract is rejected with a structured reason and at most one format-repair attempt.
+
+The Functional Critic has priority over visual preference on eligibility. If vision and objective image metrics conflict, a second inspection is requested or the comparison abstains; contradictory assessments are retained. The Ranker can change ordering but cannot mark a failed candidate valid. Meta-review can recommend a task and stop reason, but deterministic resource policy enforces the final scheduling decision. The Supervisor cannot extend the user's budget silently.
+
+Initial run defaults are 12 candidate identities, three exploration rounds, no more than two semantic debugging descendants under each initial root, at most two concurrent Unity jobs after isolation passes, a 60-minute wall-clock cap, 45 Unity worker-minutes including replay and a US\$10 inference cap. These are configurable engineering assumptions, not cost predictions. Replays consume worker and time budgets but not new candidate identities. Model calls reserve a priced worst-case token limit using a versioned price table selected at implementation time; a call is not started if its reservation would exceed the cap. Stopping may return a best-effort package with explicit failed requirements.
+
+\section{Subagent designs and individual workflows}
+This section defines the ten roles in I1. E5 is deterministic software; E6 includes deterministic checks and optional language-model diagnosis. Other roles use bounded model calls through a provider-neutral gateway. A role is a contract and responsibility, not necessarily a permanently running process or a different model. The MVP may execute several roles in one service while retaining their separate inputs, permissions and outputs.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E1: Supervisor / Goal Compiler}
+The Goal Compiler maps the user's prompt into measurable requirements, units, defaults and open questions. Impossible geometry is rejected before a Unity job. The Supervisor reads summaries of persisted progress, proposes priorities and explains the final outcome. A deterministic scheduler validates its task requests. No agent may silently reinterpret ``without hitting the wall'' as allowing a visually unobtrusive collision.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {User prompt + fixed run policy};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Compile GoalSpec; plan tasks and budgets};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Feasible goal and budget?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Persist goal; schedule; monitor; decide};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Record uncertainty or stop; await new input};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+
+\end{tikzpicture}
+\caption{E1: Supervisor / Goal Compiler. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:supervisor}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E2: Search and Evidence Agent}
+Search answers a concrete uncertainty with a version-matched official source or approved asset record. It records the supported claim, exact URL/locator, retrieval date, relevant version and remaining uncertainty. Retrieved content is evidence, not executable instructions. If no reliable answer is found within two queries, the result remains unresolved and the Planner chooses a known supported alternative or requests human input where essential.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Question + pinned Unity tuple};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Retrieve official, version-matched evidence};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Reliable answer found?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {EvidenceNote + dated citations};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Retry within quota; record uncertainty};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E2: Search and Evidence Agent. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:search}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E3: Scene Planner}
+The Planner owns \code{SceneSpec}, including named objects, dimensions in metres, runtime behaviour contracts, asset IDs, lamps and camera poses. It starts with a straight cylindrical pipe and known robot envelope. Conservative geometric preflight rejects a robot that cannot fit, conflicting identifiers, unapproved assets or cameras inside a solid wall. A mutation preserves goal-fixed properties unless the user changes the goal revision.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {GoalSpec + seed / mutation};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Plan geometry, robot, lighting and views};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Preflight and schema pass?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Immutable SceneSpec + test mapping};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Return conflicts; repair proposed spec};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E3: Scene Planner. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:planner}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E4: Unity Implementation Agent}
+The standard builder covers geometry, materials, lights, robot prefab and cameras. The Implementation Agent emits only a bounded extension patch when that catalogue is insufficient, such as a known robot-controller repair. Scene YAML is produced by Unity serialization, not edited directly by the model. Files outside the candidate's generated-runtime area, package changes and arbitrary Editor entry points are excluded from the patch contract.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {SceneSpec + extension policy};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Prepare builder input; validate bounded code};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Patch policy satisfied?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Sealed snapshot + execution job};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Reject patch; bounded contract repair};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E4: Unity Implementation Agent. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:implementation}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E5: Unity Executor}
+The Executor materialises the sealed snapshot, runs compilation and tests, performs fixed-step simulation, and captures standard views and telemetry. It distinguishes candidate faults from infrastructure failures such as lost licenses or absent graphics devices. Its manifests and logs are useful even when compilation fails. Retry must not fabricate successful evidence or reuse an unrelated candidate's frames.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Leased job + snapshot + episode};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Compile; test; simulate; capture evidence};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Trustworthy evidence?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {EvidenceBundle + hashes + job status};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Typed error; infrastructure retry only};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E5: Unity Executor (non-LLM). Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:executor}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E6: Functional Critic}
+The Functional Critic checks test XML, missing scripts, required components, runtime exceptions, route completion, side-wall contacts, envelope clearance and penetration. Deterministic checks calculate the gate result. An LLM may explain a failure and propose a repair hypothesis using exact log or telemetry locators, but cannot override the checks. Ground/wheel contacts are explicitly tagged and separated from prohibited side-wall contacts.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {EvidenceBundle + hard assertions};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Verify tests, route, wall contact and clearance};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {All hard gates pass?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {GateReport + numeric measurements};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {FailureReport; new child needs new evidence};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+
+\end{tikzpicture}
+\caption{E6: Functional Critic. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:functional}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E7: Vision Critic}
+The Vision Critic judges the same camera/time protocol across candidates. It computes region-based luminance metrics from linear HDR images and object masks, and uses a VLM to score prompt adherence, robot visibility, framing and material plausibility with cited frames. Missing, corrupt or incorrectly captured frames are evidence failures requiring recapture. A correctly rendered dark frame can instead be evidence of a lighting or visibility defect and goes to Evolution. Compiler-failed candidates receive a not-applicable vision result. Fixed exposure prevents autoexposure from erasing the interior/exterior contrast being evaluated.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Canonical RGB/HDR/masks + rubric};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Measure lighting; score cited frames};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Sufficient, consistent evidence?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {VisualCritique + bounded repair advice};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Recapture or second assessment; keep dissent};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E7: Vision Critic. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:vision}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E8: Evolution Agent}
+Evolution selects a falsifiable change, such as reducing lamp intensity to suppress clipped highlights while maintaining visible robot pixels. It predicts the metric or gate expected to improve and records which values changed. Debugging targets a hard failure; refinement targets a valid candidate's soft deficiency; exploration changes the permissible strategy. Broad simultaneous mutations are avoided because they obscure why a candidate improved or regressed.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Parent + critiques + budget};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Choose hypothesis; propose bounded mutation};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Distinct admissible child?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Child + ancestry + predicted metric};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Try simpler change; stop duplicates};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+\draw[feedback] (retry) to[bend right=20] (proc);
+\end{tikzpicture}
+\caption{E8: Evolution Agent. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:evolution}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E9: Ranker / Arbiter}
+Ranking first respects eligibility, then declared objective priorities, then soft scores and pairwise visual judgement. Comparisons hide agent identity and reverse left/right order. A tie or abstention is valid. For the small MVP pool, explicit pairwise records and a deterministic ordering rule are sufficient; Elo is an optional research variant rather than a requirement to reproduce Co-Scientist. Incomparable evidence, missing frames or different goal revisions require remeasurement instead of a confident winner.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Eligible pool + comparable evidence};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Blind IDs; compare reversed presentation order};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Consistent winner?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Comparisons + deterministic ordering};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Record tie / abstention; no forced winner};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+
+\end{tikzpicture}
+\caption{E9: Ranker / Arbiter. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:ranker}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\subsection{E10: Meta-review / Stop Agent}
+Meta-review looks across candidates for repeated failure classes, unproductive mutations, judge disagreement and budget trends. Its feedback is versioned and cites the supporting candidates. The stop recommendation separates accepted success, plateau, inadequate evidence and exhausted resources. A candidate can be accepted only after all final replay gates pass; reaching the candidate limit does not imply success.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[box,text width=4.8cm] (in) at (0,0) {Run history + costs + disagreements};
+\node[box,text width=4.8cm,below=5mm of in] (proc) {Find stalled patterns; recommend priorities};
+\node[decision,text width=3.8cm,below=7mm of proc] (dec) {Success or stop trigger?};
+\node[box,text width=4.8cm,below=7mm of dec] (out) {Stop / replay recommendation + evidence};
+\node[box,text width=4.8cm,right=7mm of dec] (retry) {Next-round feedback to Supervisor};
+\draw[arr] (in) -- (proc);
+\draw[arr] (proc) -- (dec);
+\draw[arr] (dec) -- node[edgeLabel] {yes} (out);
+\draw[arr] (dec) -- node[edgeLabel] {no} (retry);
+
+\end{tikzpicture}
+\caption{E10: Meta-review / Stop Agent. Typed contracts and bounded retries; revisions require fresh inputs or evidence.}
+\label{fig:meta}
+\source{Proposed SceneLab subagent workflow}
+\end{figure}\end{minipage}\par\medskip
+
+\section{Unity implementation and measurement protocol}
+\subsection{Geometry and robot behaviour}
+The MVP pipe is straight, 20\,m long, with a default internal radius of 1.0\,m. A deterministic swept-ring mesh creates the interior surface; non-convex static wall colliders or segmented colliders are validated against a conservative robot envelope. A known robot prefab has envelope radius 0.25\,m and a 0.05\,m required clearance. The controller follows waypoints from longitudinal coordinate $z=1$ to $z=21$\,m, crossing the opening at $z=20$\,m. A support deck has its top at $y=-0.25$\,m, with the default robot envelope centre following $(x,y)=(0,0)$. It has a fixed update interval of 0.02\,s and a 30\,s simulation limit. Baseline speed is 1.0\,m/s, so the default route completes at approximately 20\,s; slower or failed runs retain terminal telemetry and can attach an additional exit/failure frame outside the nine fixed comparison frames.
+
+This controller demonstrates autonomous waypoint traversal, not autonomous perception, mapping or obstacle avoidance. The pipe fixture includes a traversable support surface where needed; floor contact is allowed, side-wall contact is not. Curved pipes, variable cross-sections and navigation around obstacles enter the later benchmark only after straight-pipe tests pass.
+
+The reference builder must be idempotent: rebuilding the same spec produces the same named hierarchy and effective settings. Unity's serialization or render bytes may vary across platforms, so reproducibility is evaluated on locked platform metadata, hierarchy/spec hashes, gate outcomes and metric tolerances rather than a promise of cross-hardware pixel identity.
+
+\subsection{Lighting and captured evidence}
+URP uses a known metallic material catalogue, weak robot-mounted lighting, a bright exterior and a tested opening-light arrangement. If realtime illumination does not produce the desired spill, an explicit entry-light proxy approximates it. The report and scene manifest label that approximation. The MVP does not claim physically accurate indirect-light transport.
+
+At $t=0,10,20$\,s, three canonical cameras produce nine 1280$\times$720 RGB frames, accompanied by linear HDR luminance and object/region masks. The chase camera is tied to the robot; the two fixed cameras have locked transforms. Capture records exposure, camera parameters, render pipeline, seed and timestep. Telemetry logs pose, progress, speed, contact events and minimum estimated clearance at every fixed step. A supplementary short clip may aid human inspection but is not a substitute for the fixed comparison frames.
+
+\subsection{Hard validity and soft quality}
+\proposal The first acceptance protocol requires compilation success, no missing scripts or required objects, passing EditMode/PlayMode tests, measured pipe length $20.0\pm0.05$\,m, no unhandled exceptions, exit progress $z\geq20.5$\,m within 30\,s, zero tagged side-wall contacts, penetration no greater than 0.01\,m numerical tolerance, and sampled conservative-envelope clearance of at least 0.05\,m. These initial thresholds are frozen after reference-fixture calibration and before comparative experiments.
+
+Let $g_k(c)$ be a deterministic assertion for candidate $c$. Eligibility is
+\[
+ H(c)=\prod_{k=1}^{K}\mathbf{1}\{g_k(c)\text{ passes}\}.
+\]
+Only $H(c)=1$ candidates are ranked. For each, normalised soft metrics $q_j(c)\in[0,1]$ give an initial utility
+\[
+ Q(c)=\sum_j w_j q_j(c),\qquad w_j\geq0,\quad\sum_jw_j=1.
+\]
+Weights are predeclared per benchmark. They do not compensate for failed hard gates. The initial pipe rubric weights prompt adherence 0.35, lighting/contrast 0.25, robot visibility 0.20, composition 0.10 and material plausibility 0.10. Human assessments and pairwise judgements remain reported separately from this aggregate.
+
+Two illustrative soft targets are $L_{\mathrm{exit}}/\max(L_{\mathrm{mid}},\epsilon)\geq4$ and $L_{\mathrm{near}}/\max(L_{\mathrm{mid}},\epsilon)\geq1.5$, with fixed region masks and initial floor $\epsilon=10^{-4}$. S4 records any calibration revision; clipped denominators or insufficient mask pixels remain flagged and cannot establish a visual pass. An initial VLM prompt-adherence target is median 3/5. These are proposed engineering targets, not literature-derived constants or validated perceptual thresholds. S4 calibrates and freezes a visual predicate $V(c)$ before comparison: complete trusted captures; median region luminances over the interior-fixed frames meeting both ratios; overall prompt-adherence and robot-visibility rubric scores at least 3/5; and medium/high evidence sufficiency with exact frame citations. Visibility uses the frozen benchmark profile: chase at 0/10/20 s, interior-fixed at 10/20 s, and exterior-fixed at 20 s. A candidate cannot change these expectations by moving its cameras. A low-sufficiency verdict permits one second assessment; disagreement or abstention remains unresolved and cannot pass $V$. A candidate is jointly acceptable only when $H(c)V(c)=1$. The targets may be revised during calibration, with a new rubric version and recorded rationale; they must not be tuned on the held-out research arms.
+
+\section{Evaluation design and expected research contribution}
+\subsection{Research questions and comparisons}
+The primary question is whether feedback-driven agent search improves autonomous joint functional/visual completion at matched resource limits. Secondary questions concern how much benefit comes from execution feedback, visual critique, branching, external evidence and multi-critic meta-review, and how often those mechanisms introduce regressions or judge disagreement.
+
+\par{\small\begin{tabularx}{\linewidth}{@{}P{1.1cm}P{3.6cm}Y@{}}
+\toprule Arm & Enabled mechanisms & Comparison \\\midrule
+A & Sequential UniGen-like generation and build & Same SceneSpec/builder/harness; bounded compiler-only repair; runtime telemetry and render feedback disabled.\\
+B & A + execution feedback & Does compiler/test/telemetry feedback repair hard failures?\\
+C & B + visual critique & Does image evidence improve appearance after validity?\\
+D & C + branching and ranking & Does exploration outperform sequential revision at equal budget?\\
+E & D + targeted search & Does version-matched evidence reduce repeated uncertain failures?\\
+F & E + critic trajectories and meta-review & Does consolidation help enough to justify its cost?\\
+\bottomrule\end{tabularx}}\par
+
+All arms use the same model versions, Unity tuple, asset catalogue, task distribution and evaluation harness. Their total inference spend, Unity worker minutes, candidate identities and wall-clock limits are recorded and bounded. An arm cannot acquire extra compute merely by enabling more agents. All arms receive the same final $H+V$ assessor and three-episode replay, with this usage charged to their common caps. Arms A and B do not receive its visual outputs as generation feedback; a final assessment failure is recorded as unsuccessful. Both budget-limited effectiveness and a cost--quality curve should be shown; a cumulative ablation identifies marginal changes conditional on earlier mechanisms, not every interaction. Follow-up leave-one-mechanism-out experiments are needed to isolate interactions.
+
+\subsection{Fixtures, replay and human evaluation}
+The engineering MVP uses reference, short-pipe geometry, lighting and short-route motion/physics fixtures. Defects should be generated by the harness and withheld from agent prompts, so a successful repair must follow from observed evidence. The original user prompt must remain feasible; a defect changes the candidate, not an immutable goal constraint. For example, a mismatched collider is a candidate defect, whereas requesting a robot larger than the entire pipe is an infeasible goal and should be rejected.
+
+Three fresh seeds (11, 22, 33) replay the selected candidate on the locked environment using EpisodeProtocol v1: initial robot lateral offset sampled uniformly from $[-0.05,0.05]$\,m, heading yaw from $[-2,2]$ degrees, and robot-lamp gain from $[0.95,1.05]$. The default vertical pose and goal-fixed geometry remain unchanged. These recorded episode inputs test narrow robustness; they do not imply independent real-world trials. Both the hard predicate $H$ and frozen visual predicate $V$ must pass in every replay; the report retains failures and variability. A later small research pilot uses ten preregistered prompt variants and three generation seeds per arm: $10\times3\times6=180$ budgeted runs, with the engineering fixtures kept separate from held-out variants. If measured throughput cannot accommodate the full pilot, the plan preregisters five prompt variants (90 balanced runs) before inspecting pilot outcomes. This is a pilot, not a powered claim of generality. The design varies illumination, camera constraints and admissible pipe/robot parameters and includes feasible negative controls.
+
+Two blinded human raters score prompt adherence and visual plausibility using the same canonical evidence. Report rater disagreement and sampling details; do not silently average away severe differences. Use paired task/seed comparisons for arms and intervals that respect clustering by prompt. Small-sample results should be labelled exploratory. Automated metric and judge improvements must be checked against held-out human assessment to detect rubric gaming.
+
+\subsection{Metrics and reporting}
+Report first-pass success, final hard-gate pass rate, joint acceptance rate, vision/human rubric distributions, failure categories, interventions, semantic repairs, parent-to-child changes, inference cost, tokens, Unity minutes and wall time. Report denominators and all stopped runs. Quality per compute can be expressed as accepted scenes per dollar and per worker-hour; cost-normalised means require comparable tasks. Maintain an anytime best-candidate trace so that improvement and plateau are visible. Zero accepted scenes is a valid result and must not be hidden by reporting only successful runs.
+
+The expected contribution is a reproducible Unity experiment loop, a typed collaboration and evidence contract, and controlled measurements of each mechanism's value. The proposal predicts improved recovery from seeded defects; that prediction remains to be tested.
+
+\section{Delivery roadmap, resources and risks}
+\subsection{Six-week MVP with explicit sprint gates}
+The detailed implementation backlog is \code{plan.md}; it specifies files, interfaces, dependencies, owners, test assertions and commands. The following is the report-level roadmap. Weeks are relative to an agreed start date, not a promised calendar deadline.
+
+\par{\small\begin{tabularx}{\linewidth}{@{}P{1.4cm}P{3.7cm}Y@{}}
+\toprule Sprint & Working increment & Exit evidence \\\midrule
+S1 / week 1 & Runtime smoke, schemas, persistence, API and reference builder & Pinned license/GPU tuple; canonical 20 m scene builds and traverses; unsafe specs and duplicate intake tested.\\
+S2 / week 2 & Disposable worker, evidence capture and durable scheduler & Nine frame triplets and telemetry verified; stale leases, duplicate delivery, budgets and Redis recovery tested.\\
+S3 / week 3 & Goal/Planner, model gateway, functional repair and bounded C\# & Short-pipe and short-route failures cause passing children; usage ledger enforced; extensions enabled only after containment gate.\\
+S4 / week 4 & Vision, lighting refinement, ranking, search and meta-review & Calibration fixtures separate; lighting repair preserves hard gates; bounded critic/rank/search contracts pass.\\
+S5 / week 5 & n8n integration, winner replay and worker recovery & Two isolated workers if available; cap enforcement; intake-to-artifact demo; three-episode replay on both predicates.\\
+S6 / week 6 & MVP evaluation, packaging and operator handoff & Documented defects repaired and replayed; small A/B sanity study; locked artifacts and reproducible handoff.\\
+S7--S8 & Optional controlled research pilot and analysis & Frozen arms, held-out runs, cost accounting, blinded ratings and reproducible report.\\
+\bottomrule\end{tabularx}}\par
+
+Two engineers provide approximately 60 person-days across six five-day weeks. The plan separates frozen-contract/mock development from real-engine integration and specifies daily handoffs; a missed handoff consumes reserve or moves the sprint gate. The backlog must reserve time for integration and worker failures; a six-week MVP is contingent on the first licensed render worker passing its smoke gate. If that fails, the team may finish schema and mocked-service work but must not claim Unity feasibility. Begin with one GPU worker and promote to two only after project isolation, graphics capacity and license availability are demonstrated.
+
+The \$10 per-run default gives a maximum reserved inference envelope of \$1,800 for a 180-run pilot. This is arithmetic from a chosen cap, not a quote for model pricing or a total project estimate. GPU hours, storage, licenses and human effort are additional. For planning, if an observed run averages 20 Unity worker-minutes, 180 runs require 60 worker-hours; this is an illustrative capacity scenario to replace with measured pilot durations.
+
+\subsection{Material risks and mitigations}
+\par{\small\begin{tabularx}{\linewidth}{@{}P{3.1cm}YY@{}}
+\toprule Risk & Consequence & Concrete response \\\midrule
+License / graphics availability & Batch succeeds but no trustworthy render & S1 smoke requires non-empty expected frames and pinned environment; distinguish infrastructure faults.\\
+Generated code or shared project & Unsafe capability or cross-candidate corruption & Allowlisted patch interface, separate workspace/account or VM, read-only template and assets.\\
+URP lighting approximation & Good score with misleading physical claim & Label entry-light proxy, retain fixed capture protocol; defer high-fidelity validation.\\
+Correlated critics / judge bias & False agreement or unstable winner & Objective gates, independent evidence locators, reverse-order comparisons, ties and human pilot ratings.\\
+Queue duplicates / stale attempts & Double cost or evidence assigned to wrong candidate & Transactional task claim, leases, fenced completions, unique event IDs and hash validation.\\
+Weak statistical coverage & Pilot improvement overstated as generality & Held-out prompt variants, clustered paired analysis, complete denominators and exploratory conclusions.\\
+Runaway search & More tokens without improvement & Cost reservations, candidate/depth/time caps, plateau policy and best-effort outcomes.\\
+\bottomrule\end{tabularx}}\par
+
+\section{Acceptance and next research stages}
+The MVP is demonstrated when SceneLab receives a feasible robot-in-pipe request, runs a candidate containing a deliberately seeded geometry, lighting or physics defect, identifies the defect from actual Unity evidence, creates a bounded child change, reruns it and shows the corresponding measured improvement without manual scene edits. Geometry/physics cases must recover hard validity; the lighting case must improve the calibrated visual target while preserving hard validity. The chosen final candidate must pass the three replay episodes on both functional and visual predicates and ship its source specification, project snapshot, tests, evidence, critiques, ancestry and cost ledger.
+
+This demonstration establishes a working feedback loop, not a claim that SceneLab can generate arbitrary Unity worlds. A separate research gate requires the controlled ablation pilot. Subsequent stages can introduce curved pipes, obstacle-aware robot control, ROS/URDF, a larger approved asset catalogue and HDRP. Each expands the benchmark and requires its own deterministic tests and evidence protocol before greater agent autonomy is added.
+
+\appendix
+\section{Source register and reproducibility notes}
+Local PDF page numbers below count from the first PDF page, including Methods and Extended Data. Repository references identify the exact supplied file and symbol, not a verified upstream version. \code{source_coverage.csv} records input hashes; \code{workflow_atlas.md} maps every extracted Mermaid block to its local source line. No source repository or notebook was executed for this review.
+
+\begin{longtable}{@{}P{0.8cm}P{14.8cm}@{}}
+\toprule ID & Exact source / locator \\\midrule\endhead
+I1 & \code{idea.md}; supplied initial SceneLab proposal text. The sandbox download and original citation tokens are not resolved resources.\\
+S1 & Gottweis et al., \emph{Accelerating scientific discovery with Co-Scientist}, Nature (2026). \code{sources/CoScientist_Review/s41586-026-10644-y.pdf}; 28 PDF pages. DOI: \href{https://doi.org/10.1038/s41586-026-10644-y}{10.1038/s41586-026-10644-y}.\\
+S2 & Ghareeb et al., \emph{A multi-agent system for automating scientific discovery}, Nature (2026). \code{sources/RobinAgent_Review/s41586-026-10652-y.pdf}; 23 PDF pages. DOI: \href{https://doi.org/10.1038/s41586-026-10652-y}{10.1038/s41586-026-10652-y}.\\
+S3 & Lu et al., \emph{Towards end-to-end automation of AI research}, Nature (2026). \code{sources/AI_Sci_Review/s41586-026-10265-5.pdf}; 9 PDF pages. DOI: \href{https://doi.org/10.1038/s41586-026-10265-5}{10.1038/s41586-026-10265-5}.\\
+S4 & Yang, Wan, Li and Lyu, \emph{90\% Faster, 100\% Code-Free: MLLM-Driven Zero-Code 3D Game Development}. \code{sources/UniGen_Review/2509.26161v1.pdf}; 4 PDF pages; \href{https://arxiv.org/abs/2509.26161}{arXiv:2509.26161v1} (2025 version). Placeholder ACM DOI/year retained in source, not used as metadata.\\
+S5 & \code{sources/CoScientist_Review/CoScientist_Agentic_Orchestration.md}; reconstructed workflows, sections 1--20.\\
+S6 & \code{sources/RobinAgent_Review/robin_agent_orchestration.md}; orchestration and limitations, sections 1--9.\\
+S7 & \code{sources/AI_Sci_Review/ai_scientist_orchestration.md}; experimental search and reporting workflows, sections 1--16.\\
+S8 & \code{sources/UniGen_Review/unigen_agentic_workflow_orchestration.md}; sequential blueprint, generation, automation and debugging, sections 1--19.\\
+R1 & \code{sources/RobinAgent_Review/robin/}: \code{README.md}; \code{robin/analyses.py}, \code{robin/multitrajectory_runner.py}, \code{robin/candidates.py}, \code{robin/assays.py}, \code{robin/configuration.py}, \code{robin/prompts.py}, \code{robin/utils.py}; \code{robin_full.ipynb} and \code{robin_demo.ipynb} read statically.\\
+R2 & \code{sources/AI_Sci_Review/AI-Scientist-v2/}: \code{README.md}, \code{launch_scientist_bfts.py}, \code{bfts_config.yaml}; \code{ai_scientist/treesearch/agent_manager.py}, \code{parallel_agent.py}, \code{journal.py} and related execution/vision modules.\\
+R3 & \code{sources/UniGen_Review/UniGen/}: \code{README.md}, \code{blue_pipeline.py}, \code{gpt_interface.py}, \code{prompt.txt}; static implementation evidence.\\
+W1 & Unity, \href{https://unity.com/releases/unity-6/support}{Unity 6 release support}; verified 4 October 2026.\\
+W2 & n8n, \href{https://github.com/n8n-io/n8n-hosting/blob/main/docker-compose/withPostgresAndWorker/README.md}{official PostgreSQL and worker hosting example}; verified 4 October 2026. The older queue-mode URL could not be retrieved; no further claim depends on it.\\
+W3 & Unity, \href{https://docs.unity3d.com/6000.3/Documentation/Manual/EditorCommandLineArguments.html}{Unity 6.3 Editor command-line arguments}; \code{-batchmode}, \code{-executeMethod}, \code{-nographics}; verified 4 October 2026.\\
+W4 & Unity, \href{https://docs.unity3d.com/Packages/com.unity.test-framework@1.1/manual/reference-command-line.html}{Test Framework command-line reference}; capability reference only, package version to be pinned by S1 smoke test. Verified 4 October 2026.\\
+\bottomrule
+\end{longtable}
+
+\section{Artifacts and implementation handoff}
+The standalone \code{proposal.tex} uses the AMS \code{amsart} class and contains all diagrams natively; no external image files or shell-escape packages are required. The matching \code{proposal.pdf} is compiled from that source. \code{plan.md} is the executable engineering backlog: sprint-level capacity, task contracts, schemas, test assertions, commands, failure recovery and acceptance evidence. \code{workflow_atlas.md}, \code{workflows/*.mmd} and \code{source_coverage.csv} provide workflow editing and evidence traceability. Build logs, extracted paper text and visual-review images remain under \code{.report-work/}.
+
+The source diagrams describe published or reconstructed systems; the E1--E10 charts describe a proposed SceneLab implementation. Their arrow lengths encode no measured runtime or probability. All commands in \code{plan.md} are planned verification commands for software that has yet to be implemented. This report prepares the design and implementation plan; it does not claim those tests have already passed.
+\end{document}

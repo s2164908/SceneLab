@@ -1,0 +1,75 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "s31-c3",
+  "text": "Run the humanoid straight across the yard at 3.2 m/s for 20 m and clear the 0.25 m high, 0.30 m deep hurdle 12 m ahead without touching it.",
+  "text_sha256": "02ea0a525f8e190aedb1d8233c6ee419b099fe14b5bcacfdfcd45d8051e9e5e5",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "hurdle": {
+      "catalogue_classes": [
+        "hurdle"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "hurdle.class",
+      "kind": "class",
+      "subject": "hurdle",
+      "source": "text",
+      "span": "hurdle"
+    },
+    {
+      "id": "hurdle.height",
+      "kind": "size",
+      "subject": "hurdle",
+      "value": 0.25,
+      "tol": 0.005,
+      "unit": "m",
+      "source": "text",
+      "span": "0.25 m high"
+    },
+    {
+      "id": "hurdle.depth_along_route",
+      "kind": "size",
+      "subject": "hurdle",
+      "value": 0.3,
+      "tol": 0.005,
+      "unit": "m",
+      "source": "text",
+      "span": "0.30 m deep"
+    },
+    {
+      "id": "hurdle.distance",
+      "kind": "distance",
+      "subject": "hurdle",
+      "value": 12.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "12 m ahead",
+      "measure": "along_route"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "21943207352b0bc5d8e5ec1422f73d6be0417d39801ed107ba7965f30d99fbf6"
+}

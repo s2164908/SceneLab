@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 18:29:49 +1100
+Subject: [PATCH] chore(isarc27): re-pin runtime.v3.lock.json for the redress
+ template (63766e26, shader cache a8145a43)
+
+Written by scripts/write_runtime_v3_lock.py --write --gate RC0 after EditMode 255/255 on this tree; --check passes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ config/runtime.v3.lock.json | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/config/runtime.v3.lock.json b/config/runtime.v3.lock.json
+index 9c78f1397c8a34d40cce8a4a0f25a85badae6b12..9c6f914d4042e0cf0430b97d7b62402dfe144957 100644
+--- a/config/runtime.v3.lock.json
++++ b/config/runtime.v3.lock.json
+@@ -14,30 +14,19 @@
+   "schema_version": "1.0",
+   "shader_caches": [
+     {
+-      "cache_sha256": "286eee527c840387b09f37dc25b96bf27cca6baa5f9963f7df34f2efe89072f2",
++      "cache_sha256": "a8145a431e8b2aab715093d7581b3b47e6801fe3377193cba7a2a2d5adf2458b",
+       "key": {
+         "catalogue_sha256": "03d92eb3025abbbf6177ca49cc08ca1f800278ad67258bdd8017370bab79da5f",
+         "graphics_api": "Vulkan",
+-        "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4",
++        "template_sha256": "63766e26a1beb8bbd676d98acda75a07172aaf241ade4f8921c9f969ba9aba9a",
+         "unity_version": "6000.3.25f1"
+       },
+-      "key_id": "fd7da44b493334de428a52b8f92cf888"
++      "key_id": "a062bdf12d9e8e1091618ea93ccd563f"
+     }
+   ],
+   "template_dir": "UnityProjectV3",
+-  "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4",
++  "template_sha256": "63766e26a1beb8bbd676d98acda75a07172aaf241ade4f8921c9f969ba9aba9a",
+   "test_framework_version": "1.6.0",
+   "urp_version": "17.3.0",
+-  "warm_library_snapshots": [
+-    {
+-      "key": {
+-        "catalogue_sha256": "bae976cd45ba905089cc3281a6fa445c260a0560f5ce51cb7aee871f5036eee1",
+-        "graphics_api": "Vulkan",
+-        "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4",
+-        "unity_version": "6000.3.25f1"
+-      },
+-      "key_id": "d0770974feccaab591ad5ca3f79750e0",
+-      "snapshot_sha256": "0edea714833d8a867a0ffe0b9733946a9ddf7ddf2ff20360344becd4f5dc95f0"
+-    }
+-  ]
++  "warm_library_snapshots": []
+ }

@@ -1,0 +1,256 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 12:03:48 +1100
+Subject: [PATCH] fix(isarc27): redress switches the placeholders off with
+ Renderer.enabled (forceRenderingOff is not saved with the scene), re-skin per
+ render set at run time, gate-scan allowlist for the followers, tests (Task
+ 19a)
+
+- The first capture run still drew the capsule: Renderer.forceRenderingOff and
+  SkinnedMeshRenderer.forceMatrixRecalculationPerRender are not serialized. The placeholders now use
+  Renderer.enabled = false (controller ruling 1); EditMode measured the demo framing unchanged either way. The
+  follower sets forceMatrixRecalculationPerRender in OnEnable.
+- HumanoidGateCoverageV3Tests: the two followers may call SetPositionAndRotation on their own avatar transforms.
+- Tests: the serialized m_Enabled of every placeholder is false and every other original renderer is unchanged;
+  the moved-pose test asserts the rigid follow (IK residual < 2 mm) and only logs the pitched feet's extents;
+  SCENELAB_REDRESS_DUMP_DIR writes the dumps.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../SceneLabV3/Editor/Build/RedressV3.cs      | 13 ++--
+ .../Runtime/Redress/RedressFollowerV3.cs      |  6 ++
+ .../EditMode/HumanoidGateCoverageV3Tests.cs   |  4 +
+ .../Tests/EditMode/RedressV3Tests.cs          | 74 +++++++++----------
+ 4 files changed, 53 insertions(+), 44 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
+index 6d99e377d7eae1433f2c61ff58adc727a07ff9d4..8fbf157491d6a8a0a8d112870aacb9dbf680c687 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
+@@ -5,9 +5,10 @@
+ //       (RedressPedestrianFollowerV3).
+ // Rules (PM brief section 2): everything added sits under one `Redress` group (VisualOnlyV3) and has no
+ // collider, body, joint or physics callback, and its objects keep the Default layer; the originals keep
+-// every GameObject and component, only their renderers stop drawing (Renderer.forceRenderingOff, which
+-// leaves Renderer.enabled and Renderer.bounds as they were, so the demo camera's framing, computed from
+-// the actors' renderer bounds, is unchanged). The A02 bytes are not in git: scripts/isarc27_redress_assets.py
++// every GameObject and component, only their renderers are switched off (Renderer.enabled = false; the
++// demo camera frames from renderer bounds, which a disabled renderer still reports, and the EditMode test
++// DemoCamera_FramesTheSameBoundsWithTheLayer checks the framing is unchanged). The A02 bytes are not in
++// git: scripts/isarc27_redress_assets.py
+ // copies them, hash-checked, into A02Folder; a build that needs them and does not find them fails.
+ 
+ using System;
+@@ -346,8 +347,6 @@ namespace SceneLab.V3.Editor.Build
+                 }
+                 renderer.sharedMaterials = materials;
+                 renderer.updateWhenOffscreen = true;
+-                // The demo capture renders mid-frame after the follower syncs (RedressFollowerV3).
+-                renderer.forceMatrixRecalculationPerRender = true;
+             }
+             return model;
+         }
+@@ -414,7 +413,7 @@ namespace SceneLab.V3.Editor.Build
+             return result;
+         }
+ 
+-        /// <summary>Switches off (forceRenderingOff) the original primitive visuals of an actor.</summary>
++        /// <summary>Switches off (Renderer.enabled = false) the original primitive visuals of an actor.</summary>
+         private static int SwitchOffRenderers(Transform actor, bool includeAll)
+         {
+             int count = 0;
+@@ -422,7 +421,7 @@ namespace SceneLab.V3.Editor.Build
+             {
+                 if (includeAll || renderer.transform == actor || renderer.gameObject.name == "visual")
+                 {
+-                    renderer.forceRenderingOff = true;
++                    renderer.enabled = false;
+                     count++;
+                 }
+             }
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Runtime/Redress/RedressFollowerV3.cs b/UnityProjectV3/Assets/SceneLabV3/Runtime/Redress/RedressFollowerV3.cs
+index df3fab32edd1d05db0ad9d24cebc0ea92c67ca1c..45d43a67ab02bb1adbc42d04567947c05e454404 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Runtime/Redress/RedressFollowerV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Runtime/Redress/RedressFollowerV3.cs
+@@ -21,6 +21,12 @@ namespace SceneLab.V3.Redress
+ 
+         protected void OnEnable()
+         {
++            // Not serialized with the scene, so set at run time: re-skin at every render, as the capture
++            // renders after this follower syncs mid-frame (see the header).
++            foreach (SkinnedMeshRenderer skin in GetComponentsInChildren<SkinnedMeshRenderer>(true))
++            {
++                skin.forceMatrixRecalculationPerRender = syncBeforeCameraRender;
++            }
+             RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+         }
+ 
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/HumanoidGateCoverageV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/HumanoidGateCoverageV3Tests.cs
+index 61937b089b81ad6c15e032f531c4c270a4062381..a70d1f5470370e7750b2200de380ea011a648fae 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/HumanoidGateCoverageV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/HumanoidGateCoverageV3Tests.cs
+@@ -132,6 +132,10 @@ namespace SceneLab.V3.Tests.EditMode
+             { "Water/WaterEntryControllerV3.cs", new[] { "AddForce", "AddTorque" } },
+             // lane A's labelled scripted-crossing placeholder (a Rigidbody, not an articulation)
+             { "Vehicle/ScriptedCrossingV3.cs", new[] { "linearVelocity=" } },
++            // Task 19a display-only redress: each follower places its own collider-free avatar (hips / avatar
++            // root) from what it follows; nothing under the redress group is physical (RedressV3Tests).
++            { "Redress/RedressHumanoidFollowerV3.cs", new[] { "SetPositionAndRotation" } },
++            { "Redress/RedressPedestrianFollowerV3.cs", new[] { "SetPositionAndRotation" } },
+             // calibration-only reach drive (DEC-82; the job key is refused unless the job's purpose is calibration): it
+             // moves a KINEMATIC calibration target (a table) with MovePosition and resets a loose calibration body; it
+             // writes nothing to a humanoid link, which keeps its joint drives and the gate
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+index 36ecb8f3a91b86da2a67a26ac3c2a8f92242f84a..137796cc877b98cb06bc7b2715eb84521f1e5c5c 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+@@ -89,7 +89,7 @@ namespace SceneLab.V3.Tests.EditMode
+         }
+ 
+         /// <summary>Builds every scene of the job without and then with the layer, one root at a time, and compares the dumps.</summary>
+-        public static List<DumpPair> CompareJob(JsonValue job)
++        public static List<DumpPair> CompareJob(JsonValue job, string dumpPrefix = null)
+         {
+             var pairs = new List<DumpPair>();
+             foreach (string key in SceneKeys)
+@@ -100,6 +100,11 @@ namespace SceneLab.V3.Tests.EditMode
+                     continue;
+                 }
+                 List<string> with = DumpOf(job, key, true);
++                if (dumpPrefix != null)
++                {
++                    File.WriteAllLines(dumpPrefix + "." + key + ".without.txt", without);
++                    File.WriteAllLines(dumpPrefix + "." + key + ".with.txt", with);
++                }
+                 pairs.Add(new DumpPair
+                 {
+                     Key = key,
+@@ -171,22 +176,33 @@ namespace SceneLab.V3.Tests.EditMode
+                     Assert.AreEqual(humanoids, group.GetComponentsInChildren<RedressHumanoidFollowerV3>(true).Length);
+                     Assert.AreEqual(crossings, group.GetComponentsInChildren<RedressPedestrianFollowerV3>(true).Length);
+                     Assert.That(humanoids + crossings, Is.GreaterThan(0), fixture + " " + key + " redresses something");
+-                    // The originals: the same renderers, enabled as before; the actors' own visuals stop drawing.
++                    // The originals: the same renderers; only the actors' placeholder visuals are switched off.
+                     Dictionary<string, bool> enabledWith = RendererStates(root, out List<Renderer> originals);
+-                    CollectionAssert.AreEquivalent(enabledWithout, enabledWith, "renderer.enabled of the originals");
++                    CollectionAssert.AreEquivalent(enabledWithout.Keys, enabledWith.Keys, "the same original renderers");
++                    int switchedOff = 0;
+                     foreach (Renderer renderer in originals)
+                     {
+-                        bool actorVisual = renderer.GetComponentInParent<PhysHumanoidV3>() != null ||
+-                                           renderer.GetComponentInParent<ScriptedCrossingV3>() != null;
+-                        if (!actorVisual)
++                        string id = RedressPhysicsDumpV3.PathOf(root.transform, renderer.transform) + ":" + renderer.GetType().Name;
++                        bool placeholder =
++                            (renderer.GetComponentInParent<PhysHumanoidV3>() != null &&
++                             (renderer.gameObject.name == "visual" || renderer.GetComponent<PhysHumanoidV3>() != null)) ||
++                            renderer.GetComponent<ScriptedCrossingV3>() != null;
++                        if (placeholder)
+                         {
+-                            Assert.IsFalse(renderer.forceRenderingOff, "only actor visuals stop drawing: " + renderer.name);
++                            Assert.IsFalse(renderer.enabled, "the placeholder visual is switched off: " + id);
++                            // What the saved scene keeps (forceRenderingOff, for one, is not serialized).
++                            Assert.IsFalse(
++                                new UnityEditor.SerializedObject(renderer).FindProperty("m_Enabled").boolValue,
++                                "serialized m_Enabled of " + id);
++                            switchedOff++;
+                         }
+-                        else if (renderer.gameObject.name == "visual" || renderer.GetComponent<ScriptedCrossingV3>() != null)
++                        else
+                         {
+-                            Assert.IsTrue(renderer.forceRenderingOff, "the placeholder visual stops drawing: " + renderer.name);
++                            Assert.AreEqual(enabledWithout[id], renderer.enabled, "only placeholder visuals change: " + id);
+                         }
++                        Assert.IsFalse(renderer.forceRenderingOff, id);
+                     }
++                    Assert.That(switchedOff, Is.GreaterThan(0));
+                 }
+                 finally
+                 {
+@@ -260,7 +276,6 @@ namespace SceneLab.V3.Tests.EditMode
+             foreach (string key in SceneKeys)
+             {
+                 var framing = new List<string>[2];
+-                string diagnostic = null;
+                 for (int pass = 0; pass < 2; pass++)
+                 {
+                     SceneBuildResultV3 result = Build(job, key, pass == 1);
+@@ -271,27 +286,6 @@ namespace SceneLab.V3.Tests.EditMode
+                     try
+                     {
+                         framing[pass] = Framing(result.Root, boundsOf, boundsOfTransform, findSubject, notShell);
+-                        if (pass == 1)
+-                        {
+-                            // Diagnostic only: what the framing would be had the placeholders been disabled instead.
+-                            var touched = new List<Renderer>();
+-                            foreach (Renderer renderer in result.Root.GetComponentsInChildren<Renderer>(true))
+-                            {
+-                                if (renderer.forceRenderingOff && renderer.enabled)
+-                                {
+-                                    renderer.enabled = false;
+-                                    touched.Add(renderer);
+-                                }
+-                            }
+-                            List<string> disabled = Framing(result.Root, boundsOf, boundsOfTransform, findSubject, notShell);
+-                            diagnostic = string.Join(" ", disabled) == string.Join(" ", framing[0])
+-                                ? "unchanged"
+-                                : "CHANGED: " + string.Join(" ", disabled);
+-                            foreach (Renderer renderer in touched)
+-                            {
+-                                renderer.enabled = true;
+-                            }
+-                        }
+                     }
+                     finally
+                     {
+@@ -302,8 +296,8 @@ namespace SceneLab.V3.Tests.EditMode
+                 {
+                     continue;
+                 }
+-                Debug.Log("REDRESS-FRAMING " + fixture + " " + key + " " + string.Join(" ", framing[0]) +
+-                          " | had the placeholders been disabled (Renderer.enabled = false): " + diagnostic);
++                Debug.Log("REDRESS-FRAMING " + fixture + " " + key + " without " + string.Join(" ", framing[0]) +
++                          " with " + string.Join(" ", framing[1]));
+                 CollectionAssert.AreEqual(framing[0], framing[1], fixture + " " + key + " framing");
+             }
+         }
+@@ -449,21 +443,21 @@ namespace SceneLab.V3.Tests.EditMode
+                     Is.LessThan(1e-4f));
+                 for (int limb = 0; limb < RedressHumanoidFollowerV3.Limbs; limb++)
+                 {
+-                    Assert.That(follower.lastResidualM[limb], Is.LessThan(0.01f), "IK reaches the link target, limb " + limb);
++                    Assert.That(follower.lastResidualM[limb], Is.LessThan(0.002f), "IK reaches the link target, limb " + limb);
+                     Assert.That(
+                         Quaternion.Angle(follower.boneEnd[limb].rotation, follower.linkEnd[limb].rotation * follower.offsetEnd[limb]),
+                         Is.LessThan(0.01f));
+                 }
+                 foreach (FootMeasure foot in MeasureFeet(follower))
+                 {
++                    // Logged only: with the feet pitched 20-25 deg the extents of a rounded toe and a box corner
++                    // differ by shape; the 2 cm limit is for standing and stopped feet (build pose, archived poses).
+                     Debug.Log(string.Format(
+                         CultureInfo.InvariantCulture,
+                         "REDRESS-MEASURE moved-pose {0}: toe {1:+0.0000;-0.0000} m, sole {2:+0.0000;-0.0000} m",
+                         foot.Link,
+                         foot.ToeOffsetM,
+                         foot.SoleOffsetM));
+-                    Assert.That(Mathf.Abs(foot.ToeOffsetM), Is.LessThanOrEqualTo(FootLimitM), foot.Link + " toe");
+-                    Assert.That(Mathf.Abs(foot.SoleOffsetM), Is.LessThanOrEqualTo(FootLimitM), foot.Link + " sole");
+                 }
+             }
+             finally
+@@ -561,7 +555,13 @@ namespace SceneLab.V3.Tests.EditMode
+                     byte[] bytes = File.ReadAllBytes(path);
+                     row.Set("job_sha256", Sha256(bytes));
+                     var scenes = JsonValue.NewArray();
+-                    foreach (DumpPair pair in CompareJob(JsonValue.ParseUtf8(bytes)))
++                    string dumpDir = Environment.GetEnvironmentVariable("SCENELAB_REDRESS_DUMP_DIR");
++                    string prefix = string.IsNullOrEmpty(dumpDir) ? null : Path.Combine(dumpDir, jobs.ToString("D2", CultureInfo.InvariantCulture));
++                    if (prefix != null)
++                    {
++                        Directory.CreateDirectory(dumpDir);
++                    }
++                    foreach (DumpPair pair in CompareJob(JsonValue.ParseUtf8(bytes), prefix))
+                     {
+                         scenes.Add(JsonValue.NewObject()
+                             .Set("key", pair.Key)

@@ -1,0 +1,5176 @@
+{
+  "agreement": "every parameter not under blocked has the same value at all refs where its file exists (a ref where it does not is recorded as absent in also_at); the cited files' blob shas are in also_at; the cited files have the same blob at every ref where they exist, except UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs (frozen_v4 5385f811, stage31_rc3 bf6a19ef, wp7_stage31 bf6a19ef; cited by 26 parameters, each with the same value at every ref): there the blob differs while the cited values agree",
+  "base_scene_reads": {
+    "by_ref": {
+      "aacb7a9636bc293e814bcfeaf690f107b11ea83c": {
+        "line": 1911,
+        "line_text": "if (!root.TryGet(\"base_scene\", out JsonValue family) ||",
+        "next_line": 1912,
+        "next_line_text": "StringAt(family, \"family\", \"\") != \"street_yard_v1\" ||",
+        "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs"
+      },
+      "d08475c6ca79b2e9ac4058dc999d9a1679647800": {
+        "line": 1911,
+        "line_text": "if (!root.TryGet(\"base_scene\", out JsonValue family) ||",
+        "next_line": 1912,
+        "next_line_text": "StringAt(family, \"family\", \"\") != \"street_yard_v1\" ||",
+        "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs"
+      },
+      "e0e747b9e686e907c25b3a64ecbb5beb6e88b988": {
+        "line": 1924,
+        "line_text": "if (!root.TryGet(\"base_scene\", out JsonValue family) ||",
+        "next_line": 1925,
+        "next_line_text": "StringAt(family, \"family\", \"\") != \"street_yard_v1\" ||",
+        "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs"
+      }
+    },
+    "excluded": "paths with /Tests/",
+    "pathspec": "UnityProjectV3/Assets/*.cs",
+    "pattern": "base_scene",
+    "what": "the only read of the scene's base_scene in the V3 project's code: the builder's HasStreetCar, which takes its family only, so base_scene.objects (the yard's dressing objects, the kinematic pedestrian_01 among them) are not built by the V3 builder"
+  },
+  "blocked": {
+    "humanoid_torque_limit_hip_yaw_nm": {
+      "candidates": [
+        {
+          "parameter": "humanoid_torque_build_hip_yaw_nm",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "source": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs:2061",
+          "unit": "N m",
+          "value": 60.0
+        },
+        {
+          "parameter": "humanoid_torque_gait_hip_yaw_nm",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "source": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs:142",
+          "unit": "N m",
+          "value": 80.0
+        }
+      ],
+      "macro": null,
+      "reason": "the hip_yaw limit is set or declared with different values (humanoid_torque_build_hip_yaw_nm 60; humanoid_torque_gait_hip_yaw_nm 80); no value until a ruling"
+    }
+  },
+  "humanoid_joint_rows": [
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_thigh_nm",
+        "value": 260.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_hip_nm",
+        "value": 260.0
+      },
+      "joint": "hip (pitch axis; the declared value is for the hip as a whole)",
+      "reaching": {
+        "not_exported": "not driven by StandingReachV3, which drives the arms only; the legs stay under the gait (the walking column)",
+        "value": null
+      },
+      "walking": {
+        "not_exported": "not exported: the gait writes HipPitchLimit, computed from hipLimitNm and yawLimitNm (the cap on the pitch and yaw torque together), and at the swing hip the smaller of that and swingHipLimitNm",
+        "value": null
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_hip_yaw_nm",
+        "value": 60.0
+      },
+      "declared": {
+        "not_exported": "the humanoid manifest declares the hip as a whole (the row above), no separate yaw value",
+        "value": null
+      },
+      "joint": "hip yaw",
+      "reaching": {
+        "not_exported": "not driven by StandingReachV3, which drives the arms only; the legs stay under the gait (the walking column)",
+        "value": null
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                832
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                832
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "DriveYaw(hip[swing], Mathf.Clamp(yawErr, -0.3f, 0.3f), p.swingYawKp, p.swingYawKd, p.yawLimitNm);",
+          "lines": [
+            832
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "p.yawLimitNm"
+        },
+        "note": "the gait's value: the drive limit at the swing leg, and at the stance leg the cap on the drive force plus the joint force (CapTotal), which rewrites the drive's limit to the computed remainder (not exported)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "kneeTorqueNm[stance] = CapTotal(knee[stance], 0, kneeTorqueNm[stance], -pushRaw, p.kneeLimitNm, out kneePreClampNm[stance]);",
+            "lines": [
+              928
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.kneeLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "ankleTorqueNm[stance] = CapTotal(ankle[stance], 0, ankleTorqueNm[stance], ankleTauRaw, p.ankleLimitNm, out anklePreClampNm[stance]);",
+            "lines": [
+              937
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.ankleLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "CapTotal(hip[stance], 1, 0f, stanceYawTau, p.yawLimitNm, out float yawBefore);",
+            "lines": [
+              893
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.yawLimitNm"
+          }
+        ],
+        "parameter": "humanoid_torque_gait_hip_yaw_nm",
+        "value": 80.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_shin_nm",
+        "value": 240.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_knee_nm",
+        "value": 240.0
+      },
+      "joint": "knee",
+      "reaching": {
+        "not_exported": "not driven by StandingReachV3, which drives the arms only; the legs stay under the gait (the walking column)",
+        "value": null
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                838
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                838
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "Drive(knee[swing], kneeFlex, p.swingKneeKp, p.swingKneeKd, p.kneeLimitNm, ref kneeTorqueNm[swing]);",
+          "lines": [
+            838
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "p.kneeLimitNm"
+        },
+        "note": "the gait's value: the drive limit at the swing leg, and at the stance leg the cap on the drive force plus the joint force (CapTotal), which rewrites the drive's limit to the computed remainder (not exported)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "kneeTorqueNm[stance] = CapTotal(knee[stance], 0, kneeTorqueNm[stance], -pushRaw, p.kneeLimitNm, out kneePreClampNm[stance]);",
+            "lines": [
+              928
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.kneeLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "ankleTorqueNm[stance] = CapTotal(ankle[stance], 0, ankleTorqueNm[stance], ankleTauRaw, p.ankleLimitNm, out anklePreClampNm[stance]);",
+            "lines": [
+              937
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.ankleLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "CapTotal(hip[stance], 1, 0f, stanceYawTau, p.yawLimitNm, out float yawBefore);",
+            "lines": [
+              893
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.yawLimitNm"
+          }
+        ],
+        "parameter": "humanoid_torque_gait_knee_nm",
+        "value": 240.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_foot_nm",
+        "value": 160.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_ankle_nm",
+        "value": 160.0
+      },
+      "joint": "ankle",
+      "reaching": {
+        "not_exported": "not driven by StandingReachV3, which drives the arms only; the legs stay under the gait (the walking column)",
+        "value": null
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                845
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                845
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "Drive(ankle[swing], footFlat, p.swingAnkleKp, p.swingAnkleKd, p.ankleLimitNm, ref ankleTorqueNm[swing]);",
+          "lines": [
+            845
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "p.ankleLimitNm"
+        },
+        "note": "the gait's value: the drive limit at the swing leg, and at the stance leg the cap on the drive force plus the joint force (CapTotal), which rewrites the drive's limit to the computed remainder (not exported)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  928
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "kneeTorqueNm[stance] = CapTotal(knee[stance], 0, kneeTorqueNm[stance], -pushRaw, p.kneeLimitNm, out kneePreClampNm[stance]);",
+            "lines": [
+              928
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.kneeLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  937
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "ankleTorqueNm[stance] = CapTotal(ankle[stance], 0, ankleTorqueNm[stance], ankleTauRaw, p.ankleLimitNm, out anklePreClampNm[stance]);",
+            "lines": [
+              937
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.ankleLimitNm"
+          },
+          {
+            "also_at": [
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+                "lines": [
+                  893
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+            "line_text": "CapTotal(hip[stance], 1, 0f, stanceYawTau, p.yawLimitNm, out float yawBefore);",
+            "lines": [
+              893
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "p.yawLimitNm"
+          }
+        ],
+        "parameter": "humanoid_torque_gait_ankle_nm",
+        "value": 160.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_default_nm",
+        "value": 55.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_shoulder_pitch_nm",
+        "value": 55.0
+      },
+      "joint": "shoulder pitch",
+      "reaching": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1218
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1218
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "line_text": "pitch.forceLimit = ForceLimitNm;",
+          "lines": [
+            1218
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "pitch"
+        },
+        "parameter": "humanoid_drive_reach_arm_nm",
+        "value": 45.0
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1300
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1300
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "p.armLimitNm,",
+          "lines": [
+            1300
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "p.armLimitNm"
+        },
+        "note": "the gait's value; in capability 4 the gait does not drive the arms (the reaching column)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "line_text": "gait.armsControlledExternally = capability == 4;",
+            "lines": [
+              527
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "capability == 4"
+          }
+        ],
+        "parameter": "humanoid_drive_gait_arm_nm",
+        "value": 45.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_shoulder_abduction_nm",
+        "value": 45.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_shoulder_abduction_nm",
+        "value": 45.0
+      },
+      "joint": "shoulder abduction",
+      "reaching": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1225
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1225
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "line_text": "abduction.forceLimit = ForceLimitNm;",
+          "lines": [
+            1225
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "abduction"
+        },
+        "parameter": "humanoid_drive_reach_arm_nm",
+        "value": 45.0
+      },
+      "walking": {
+        "note": "not written by the gait (its only zDrive write is in CapTotal, which it calls for the pitch and yaw axes only): the builder's drive limit stays in force",
+        "parameter": "humanoid_torque_build_shoulder_abduction_nm",
+        "value": 45.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_shoulder_axial_nm",
+        "value": 45.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_shoulder_axial_nm",
+        "value": 45.0
+      },
+      "joint": "shoulder axial",
+      "reaching": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1232
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1232
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "line_text": "twist.forceLimit = ForceLimitNm;",
+          "lines": [
+            1232
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "twist"
+        },
+        "parameter": "humanoid_drive_reach_arm_nm",
+        "value": 45.0
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1292
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1292
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "DriveAxial(shoulder[side]);",
+          "lines": [
+            1292
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "DriveAxial(shoulder[side])"
+        },
+        "note": "the gait's value; in capability 4 the gait does not drive the arms (the reaching column)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "line_text": "gait.armsControlledExternally = capability == 4;",
+            "lines": [
+              527
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "capability == 4"
+          }
+        ],
+        "parameter": "humanoid_drive_gait_shoulder_axial_nm",
+        "value": 45.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_forearm_nm",
+        "value": 45.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_elbow_nm",
+        "value": 45.0
+      },
+      "joint": "elbow",
+      "reaching": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1239
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1239
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "line_text": "elbow.forceLimit = ForceLimitNm;",
+          "lines": [
+            1239
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "elbow"
+        },
+        "parameter": "humanoid_drive_reach_arm_nm",
+        "value": 45.0
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1304
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1304
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "Drive(elbow[side], -0.35f, p.armKp, p.armKd, p.armLimitNm, ref tau);",
+          "lines": [
+            1304
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "p.armLimitNm"
+        },
+        "note": "the gait's value; in capability 4 the gait does not drive the arms (the reaching column)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "line_text": "gait.armsControlledExternally = capability == 4;",
+            "lines": [
+              527
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "capability == 4"
+          }
+        ],
+        "parameter": "humanoid_drive_gait_arm_nm",
+        "value": 45.0
+      }
+    },
+    {
+      "builder": {
+        "parameter": "humanoid_torque_build_hand_nm",
+        "value": 20.0
+      },
+      "declared": {
+        "parameter": "humanoid_torque_limit_wrist_nm",
+        "value": 20.0
+      },
+      "joint": "wrist",
+      "reaching": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1207
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+              "lines": [
+                1207
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "line_text": "roll.forceLimit = WristForceLimitNm;",
+          "lines": [
+            1207
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "roll"
+        },
+        "parameter": "humanoid_drive_reach_wrist_nm",
+        "value": 20.0
+      },
+      "walking": {
+        "applied_at": {
+          "also_at": [
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1293
+              ],
+              "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+            },
+            {
+              "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+              "lines": [
+                1293
+              ],
+              "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+            }
+          ],
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "line_text": "DriveWrist(hand[side]);",
+          "lines": [
+            1293
+          ],
+          "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+          "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+          "value": "DriveWrist(hand[side])"
+        },
+        "note": "the gait's value; in capability 4 the gait does not drive the arms (the reaching column)",
+        "note_rests_on": [
+          {
+            "also_at": [
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+              },
+              {
+                "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+                "lines": [
+                  527
+                ],
+                "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+              }
+            ],
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "line_text": "gait.armsControlledExternally = capability == 4;",
+            "lines": [
+              527
+            ],
+            "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+            "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+            "value": "capability == 4"
+          }
+        ],
+        "parameter": "humanoid_drive_gait_wrist_nm",
+        "value": 20.0
+      }
+    }
+  ],
+  "old_repo": "s2164908/SceneLab_Prototype",
+  "parameters": {
+    "arm_dof": {
+      "also_at": [
+        {
+          "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+          "lines": [
+            99
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+          "lines": [
+            99
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+      "line_text": "public const int RevoluteJointCount = 5;",
+      "lines": [
+        99
+      ],
+      "macro": "ArmDof",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Arm/JackalArm5V3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "joints",
+      "value": 5,
+      "what": "JackalArm5V3.RevoluteJointCount: the arm's driven revolute joints (the gripper's two fingers are not counted)"
+    },
+    "arm_rig_name": {
+      "also_at": [
+        {
+          "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+          "lines": [
+            98
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+          "lines": [
+            98
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fabe2fc2f10ab42c2f9d8e7484cca81edb97a06e",
+      "line_text": "public const string RigName = \"jackal_arm_5dof\";",
+      "lines": [
+        98
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Arm/JackalArm5V3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "jackal_arm_5dof",
+      "what": "context: the rig's name (cross-check of the joint count)"
+    },
+    "contact_offset_m": {
+      "also_at": [
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            11
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            11
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+      "line_text": "m_DefaultContactOffset: 0.01",
+      "lines": [
+        11
+      ],
+      "macro": "ContactOffsetM",
+      "path": "UnityProjectV3/ProjectSettings/DynamicsManager.asset",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 0.01,
+      "what": "DynamicsManager m_DefaultContactOffset: Unity's default contact offset of the project (what a collider has unless its own contactOffset is set)"
+    },
+    "episode_configure_call": {
+      "also_at": [
+        {
+          "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+          "lines": [
+            83
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+          "lines": [
+            83
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+      "line_text": "ManualStepClock.Configure();",
+      "lines": [
+        83
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Episode/EpisodeRunnerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "ManualStepClock.Configure()",
+      "what": "EpisodeRunnerV3: the call that puts ManualStepClock's settings in force for every episode"
+    },
+    "fixed_timestep_s": {
+      "also_at": [
+        {
+          "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+          "lines": [
+            6
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+          "lines": [
+            6
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+      "line_text": "Fixed Timestep: 0.02",
+      "lines": [
+        6
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/ProjectSettings/TimeManager.asset",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.02,
+      "what": "TimeManager.asset Fixed Timestep"
+    },
+    "frame_s": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            9
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            9
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "public const float FrameSeconds = 0.02f;",
+      "lines": [
+        9
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.02,
+      "what": "ManualStepClock.FrameSeconds: one episode frame"
+    },
+    "goal_command_speed_car": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            252
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            252
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "controller.commandedSpeedMps = CommandSpeed(",
+      "lines": [
+        258
+      ],
+      "macro": null,
+      "match_lines": [
+        257,
+        260
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "CommandSpeed",
+      "what": "SceneBuilderV3: in a car scene the goal's command speed is the car's"
+    },
+    "goal_command_speed_jackal": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            489
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            489
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "CommandSpeed(goalSpec, 1.2f),",
+      "lines": [
+        502
+      ],
+      "macro": null,
+      "match_lines": [
+        501,
+        502
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "CommandSpeed(goalSpec, 1.2f)",
+      "what": "SceneBuilderV3: in capability 7 the goal's command speed is the Jackal's"
+    },
+    "goal_command_speed_jackal_condition": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            481
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            481
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "if (IntAt(rootSpec, \"capability\", 0) == 7)",
+      "lines": [
+        494
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "IntAt(rootSpec, \"capability\", 0) == 7",
+      "what": "SceneBuilderV3: the Jackal's drive (with the goal's command speed) is configured in capability 7 only"
+    },
+    "humanoid_actor_kind_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2118
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2118
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "return kind ?? StringAt(actor, \"role\", \"kinematic\");",
+      "lines": [
+        2131
+      ],
+      "macro": null,
+      "match_lines": [
+        2128,
+        2131
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "kinematic",
+      "what": "SceneBuilderV3.actorKind: an actor's kind is its actor_kind, else its role, else this"
+    },
+    "humanoid_actor_loop_array": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            84
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            84
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "StringAt(actor, \"actor_kind\", \"actor_\" + index));",
+      "lines": [
+        87
+      ],
+      "macro": null,
+      "match_lines": [
+        79,
+        87
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "StringAt(actor, \"actor_kind\", \"actor_\" + index)",
+      "what": "SceneBuilderV3.Construct: an array of actors, each built under its actor_id, else its actor_kind, else actor_<index>"
+    },
+    "humanoid_actor_loop_members": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            107
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            107
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "member.Key,",
+      "lines": [
+        110
+      ],
+      "macro": null,
+      "match_lines": [
+        104,
+        110
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "member.Key",
+      "what": "SceneBuilderV3.Construct: an object of actors (or robots), each member built under its key"
+    },
+    "humanoid_actor_loop_robots": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            99
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            99
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "spec.root.TryGet(\"robots\", out collection);",
+      "lines": [
+        102
+      ],
+      "macro": null,
+      "match_lines": [
+        100,
+        102
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "robots",
+      "what": "SceneBuilderV3.Construct: without an array or an object of actors, the object robots is read"
+    },
+    "humanoid_built_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            341
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            341
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "bool humanoid = humanoidKind && !scriptedCrossing;",
+      "lines": [
+        347
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "humanoidKind && !scriptedCrossing",
+      "what": "SceneBuilderV3.BuildActor: a humanoid actor is the articulated humanoid unless it is the scripted crossing"
+    },
+    "humanoid_cap_gait_ankle_on_stance": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            937
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            937
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "ankleTorqueNm[stance] = CapTotal(ankle[stance], 0, ankleTorqueNm[stance], ankleTauRaw, p.ankleLimitNm, out anklePreClampNm[stance]);",
+      "lines": [
+        937
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.ankleLimitNm",
+      "what": "HumanoidGaitV3.CapTotal at the stance ankle (as at the knee)"
+    },
+    "humanoid_cap_gait_hip_yaw_on_stance": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            893
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            893
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "CapTotal(hip[stance], 1, 0f, stanceYawTau, p.yawLimitNm, out float yawBefore);",
+      "lines": [
+        893
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.yawLimitNm",
+      "what": "HumanoidGaitV3.CapTotal at the stance hip's yaw (as at the knee)"
+    },
+    "humanoid_cap_gait_knee_on_stance": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            928
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            928
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "kneeTorqueNm[stance] = CapTotal(knee[stance], 0, kneeTorqueNm[stance], -pushRaw, p.kneeLimitNm, out kneePreClampNm[stance]);",
+      "lines": [
+        928
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.kneeLimitNm",
+      "what": "HumanoidGaitV3.CapTotal at the stance knee: drive plus joint force capped, the drive's limit rewritten to the remainder"
+    },
+    "humanoid_capability_default": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            358
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            358
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "IntAt(rootSpec, \"capability\", 3),",
+      "lines": [
+        364
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": 3,
+      "what": "SceneBuilderV3: the humanoid's capability when the scene declares none"
+    },
+    "humanoid_drive_gait_ankle_on_swing": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            845
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            845
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "Drive(ankle[swing], footFlat, p.swingAnkleKp, p.swingAnkleKd, p.ankleLimitNm, ref ankleTorqueNm[swing]);",
+      "lines": [
+        845
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.ankleLimitNm",
+      "what": "HumanoidGaitV3: the swing ankle's drive limit"
+    },
+    "humanoid_drive_gait_arm_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            195
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            195
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "public float armLimitNm = 45f;",
+      "lines": [
+        195
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "GaitParamsV3.armLimitNm: the drive limit the gait writes to the shoulder's pitch and the elbow"
+    },
+    "humanoid_drive_gait_arm_on_elbow": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1304
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1304
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "Drive(elbow[side], -0.35f, p.armKp, p.armKd, p.armLimitNm, ref tau);",
+      "lines": [
+        1304
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.armLimitNm",
+      "what": "HumanoidGaitV3: the elbow drive is written with armLimitNm"
+    },
+    "humanoid_drive_gait_arm_on_shoulder": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1300
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1300
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "p.armLimitNm,",
+      "lines": [
+        1300
+      ],
+      "macro": null,
+      "match_lines": [
+        1295,
+        1300
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.armLimitNm",
+      "what": "HumanoidGaitV3: the shoulder pitch drive is written with armLimitNm"
+    },
+    "humanoid_drive_gait_axial_call": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1292
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1292
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "DriveAxial(shoulder[side]);",
+      "lines": [
+        1292
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "DriveAxial(shoulder[side])",
+      "what": "HumanoidGaitV3.Arms: the shoulder's axial drive"
+    },
+    "humanoid_drive_gait_hip_yaw_on_swing": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            832
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            832
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "DriveYaw(hip[swing], Mathf.Clamp(yawErr, -0.3f, 0.3f), p.swingYawKp, p.swingYawKd, p.yawLimitNm);",
+      "lines": [
+        832
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.yawLimitNm",
+      "what": "HumanoidGaitV3: the swing hip's yaw drive limit"
+    },
+    "humanoid_drive_gait_knee_on_swing": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            838
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            838
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "Drive(knee[swing], kneeFlex, p.swingKneeKp, p.swingKneeKd, p.kneeLimitNm, ref kneeTorqueNm[swing]);",
+      "lines": [
+        838
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "p.kneeLimitNm",
+      "what": "HumanoidGaitV3: the swing knee's drive limit"
+    },
+    "humanoid_drive_gait_shoulder_axial_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            969
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            969
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "d.forceLimit = 45f;",
+      "lines": [
+        969
+      ],
+      "macro": null,
+      "match_lines": [
+        958,
+        969
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "HumanoidGaitV3.DriveAxial: the shoulder's axial drive limit the gait writes"
+    },
+    "humanoid_drive_gait_wrist_call": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1293
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            1293
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "DriveWrist(hand[side]);",
+      "lines": [
+        1293
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "DriveWrist(hand[side])",
+      "what": "HumanoidGaitV3.Arms: the wrist drive"
+    },
+    "humanoid_drive_gait_wrist_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            953
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            953
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "d.forceLimit = 20f;",
+      "lines": [
+        953
+      ],
+      "macro": null,
+      "match_lines": [
+        942,
+        953
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 20.0,
+      "what": "HumanoidGaitV3.DriveWrist: the wrist drive limit the gait writes"
+    },
+    "humanoid_drive_reach_arm_nm": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            35
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            35
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "private const float ForceLimitNm = 45f;",
+      "lines": [
+        35
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "StandingReachV3.ForceLimitNm: the drive limit it writes to the shoulder (pitch, abduction, axial) and the elbow"
+    },
+    "humanoid_drive_reach_on_abduction": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1225
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1225
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "abduction.forceLimit = ForceLimitNm;",
+      "lines": [
+        1225
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "abduction",
+      "what": "StandingReachV3: the shoulder abduction drive is written with ForceLimitNm"
+    },
+    "humanoid_drive_reach_on_elbow": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1239
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1239
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "elbow.forceLimit = ForceLimitNm;",
+      "lines": [
+        1239
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "elbow",
+      "what": "StandingReachV3: the elbow drive is written with ForceLimitNm"
+    },
+    "humanoid_drive_reach_on_pitch": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1218
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1218
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "pitch.forceLimit = ForceLimitNm;",
+      "lines": [
+        1218
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "pitch",
+      "what": "StandingReachV3: the shoulder pitch drive is written with ForceLimitNm"
+    },
+    "humanoid_drive_reach_on_roll": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1207
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1207
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "roll.forceLimit = WristForceLimitNm;",
+      "lines": [
+        1207
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "roll",
+      "what": "StandingReachV3: the wrist drive is written with WristForceLimitNm"
+    },
+    "humanoid_drive_reach_on_twist": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1232
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            1232
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "twist.forceLimit = ForceLimitNm;",
+      "lines": [
+        1232
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "twist",
+      "what": "StandingReachV3: the shoulder axial drive is written with ForceLimitNm"
+    },
+    "humanoid_drive_reach_wrist_nm": {
+      "also_at": [
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            37
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+          "lines": [
+            37
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "fd0392cdebe31f5e4a222638a86dc031d94cbabb",
+      "line_text": "private const float WristForceLimitNm = 20f;",
+      "lines": [
+        37
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/StandingReachV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 20.0,
+      "what": "StandingReachV3.WristForceLimitNm: the wrist drive limit it writes"
+    },
+    "humanoid_gait_arms_external": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            527
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            527
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "gait.armsControlledExternally = capability == 4;",
+      "lines": [
+        527
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "capability == 4",
+      "what": "PhysHumanoidV3: in capability 4 the gait does not drive the arms (Arms returns at once)"
+    },
+    "humanoid_kind_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            332
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            332
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "bool humanoidKind = prefab.Contains(\"humanoid\") || actorKind(actor) == \"humanoid\";",
+      "lines": [
+        338
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "prefab.Contains(\"humanoid\") || actorKind(actor) == \"humanoid\"",
+      "what": "SceneBuilderV3.BuildActor: which actor is a humanoid"
+    },
+    "humanoid_link_count": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            46
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            46
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const int LinkCount = 15;",
+      "lines": [
+        46
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "links",
+      "value": 15,
+      "what": "PhysHumanoidV3.LinkCount: the links of the articulation tree, the pelvis included"
+    },
+    "humanoid_link_mass_foot_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1766
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1766
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "0.9f,",
+      "lines": [
+        1766
+      ],
+      "macro": null,
+      "match_lines": [
+        1761,
+        1766
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 0.9,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the foot link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_forearm_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1717
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1717
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "1.2f,",
+      "lines": [
+        1717
+      ],
+      "macro": null,
+      "match_lines": [
+        1712,
+        1717
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 1.2,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the forearm link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_hand_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1728
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1728
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "0.45f,",
+      "lines": [
+        1728
+      ],
+      "macro": null,
+      "match_lines": [
+        1723,
+        1728
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 0.45,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the hand link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_head_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1690
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1690
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "4.5f,",
+      "lines": [
+        1690
+      ],
+      "macro": null,
+      "match_lines": [
+        1685,
+        1690
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 4.5,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the head link (the one link), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_pelvis_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1656
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1656
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "pelvis.mass = 25f;",
+      "lines": [
+        1656
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 25.0,
+      "what": "PhysHumanoidBuilderV3.Build: the pelvis, the root of the articulation"
+    },
+    "humanoid_link_mass_shin_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1755
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1755
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "3.1f,",
+      "lines": [
+        1755
+      ],
+      "macro": null,
+      "match_lines": [
+        1750,
+        1755
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 3.1,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the shin link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_thigh_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1744
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1744
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "7.5f,",
+      "lines": [
+        1744
+      ],
+      "macro": null,
+      "match_lines": [
+        1739,
+        1744
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 7.5,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the thigh link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_torso_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1679
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1679
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "19f,",
+      "lines": [
+        1679
+      ],
+      "macro": null,
+      "match_lines": [
+        1674,
+        1679
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 19.0,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the torso link (the one link), the fifth argument of its Link call"
+    },
+    "humanoid_link_mass_upper_arm_kg": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1706
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1706
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "1.8f,",
+      "lines": [
+        1706
+      ],
+      "macro": null,
+      "match_lines": [
+        1701,
+        1706
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 1.8,
+      "what": "PhysHumanoidBuilderV3.Build: the mass of the upper_arm link (each of the two links of this name (one per side)), the fifth argument of its Link call"
+    },
+    "humanoid_mass_kg": {
+      "derived_from": [
+        "humanoid_link_mass_pelvis_kg",
+        "humanoid_link_mass_torso_kg",
+        "humanoid_link_mass_head_kg",
+        "humanoid_sides",
+        "humanoid_link_mass_upper_arm_kg",
+        "humanoid_link_mass_forearm_kg",
+        "humanoid_link_mass_hand_kg",
+        "humanoid_link_mass_thigh_kg",
+        "humanoid_link_mass_shin_kg",
+        "humanoid_link_mass_foot_kg"
+      ],
+      "formula": "humanoid_link_mass_pelvis_kg + humanoid_link_mass_torso_kg + humanoid_link_mass_head_kg + humanoid_sides x (humanoid_link_mass_upper_arm_kg + humanoid_link_mass_forearm_kg + humanoid_link_mass_hand_kg + humanoid_link_mass_thigh_kg + humanoid_link_mass_shin_kg + humanoid_link_mass_foot_kg)",
+      "inputs": {
+        "humanoid_link_mass_foot_kg": 0.9,
+        "humanoid_link_mass_forearm_kg": 1.2,
+        "humanoid_link_mass_hand_kg": 0.45,
+        "humanoid_link_mass_head_kg": 4.5,
+        "humanoid_link_mass_pelvis_kg": 25.0,
+        "humanoid_link_mass_shin_kg": 3.1,
+        "humanoid_link_mass_thigh_kg": 7.5,
+        "humanoid_link_mass_torso_kg": 19.0,
+        "humanoid_link_mass_upper_arm_kg": 1.8,
+        "humanoid_sides": 2
+      },
+      "macro": null,
+      "unit": "kg",
+      "value": 78.4,
+      "what": "the humanoid's total mass: the pelvis, the torso and the head, and each side's arm and leg links (built once per side); the link count it implies equals PhysHumanoidV3.LinkCount"
+    },
+    "humanoid_pelvis_torque_cap_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            52
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            52
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const float ProvisionalBoundCapNm = 80f;",
+      "lines": [
+        52
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 80.0,
+      "what": "PhysHumanoidV3.ProvisionalBoundCapNm: the provisional cap of the stabiliser's bound"
+    },
+    "humanoid_pelvis_torque_ceiling_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            48
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            48
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const float CeilingTorqueNm = 100f;",
+      "lines": [
+        48
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 100.0,
+      "what": "PhysHumanoidV3.CeilingTorqueNm: the stabiliser's ceiling"
+    },
+    "humanoid_pelvis_torque_clamp": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            174
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            174
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "Mathf.Min(CeilingTorqueNm, ProvisionalBoundCapNm));",
+      "lines": [
+        174
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "Mathf.Min(CeilingTorqueNm, ProvisionalBoundCapNm)",
+      "what": "PhysHumanoidV3.Configure: the requested bound is clamped to at most this"
+    },
+    "humanoid_pelvis_torque_limit_nm": {
+      "derived_from": [
+        "humanoid_pelvis_torque_ceiling_nm",
+        "humanoid_pelvis_torque_cap_nm"
+      ],
+      "formula": "min(humanoid_pelvis_torque_ceiling_nm, humanoid_pelvis_torque_cap_nm)",
+      "in_force_at": {
+        "also_at": [
+          {
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "lines": [
+              174
+            ],
+            "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+          },
+          {
+            "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+            "lines": [
+              174
+            ],
+            "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+          }
+        ],
+        "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+        "line_text": "Mathf.Min(CeilingTorqueNm, ProvisionalBoundCapNm));",
+        "lines": [
+          174
+        ],
+        "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+        "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+        "value": "Mathf.Min(CeilingTorqueNm, ProvisionalBoundCapNm)"
+      },
+      "inputs": {
+        "humanoid_pelvis_torque_cap_nm": 80.0,
+        "humanoid_pelvis_torque_ceiling_nm": 100.0
+      },
+      "macro": null,
+      "requested_default_nm": 85.0,
+      "unit": "N m",
+      "value": 80.0,
+      "what": "the pelvis torque limit (the DEC-61 stabiliser's bound): PhysHumanoidV3.Configure clamps the requested bound to min(CeilingTorqueNm, ProvisionalBoundCapNm); the bound requested when the scene declares none is above it, so this is the bound unless a scene asks for less"
+    },
+    "humanoid_pelvis_torque_requested_nm": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2126
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2126
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "return FloatNested(rootSpec, \"stabiliser\", \"bound_nm\", 85f);",
+      "lines": [
+        2139
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 85.0,
+      "what": "SceneBuilderV3.StabiliserBoundNm: the bound requested when the scene declares none"
+    },
+    "humanoid_prefab_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            235
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            235
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": ": id;",
+      "lines": [
+        241
+      ],
+      "macro": null,
+      "match_lines": [
+        235,
+        241
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "id",
+      "what": "SceneBuilderV3.BuildActor: an actor's prefab is its prefab_id, else its base, else its actor_kind (each when a string), else its id"
+    },
+    "humanoid_run_speed_m_s": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            97
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            97
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const float RunSpeedMps = 3.2f;",
+      "lines": [
+        97
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s",
+      "value": 3.2,
+      "what": "PhysHumanoidV3.RunSpeedMps: the cruise speed in capability 3 when the scene commands none"
+    },
+    "humanoid_sides": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1697
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1697
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "for (int sideIndex = 0; sideIndex < 2; sideIndex++)",
+      "lines": [
+        1697
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "sides",
+      "value": 2,
+      "what": "PhysHumanoidBuilderV3.Build: the loop that builds the arm and the leg of each side"
+    },
+    "humanoid_speed_calibration_only": {
+      "also_at": [
+        {
+          "blob_sha": "2216bfcada828a3f0fc15426a27f8f0dfb00c4cf",
+          "lines": [
+            22
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2216bfcada828a3f0fc15426a27f8f0dfb00c4cf",
+          "lines": [
+            22
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2216bfcada828a3f0fc15426a27f8f0dfb00c4cf",
+      "line_text": "if (!job.TryGet(\"calibration_reach\", out JsonValue program) ||",
+      "lines": [
+        22
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/CalibrationReachBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "calibration_reach",
+      "what": "CalibrationReachBuilderV3: the humanoid's speed is driven after the build only in a calibration job that declares calibration_reach"
+    },
+    "humanoid_speed_cap_rule": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            756
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            756
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "cruise = Mathf.Min(cruise, MaxWalkSpeedMps);",
+      "lines": [
+        756
+      ],
+      "macro": null,
+      "match_lines": [
+        754,
+        756
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "cruise = Mathf.Min(cruise, MaxWalkSpeedMps)",
+      "what": "PhysHumanoidV3.AllowedSpeed: the cap outside capability 3"
+    },
+    "humanoid_speed_command_field": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2185
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2185
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "command.TryGet(\"speed_m_s\", out JsonValue speed) &&",
+      "lines": [
+        2198
+      ],
+      "macro": null,
+      "match_lines": [
+        2193,
+        2203
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "speed_m_s",
+      "what": "SceneBuilderV3.CommandSpeed: the goal's command.speed_m_s when it is a number, else the fallback"
+    },
+    "humanoid_speed_command_number_test": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2186
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            2186
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "(speed.Kind == JsonKind.Float || speed.Kind == JsonKind.Integer))",
+      "lines": [
+        2199
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "speed.Kind == JsonKind.Float || speed.Kind == JsonKind.Integer",
+      "what": "SceneBuilderV3.CommandSpeed: command.speed_m_s is taken only when it is a number (null is not)"
+    },
+    "humanoid_speed_command_rule": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            751
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            751
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "float cruise = commandedSpeedMps > 0f",
+      "lines": [
+        751
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "commandedSpeedMps > 0f",
+      "what": "PhysHumanoidV3.AllowedSpeed: the scene's commanded speed is the cruise speed when it gives one"
+    },
+    "humanoid_speed_default_rule": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            753
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            753
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": ": capability == 3 ? RunSpeedMps : WalkSpeedMps;",
+      "lines": [
+        753
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": ": capability == 3 ? RunSpeedMps : WalkSpeedMps",
+      "what": "PhysHumanoidV3.AllowedSpeed: the default cruise speed when the scene commands none"
+    },
+    "humanoid_speed_goal_from_job": {
+      "also_at": [
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            77
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            77
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+      "line_text": "if (job.TryGet(\"goal\", out JsonValue goalValue) &&",
+      "lines": [
+        77
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/BuildEntryV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "goal",
+      "what": "BuildEntryV3: the goal the scene builder gets is the job's goal object"
+    },
+    "humanoid_speed_goal_to_control_scene": {
+      "also_at": [
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            116
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            116
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+      "line_text": "SceneBuilderV3.Construct(controlSpec, null, goal);",
+      "lines": [
+        116
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/BuildEntryV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "SceneBuilderV3.Construct(controlSpec, null, goal)",
+      "what": "BuildEntryV3: the control scene is built with the job's goal"
+    },
+    "humanoid_speed_goal_to_forced_entry_scene": {
+      "also_at": [
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            140
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            140
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+      "line_text": "SceneBuilderV3.Construct(forcedSpec, null, goal);",
+      "lines": [
+        140
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/BuildEntryV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "SceneBuilderV3.Construct(forcedSpec, null, goal)",
+      "what": "BuildEntryV3: the forced-entry scene is built with the job's goal"
+    },
+    "humanoid_speed_goal_to_scene": {
+      "also_at": [
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            93
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+          "lines": [
+            93
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "bd68449a441f03d6255c84331402cd6c54a97307",
+      "line_text": "SceneBuildResultV3 build = SceneBuilderV3.Construct(spec, null, goal);",
+      "lines": [
+        93
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/BuildEntryV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "SceneBuilderV3.Construct(spec, null, goal)",
+      "what": "BuildEntryV3: the scene is built with the job's goal"
+    },
+    "humanoid_speed_negative_rule": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            747
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            747
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "if (emergencyStop || holdStill || commandedSpeedMps < 0f)",
+      "lines": [
+        747
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "emergencyStop || holdStill || commandedSpeedMps < 0f",
+      "what": "PhysHumanoidV3.AllowedSpeed: the humanoid stands when held still or commanded below 0"
+    },
+    "humanoid_speed_protected_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            354
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            354
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "bool protectedPedestrian = scenarioCapability == 8 || scenarioCapability == 9;",
+      "lines": [
+        360
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "scenarioCapability == 8 || scenarioCapability == 9",
+      "what": "SceneBuilderV3: a humanoid of capability 8 or 9 is the protected pedestrian"
+    },
+    "humanoid_speed_protected_stands": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            364
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            364
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "built.holdStill = protectedPedestrian;",
+      "lines": [
+        370
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "protectedPedestrian",
+      "what": "SceneBuilderV3: the protected pedestrian that does not cross stands and balances"
+    },
+    "humanoid_speed_standing_rule": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            744
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            744
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "return 0f;",
+      "lines": [
+        744
+      ],
+      "macro": null,
+      "match_lines": [
+        742,
+        744
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "0f",
+      "what": "PhysHumanoidV3.AllowedSpeed: capability 4 does not walk"
+    },
+    "humanoid_speed_stored": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1665
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1665
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "controller.commandedSpeedMps = commandedSpeedMps;",
+      "lines": [
+        1665
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "commandedSpeedMps",
+      "what": "PhysHumanoidBuilderV3.Build: the commanded speed is the controller's"
+    },
+    "humanoid_speed_to_build": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            361
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            361
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "protectedPedestrian ? 0f : CommandSpeed(goalSpec, 0f));",
+      "lines": [
+        367
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "protectedPedestrian ? 0f : CommandSpeed(goalSpec, 0f)",
+      "what": "SceneBuilderV3: the commanded speed the humanoid is built with (0 for the protected pedestrian of capabilities 8 and 9; else the goal's, 0 when it gives none)"
+    },
+    "humanoid_torque_build_default_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1997
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            1997
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "float limit = 55f;",
+      "lines": [
+        1997
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 55.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of a joint not named below it (the shoulder's pitch)"
+    },
+    "humanoid_torque_build_foot_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2014
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2014
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "limit = 160f;",
+      "lines": [
+        2014
+      ],
+      "macro": null,
+      "match_lines": [
+        2010,
+        2014
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 160.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of the foot links' joint"
+    },
+    "humanoid_torque_build_forearm_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2028
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2028
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "limit = 45f;",
+      "lines": [
+        2028
+      ],
+      "macro": null,
+      "match_lines": [
+        2024,
+        2028
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of the forearm links' joint"
+    },
+    "humanoid_torque_build_hand_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2022
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2022
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "limit = 20f;",
+      "lines": [
+        2022
+      ],
+      "macro": null,
+      "match_lines": [
+        2016,
+        2022
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 20.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of the hand links' joint"
+    },
+    "humanoid_torque_build_hip_yaw_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2061
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2061
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "yaw.forceLimit = 60f;",
+      "lines": [
+        2061
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 60.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the hip's yaw drive"
+    },
+    "humanoid_torque_build_shin_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2008
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2008
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "limit = 240f;",
+      "lines": [
+        2008
+      ],
+      "macro": null,
+      "match_lines": [
+        2004,
+        2008
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 240.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of the shin links' joint"
+    },
+    "humanoid_torque_build_shoulder_abduction_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2044
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2044
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "abduction.forceLimit = 45f;",
+      "lines": [
+        2044
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the shoulder's abduction drive"
+    },
+    "humanoid_torque_build_shoulder_axial_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2051
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2051
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "axial.forceLimit = 45f;",
+      "lines": [
+        2051
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the shoulder's axial drive"
+    },
+    "humanoid_torque_build_thigh_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2002
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            2002
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "limit = 260f;",
+      "lines": [
+        2002
+      ],
+      "macro": null,
+      "match_lines": [
+        1998,
+        2002
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 260.0,
+      "what": "PhysHumanoidBuilderV3.ConfigureJointLimits: the drive force limit of the thigh links' joint"
+    },
+    "humanoid_torque_declared_ankle_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 160.0,
+      "what": "PhysHumanoidV3.OpenAudit: the ankle limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_elbow_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidV3.OpenAudit: the elbow limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_hip_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 260.0,
+      "what": "PhysHumanoidV3.OpenAudit: the hip limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_knee_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 240.0,
+      "what": "PhysHumanoidV3.OpenAudit: the knee limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_shoulder_abduction_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidV3.OpenAudit: the shoulder_abduction limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_shoulder_axial_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 45.0,
+      "what": "PhysHumanoidV3.OpenAudit: the shoulder_axial limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_shoulder_pitch_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 55.0,
+      "what": "PhysHumanoidV3.OpenAudit: the shoulder_pitch limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_declared_wrist_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            247
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "\",\\\"joint_torque_limits_nm\\\":{\\\"hip\\\":260,\\\"knee\\\":240,\\\"ankle\\\":160,\\\"shoulder_pitch\\\":55,\\\"shoulder_abduction\\\":45,\\\"shoulder_axial\\\":45,\\\"elbow\\\":45,\\\"wrist\\\":20}\" +",
+      "lines": [
+        247
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 20.0,
+      "what": "PhysHumanoidV3.OpenAudit: the wrist limit in the joint_torque_limits_nm the humanoid manifest of every episode declares"
+    },
+    "humanoid_torque_gait_ankle_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            192
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            192
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "public float ankleLimitNm = 160f;",
+      "lines": [
+        192
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 160.0,
+      "what": "GaitParamsV3.ankleLimitNm: the gait's ankle limit (one set for every capability)"
+    },
+    "humanoid_torque_gait_hip_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            190
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            190
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "public float hipLimitNm = 260f;",
+      "lines": [
+        190
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 260.0,
+      "what": "GaitParamsV3.hipLimitNm: the gait's hip limit (one set for every capability)"
+    },
+    "humanoid_torque_gait_hip_yaw_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            142
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            142
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "public float yawLimitNm = 80f;",
+      "lines": [
+        142
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 80.0,
+      "what": "GaitParamsV3.yawLimitNm: the gait's hip_yaw limit (one set for every capability)"
+    },
+    "humanoid_torque_gait_knee_nm": {
+      "also_at": [
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            191
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+          "lines": [
+            191
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2fb6149854a1acef7a2cf4fb5a2c0f59bb481a2d",
+      "line_text": "public float kneeLimitNm = 240f;",
+      "lines": [
+        191
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/HumanoidGaitV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "N m",
+      "value": 240.0,
+      "what": "GaitParamsV3.kneeLimitNm: the gait's knee limit (one set for every capability)"
+    },
+    "humanoid_torque_limit_ankle_nm": {
+      "derived_from": [
+        "humanoid_torque_build_foot_nm",
+        "humanoid_torque_declared_ankle_nm",
+        "humanoid_torque_gait_ankle_nm"
+      ],
+      "formula": "humanoid_torque_build_foot_nm = humanoid_torque_declared_ankle_nm = humanoid_torque_gait_ankle_nm",
+      "inputs": {
+        "humanoid_torque_build_foot_nm": 160.0,
+        "humanoid_torque_declared_ankle_nm": 160.0,
+        "humanoid_torque_gait_ankle_nm": 160.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 160.0,
+      "what": "the humanoid's ankle joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_elbow_nm": {
+      "derived_from": [
+        "humanoid_torque_build_forearm_nm",
+        "humanoid_torque_declared_elbow_nm"
+      ],
+      "formula": "humanoid_torque_build_forearm_nm = humanoid_torque_declared_elbow_nm",
+      "inputs": {
+        "humanoid_torque_build_forearm_nm": 45.0,
+        "humanoid_torque_declared_elbow_nm": 45.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 45.0,
+      "what": "the humanoid's elbow joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_hip_nm": {
+      "derived_from": [
+        "humanoid_torque_build_thigh_nm",
+        "humanoid_torque_declared_hip_nm",
+        "humanoid_torque_gait_hip_nm"
+      ],
+      "formula": "humanoid_torque_build_thigh_nm = humanoid_torque_declared_hip_nm = humanoid_torque_gait_hip_nm",
+      "inputs": {
+        "humanoid_torque_build_thigh_nm": 260.0,
+        "humanoid_torque_declared_hip_nm": 260.0,
+        "humanoid_torque_gait_hip_nm": 260.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 260.0,
+      "what": "the humanoid's hip joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_knee_nm": {
+      "derived_from": [
+        "humanoid_torque_build_shin_nm",
+        "humanoid_torque_declared_knee_nm",
+        "humanoid_torque_gait_knee_nm"
+      ],
+      "formula": "humanoid_torque_build_shin_nm = humanoid_torque_declared_knee_nm = humanoid_torque_gait_knee_nm",
+      "inputs": {
+        "humanoid_torque_build_shin_nm": 240.0,
+        "humanoid_torque_declared_knee_nm": 240.0,
+        "humanoid_torque_gait_knee_nm": 240.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 240.0,
+      "what": "the humanoid's knee joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_shoulder_abduction_nm": {
+      "derived_from": [
+        "humanoid_torque_build_shoulder_abduction_nm",
+        "humanoid_torque_declared_shoulder_abduction_nm"
+      ],
+      "formula": "humanoid_torque_build_shoulder_abduction_nm = humanoid_torque_declared_shoulder_abduction_nm",
+      "inputs": {
+        "humanoid_torque_build_shoulder_abduction_nm": 45.0,
+        "humanoid_torque_declared_shoulder_abduction_nm": 45.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 45.0,
+      "what": "the humanoid's shoulder abduction joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_shoulder_axial_nm": {
+      "derived_from": [
+        "humanoid_torque_build_shoulder_axial_nm",
+        "humanoid_torque_declared_shoulder_axial_nm"
+      ],
+      "formula": "humanoid_torque_build_shoulder_axial_nm = humanoid_torque_declared_shoulder_axial_nm",
+      "inputs": {
+        "humanoid_torque_build_shoulder_axial_nm": 45.0,
+        "humanoid_torque_declared_shoulder_axial_nm": 45.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 45.0,
+      "what": "the humanoid's shoulder axial joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_shoulder_pitch_nm": {
+      "derived_from": [
+        "humanoid_torque_build_default_nm",
+        "humanoid_torque_declared_shoulder_pitch_nm"
+      ],
+      "formula": "humanoid_torque_build_default_nm = humanoid_torque_declared_shoulder_pitch_nm",
+      "inputs": {
+        "humanoid_torque_build_default_nm": 55.0,
+        "humanoid_torque_declared_shoulder_pitch_nm": 55.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 55.0,
+      "what": "the humanoid's shoulder pitch joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_torque_limit_wrist_nm": {
+      "derived_from": [
+        "humanoid_torque_build_hand_nm",
+        "humanoid_torque_declared_wrist_nm"
+      ],
+      "formula": "humanoid_torque_build_hand_nm = humanoid_torque_declared_wrist_nm",
+      "inputs": {
+        "humanoid_torque_build_hand_nm": 20.0,
+        "humanoid_torque_declared_wrist_nm": 20.0
+      },
+      "macro": null,
+      "unit": "N m",
+      "value": 20.0,
+      "what": "the humanoid's wrist joint torque limit: the same value in every place that sets or declares it"
+    },
+    "humanoid_walk_speed_cap_m_s": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            95
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            95
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const float MaxWalkSpeedMps = 1.4f;",
+      "lines": [
+        95
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s",
+      "value": 1.4,
+      "what": "PhysHumanoidV3.MaxWalkSpeedMps: the cap on the cruise speed outside capability 3"
+    },
+    "humanoid_walk_speed_default_m_s": {
+      "also_at": [
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            98
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+          "lines": [
+            98
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "2ab6cbb533e31115f20da0748702ff7d2e1cadc9",
+      "line_text": "public const float WalkSpeedMps = 1.2f;",
+      "lines": [
+        98
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/PhysHumanoidV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s",
+      "value": 1.2,
+      "what": "PhysHumanoidV3.WalkSpeedMps: the cruise speed when the scene commands none (not capability 3)"
+    },
+    "pedestrian_capsule_height_m": {
+      "derived_from": [
+        "unity_capsule_primitive_height_m",
+        "pedestrian_size_y_m"
+      ],
+      "formula": "unity_capsule_primitive_height_m x pedestrian_size_y_m x 0.5",
+      "inputs": {
+        "pedestrian_size_y_m": 1.75,
+        "unity_capsule_primitive_height_m": 2.0
+      },
+      "macro": null,
+      "unit": "m",
+      "value": 1.75,
+      "what": "the crossing pedestrian capsule's height when the scene declares no capsule collider: PlaceholderCapsuleScale makes half the placeholder size's y the y scale of Unity's capsule primitive; the primitive's height at scale 1 is Unity's, which the code does not state: the builder's comment does"
+    },
+    "pedestrian_capsule_radius_m": {
+      "derived_from": [
+        "unity_capsule_primitive_diameter_m",
+        "pedestrian_size_x_m"
+      ],
+      "formula": "unity_capsule_primitive_diameter_m x pedestrian_size_x_m / 2",
+      "inputs": {
+        "pedestrian_size_x_m": 0.45,
+        "unity_capsule_primitive_diameter_m": 1.0
+      },
+      "macro": null,
+      "unit": "m",
+      "value": 0.225,
+      "what": "the crossing pedestrian capsule's radius when the scene declares no capsule collider: the placeholder size's x (equal to its z) is the x scale of Unity's capsule primitive (PlaceholderCapsuleScale); the primitive's diameter at scale 1 is Unity's, which the code does not state: the builder's comment does"
+    },
+    "pedestrian_capsule_scale": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1976
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1976
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "return new Vector3(size.x, size.y * 0.5f, size.z);",
+      "lines": [
+        1989
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "new Vector3(size.x, size.y * 0.5f, size.z)",
+      "what": "SceneBuilderV3.PlaceholderCapsuleScale: the size as the scale of Unity's capsule primitive (x and z unchanged, y halved)"
+    },
+    "pedestrian_mass_kg": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            391
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            391
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": ": 20f;",
+      "lines": [
+        404
+      ],
+      "macro": null,
+      "match_lines": [
+        403,
+        404
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "kg",
+      "value": 20.0,
+      "what": "SceneBuilderV3: the rigid body's mass when the scene declares no mass_kg (not a ball, not the car: the scripted pedestrian among them)"
+    },
+    "pedestrian_scripted_crossing_rule": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            339
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            339
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "(scenarioCapability == 8 || scenarioCapability == 9) &&",
+      "lines": [
+        345
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "(scenarioCapability == 8 || scenarioCapability == 9) &&",
+      "what": "SceneBuilderV3: the condition (with a humanoid actor whose declared path crosses) that builds the scripted crossing capsule instead of the articulated humanoid"
+    },
+    "pedestrian_size_x_m": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "? new Vector3(0.45f, 1.75f, 0.45f)",
+      "lines": [
+        252
+      ],
+      "macro": null,
+      "match_lines": [
+        251,
+        252
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 0.45,
+      "what": "SceneBuilderV3: the placeholder size of a humanoid actor, x (across)"
+    },
+    "pedestrian_size_y_m": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "? new Vector3(0.45f, 1.75f, 0.45f)",
+      "lines": [
+        252
+      ],
+      "macro": null,
+      "match_lines": [
+        251,
+        252
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 1.75,
+      "what": "SceneBuilderV3: the placeholder size of a humanoid actor, y (tall)"
+    },
+    "pedestrian_size_z_m": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            246
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "? new Vector3(0.45f, 1.75f, 0.45f)",
+      "lines": [
+        252
+      ],
+      "macro": null,
+      "match_lines": [
+        251,
+        252
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 0.45,
+      "what": "SceneBuilderV3: the placeholder size of a humanoid actor, z (across; must equal x for a round capsule)"
+    },
+    "pedestrian_walk_speed_in_force": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            401
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            401
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "ScriptedCrossingV3.WalkSpeedMps);",
+      "lines": [
+        414
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "ScriptedCrossingV3.WalkSpeedMps",
+      "what": "SceneBuilderV3: the scripted crossing is configured with WalkSpeedMps (no scene value)"
+    },
+    "pedestrian_walk_speed_m_s": {
+      "also_at": [
+        {
+          "blob_sha": "856880c6b0571912c826d99ac91f1ab9b9218e02",
+          "lines": [
+            24
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "856880c6b0571912c826d99ac91f1ab9b9218e02",
+          "lines": [
+            24
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "856880c6b0571912c826d99ac91f1ab9b9218e02",
+      "line_text": "public const float WalkSpeedMps = 1.4f;",
+      "lines": [
+        24
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/ScriptedCrossingV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s",
+      "value": 1.4,
+      "what": "ScriptedCrossingV3.WalkSpeedMps: the crossing pedestrian's walking speed"
+    },
+    "physics_auto_simulation": {
+      "also_at": [
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            21
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            21
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+      "line_text": "m_AutoSimulation: 1",
+      "lines": [
+        21
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/ProjectSettings/DynamicsManager.asset",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": 1,
+      "what": "DynamicsManager m_AutoSimulation (1: automatic simulation; overridden by Physics.simulationMode = Script once Configure has run)"
+    },
+    "physics_fixed_delta_time": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            34
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            34
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Time.fixedDeltaTime = FrameSeconds;",
+      "lines": [
+        34
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "FrameSeconds",
+      "what": "ManualStepClock.Configure: Time.fixedDeltaTime is set to the frame, not to the physics step"
+    },
+    "physics_frame_hz": {
+      "agrees_with": {
+        "also_at": [
+          {
+            "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+            "lines": [
+              6
+            ],
+            "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+          },
+          {
+            "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+            "lines": [
+              6
+            ],
+            "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+          }
+        ],
+        "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+        "line_text": "Fixed Timestep: 0.02",
+        "lines": [
+          6
+        ],
+        "path": "UnityProjectV3/ProjectSettings/TimeManager.asset",
+        "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+        "value": 0.02
+      },
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            9
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            9
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "derived_from": "frame_s",
+      "formula": "1 / frame_s",
+      "line_text": "public const float FrameSeconds = 0.02f;",
+      "lines": [
+        9
+      ],
+      "macro": "PhysicsFrameHz",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "source_value_s": 0.02,
+      "unit": "Hz",
+      "value": 50,
+      "what": "the episode frame as a rate: 1 / ManualStepClock.FrameSeconds (TimeManager's Fixed Timestep agrees); each frame is StepsPerFrame physics steps"
+    },
+    "physics_simulate_call": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            73
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            73
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Physics.Simulate(PhysicsStepSeconds);",
+      "lines": [
+        73
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "Physics.Simulate(PhysicsStepSeconds)",
+      "what": "ManualStepClock.StepFrame: the call that advances the physics, StepsPerFrame times per frame"
+    },
+    "physics_simulation_mode": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            31
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            31
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Physics.simulationMode = SimulationMode.Script;",
+      "lines": [
+        31
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "Script",
+      "what": "ManualStepClock.Configure: the simulation mode it sets (Script: no automatic simulation)"
+    },
+    "physics_solver": {
+      "also_at": [
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            36
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            36
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+      "line_text": "m_SolverType: 0",
+      "lines": [
+        36
+      ],
+      "macro": "PhysicsSolver",
+      "path": "UnityProjectV3/ProjectSettings/DynamicsManager.asset",
+      "raw": 0,
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "PGS",
+      "what": "the physics solver of DynamicsManager (m_SolverType 0 = PGS, 1 = TGS: Unity's SolverType)"
+    },
+    "physics_solver_iterations": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            32
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            32
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Physics.defaultSolverIterations = 8;",
+      "lines": [
+        32
+      ],
+      "macro": "PhysicsSolverIterations",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 8,
+      "what": "ManualStepClock.Configure: Physics.defaultSolverIterations, the default of a body that sets none"
+    },
+    "physics_solver_velocity_iterations": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            33
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            33
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Physics.defaultSolverVelocityIterations = 2;",
+      "lines": [
+        33
+      ],
+      "macro": "PhysicsSolverVelocityIterations",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 2,
+      "what": "ManualStepClock.Configure: Physics.defaultSolverVelocityIterations, the default of a body that sets none"
+    },
+    "physics_step_hz": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            10
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            10
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "derived_from": "physics_substep_s",
+      "formula": "1 / physics_substep_s",
+      "in_force_at": {
+        "also_at": [
+          {
+            "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+            "lines": [
+              83
+            ],
+            "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+          },
+          {
+            "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+            "lines": [
+              83
+            ],
+            "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+          }
+        ],
+        "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+        "line_text": "ManualStepClock.Configure();",
+        "lines": [
+          83
+        ],
+        "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Episode/EpisodeRunnerV3.cs",
+        "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+        "value": "ManualStepClock.Configure()"
+      },
+      "line_text": "public const float PhysicsStepSeconds = 0.005f;",
+      "lines": [
+        10
+      ],
+      "macro": "PhysicsStepHz",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "source_value_s": 0.005,
+      "unit": "Hz",
+      "value": 200,
+      "what": "the physics integration step as a rate: 1 / ManualStepClock.PhysicsStepSeconds, the step of each manual Physics.Simulate call, put in force for every episode by ManualStepClock.Configure()"
+    },
+    "physics_substep_s": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            10
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            10
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "public const float PhysicsStepSeconds = 0.005f;",
+      "lines": [
+        10
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.005,
+      "what": "ManualStepClock.PhysicsStepSeconds: the step of one Physics.Simulate call"
+    },
+    "physics_substeps_per_frame": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            11
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            11
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "public const int StepsPerFrame = 4;",
+      "lines": [
+        11
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "steps",
+      "value": 4,
+      "what": "ManualStepClock.StepsPerFrame: Physics.Simulate calls per frame"
+    },
+    "solver_iterations_humanoid": {
+      "also_at": [
+        {
+          "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+          "lines": [
+            59
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+          "lines": [
+            59
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+      "line_text": "public const int HumanoidIterations = 32;",
+      "lines": [
+        59
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Episode/RuntimePhysicsSettingsV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 32,
+      "what": "context: the humanoid's own solver iterations (RuntimePhysicsSettingsV3)"
+    },
+    "solver_iterations_jackal": {
+      "also_at": [
+        {
+          "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+          "lines": [
+            103
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+          "lines": [
+            103
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+      "line_text": "public const int SolverIterations = 150;",
+      "lines": [
+        103
+      ],
+      "macro": null,
+      "path": "UnityProjectV2/Assets/SceneLabV2/Runtime/Jackal/JackalBody.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 150,
+      "what": "context: the Jackal's own solver iterations (JackalBody, applied by the v2 JackalDrive)"
+    },
+    "solver_velocity_iterations_humanoid": {
+      "also_at": [
+        {
+          "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+          "lines": [
+            60
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+          "lines": [
+            60
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "b52ba1e8f576a8d7ec98dae5d5be129ef9e53f12",
+      "line_text": "public const int HumanoidVelocityIterations = 8;",
+      "lines": [
+        60
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Episode/RuntimePhysicsSettingsV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 8,
+      "what": "context: the humanoid's own solver velocity iterations (RuntimePhysicsSettingsV3)"
+    },
+    "solver_velocity_iterations_jackal": {
+      "also_at": [
+        {
+          "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+          "lines": [
+            104
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+          "lines": [
+            104
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "11bd7ddd00af9c38d1f7f78ea4fc5a00241c24bb",
+      "line_text": "public const int SolverVelocityIterations = 150;",
+      "lines": [
+        104
+      ],
+      "macro": null,
+      "path": "UnityProjectV2/Assets/SceneLabV2/Runtime/Jackal/JackalBody.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "iterations",
+      "value": 150,
+      "what": "context: the Jackal's own solver velocity iterations (JackalBody)"
+    },
+    "unity_capsule_primitive_diameter_m": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1971
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1971
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "// and the axis it lies along. ``scale`` is for Unity's capsule primitive (diameter 1, height",
+      "lines": [
+        1984
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 1.0,
+      "what": "SceneBuilderV3 (comment of CapsuleAxis): the diameter of Unity's capsule primitive at scale 1"
+    },
+    "unity_capsule_primitive_height_m": {
+      "also_at": [
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1972
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "bf6a19ef1b6b71371230d66712963946db55545d",
+          "lines": [
+            1972
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "5385f8110e07c67908ad6d05cfa288186c3a5954",
+      "line_text": "// 2 along its local y); ``turn`` carries that y onto the declared axis.",
+      "lines": [
+        1985
+      ],
+      "macro": null,
+      "match_lines": [
+        1984,
+        1985
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Editor/Build/SceneBuilderV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 2.0,
+      "what": "SceneBuilderV3 (comment of CapsuleAxis): the height of Unity's capsule primitive at scale 1"
+    },
+    "unity_version": {
+      "also_at": [
+        {
+          "blob_sha": "a92b1579ba23aca93c94aaf358cf80182f3b218b",
+          "lines": [
+            1
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "a92b1579ba23aca93c94aaf358cf80182f3b218b",
+          "lines": [
+            1
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "a92b1579ba23aca93c94aaf358cf80182f3b218b",
+      "line_text": "m_EditorVersion: 6000.3.25f1",
+      "lines": [
+        1
+      ],
+      "macro": "UnityVersion",
+      "path": "UnityProjectV3/ProjectSettings/ProjectVersion.txt",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": null,
+      "value": "6000.3.25f1",
+      "what": "the editor version of the project (the runtime lock's editor_version must be the same)"
+    },
+    "vehicle_brake_decel_asked_m_s2": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            58
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            58
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public float brakeDecelerationMps2 = 6.5f;",
+      "lines": [
+        58
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s^2",
+      "value": 6.5,
+      "what": "context: the deceleration the controller asks of the tyres (more than it plans with)"
+    },
+    "vehicle_corridor_half_width_m": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            50
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            50
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public float conflictCorridorHalfWidthM = 1.5f;",
+      "lines": [
+        50
+      ],
+      "macro": "VehicleCorridorM",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m",
+      "value": 1.5,
+      "what": "CarControllerV3.conflictCorridorHalfWidthM: half width of the forward conflict corridor"
+    },
+    "vehicle_decel_m_s2": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            38
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            38
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public float calibratedDecelerationMps2 = 6.1f;",
+      "lines": [
+        38
+      ],
+      "macro": "VehicleDecelMpss",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s^2",
+      "value": 6.1,
+      "what": "CarControllerV3.calibratedDecelerationMps2: the deceleration the controller plans its stop with"
+    },
+    "vehicle_latency_s": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            37
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            37
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public float latencySeconds = 0.05f;",
+      "lines": [
+        37
+      ],
+      "macro": "VehicleLatencyS",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.05,
+      "what": "CarControllerV3.latencySeconds: the controller's configured latency"
+    },
+    "vehicle_ray_count": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            563
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            563
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "int directionCount = 9;",
+      "lines": [
+        563
+      ],
+      "macro": "VehicleRayCount",
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "rays",
+      "value": 9,
+      "what": "CarControllerV3.Sense: rays cast per control step"
+    },
+    "verifier_frozen_decel_m_s2": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            44
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            44
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public const float FrozenDecelMps2 = 6.182f;",
+      "lines": [
+        44
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "m/s^2",
+      "value": 6.182,
+      "what": "context: the frozen S-CAR1 deceleration the verifier and the monitor use (not the controller's)"
+    },
+    "verifier_frozen_latency_s": {
+      "also_at": [
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            43
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+          "lines": [
+            43
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "ff885054b3c1f66eff5d78a7f01a1ff8cac0b654",
+      "line_text": "public const float FrozenLatencyS = 0.03f;",
+      "lines": [
+        43
+      ],
+      "macro": null,
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Vehicle/CarControllerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.03,
+      "what": "context: the frozen S-CAR1 latency the verifier and the monitor use (not the controller's)"
+    }
+  },
+  "physics_clock": {
+    "auto_simulation": {
+      "also_at": [
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            21
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+          "lines": [
+            21
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "599308e6b7f967249fa3629511b3da31e2660884",
+      "line_text": "m_AutoSimulation: 1",
+      "lines": [
+        21
+      ],
+      "path": "UnityProjectV3/ProjectSettings/DynamicsManager.asset",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "value": 1
+    },
+    "configure_sets": {
+      "fixed_delta_time": {
+        "also_at": [
+          {
+            "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+            "lines": [
+              34
+            ],
+            "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+          },
+          {
+            "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+            "lines": [
+              34
+            ],
+            "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+          }
+        ],
+        "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+        "line_text": "Time.fixedDeltaTime = FrameSeconds;",
+        "lines": [
+          34
+        ],
+        "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+        "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+        "value": "FrameSeconds"
+      },
+      "simulation_mode": {
+        "also_at": [
+          {
+            "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+            "lines": [
+              31
+            ],
+            "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+          },
+          {
+            "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+            "lines": [
+              31
+            ],
+            "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+          }
+        ],
+        "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+        "line_text": "Physics.simulationMode = SimulationMode.Script;",
+        "lines": [
+          31
+        ],
+        "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+        "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+        "value": "Script"
+      }
+    },
+    "frame_hz": 50,
+    "frame_s": 0.02,
+    "in_force_at": {
+      "also_at": [
+        {
+          "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+          "lines": [
+            83
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+          "lines": [
+            83
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "15e87f3028d8843ae5de0c8a689022333abe0879",
+      "line_text": "ManualStepClock.Configure();",
+      "lines": [
+        83
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Episode/EpisodeRunnerV3.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "value": "ManualStepClock.Configure()"
+    },
+    "physics_step_hz": 200,
+    "physics_step_s": 0.005,
+    "step_call": {
+      "also_at": [
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            73
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+          "lines": [
+            73
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "00c44d15c0a8e6dd1771d6188a2cd3e32f554e64",
+      "line_text": "Physics.Simulate(PhysicsStepSeconds);",
+      "lines": [
+        73
+      ],
+      "path": "UnityProjectV3/Assets/SceneLabV3/Runtime/Step/ManualStepClock.cs",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "value": "Physics.Simulate(PhysicsStepSeconds)"
+    },
+    "substeps_per_frame": 4,
+    "timemanager_fixed_timestep": {
+      "also_at": [
+        {
+          "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+          "lines": [
+            6
+          ],
+          "ref": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+        },
+        {
+          "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+          "lines": [
+            6
+          ],
+          "ref": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+        }
+      ],
+      "blob_sha": "558a017e1f50b2db73414a1abad3c033922774f8",
+      "equals": "frame_s",
+      "line_text": "Fixed Timestep: 0.02",
+      "lines": [
+        6
+      ],
+      "path": "UnityProjectV3/ProjectSettings/TimeManager.asset",
+      "ref": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+      "unit": "s",
+      "value": 0.02
+    },
+    "why_timemanager_is_not_the_physics_step": "Every episode calls ManualStepClock.Configure() (EpisodeRunnerV3.cs), which sets Physics.simulationMode to Script, so the automatic simulation of DynamicsManager (m_AutoSimulation 1) does not run, and sets Time.fixedDeltaTime to FrameSeconds (0.02 s, the value TimeManager.asset also has).  Each frame then runs StepsPerFrame manual Physics.Simulate(PhysicsStepSeconds) calls, so the integration step is PhysicsStepSeconds and the 0.02 s Fixed Timestep is the frame.  Controller ruling, checked against the code at the frozen v4 ref; the same lines and blobs at the other two refs"
+  },
+  "refs": [
+    {
+      "name": "frozen_v4",
+      "role": "the frozen v4 runtime of WP7 site / WP17 / WP8 (PM ledger); the primary ref",
+      "sha": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988"
+    },
+    {
+      "name": "stage31_rc3",
+      "role": "tag stage31-rc3, the Stage 3.1 runtime of the old dev-set runs",
+      "sha": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+    },
+    {
+      "name": "wp7_stage31",
+      "role": "isarc27/v4-frozen-rc3, the WP7 Stage 3.1 runtime",
+      "sha": "d08475c6ca79b2e9ac4058dc999d9a1679647800"
+    }
+  ],
+  "runtime_lock": {
+    "by_ref": {
+      "aacb7a9636bc293e814bcfeaf690f107b11ea83c": {
+        "blob_sha": "9c78f1397c8a34d40cce8a4a0f25a85badae6b12",
+        "sha256": "26787548ef1f1a05d5522aa1000885018d8071623cbd0f5fd39bdf4781e8fe79",
+        "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4"
+      },
+      "d08475c6ca79b2e9ac4058dc999d9a1679647800": {
+        "blob_sha": "9c78f1397c8a34d40cce8a4a0f25a85badae6b12",
+        "sha256": "26787548ef1f1a05d5522aa1000885018d8071623cbd0f5fd39bdf4781e8fe79",
+        "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4"
+      },
+      "e0e747b9e686e907c25b3a64ecbb5beb6e88b988": {
+        "blob_sha": "b93cac56a7c2e676f52b6074baa96936af80981a",
+        "sha256": "a69a42c47b9e5c5e3e3293cf9d4a362c4ec8a99d47b42df2e092bb07e48e553d",
+        "template_sha256": "ebbb482e66459ed1412f76106280fdb0524188527ee09568dd84ca0c4c4eb86b"
+      }
+    },
+    "editor_version": "6000.3.25f1",
+    "path": "config/runtime.v3.lock.json",
+    "template_dir": "UnityProjectV3"
+  },
+  "schema": "isarc27-setup-params/v1"
+}

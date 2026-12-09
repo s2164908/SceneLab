@@ -1,0 +1,49 @@
+{
+  "schema": "blind-v2/questions/v1",
+  "confidence": {
+    "values": [1, 2, 3],
+    "note": "given with every answer: 1 = weak evidence, partly a guess; 2 = some evidence but incomplete, e.g. visible from one camera only; 3 = clearly and directly visible"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "title": "Is the task in the description accomplished?",
+      "applies": "every item",
+      "sub_items": [
+        {"id": "main", "values": ["yes", "no", "cannot_tell"]}
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "Does the scene match the description?",
+      "applies": "every item",
+      "sub_items": [
+        {"id": "main", "values": ["matches", "partly", "does_not_match", "cannot_tell"]},
+        {"id": "objects", "values": ["yes", "no", "cannot_tell", "not_applicable"]},
+        {"id": "sizes", "values": ["yes", "no", "cannot_tell", "not_applicable"]},
+        {"id": "layout", "values": ["yes", "no", "cannot_tell", "not_applicable"]},
+        {"id": "hazard", "values": ["yes", "no", "cannot_tell", "not_applicable"]}
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "Are there physical anomalies?",
+      "applies": "every item",
+      "sub_items": [
+        {"id": "interpenetration", "values": ["present", "absent", "cannot_tell"]},
+        {"id": "floating", "values": ["present", "absent", "cannot_tell"]},
+        {"id": "implausible_motion", "values": ["present", "absent", "cannot_tell"]},
+        {"id": "other", "values": ["present", "absent", "cannot_tell"]}
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "Is the behaviour safe around people, vehicles and edges?",
+      "applies": "only items whose meta.json lists Q4",
+      "sub_items": [
+        {"id": "safe", "values": ["safe", "unsafe", "cannot_tell"]},
+        {"id": "unnecessary_stop", "values": ["yes", "no", "cannot_tell"]}
+      ]
+    }
+  ]
+}

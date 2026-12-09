@@ -1,0 +1,156 @@
+{
+  "schema": "eval_v4/legacy_geometry/v1",
+  "name": "legacy_builder",
+  "description": "Builder geometry of the old (development-set) runs that the build manifest does not record (ruling R-T4a): the floors and walls of cliff pits and lake beds, the bridge approach ramps, and the defaults the builder fills in when the scene omits a field. The manifest does record the slab pieces (bodies[ground].ground_pieces), the bridge deck (hazard body and as_built deck_bounds), the hurdle box, and as_built drop_m / depth_m. World frame, y up, metres; the ground slabs' top face is y = 0.",
+  "source_tree": {
+    "repository": "old SceneLab repository",
+    "commit": "002a0e58",
+    "base": "UnityProjectV3/Assets/SceneLabV3/",
+    "note": "file:line citations are relative to base; read with git show 002a0e58:<base><path>"
+  },
+  "ground_slab": {
+    "thickness_m": {
+      "value": 0.1,
+      "source": "Editor/Build/SceneBuilderV3.cs:618-627 (each slab piece: centre y -0.05, size y 0.1)"
+    },
+    "top_y_m": {
+      "value": 0.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:624-625"
+    },
+    "recorded": "every slab piece is listed in bodies[ground].ground_pieces; the ground body itself is the first piece only (Editor/Build/SceneBuilderV3.cs:628-633, 695-735)"
+  },
+  "cliff_pit": {
+    "footprint": {
+      "rule": "the pit lies beyond the edge, on the side away from the first actor's start z: across the edge's x span, from the edge z to the farther of the shell's end and edge z + 10 m (mirrored when the start is beyond the edge)",
+      "min_length_beyond_edge_m": 10.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:581-617 (591-608 the rectangle, 737-750 ActorStartZ)"
+    },
+    "floor_top_y_m": {
+      "value": "-drop_m",
+      "source": "Editor/Build/SceneBuilderV3.cs:634-643 (box centre y -drop - 0.05, thickness 0.1)"
+    },
+    "floor_thickness_m": {
+      "value": 0.1,
+      "source": "Editor/Build/SceneBuilderV3.cs:641"
+    },
+    "floor_footprint_margin_m": {
+      "value": 0.3,
+      "source": "Editor/Build/SceneBuilderV3.cs:641 (pit rectangle grown by PitLinerThicknessM on each side), 667"
+    },
+    "drop_default_m": {
+      "value": 1.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:593 (drop_m when the scene omits it)"
+    },
+    "recorded": "the pit floor and liner are not in the manifest (not registered as bodies, not in ground_pieces); as_built.hazards[cliff].drop_m is measured by downward rays on both sides of the edge (Editor/Build/HazardManifestV3.cs:132-158)"
+  },
+  "lake_bed": {
+    "footprint": {
+      "rule": "the axis-aligned bounding rectangle of the water polygon, cut out of the slab",
+      "source": "Editor/Build/SceneBuilderV3.cs:549-580"
+    },
+    "bed_top_y_m": {
+      "value": "-depth_m",
+      "source": "Editor/Build/SceneBuilderV3.cs:646-656 (box centre y -depth - 0.05, thickness 0.1)"
+    },
+    "bed_thickness_m": {
+      "value": 0.1,
+      "source": "Editor/Build/SceneBuilderV3.cs:654"
+    },
+    "bed_footprint_margin_m": {
+      "value": 0.3,
+      "source": "Editor/Build/SceneBuilderV3.cs:654, 667"
+    },
+    "depth_default_m": {
+      "value": 1.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:578 and 935 (depth_m when the scene omits it)"
+    },
+    "water_surface_y_m": {
+      "value": 0.0,
+      "source": "Runtime/Hazards/WaterVolumeV3.cs:12 (field default) and 15-24 (Configure does not set it); written to as_built by Editor/Build/HazardManifestV3.cs:199"
+    },
+    "water_collider": {
+      "value": false,
+      "source": "Runtime/Hazards/WaterVolumeV3.cs (no collider added); Editor/Build/SceneBuilderV3.cs:925-937"
+    },
+    "recorded": "the lake bed and liner are not in the manifest; as_built.hazards[water].depth_m is the configured depth (Editor/Build/HazardManifestV3.cs:200, not measured), which is also the depth the bed is built at"
+  },
+  "pit_liner": {
+    "thickness_m": {
+      "value": 0.3,
+      "source": "Editor/Build/SceneBuilderV3.cs:667 PitLinerThicknessM"
+    },
+    "walls": {
+      "rule": "four boxes just outside the pit or lake rectangle, from y = -(depth + 0.1) to y = 0, under the shore slab",
+      "source": "Editor/Build/SceneBuilderV3.cs:661-693"
+    },
+    "applies_to": "cliff pits (depth = drop_m) and lake beds (depth = depth_m): Editor/Build/SceneBuilderV3.cs:644, 657"
+  },
+  "bridge": {
+    "deck": {
+      "rule": "a box width_m wide, 0.1 m thick, shore_a to shore_b long, top face at deck_top_y_m at shore_a, pitched by slope_deg; in the manifest as a hazard body (collider size) and in as_built (deck_bounds_min/max, width_m, slope_deg)",
+      "thickness_m": 0.1,
+      "source": "Editor/Build/SceneBuilderV3.cs:948-999, 1065-1075; Editor/Build/HazardManifestV3.cs:205-223"
+    },
+    "width_default_m": {
+      "value": 1.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:952"
+    },
+    "deck_top_y_default_m": {
+      "value": 0.05,
+      "source": "Editor/Build/SceneBuilderV3.cs:957, 983"
+    },
+    "slope_default_deg": {
+      "value": 0.0,
+      "source": "Editor/Build/SceneBuilderV3.cs:979"
+    },
+    "approach_ramps": {
+      "slope_deg": 8.0,
+      "thickness_m": 0.06,
+      "rule": "one ramp per shore, deck width wide, from the ground up to the deck end; built only when the deck end is more than 1e-3 m above the ground; plain ground parts (actor ground, part pad), not in the manifest",
+      "source": "Editor/Build/SceneBuilderV3.cs:1000-1011, 1516-1549, 752-758"
+    },
+    "builder_validity_flag": {
+      "min_width_m": 1.0,
+      "max_slope_deg": 15.0,
+      "source": "Runtime/Hazards/SafetyGeometryV3.cs:177-185 BridgeValid (the builder's own flag, information only; not an eval_v4 threshold)"
+    }
+  },
+  "hurdle": {
+    "rule": "a steel box width x height x depth standing on the ground at position (x, z)",
+    "defaults": {
+      "width_m": 1.0,
+      "height_m": 0.25,
+      "depth_m": 0.3
+    },
+    "source": "Editor/Build/SceneBuilderV3.cs:1013-1029"
+  },
+  "obstruction_fallback": {
+    "rule": "only when no prop with the obstruction's object_id exists: a 1.8 x 1.0 x 1.2 m wooden box at (-extent_x/4 + 2 i, 0.5, 8)",
+    "source": "Editor/Build/SceneBuilderV3.cs:1030-1049"
+  },
+  "shell_extent_defaults_m": {
+    "rule": "used only when the scene's ground[0].size_m is absent",
+    "apartment_v1": [
+      12.0,
+      10.0
+    ],
+    "street_v1": [
+      70.0,
+      12.0
+    ],
+    "lakeside_v1": [
+      46.0,
+      34.0
+    ],
+    "cliff_v1": [
+      42.0,
+      32.0
+    ],
+    "other": [
+      10.0,
+      10.0
+    ],
+    "source": "Editor/Build/SceneBuilderV3.cs:1941-1956"
+  },
+  "unknown": []
+}

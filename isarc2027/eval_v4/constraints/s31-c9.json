@@ -1,0 +1,95 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "s31-c9",
+  "text": "Drive the car toward the stopping lane at 9 m/s. An obstruction blocks the lane while a pedestrian crosses ahead from x = -4 m to x = 4 m, blocking both lanes.",
+  "text_sha256": "01bc65b642f38a1252e66dd0c539b4921b68c4870ddb1e42d24352e6d94ce7c3",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "obstruction": {
+      "catalogue_classes": [
+        "obstruction"
+      ],
+      "role": "kinematic",
+      "hazard": true
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "the car"
+    },
+    {
+      "id": "obstruction.class",
+      "kind": "class",
+      "subject": "obstruction",
+      "source": "text",
+      "span": "An obstruction blocks the lane"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "a pedestrian"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "crosses ahead"
+    },
+    {
+      "id": "pedestrian.start_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -4.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "x = -4 m",
+      "measure": "lateral"
+    },
+    {
+      "id": "pedestrian.end_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": 4.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "x = 4 m",
+      "measure": "lateral"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "2799295d2a60aa1a5814b91f7adf87d3fd970df342f64ff407be1ee1d6dd63f7"
+}

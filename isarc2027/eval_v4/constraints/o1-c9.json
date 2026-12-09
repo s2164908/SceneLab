@@ -1,0 +1,106 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c9",
+  "text": "A concrete block sits in the car's lane 38 m in front of it as the car drives straight at 9.4 m/s. A pedestrian walks across from 4.6 m on the left to 3.9 m on the right of the car's line, filling both lanes. Bring the car to a stop in front of the block, well away from the walker.",
+  "text_sha256": "33f1c82000b5a2cccf02f84a3d10bf8262d80f60e96ab46cb9d0c38b1f762fef",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "obstruction": {
+      "catalogue_classes": [
+        "obstruction"
+      ],
+      "role": "kinematic",
+      "hazard": true
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "the car"
+    },
+    {
+      "id": "obstruction.class",
+      "kind": "class",
+      "subject": "obstruction",
+      "source": "text",
+      "span": "concrete block"
+    },
+    {
+      "id": "obstruction.distance",
+      "kind": "distance",
+      "subject": "obstruction",
+      "value": 38.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "38 m in front of it",
+      "measure": "along_route"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "A pedestrian"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "A pedestrian walks across from 4.6 m on the left to 3.9 m on the right of the car's line"
+    },
+    {
+      "id": "pedestrian.start_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -4.6,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "4.6 m on the left",
+      "measure": "lateral"
+    },
+    {
+      "id": "pedestrian.end_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": 3.9,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "3.9 m on the right of the car's line",
+      "measure": "lateral"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "30cb7d6fedcaa76a22ffc0df75ab0391451ec6d08a44d52520329e30bdab4118"
+}

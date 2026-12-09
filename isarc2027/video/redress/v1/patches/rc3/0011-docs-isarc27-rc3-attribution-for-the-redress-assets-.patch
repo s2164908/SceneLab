@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 19:29:34 +1100
+Subject: [PATCH] docs(isarc27): rc3 attribution for the redress assets (A02,
+ the plywood copy, the A06 street props) (review M9, Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ docs/isarc27/ATTRIBUTION.md | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+ create mode 100644 docs/isarc27/ATTRIBUTION.md
+
+diff --git a/docs/isarc27/ATTRIBUTION.md b/docs/isarc27/ATTRIBUTION.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..22d02cb749f1fdea81e4599d1b39716dea786830
+--- /dev/null
++++ b/docs/isarc27/ATTRIBUTION.md
+@@ -0,0 +1,17 @@
++# ISARC 2027 assets on the Stage 3.1 branch: attribution
++
++## Display-only redress layer (Task 19a)
++
++The redress layer changes only what is drawn (no collider, body or physics setting; see the physics-dump tests). Its
++assets on this branch:
++
++| Asset | Licence | Where | Used for |
++|---|---|---|---|
++| Starter Assets (First Person + Third Person, version 2.0.1) by Unity Technologies: `Armature.fbx`, `Stand--Idle.anim.fbx`, `Locomotion--Walk_N.anim.fbx` (A02) | Unity Companion License v1.4 | not in git: `scripts/isarc27_redress_assets.py` copies the six files (with their own `.meta`) from the admitted store into the git-ignored `Assets/SceneLabV3/Redress/ThirdParty/A02/` and checks every sha256 against the store's hash record | the avatar of the physics humanoid and of the crossing pedestrian |
++| Plywood (`plywood`) by Rob Tuytel, Poly Haven, https://polyhaven.com/a/plywood (texture, 1k diffuse) | CC0-1.0 | `Assets/SceneLabV3/Redress/Textures/plywood_diff_1k.jpg`, copied unchanged from `/data/scenelab-assets/incoming/isarc27-site/plywood/` | the cap-4 shelf and table drawn in wood |
++| `A06/light-curved.fbx`, `A06/traffic-light.fbx`, `A06/road-sign-warning.fbx` (City Kit (Roads) by Kenney, www.kenney.nl; admitted in the repository, DEC-37) | CC0-1.0 | `Assets/SceneLabV2/Catalogue/A06/` | street lights, a traffic light and a crossing warning sign along the redrawn street, at true height |
++
++Poly Haven and Kenney assets are CC0 1.0 (public domain); credit is not required and is given as a courtesy.
++
++Attribution line for A02: "Starter Assets (First Person + Third Person | Character Controllers, version 2.0.1) by Unity Technologies,
++used under the Unity Companion License v1.4."

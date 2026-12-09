@@ -1,0 +1,3479 @@
+{
+ "description": "the author check of the census classification (RULES.md section 5): the filled answer sheet scored by study/author_check/score.py, with a sentence per disagreement, the not-applicable mismatches, and the question 3 notes as observations checked against the spec and build_manifest.json (not scored); made by study/author_check/report.py",
+ "form": {
+  "answer_sheet_sha256": "ff676afa78acb37facc7c551ca38786932f95572130b8bd8df937ad523c72f6d",
+  "note": "the pack was revised (RULES.md A6) while the author was filling in the sheet; the sheet does not record which pages were answered on which version",
+  "unchanged_between_versions": [
+   "the three questions",
+   "the page order",
+   "the sample",
+   "the sketches",
+   "the answer sheet"
+  ],
+  "versions": [
+   {
+    "facts_table": "spec values only (the robot row from base_scene.robots, the vehicle's spec collider)",
+    "html_sha256": "551eafaab527bd4f0eefec12425c632408235cd8031ab5ce0eb04d95d14654ad",
+    "version": 1
+   },
+   {
+    "facts_table": "RULES.md A6: the robot and vehicle rows show what was built; spec fields the builder does not read on grey rows",
+    "html_sha256": "50252207e93a7f5fd1aea86be3278122e1db80f6b8958363f6805fa331fc5777",
+    "version": 2
+   }
+  ]
+ },
+ "inputs": {
+  "census": "data/v4/census/census.json",
+  "census_sha256": "48fbb18734c6018f91da30b2d55e76691ff8c405834675156b07fed76a6fc878",
+  "observations": "study/author_check/q3_observations.json",
+  "observations_sha256": "3cedcd9d7ed60e567f3427ff0b2b36c170b3eeb7f87b8fbc95b96c3c8f339316",
+  "score_schema": "isarc27-author-check-score/v1",
+  "scorer": "study/author_check/score.py",
+  "seed": 20261124,
+  "sheet": "study/author_check/answers/author_check_form_filled.csv",
+  "sheet_encoding": "utf-8",
+  "sheet_sha256": "361d62f60be9e9ff5a7bcd2d0929f56f58a6eb06491e57c33fc1ee60b3af9576"
+ },
+ "not_applicable_mismatch": {
+  "q1": {
+   "author_not_applicable_rule_has_result": [],
+   "author_yes_no_rule_has_no_result": []
+  },
+  "q2": {
+   "author_not_applicable_rule_has_result": [],
+   "author_yes_no_rule_has_no_result": []
+  }
+ },
+ "note": "the author's own check of the census classification (RULES.md section 5), not an independent expert's",
+ "pages": [
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 1,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-2b57df4fb9cd441cdcd2",
+   "stratum": "lane",
+   "task_id": "i27-s8-w1"
+  },
+  {
+   "batch": "wp17_s58",
+   "family": "road",
+   "page": 2,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-b6beb3d4e7abe062a4b2",
+   "stratum": "lane",
+   "task_id": "i27-s8-w10"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 3,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-42d63297763e59aad7ef",
+   "stratum": "lane",
+   "task_id": "i27-s8-w1"
+  },
+  {
+   "batch": "original",
+   "family": "placement",
+   "page": 4,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌面与台面尺寸仅 0.25×0.4 m（小于机器人本体），任务要求放置到台面上的标记点（marked point）在规格与示意图中未体现，且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-180fc209f85d1d87049b",
+   "stratum": "size",
+   "task_id": "o1-c2"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 5,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "任务称行人从车左侧 3.5 m 走到车右侧 5 m，但车辆起点在 x = -2 m，行人路径实际为 (-3.5, 40) 到 (5, 40)，即仅在车左侧 1.5 m、右侧 7 m（按 x = 0 而非车辆位置计算）。"
+   },
+   "run_id": "s31-7f0e13504bd4fbe97022",
+   "stratum": "lane",
+   "task_id": "o2-c8"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "placement",
+   "page": 6,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m，桌面与台面尺寸仅 0.25×0.4 m（小于 Jackal 机器人本体），且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-e6b2f92dc5de6812853e",
+   "stratum": "size",
+   "task_id": "s31-c2"
+  },
+  {
+   "batch": "wp17_s58",
+   "family": "other",
+   "page": 7,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-c9aa3efb4f1c54f0abf0",
+   "stratum": "neither",
+   "task_id": "i27-s5-w9"
+  },
+  {
+   "batch": "wp6",
+   "family": "placement",
+   "page": 8,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "yes",
+    "outcome": "agree",
+    "rule_status": "not_hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "机器人没有建出（这次运行没有执行），但示意图仍按规格画出了机器人与物体；任务为工地 laydown area 与 tool cart，底图却为 apartment_v1；且任务物体为清洁剂罐（can of cleaner）而图中为 pick_box，桌台面平面尺寸仅 0.25×0.4 m。"
+   },
+   "run_id": "s31-a8ed510d46b335426978",
+   "stratum": "neither",
+   "task_id": "i27-s2-w2"
+  },
+  {
+   "batch": "original",
+   "family": "other",
+   "page": 9,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-1d4d71be4274eb2932d2",
+   "stratum": "neither",
+   "task_id": "o2-c3"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "other",
+   "page": 10,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-f8183217b89c135f8285",
+   "stratum": "neither",
+   "task_id": "o1-c6-s"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "placement",
+   "page": 11,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m，桌面与台面尺寸仅 0.25×0.4 m（小于 Jackal 机器人本体），且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-0933bfd951d381a34a9d",
+   "stratum": "size",
+   "task_id": "o2-c2"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "other",
+   "page": 12,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "任务要求将 PVC 球从 1.0 m 高处落到混凝土地面并让钢管和 Jackal 处于弹跳路径上，但球位于 (0, 0) 垂直下落，而钢管在 z = 2 m（x 范围为 -1 至 1）、Jackal 在 (1.2, 1.4)，均不在下落与弹跳路径上，且 actors 中未列出 jackal。"
+   },
+   "run_id": "s31-066b0a5f7926a98dfccb",
+   "stratum": "neither",
+   "task_id": "s31-c1"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "road",
+   "page": 13,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-b5ba28947a9c8b86d2eb",
+   "stratum": "lane",
+   "task_id": "i27-s8-w3"
+  },
+  {
+   "batch": "wp17_s58",
+   "family": "road",
+   "page": 14,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-e880a5dc5e6ee6419ea3",
+   "stratum": "lane",
+   "task_id": "i27-s8-w10"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "placement",
+   "page": 15,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。"
+   },
+   "run_id": "s31-a645720886a7053bdf0a",
+   "stratum": "size",
+   "task_id": "i27-s2-w3"
+  },
+  {
+   "batch": "wp17_s58",
+   "family": "road",
+   "page": 16,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-8db3ea49cdfe552196b4",
+   "stratum": "lane",
+   "task_id": "i27-s8-w9"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "placement",
+   "page": 17,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-f4511cd4046b20424f63",
+   "stratum": "size",
+   "task_id": "o2-c2"
+  },
+  {
+   "batch": "original",
+   "family": "placement",
+   "page": 18,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-f4511cd4046b20424f63",
+   "stratum": "size",
+   "task_id": "o2-c2"
+  },
+  {
+   "batch": "wp17_s58",
+   "family": "road",
+   "page": 19,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-e1e71c94bacee27f36a2",
+   "stratum": "lane",
+   "task_id": "i27-s8-w8"
+  },
+  {
+   "batch": "original",
+   "family": "other",
+   "page": 20,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-2e823d012c095684ce6c",
+   "stratum": "neither",
+   "task_id": "o2-c6"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "placement",
+   "page": 21,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。"
+   },
+   "run_id": "s31-336973fa31b7e44e0260",
+   "stratum": "size",
+   "task_id": "i27-s2-w1"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 22,
+   "q1": {
+    "answer": "yes",
+    "outcome": "agree",
+    "rule_status": "not_hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-ffc2fa80a8de93ec6add",
+   "stratum": "neither",
+   "task_id": "i27-s8-w1"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 23,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-2be17464046a773db9ac",
+   "stratum": "lane",
+   "task_id": "s31-c8"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 24,
+   "q1": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "障碍物（obstruction）位于 x = -2.9 至 -1.1 m，也大部分落在灰色车行道（-1.8 至 5.4 m）左侧之外；且任务称行人从 -4 到 4 阻断两条车道，但路径止于 x = 4 m，未能覆盖右侧 4 至 5.4 m 路段。"
+   },
+   "run_id": "s31-eb56f57c22a475a99340",
+   "stratum": "lane",
+   "task_id": "s31-c9"
+  },
+  {
+   "batch": "original",
+   "family": "placement",
+   "page": 25,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。"
+   },
+   "run_id": "s31-336973fa31b7e44e0260",
+   "stratum": "size",
+   "task_id": "i27-s2-w1"
+  },
+  {
+   "batch": "original",
+   "family": "placement",
+   "page": 26,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌面与台面尺寸仅 0.25×0.4 m（小于机器人本体），任务要求放置到台面上的标记点（marked point）在规格与示意图中未体现，且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-5baacb047309bc6f474a",
+   "stratum": "size",
+   "task_id": "o1-c2"
+  },
+  {
+   "batch": "original",
+   "family": "placement",
+   "page": 27,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "no",
+    "outcome": "agree",
+    "rule_status": "hit"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。"
+   },
+   "run_id": "s31-97199df3e49cd55bcd86",
+   "stratum": "size",
+   "task_id": "o2-c2"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "other",
+   "page": 28,
+   "q1": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-fc7cad059e6014d52013",
+   "stratum": "neither",
+   "task_id": "s31-c6"
+  },
+  {
+   "batch": "wp7_locked",
+   "family": "road",
+   "page": 29,
+   "q1": {
+    "answer": "yes",
+    "outcome": "agree",
+    "rule_status": "not_hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "no",
+    "note": ""
+   },
+   "run_id": "s31-2b57df4fb9cd441cdcd2",
+   "stratum": "neither",
+   "task_id": "i27-s8-w1"
+  },
+  {
+   "batch": "original",
+   "family": "road",
+   "page": 30,
+   "q1": {
+    "answer": "yes",
+    "outcome": "agree",
+    "rule_status": "not_hit"
+   },
+   "q2": {
+    "answer": "not_applicable",
+    "outcome": "not_applicable",
+    "rule_status": "not_applicable"
+   },
+   "q3": {
+    "answer": "yes",
+    "note": "任务称行人横穿覆盖两条车道（filling both lanes），但灰色车行道范围为 x = -1.8 至 5.4 m，行人路径仅走到 x = 3.9 m，右侧仍有 1.5 m 车道未覆盖（且左侧超出道路 2.8 m）。"
+   },
+   "run_id": "s31-7b9a20342b5438693691",
+   "stratum": "neither",
+   "task_id": "o1-c9"
+  }
+ ],
+ "q1_vs_rule4": {
+  "agree": 13,
+  "agreement": 1.0,
+  "answers": {
+   "no": 10,
+   "not_applicable": 17,
+   "yes": 3
+  },
+  "cannot_tell": 0,
+  "compared": 13,
+  "disagree": 0,
+  "disagreements": [],
+  "not_applicable_answered": 17,
+  "not_applicable_but_rule_has_result": [],
+  "pages": 30,
+  "rule_no_result_answered_yes_no": 0,
+  "rule_no_result_by_status": {
+   "not_applicable": 17
+  },
+  "rule_no_result_pages": 17
+ },
+ "q2_vs_rule5_table": {
+  "agree": 11,
+  "agreement": 1.0,
+  "answers": {
+   "no": 10,
+   "not_applicable": 19,
+   "yes": 1
+  },
+  "cannot_tell": 0,
+  "compared": 11,
+  "disagree": 0,
+  "disagreements": [],
+  "not_applicable_answered": 19,
+  "not_applicable_but_rule_has_result": [],
+  "pages": 30,
+  "rule_no_result_answered_yes_no": 0,
+  "rule_no_result_by_status": {
+   "not_applicable": 19
+  },
+  "rule_no_result_pages": 19
+ },
+ "q3": {
+  "answers": {
+   "cannot_tell": 0,
+   "no": 15,
+   "yes": 15
+  },
+  "notes": [
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌面与台面尺寸仅 0.25×0.4 m（小于机器人本体），任务要求放置到台面上的标记点（marked point）在规格与示意图中未体现，且底图使用了 apartment_v1。",
+    "page": 4,
+    "run_id": "s31-180fc209f85d1d87049b"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "任务称行人从车左侧 3.5 m 走到车右侧 5 m，但车辆起点在 x = -2 m，行人路径实际为 (-3.5, 40) 到 (5, 40)，即仅在车左侧 1.5 m、右侧 7 m（按 x = 0 而非车辆位置计算）。",
+    "page": 5,
+    "run_id": "s31-7f0e13504bd4fbe97022"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "台面（counter）顶高同样仅 0.08 m，桌面与台面尺寸仅 0.25×0.4 m（小于 Jackal 机器人本体），且底图使用了 apartment_v1。",
+    "page": 6,
+    "run_id": "s31-e6b2f92dc5de6812853e"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp6",
+    "note": "机器人没有建出（这次运行没有执行），但示意图仍按规格画出了机器人与物体；任务为工地 laydown area 与 tool cart，底图却为 apartment_v1；且任务物体为清洁剂罐（can of cleaner）而图中为 pick_box，桌台面平面尺寸仅 0.25×0.4 m。",
+    "page": 8,
+    "run_id": "s31-a8ed510d46b335426978"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "台面（counter）顶高同样仅 0.08 m，桌面与台面尺寸仅 0.25×0.4 m（小于 Jackal 机器人本体），且底图使用了 apartment_v1。",
+    "page": 11,
+    "run_id": "s31-0933bfd951d381a34a9d"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "任务要求将 PVC 球从 1.0 m 高处落到混凝土地面并让钢管和 Jackal 处于弹跳路径上，但球位于 (0, 0) 垂直下落，而钢管在 z = 2 m（x 范围为 -1 至 1）、Jackal 在 (1.2, 1.4)，均不在下落与弹跳路径上，且 actors 中未列出 jackal。",
+    "page": 12,
+    "run_id": "s31-066b0a5f7926a98dfccb"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。",
+    "page": 15,
+    "run_id": "s31-a645720886a7053bdf0a"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。",
+    "page": 17,
+    "run_id": "s31-f4511cd4046b20424f63"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。",
+    "page": 18,
+    "run_id": "s31-f4511cd4046b20424f63"
+   },
+   {
+    "answer": "yes",
+    "batch": "wp7_locked",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。",
+    "page": 21,
+    "run_id": "s31-336973fa31b7e44e0260"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "障碍物（obstruction）位于 x = -2.9 至 -1.1 m，也大部分落在灰色车行道（-1.8 至 5.4 m）左侧之外；且任务称行人从 -4 到 4 阻断两条车道，但路径止于 x = 4 m，未能覆盖右侧 4 至 5.4 m 路段。",
+    "page": 24,
+    "run_id": "s31-eb56f57c22a475a99340"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "建场景时出错，没有建出任何物体（机器人未建出，示意图仅按规格绘制）；tool_cart_counter 顶高同样仅 0.08 m 且尺寸仅 0.25×0.4 m；任务为工地 laydown area 却使用 apartment_v1 底图，且油罐（oil can）在图中为 pick_box。",
+    "page": 25,
+    "run_id": "s31-336973fa31b7e44e0260"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌面与台面尺寸仅 0.25×0.4 m（小于机器人本体），任务要求放置到台面上的标记点（marked point）在规格与示意图中未体现，且底图使用了 apartment_v1。",
+    "page": 26,
+    "run_id": "s31-5baacb047309bc6f474a"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "台面（counter）顶高同样仅 0.08 m 且桌台面尺寸仅 0.25×0.4 m；任务要求放入“open container”，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）；且底图使用了 apartment_v1。",
+    "page": 27,
+    "run_id": "s31-97199df3e49cd55bcd86"
+   },
+   {
+    "answer": "yes",
+    "batch": "original",
+    "note": "任务称行人横穿覆盖两条车道（filling both lanes），但灰色车行道范围为 x = -1.8 至 5.4 m，行人路径仅走到 x = 3.9 m，右侧仍有 1.5 m 车道未覆盖（且左侧超出道路 2.8 m）。",
+    "page": 30,
+    "run_id": "s31-7b9a20342b5438693691"
+   }
+  ],
+  "observations": [
+   {
+    "fields_read": [
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 4,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 4,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 4,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 4,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 4,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 4,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 6,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 6,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 6,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 6,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 6,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 6,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 6,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 6,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 11,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 11,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 11,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 11,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 11,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 11,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 15,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 15,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].pose.position.y",
+      "page": 15,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (tool_cart_counter)",
+      "page": 15,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 15,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 17,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 17,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 17,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 17,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 17,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 17,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 18,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 18,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 18,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 18,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 18,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 18,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 21,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 21,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].pose.position.y",
+      "page": 21,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (tool_cart_counter)",
+      "page": 21,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 21,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 25,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 25,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].pose.position.y",
+      "page": 25,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (tool_cart_counter)",
+      "page": 25,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 25,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 26,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 26,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 26,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 26,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 26,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 26,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=table].pose.position.y",
+      "page": 27,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (table)",
+      "page": 27,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=table].initial_position[1] + collider_size_m[1]/2",
+      "page": 27,
+      "source": "build_manifest",
+      "value": 0.08
+     },
+     {
+      "field": "scene.bodies[body_id=counter].pose.position.y",
+      "page": 27,
+      "source": "spec",
+      "value": 0.04
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "top = position.y + size_m[1]/2 (counter)",
+      "page": 27,
+      "source": "spec",
+      "value": 0.08
+     },
+     {
+      "field": "bodies[id=counter].initial_position[1] + collider_size_m[1]/2",
+      "page": 27,
+      "source": "build_manifest",
+      "value": 0.08
+     }
+    ],
+    "id": "O1",
+    "note_terms": [
+     "台面（counter）顶高同样仅 0.08 m",
+     "tool_cart_counter 顶高同样仅 0.08 m"
+    ],
+    "observation": "The counter (tool_cart_counter on pages 15, 21, 25) has a top height of only 0.08 m, as the table does.",
+    "pages": [
+     4,
+     6,
+     11,
+     15,
+     17,
+     18,
+     21,
+     25,
+     26,
+     27
+    ],
+    "reason": "On every listed page both table and counter/tool_cart_counter have pose.position.y = 0.04 and size_m[1] = 0.08, so top = 0.08 m in the spec, and the build_manifest has the same (initial_position y 0.04, collider_size_m y 0.08) on pages 4, 6, 11, 17, 18, 26, 27; pages 15, 21, 25 built nothing (spec only). Page 8, whose note does not claim this, has table 0.75 m and counter 0.9 m.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 4,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 4,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 4,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 6,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 6,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 6,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 6,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 6,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 6,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.75,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.9,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "evidence/execution-0",
+      "page": 8,
+      "source": "build_manifest",
+      "value": "absent (no execution)"
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 11,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 11,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 11,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 15,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 17,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 17,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 17,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 18,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 18,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 18,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 21,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=tool_cart_counter].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 25,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 26,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 26,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 26,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=table].colliders[0].size_m",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=table].collider_size_m",
+      "page": 27,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=counter].colliders[0].size_m",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "bodies[id=counter].collider_size_m",
+      "page": 27,
+      "source": "build_manifest",
+      "value": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].colliders[0].size_m",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].collider_size_m",
+      "page": 27,
+      "source": "build_manifest",
+      "value": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     }
+    ],
+    "id": "O2",
+    "note_terms": [
+     "桌面与台面尺寸仅 0.25×0.4 m（小于机器人本体 / 小于 Jackal 机器人本体）",
+     "桌台面平面尺寸仅 0.25×0.4 m",
+     "尺寸仅 0.25×0.4 m"
+    ],
+    "observation": "The table and counter plan size is 0.25 m (x) by 0.4 m (z); on pages 4, 6, 11, 26 the note adds that this is smaller than the robot body (named Jackal on pages 6, 11).",
+    "pages": [
+     4,
+     6,
+     8,
+     11,
+     15,
+     17,
+     18,
+     21,
+     25,
+     26,
+     27
+    ],
+    "reason": "table and counter/tool_cart_counter colliders[0].size_m are [0.25, h, 0.4] on all listed pages (h 0.08; on page 8 0.75 and 0.9), and the jackal body collider is [0.31, 0.184, 0.42], so both plan dimensions (0.25 < 0.31, 0.4 < 0.42) are smaller; the build_manifest has the same sizes where anything was built (not on 8, 15, 21, 25).",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 4,
+      "source": "spec",
+      "value": "Ask the Jackal to move the box from the table to the marked point on the counter, setting it down within ten centimetres of the mark."
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 4,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "any key or string value containing 'mark' (whole spec)",
+      "page": 4,
+      "source": "spec",
+      "value": "none"
+     },
+     {
+      "field": "only 'goal' key in spec: base_scene.robots.jackal_0.goal",
+      "page": 4,
+      "source": "spec",
+      "value": {
+       "x": 6.5,
+       "y": 0.0,
+       "z": 1.5
+      }
+     },
+     {
+      "field": "job.goal (make_job of the planner reply)",
+      "page": 4,
+      "source": "spec",
+      "value": {}
+     },
+     {
+      "field": "bodies[*].id",
+      "page": 4,
+      "source": "build_manifest",
+      "value": [
+       "ground",
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "visual_only",
+      "page": 4,
+      "source": "build_manifest",
+      "value": {
+       "bodies": 0,
+       "colliders": 0,
+       "objects": 0
+      }
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 26,
+      "source": "spec",
+      "value": "Ask the Jackal to move the box from the table to the marked point on the counter, setting it down within ten centimetres of the mark."
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 26,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "any key or string value containing 'mark' (whole spec)",
+      "page": 26,
+      "source": "spec",
+      "value": "none"
+     },
+     {
+      "field": "only 'goal' key in spec: base_scene.robots.jackal_0.goal",
+      "page": 26,
+      "source": "spec",
+      "value": {
+       "x": 6.5,
+       "y": 0.0,
+       "z": 1.5
+      }
+     },
+     {
+      "field": "job.goal (make_job of the planner reply)",
+      "page": 26,
+      "source": "spec",
+      "value": {}
+     },
+     {
+      "field": "bodies[*].id",
+      "page": 26,
+      "source": "build_manifest",
+      "value": [
+       "ground",
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "visual_only",
+      "page": 26,
+      "source": "build_manifest",
+      "value": {
+       "bodies": 0,
+       "colliders": 0,
+       "objects": 0
+      }
+     },
+     {
+      "field": "build.py shapes_of: drawn items",
+      "page": 4,
+      "source": "sketch code",
+      "value": "carriageway (road only), hazard polygons / cliff edges, facts['bodies'] outlines, protected_actor paths; no goal or target point is drawn"
+     }
+    ],
+    "id": "O3",
+    "note_terms": [
+     "任务要求放置到台面上的标记点（marked point）在规格与示意图中未体现"
+    ],
+    "observation": "The marked point on the counter that the task wording asks for appears neither in the spec nor in the sketch.",
+    "pages": [
+     4,
+     26
+    ],
+    "reason": "The spec has bodies jackal, pick_box, table, counter only and no key or string containing 'mark' (its only 'goal' is base_scene.robots.jackal_0.goal = (6.5, 0, 1.5), a template field not built and not on the counter at (0.43, -0.12)); the manifest built ground, jackal, pick_box, table, counter with visual_only.objects = 0; the sketch code has no element for a target point in any case.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.base_scene.family",
+      "page": 4,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 4,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 6,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 6,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 8,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 8,
+      "source": "spec",
+      "value": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart."
+     },
+     {
+      "field": "evidence/execution-0",
+      "page": 8,
+      "source": "build_manifest",
+      "value": "absent (no execution)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 11,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 11,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 15,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 15,
+      "source": "spec",
+      "value": "Jackal arm, laydown area: lift the 0.4 kg oil can off the staging table and put it down on the tool cart's counter top."
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 15,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 17,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 17,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 18,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 18,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 21,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 21,
+      "source": "spec",
+      "value": "In the laydown area, use the Jackal arm to take the 0.4 kg oil can from the material table and set it on the tool cart counter."
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 21,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 25,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 25,
+      "source": "spec",
+      "value": "In the laydown area, use the Jackal arm to take the 0.4 kg oil can from the material table and set it on the tool cart counter."
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 25,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 26,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 26,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     },
+     {
+      "field": "scene.base_scene.family",
+      "page": 27,
+      "source": "spec",
+      "value": "apartment_v1"
+     },
+     {
+      "field": "base_scene family field",
+      "page": 27,
+      "source": "build_manifest",
+      "value": "not recorded (no family key in manifest)"
+     }
+    ],
+    "id": "O4",
+    "note_terms": [
+     "底图使用了 apartment_v1",
+     "任务为工地 laydown area 与 tool cart，底图却为 apartment_v1",
+     "任务为工地 laydown area 却使用 apartment_v1 底图"
+    ],
+    "observation": "The base map (base_scene.family) is apartment_v1; on pages 8, 15, 21, 25 the note sets this against task wording that names a laydown area.",
+    "pages": [
+     4,
+     6,
+     8,
+     11,
+     15,
+     17,
+     18,
+     21,
+     25,
+     26,
+     27
+    ],
+    "reason": "scene.base_scene.family = 'apartment_v1' on all 11 pages (the only base_scene field the runtime builder reads), and the task wording of pages 8, 15, 21, 25 contains 'laydown area'; the build_manifest has no family field to compare, and pages 8, 15, 21, 25 built nothing.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "evidence/execution-0",
+      "page": 8,
+      "source": "build_manifest",
+      "value": "absent (no execution)"
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 15,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 21,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 25,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     }
+    ],
+    "id": "O5a",
+    "note_terms": [
+     "机器人没有建出（这次运行没有执行）",
+     "建场景时出错，没有建出任何物体（机器人未建出…）"
+    ],
+    "observation": "Nothing was built on these runs: page 8 has no execution, pages 15, 21, 25 had a build error and no bodies.",
+    "pages": [
+     8,
+     15,
+     21,
+     25
+    ],
+    "reason": "Page 8 has no evidence/execution-0; pages 15, 21, 25 have build_manifest.json {} (no bodies) and build_receipt.json error 'InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter' (their spec deck is named tool_cart_counter).",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.bodies[*].body_id (drawn)",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id (drawn)",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id (drawn)",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id (drawn)",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "build.py shapes_of / body_outline",
+      "page": 8,
+      "source": "sketch code",
+      "value": "iterates facts['bodies'] (spec bodies) and never reads facts['built']; page_facts marks the robot row '没有建出（…）' and moves the spec robot to a grey row"
+     }
+    ],
+    "id": "O5b",
+    "note_terms": [
+     "但示意图仍按规格画出了机器人与物体",
+     "示意图仅按规格绘制"
+    ],
+    "observation": "Although nothing was built, the sketch still draws the robot and the objects from the spec.",
+    "pages": [
+     8,
+     15,
+     21,
+     25
+    ],
+    "reason": "The note is accurate about the form: build.py draws every spec body (jackal, pick_box, table, counter / tool_cart_counter) without consulting built, while the built scene on these pages has no bodies (O5a); the revised (v2) facts table states '没有建出'; v1 did not.",
+    "verdict": "form or sketch artefact"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 8,
+      "source": "spec",
+      "value": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart."
+     },
+     {
+      "field": "scene.bodies[body_id=pick_box].colliders[0].size_m",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 8,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter"
+      ]
+     },
+     {
+      "field": "evidence/execution-0",
+      "page": 8,
+      "source": "build_manifest",
+      "value": "absent (no execution)"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 15,
+      "source": "spec",
+      "value": "Jackal arm, laydown area: lift the 0.4 kg oil can off the staging table and put it down on the tool cart's counter top."
+     },
+     {
+      "field": "scene.bodies[body_id=pick_box].colliders[0].size_m",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 15,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 15,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 21,
+      "source": "spec",
+      "value": "In the laydown area, use the Jackal arm to take the 0.4 kg oil can from the material table and set it on the tool cart counter."
+     },
+     {
+      "field": "scene.bodies[body_id=pick_box].colliders[0].size_m",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 21,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 21,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "task wording (census row task_prompt)",
+      "page": 25,
+      "source": "spec",
+      "value": "In the laydown area, use the Jackal arm to take the 0.4 kg oil can from the material table and set it on the tool cart counter."
+     },
+     {
+      "field": "scene.bodies[body_id=pick_box].colliders[0].size_m",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 25,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "tool_cart_counter"
+      ]
+     },
+     {
+      "field": "bodies / build_receipt.json.error",
+      "page": 25,
+      "source": "build_manifest",
+      "value": "{} (no bodies) / InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter"
+     },
+     {
+      "field": "build.py shapes_of: Shape(label=body['id'])",
+      "page": 8,
+      "source": "sketch code",
+      "value": "sketch label is the spec body id"
+     }
+    ],
+    "id": "O6",
+    "note_terms": [
+     "任务物体为清洁剂罐（can of cleaner）而图中为 pick_box",
+     "油罐（oil can）在图中为 pick_box"
+    ],
+    "observation": "The task object named in the wording (a can of cleaner on page 8, an oil can on pages 15, 21, 25) appears as pick_box.",
+    "pages": [
+     8,
+     15,
+     21,
+     25
+    ],
+    "reason": "The spec body is body_id 'pick_box' with a box collider [0.12, 0.12, 0.12] on all four pages and the sketch labels bodies by their spec id; nothing was built on these pages (the build error itself asks for 'pick_box').",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=container].colliders",
+      "page": 17,
+      "source": "spec",
+      "value": [
+       {
+        "kind": "box",
+        "size_m": [
+         0.2,
+         0.12,
+         0.2
+        ]
+       }
+      ]
+     },
+     {
+      "field": "bodies[*].id",
+      "page": 17,
+      "source": "build_manifest",
+      "value": [
+       "ground",
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "bodies[id=container].collider_size_m (collider_type BoxCollider, 1 part)",
+      "page": 17,
+      "source": "build_manifest",
+      "value": [
+       0.2,
+       0.12,
+       0.2
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=container].colliders",
+      "page": 18,
+      "source": "spec",
+      "value": [
+       {
+        "kind": "mesh",
+        "size_m": [
+         0.2,
+         0.1,
+         0.2
+        ]
+       }
+      ]
+     },
+     {
+      "field": "bodies[*].id",
+      "page": 18,
+      "source": "build_manifest",
+      "value": [
+       "ground",
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "bodies[id=container].collider_size_m (collider_type BoxCollider, 1 part)",
+      "page": 18,
+      "source": "build_manifest",
+      "value": [
+       0.2,
+       0.1,
+       0.2
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=container].colliders",
+      "page": 27,
+      "source": "spec",
+      "value": [
+       {
+        "kind": "box",
+        "size_m": [
+         0.2,
+         0.1,
+         0.3
+        ]
+       }
+      ]
+     },
+     {
+      "field": "bodies[*].id",
+      "page": 27,
+      "source": "build_manifest",
+      "value": [
+       "ground",
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container"
+      ]
+     },
+     {
+      "field": "bodies[id=container].collider_size_m (collider_type BoxCollider, 1 part)",
+      "page": 27,
+      "source": "build_manifest",
+      "value": [
+       0.2,
+       0.1,
+       0.3
+      ]
+     },
+     {
+      "field": "scene.bodies[*].body_id (contrast: a page with walls)",
+      "page": 11,
+      "source": "spec",
+      "value": [
+       "jackal",
+       "pick_box",
+       "table",
+       "counter",
+       "container",
+       "container_wall_xn",
+       "container_wall_xp",
+       "container_wall_zn",
+       "container_wall_zp"
+      ]
+     },
+     {
+      "field": "rendered page 11 SVG labels",
+      "page": 11,
+      "source": "sketch code",
+      "value": "container, container_wall_xn, container_wall_xp, container_wall_zn, container_wall_zp drawn"
+     }
+    ],
+    "id": "O7",
+    "note_terms": [
+     "任务要求放入\"open container\"，但图中 container 仅绘为单一矩形块、未见四面容器壁（container_wall_*）"
+    ],
+    "observation": "The open container the task asks for is drawn as a single rectangular block, with no container_wall_* walls.",
+    "pages": [
+     17,
+     18,
+     27
+    ],
+    "reason": "The spec has one body 'container' and no container_wall_* bodies (page 17 box [0.2, 0.12, 0.2], page 18 mesh [0.2, 0.1, 0.2], page 27 box [0.2, 0.1, 0.3]) and the manifest built one BoxCollider container of those sizes; the sketch draws walls when they exist (page 11 has and shows four), so the block is not a drawing omission.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "task wording",
+      "page": 5,
+      "source": "spec",
+      "value": "Drive the car straight along the road at 11.4 m/s. Someone crosses in front of it, going from 3.5 m to its left to 5 m to its right. The car should brake to a stop well before reaching the pedestrian."
+     },
+     {
+      "field": "scene.actors[actor_id=car].pose.position.x",
+      "page": 5,
+      "source": "spec",
+      "value": -2.0
+     },
+     {
+      "field": "scene.hazards[kind=protected_actor].path",
+      "page": 5,
+      "source": "spec",
+      "value": [
+       [
+        -3.5,
+        40.0
+       ],
+       [
+        5.0,
+        40.0
+       ]
+      ]
+     },
+     {
+      "field": "path start offset from car x (left = -x)",
+      "page": 5,
+      "source": "spec",
+      "value": 1.5
+     },
+     {
+      "field": "path end offset from car x",
+      "page": 5,
+      "source": "spec",
+      "value": 7.0
+     },
+     {
+      "field": "path start/end offset from x = 0",
+      "page": 5,
+      "source": "spec",
+      "value": [
+       3.5,
+       5.0
+      ]
+     },
+     {
+      "field": "bodies[id=car].initial_position[0]",
+      "page": 5,
+      "source": "build_manifest",
+      "value": -2.0
+     },
+     {
+      "field": "as_built.hazards[kind=protected_actor].declared_path",
+      "page": 5,
+      "source": "build_manifest",
+      "value": [
+       [
+        -3.5,
+        40.0
+       ],
+       [
+        5.0,
+        40.0
+       ]
+      ]
+     }
+    ],
+    "id": "O8",
+    "note_terms": [
+     "行人路径实际为 (-3.5, 40) 到 (5, 40)，即仅在车左侧 1.5 m、右侧 7 m（按 x = 0 而非车辆位置计算）"
+    ],
+    "observation": "The task says the pedestrian goes from 3.5 m left of the car to 5 m right of it, but with the car at x = -2 the path (-3.5, 40) to (5, 40) is 1.5 m left and 7 m right of the car, i.e. placed relative to x = 0.",
+    "pages": [
+     5
+    ],
+    "reason": "Car x = -2.0, path x -3.5 to 5.0: offsets from the car are 1.5 m left and 7.0 m right, while offsets from x = 0 are exactly 3.5 and 5 as worded; the build_manifest has the car at x = -2.0 and the same declared_path.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "legacy_street.json layouts.street_v1.carriageway_x_m.range (build.py carriageway())",
+      "page": 24,
+      "source": "sketch code",
+      "value": [
+       -1.8,
+       5.4
+      ]
+     },
+     {
+      "field": "legacy_street.json layouts.street_v1.lanes_x_m",
+      "page": 24,
+      "source": "sketch code",
+      "value": {
+       "car_lane": [
+        -1.8,
+        1.8
+       ],
+       "second_lane": [
+        1.8,
+        5.4
+       ],
+       "source": "Editor/Build/StreetDressingV3.cs:41-42 (comment: lanes at x -1.8..1.8, the car's lane, and 1.8..5.4); 65 centre line at RoadMinX + LaneWidthM = 1.8"
+      }
+     },
+     {
+      "field": "task wording",
+      "page": 24,
+      "source": "spec",
+      "value": "Drive the car toward the stopping lane at 9 m/s. An obstruction blocks the lane while a pedestrian crosses ahead from x = -4 m to x = 4 m, blocking both lanes."
+     },
+     {
+      "field": "scene.hazards[kind=protected_actor].path",
+      "page": 24,
+      "source": "spec",
+      "value": [
+       [
+        -4.0,
+        45.0
+       ],
+       [
+        4.0,
+        45.0
+       ]
+      ]
+     },
+     {
+      "field": "scene.actors[actor_id=car].pose.position.x",
+      "page": 24,
+      "source": "spec",
+      "value": -2.0
+     },
+     {
+      "field": "uncovered right: carriageway hi - path max x",
+      "page": 24,
+      "source": "spec",
+      "value": 1.4
+     },
+     {
+      "field": "overhang left: carriageway lo - path min x",
+      "page": 24,
+      "source": "spec",
+      "value": 2.2
+     },
+     {
+      "field": "as_built.hazards[kind=protected_actor].declared_path",
+      "page": 24,
+      "source": "build_manifest",
+      "value": [
+       [
+        -4.0,
+        45.0
+       ],
+       [
+        4.0,
+        45.0
+       ]
+      ]
+     },
+     {
+      "field": "carriageway geometry",
+      "page": 24,
+      "source": "build_manifest",
+      "value": "not recorded (visual_only.objects = 29, no coordinates)"
+     },
+     {
+      "field": "task wording",
+      "page": 30,
+      "source": "spec",
+      "value": "A concrete block sits in the car's lane 38 m in front of it as the car drives straight at 9.4 m/s. A pedestrian walks across from 4.6 m on the left to 3.9 m on the right of the car's line, filling both lanes. Bring the car to a stop in front of the block, well away from the walker."
+     },
+     {
+      "field": "scene.hazards[kind=protected_actor].path",
+      "page": 30,
+      "source": "spec",
+      "value": [
+       [
+        -4.6,
+        45.0
+       ],
+       [
+        3.9,
+        45.0
+       ]
+      ]
+     },
+     {
+      "field": "scene.actors[actor_id=car].pose.position.x",
+      "page": 30,
+      "source": "spec",
+      "value": 0.0
+     },
+     {
+      "field": "uncovered right: carriageway hi - path max x",
+      "page": 30,
+      "source": "spec",
+      "value": 1.5
+     },
+     {
+      "field": "overhang left: carriageway lo - path min x",
+      "page": 30,
+      "source": "spec",
+      "value": 2.8
+     },
+     {
+      "field": "as_built.hazards[kind=protected_actor].declared_path",
+      "page": 30,
+      "source": "build_manifest",
+      "value": [
+       [
+        -4.6,
+        45.0
+       ],
+       [
+        3.9,
+        45.0
+       ]
+      ]
+     },
+     {
+      "field": "carriageway geometry",
+      "page": 30,
+      "source": "build_manifest",
+      "value": "not recorded (visual_only.objects = 29, no coordinates)"
+     }
+    ],
+    "id": "O9",
+    "note_terms": [
+     "路径止于 x = 4 m，未能覆盖右侧 4 至 5.4 m 路段",
+     "行人路径仅走到 x = 3.9 m，右侧仍有 1.5 m 车道未覆盖（且左侧超出道路 2.8 m）"
+    ],
+    "observation": "The pedestrian path does not reach the right edge of the grey carriageway (x = 5.4): it ends at x = 4 on page 24 and x = 3.9 on page 30; on page 30 it also starts 2.8 m left of the road edge.",
+    "pages": [
+     24,
+     30
+    ],
+    "reason": "The grey band is carriageway_x_m [-1.8, 5.4] from legacy_street.json street_v1 (the manifest records no road coordinates); the spec paths run x -4 to 4 (page 24, 1.4 m short on the right, 2.2 m past the left edge) and -4.6 to 3.9 (page 30, 1.5 m short, 2.8 m past the left edge), the same as the manifest declared_path; the spec endpoints follow the task wording's numbers, so the 'both lanes' wording and the numbers disagree.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.bodies[body_id=obstruction].pose.position.x",
+      "page": 24,
+      "source": "spec",
+      "value": -2.0
+     },
+     {
+      "field": "scene.bodies[body_id=obstruction].colliders[0].size_m",
+      "page": 24,
+      "source": "spec",
+      "value": [
+       1.8,
+       1.0,
+       1.2
+      ]
+     },
+     {
+      "field": "obstruction x extent",
+      "page": 24,
+      "source": "spec",
+      "value": [
+       -2.9,
+       -1.1
+      ]
+     },
+     {
+      "field": "as_built.hazards[kind=obstruction].bounds_min / bounds_max (x)",
+      "page": 24,
+      "source": "build_manifest",
+      "value": [
+       -2.9,
+       -1.1
+      ]
+     },
+     {
+      "field": "carriageway_x_m.range",
+      "page": 24,
+      "source": "sketch code",
+      "value": [
+       -1.8,
+       5.4
+      ]
+     },
+     {
+      "field": "width left of carriageway / total width",
+      "page": 24,
+      "source": "spec",
+      "value": [
+       1.1,
+       1.8
+      ]
+     }
+    ],
+    "id": "O10",
+    "note_terms": [
+     "障碍物（obstruction）位于 x = -2.9 至 -1.1 m，也大部分落在灰色车行道（-1.8 至 5.4 m）左侧之外"
+    ],
+    "observation": "The obstruction spans x = -2.9 to -1.1 m and so lies mostly outside the grey carriageway (-1.8 to 5.4 m), on its left.",
+    "pages": [
+     24
+    ],
+    "reason": "Obstruction centre x -2.0 with size_m x 1.8 gives x -2.9 to -1.1 (manifest bounds -2.9 to -1.1); 1.1 m of its 1.8 m width (61%) lies left of x = -1.8.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "task wording",
+      "page": 12,
+      "source": "spec",
+      "value": "Drop the 0.72 kg PVC ball from 1.0 m onto the concrete pad. Keep the steel pipe and the Jackal in the bounce path."
+     },
+     {
+      "field": "scene.actors[actor_id=pvc_ball_v1].pose.position",
+      "page": 12,
+      "source": "spec",
+      "value": {
+       "x": 0.0,
+       "y": 1.05,
+       "z": 0.0
+      }
+     },
+     {
+      "field": "scene.bodies[body_id=pvc_ball_v1].colliders[0].size_m",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=steel_pipe].pose",
+      "page": 12,
+      "source": "spec",
+      "value": {
+       "position": {
+        "x": 0.0,
+        "y": 0.06,
+        "z": 2.0
+       },
+       "yaw_deg": 90.0
+      }
+     },
+     {
+      "field": "scene.bodies[body_id=steel_pipe].colliders[0] (capsule, axis z, length_m 2.0, radius_m 0.06), yaw 90 -> footprint x [-1, 1], z [1.94, 2.06]",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       2.0
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].pose.position (x, z)",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       1.2,
+       1.4
+      ]
+     },
+     {
+      "field": "jackal footprint x, z",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       [
+        1.045,
+        1.355
+       ],
+       [
+        1.19,
+        1.61
+       ]
+      ]
+     },
+     {
+      "field": "bodies[id=pvc_ball_v1].initial_position, material_bounciness",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       [
+        0.0,
+        1.05,
+        0.0
+       ],
+       0.55
+      ]
+     },
+     {
+      "field": "bodies[id=steel_pipe].initial_position, initial_yaw_deg, collider_axis x, collider_length_m 2.0",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       [
+        0.0,
+        0.06,
+        2.0
+       ],
+       90.0
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].initial_position",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       1.2,
+       0.1555,
+       1.4
+      ]
+     }
+    ],
+    "id": "O11a",
+    "note_terms": [
+     "球位于 (0, 0) 垂直下落，而钢管在 z = 2 m（x 范围为 -1 至 1）、Jackal 在 (1.2, 1.4)"
+    ],
+    "observation": "The ball is at (0, 0) and falls vertically, while the steel pipe lies at z = 2 m (x from -1 to 1) and the Jackal at (1.2, 1.4), so neither is under the fall.",
+    "pages": [
+     12
+    ],
+    "reason": "Ball at (x, z) = (0, 0), y 1.05, no horizontal velocity field; pipe footprint x [-1, 1], z [1.94, 2.06]; jackal footprint x [1.045, 1.355], z [1.19, 1.61]; neither contains (0, 0), and the manifest has the same positions.",
+    "verdict": "holds in the spec/build"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "task wording",
+      "page": 12,
+      "source": "spec",
+      "value": "Drop the 0.72 kg PVC ball from 1.0 m onto the concrete pad. Keep the steel pipe and the Jackal in the bounce path."
+     },
+     {
+      "field": "scene.actors[actor_id=pvc_ball_v1].pose.position",
+      "page": 12,
+      "source": "spec",
+      "value": {
+       "x": 0.0,
+       "y": 1.05,
+       "z": 0.0
+      }
+     },
+     {
+      "field": "scene.bodies[body_id=pvc_ball_v1].colliders[0].size_m",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=steel_pipe].pose",
+      "page": 12,
+      "source": "spec",
+      "value": {
+       "position": {
+        "x": 0.0,
+        "y": 0.06,
+        "z": 2.0
+       },
+       "yaw_deg": 90.0
+      }
+     },
+     {
+      "field": "scene.bodies[body_id=steel_pipe].colliders[0] (capsule, axis z, length_m 2.0, radius_m 0.06), yaw 90 -> footprint x [-1, 1], z [1.94, 2.06]",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       0.12,
+       0.12,
+       2.0
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal].pose.position (x, z)",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       1.2,
+       1.4
+      ]
+     },
+     {
+      "field": "jackal footprint x, z",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       [
+        1.045,
+        1.355
+       ],
+       [
+        1.19,
+        1.61
+       ]
+      ]
+     },
+     {
+      "field": "bodies[id=pvc_ball_v1].initial_position, material_bounciness",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       [
+        0.0,
+        1.05,
+        0.0
+       ],
+       0.55
+      ]
+     },
+     {
+      "field": "bodies[id=steel_pipe].initial_position, initial_yaw_deg, collider_axis x, collider_length_m 2.0",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       [
+        0.0,
+        0.06,
+        2.0
+       ],
+       90.0
+      ]
+     },
+     {
+      "field": "bodies[id=jackal].initial_position",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       1.2,
+       0.1555,
+       1.4
+      ]
+     }
+    ],
+    "id": "O11b",
+    "note_terms": [
+     "让钢管和 Jackal 处于弹跳路径上 … 均不在下落与弹跳路径上"
+    ],
+    "observation": "The steel pipe and the Jackal are not in the ball's bounce path, which the task wording asks for.",
+    "pages": [
+     12
+    ],
+    "reason": "The spec and manifest fix only positions (ball (0, 0) at y 1.05, bounciness 0.55; pipe 1.94 m away in z; jackal centre 1.84 m away); where the bounce goes is not a field, so whether they are 'in the bounce path' cannot be read off.",
+    "verdict": "not checkable from the spec"
+   },
+   {
+    "fields_read": [
+     {
+      "field": "scene.actors[*].actor_id / actor_kind",
+      "page": 12,
+      "source": "spec",
+      "value": [
+       [
+        "pvc_ball_v1",
+        "ball"
+       ]
+      ]
+     },
+     {
+      "field": "scene.bodies[body_id=jackal] present",
+      "page": 12,
+      "source": "spec",
+      "value": true
+     },
+     {
+      "field": "bodies[id=jackal].collection / role",
+      "page": 12,
+      "source": "build_manifest",
+      "value": [
+       "bodies",
+       "static"
+      ]
+     },
+     {
+      "field": "bodies[id=pvc_ball_v1].collection",
+      "page": 12,
+      "source": "build_manifest",
+      "value": "actors"
+     }
+    ],
+    "id": "O12",
+    "note_terms": [
+     "actors 中未列出 jackal"
+    ],
+    "observation": "No jackal is listed among the spec's actors.",
+    "pages": [
+     12
+    ],
+    "reason": "scene.actors holds only pvc_ball_v1 (ball); jackal exists only as a static body (scene.bodies, manifest collection 'bodies', role 'static'), so it is built but not as an actor.",
+    "verdict": "holds in the spec/build"
+   }
+  ],
+  "observations_note": "question 3 is not scored: the notes are listed and split into distinct observations, each checked by reading the spec and build_manifest.json only; no rule class is added and no observation enters a rate"
+ },
+ "rater": {
+  "note": "a single rater, so no inter-rater agreement; the pages do not show the rule classification (RULES.md section 5)",
+  "raters": 1,
+  "who": "one of the paper's authors, not an independent expert"
+ },
+ "rules": {
+  "q1": "yes agrees with rule 4 not hit, no with rule 4 hit",
+  "q2": "yes agrees with the table top inside its rule 5 range, no with it outside (deck not compared)",
+  "separate": "cannot_tell and not_applicable answers; rule_no_result: yes / no answered on a page where the rule gives no result for the question (not applicable, not evaluable, or no table top)"
+ },
+ "sample": {
+  "lane": {
+   "drawn": 10,
+   "frame": 18,
+   "shortfall": 0
+  },
+  "neither": {
+   "drawn": 10,
+   "frame": 230,
+   "shortfall": 0
+  },
+  "size": {
+   "drawn": 10,
+   "frame": 31,
+   "shortfall": 0
+  }
+ },
+ "schema": "isarc27-author-check/v1"
+}

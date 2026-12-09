@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "rerun_id": "pilot-rerun-v1",
+  "pilot_id": "pilot-v1",
+  "decision": "D6",
+  "opt_in": "config/pilot_rerun_v1.json",
+  "rerun_opt_in_sha256": "8c76d3a96209792c1c4ca9506f30b400ad831387efc4fc989678546b9a09e17c",
+  "scope": {
+    "cases": ["heldout-01", "heldout-02", "heldout-03"],
+    "conditions": ["A", "D"],
+    "seeds": [11, 22, 33],
+    "runs": 18
+  },
+  "code_ref": "cb6e2c395a5cfb6fda890cd0730820ecff7ee986",
+  "changed_from_pilot_v1": "API key only; prompts, config/models.lock.json, config/runtime.lock.json and config/visual_gate_v1.json unchanged",
+  "run_dates": {
+    "first_run_started": "2026-11-01T21:39:55Z",
+    "first_result_recorded": "2026-11-01T21:54:02.946297Z",
+    "last_result_recorded": "2026-11-02T11:00:54.871471Z",
+    "pause": {
+      "from": "2026-11-02T05:17:57Z",
+      "to": "2026-11-02T07:04:45Z",
+      "reason": "all lanes paused by the user at a run boundary (after run 12); no run was interrupted"
+    }
+  },
+  "model": {
+    "provider": "deepseek",
+    "model_id": "deepseek-flash",
+    "alias_version_at_run_time": "DeepSeek-V4.1-Flash-1017",
+    "sources": [
+      {
+        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "viewed_at": ["2026-11-01T21:40:00Z", "2026-11-02T11:03:45Z"],
+        "quote": "It is now served by DeepSeek-V4.1-Flash-1017"
+      },
+      {
+        "url": "https://api-docs.deepseek.com/updates",
+        "viewed_at": ["2026-11-01T21:40:00Z", "2026-11-02T11:03:45Z"],
+        "quote": "DeepSeek-V4.1-Flash-1017 Update (2026-10-17): The API calling method and pricing remain unchanged - simply use deepseek-flash to access the latest model.",
+        "latest_entry": "2026-10-17; no later entry at either viewing"
+      }
+    ],
+    "pilot_v1_epochs": {
+      "phase_1": "blocks 0-10, last result 2026-10-16T19:11Z, before the 2026-10-17 update: DeepSeek-V4.1-Flash",
+      "phase_2": "blocks 11-29, first result 2026-10-18T05:28Z, after the update: probably DeepSeek-V4.1-Flash-1017",
+      "rerun": "same alias version as pilot-v1 phase 2 (DeepSeek-V4.1-Flash-1017); no newer version announced"
+    }
+  },
+  "spend": {
+    "inference_usd_total": 3.398054,
+    "source": "sum of ledger result.inference_usd over 18 rows",
+    "deepseek_balance_deducted_cny_approx": 14.50,
+    "deepseek_balance_source": "account balance read by the PM before and after the runs (CNY 62.66 at 2026-11-01T21:34Z, CNY 48.16 at 2026-11-02T11:05Z)"
+  }
+}

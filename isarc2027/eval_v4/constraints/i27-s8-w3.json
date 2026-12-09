@@ -1,0 +1,59 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s8-w3",
+  "text": "Run the delivery truck down the gravel haul road at a commanded 10 m/s. A pedestrian, a worker in a hard hat, crosses the road ahead; bring the truck to a safe stop before the protected gap.",
+  "text_sha256": "52a012cc3ba21d5ac8999e996c0696dbba748d5434be6221e9d5e6b736fa79e9",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "delivery truck"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "A pedestrian"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "crosses the road ahead"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "700b552afe66e7e7a3aa8be428ab59b270c977a59f08c969298b2456ed7cb247"
+}

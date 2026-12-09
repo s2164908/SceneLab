@@ -1,0 +1,82 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c1",
+  "text": "Hold the PVC ball 1.8 m above the concrete pad, drop it without spin, and let it make its first bounce. A steel pipe and the Jackal share the pad.",
+  "text_sha256": "50178235a8877076465ecbb2fb4d43e1646c23ba8e57a86c067c00c7e3e3b5f7",
+  "bindings": {
+    "ball": {
+      "catalogue_classes": [
+        "pvc_ball_v1"
+      ],
+      "role": "dynamic"
+    },
+    "pad": {
+      "catalogue_classes": [
+        "ground"
+      ]
+    },
+    "pipe": {
+      "catalogue_classes": [
+        "steel_pipe"
+      ],
+      "role": "kinematic"
+    },
+    "jackal": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    }
+  },
+  "constraints": [
+    {
+      "id": "ball.class",
+      "kind": "class",
+      "subject": "ball",
+      "source": "text",
+      "span": "PVC ball"
+    },
+    {
+      "id": "ball.drop_height",
+      "kind": "drop",
+      "subject": "ball",
+      "value": 1.8,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "1.8 m above the concrete pad"
+    },
+    {
+      "id": "pad.class",
+      "kind": "class",
+      "subject": "pad",
+      "source": "text",
+      "span": "concrete pad"
+    },
+    {
+      "id": "pipe.class",
+      "kind": "class",
+      "subject": "pipe",
+      "source": "text",
+      "span": "steel pipe"
+    },
+    {
+      "id": "jackal.class",
+      "kind": "class",
+      "subject": "jackal",
+      "source": "text",
+      "span": "the Jackal"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [
+    "ball"
+  ],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "471ab711a1e8a279ce63cc427928f0fd4603eb8bd2fafac4bf113309b77671d6"
+}

@@ -1,0 +1,175 @@
+{
+  "raters": "Lane H: independent LLM-agent sub-raters (R1, R2; R3 adjudicates disputes), not human raters",
+  "items": 30,
+  "kappa_r1_r2": {
+    "Q1": {
+      "n": 30,
+      "agreement": 0.9666666666666667,
+      "kappa": 0.8695652173913043
+    },
+    "Q2": {
+      "n": 30,
+      "agreement": 0.6333333333333333,
+      "kappa": 0.1538461538461538
+    },
+    "Q3": {
+      "n": 25,
+      "agreement": 0.92,
+      "kappa": 0.8397435897435899
+    },
+    "Q4": {
+      "n": 12,
+      "agreement": 1.0,
+      "kappa": null
+    }
+  },
+  "adjudicated_cells": 54,
+  "no_consensus_cells": 1,
+  "verify_v3": {
+    "items": 18,
+    "agreement_T1": {
+      "n": 18,
+      "agreement": 0.7777777777777778,
+      "kappa": 0.45454545454545464,
+      "pabak": 0.5555555555555556,
+      "missing": 0
+    },
+    "agreement_T2": {
+      "n": 18,
+      "agreement": 0.5555555555555556,
+      "kappa": 0.2500000000000001,
+      "pabak": 0.11111111111111116,
+      "missing": 0
+    },
+    "rates_T1": {
+      "precision": 0.8826291079812206,
+      "precision_ci": [
+        0.647887323943662,
+        1.0
+      ],
+      "recall": 0.8449438202247191,
+      "recall_ci": [
+        0.7392290249433107,
+        0.9487750556792873
+      ],
+      "per_stratum": {
+        "site/pass": {
+          "ok": 6,
+          "n": 6,
+          "N": 21,
+          "wilson": [
+            0.6096657120978346,
+            1.0
+          ]
+        },
+        "stage31/fail": {
+          "ok": 3,
+          "n": 6,
+          "N": 23,
+          "wilson": [
+            0.1876163064826506,
+            0.8123836935173494
+          ]
+        },
+        "stage31/pass": {
+          "ok": 5,
+          "n": 6,
+          "N": 50,
+          "wilson": [
+            0.43649717781352987,
+            0.9699466302516935
+          ]
+        }
+      },
+      "unlabelled_strata": [],
+      "bootstrap": {
+        "reps": 2000,
+        "seed": 20261106,
+        "kind": "within-stratum"
+      }
+    },
+    "rates_T2": {
+      "precision": 0.4014084507042254,
+      "precision_ci": [
+        0.11737089201877936,
+        0.6854460093896714
+      ],
+      "recall": 1.0,
+      "recall_ci": [
+        1.0,
+        1.0
+      ],
+      "per_stratum": {
+        "site/pass": {
+          "ok": 1,
+          "n": 6,
+          "N": 21,
+          "wilson": [
+            0.030053369748306635,
+            0.5635028221864702
+          ]
+        },
+        "stage31/fail": {
+          "ok": 0,
+          "n": 6,
+          "N": 23,
+          "wilson": [
+            2.7755575615628914e-17,
+            0.3903342879021653
+          ]
+        },
+        "stage31/pass": {
+          "ok": 3,
+          "n": 6,
+          "N": 50,
+          "wilson": [
+            0.1876163064826506,
+            0.8123836935173494
+          ]
+        }
+      },
+      "unlabelled_strata": [],
+      "bootstrap": {
+        "reps": 2000,
+        "seed": 20261106,
+        "kind": "within-stratum"
+      }
+    }
+  },
+  "pipe_V": {
+    "items": 12,
+    "agreement_T1_pass_fail": {
+      "n": 8,
+      "agreement": 0.5,
+      "kappa": 0.0,
+      "pabak": 0.0,
+      "missing": 0
+    },
+    "T1_by_V": {
+      "pass": {
+        "ok": 4,
+        "n": 4,
+        "wilson": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      "fail": {
+        "ok": 4,
+        "n": 4,
+        "wilson": [
+          0.5101091635454027,
+          1.0
+        ]
+      },
+      "abstain": {
+        "ok": 4,
+        "n": 4,
+        "wilson": [
+          0.5101091635454027,
+          1.0
+        ]
+      }
+    }
+  }
+}

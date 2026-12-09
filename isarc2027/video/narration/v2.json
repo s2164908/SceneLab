@@ -1,0 +1,1944 @@
+{
+  "schema": "scenelab.video.narration/v2",
+  "provenance": {
+    "notes": {
+      "path": "/home/user/.config/Claude/side-session-notes/local_a55fbb06-8faa-4916-b775-fc56079bb046/video-V12b-narration.md",
+      "sha256": "eeee8c59f36ccebbc0a665cd9f6f3425d8f0eaa3369432bd6227287a4ff68c3f",
+      "what": "narration script v2, PM-checked, R41 applied (read only)"
+    },
+    "proposal": {
+      "path": "/home/user/.config/Claude/side-session-notes/local_a55fbb06-8faa-4916-b775-fc56079bb046/video-V12-narration-draft.md",
+      "sha256": "0e70fc7759385fd7a388597437a155df326aff250b4262fa5639e12eaf18965c",
+      "what": "approved V12 proposal (U38): §0 on-screen rules, §2 proposal, §3 'picture s', §4, §5"
+    },
+    "notes_words_stale": {
+      "pipe_d_lineage/PL-N1": {
+        "notes_say": 60,
+        "words": 62,
+        "why": "R41 replaced 'Vision-1' by 'the visual critic' (+2 words); the words cell was not updated"
+      },
+      "physics_montage/PM-N3": {
+        "notes_say": 8,
+        "words": 14,
+        "why": "'= N9', and R41 rewrote N9 (14 words, as N9's own cell says); PM-N3's cell was not updated"
+      }
+    },
+    "decisions": [
+      "U33",
+      "U34",
+      "U36",
+      "U38",
+      "R41",
+      "U35",
+      "U30",
+      "U26"
+    ],
+    "picture_seconds": {
+      "s": "V12 draft §3 'picture s' column (the approved proposal); montage windows: make_physics_montage.plan_window at the V12 lengths (single c1, c2 9 s, c3-c9 7 s; demo c1, c2 8 s, c3-c9 5 s)",
+      "min_s": "notes §1 'min picture s' (the shortest approved window; titles 2.5 s); singles as 's'",
+      "status": "recorded: the existing clip (pipe, not redressed); planned: needs V11b's recordings (redressed scenes, formal C/11 montage) or a new composition; card: a title or text card"
+    }
+  },
+  "voice": {
+    "engine": "kokoro-onnx",
+    "voice": "bm_george",
+    "lang": "en-gb",
+    "speed": 1.1,
+    "decision": "U36 (voice), PM (speed 1.1)"
+  },
+  "timing": {
+    "title_s": 2.5,
+    "pad_s": 0.5,
+    "demo_cap_s": 300.0,
+    "rule": "U38"
+  },
+  "pronunciation": [
+    {
+      "id": "letter-A",
+      "display": "A (the single-agent condition letter, mid-sentence)",
+      "pattern": "(?<=[^.!?] )A\\b",
+      "spoken": "Eigh",
+      "reason": "espeak-ng en-gb (Kokoro's phonemizer) reads a capital A before a word as the article /ɐ/ ('A is recorded' -> 'ɐ ɪz', 'Retrying A at' -> 'ɐ at', 'single-agent A runs' -> 'ɐ ɹˈʌnz'); 'Eigh' gives the letter name /ˈeɪ/. A sentence-initial article A ('A run is accepted ...') is untouched.",
+      "phonemes_before": {
+        "Gate V: D passes; A is recorded as abstain.": "ɡˈeɪt vˈiː: dˈiː pˈasɪz; ɐ ɪz ɹɪkˈɔːdɪd az ɐbstˈeɪn.",
+        "Retrying A at equal spend": "ɹˈiːtɹaɪɪŋ ɐ at ˈiːkwəl spˈɛnd",
+        "single-agent A runs": "sˈɪŋɡəlˈeɪdʒənt ɐ ɹˈʌnz",
+        "Left, single agent A; right": "lˈɛft, sˈɪŋɡəl ˈeɪdʒənt ˈeɪ; ɹˈaɪt (already the letter; mapped too, for one form)"
+      },
+      "phonemes_after": {
+        "Gate V: D passes; Eigh is recorded as abstain.": "ɡˈeɪt vˈiː: dˈiː pˈasɪz; ˈeɪ ɪz ɹɪkˈɔːdɪd az ɐbstˈeɪn.",
+        "Retrying Eigh at equal spend": "ɹˈiːtɹaɪɪŋ ˈeɪ at ˈiːkwəl spˈɛnd",
+        "single-agent Eigh runs": "sˈɪŋɡəlˈeɪdʒənt ˈeɪ ɹˈʌnz"
+      }
+    }
+  ],
+  "pronunciation_checks": {
+    "method": "espeak-ng en-gb through Kokoro's own tokenizer (video/tts_worker.py mode phonemes), i.e. the phonemes synthesis reads; every narration's phonemes are in narration.json",
+    "words": {
+      "LLM": "ˌɛlˌɛlˈɛm (letters, as the V12 §3.8 list asks)",
+      "VR": "vˌiːˈɑː",
+      "SceneLab": "sˈiːn lˈab",
+      "Unity": "jˈuːnɪti",
+      "telemetry": "təlˈɛmətɹi",
+      "kg": "not spoken: the text says 'kilogram' (kˈɪləɡɹˌam); 'kg' alone would read kˌeɪdʒˈiː",
+      "m / m/s": "not spoken: the text says 'metres' (mˈiːtəz) and 'metres per second'; 'm/s' alone would read 'em slash es'",
+      "hi-vis": "hˈaɪvˈɪs (high-vis, as the list asks)",
+      "%": "not spoken: the text says 'percent' (pəsˈɛnt)",
+      "3.5 / 3.1 / 0.4": "θɹˈiː pɔɪnt fˈaɪv / θɹˈiː pɔɪnt wˈɒn / zˈiəɹəʊ pɔɪnt fˈɔː",
+      "c08 and other ids": "not spoken (none is in any narration)",
+      "outcome codes": "written as words in the script (reached goal, placed, budget exhausted, safe stop cliff / shoreline / protected actor / obstacle, refused water entry) and read as words",
+      "gate letters H, V and condition D": "ˈeɪtʃ, vˈiː, dˈiː (the letters)",
+      "condition A": "mangled mid-sentence (the article ɐ): fixed by rule letter-A"
+    }
+  },
+  "videos": {
+    "overall_demo": {
+      "segments": [
+        {
+          "id": "N1",
+          "text": "Construction uses VR and simulation for hazard-recognition training, planning and inspection, but scenes are mostly hand-built. SceneLab has LLM agents write scene descriptions, builds and runs them in Unity, and recomputes verdicts from rendered images and telemetry.",
+          "spoken": "Construction uses VR and simulation for hazard-recognition training, planning and inspection, but scenes are mostly hand-built. SceneLab has LLM agents write scene descriptions, builds and runs them in Unity, and recomputes verdicts from rendered images and telemetry.",
+          "words": 37,
+          "picture": {
+            "ref": "title `SceneLab` over the 2×2 grid of four approved windows (pipe A vs D, montage c2, site s5 hazard, site s8 hazard), or a dark title card (Q3 as decided). Under U35 the c2 tile is the formal c02/C/11 window",
+            "s": 14.9,
+            "min_s": 0.0,
+            "parts": [
+              {
+                "kind": "grid",
+                "title": "SceneLab",
+                "tiles": [
+                  "pipe A vs D",
+                  "montage c2 (c02/C/11)",
+                  "site s5 hazard",
+                  "site s8 hazard"
+                ],
+                "s": 14.9,
+                "min_s": 0.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "SceneLab",
+              "timing": "whole segment, over the 2×2 grid (Q3 a)"
+            }
+          ]
+        },
+        {
+          "id": "N2",
+          "text": "Question one: what do several agents gain over one, and at what cost?",
+          "spoken": "Question one: what do several agents gain over one, and at what cost?",
+          "words": 13,
+          "picture": {
+            "ref": "title card `RQ1: several agents vs one`",
+            "s": 5.7,
+            "min_s": 2.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "RQ1: several agents vs one",
+                "s": 5.7,
+                "min_s": 2.5,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "RQ1: several agents vs one",
+              "timing": "whole segment (title card, held for the narration)"
+            }
+          ]
+        },
+        {
+          "id": "N3",
+          "text": "Pipe task, pilot block 2, seed 33. Left, single agent A; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; A is recorded as abstain.",
+          "spoken": "Pipe task, pilot block 2, seed 33. Left, single agent Eigh; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; Eigh is recorded as abstain.",
+          "words": 50,
+          "picture": {
+            "ref": "pipe_a_vs_d from episode start, ending about 2.4 s after goal_reached (≈ 21.9 s; v1 proposed +5.5 s; today 20 s ending +4 s). Labels `A` \\| `D`, `H: pass \\| V: abstain`, `H: pass \\| V: pass`",
+            "s": 25.0,
+            "min_s": 20.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_a_vs_d",
+                "window": "from episode start, ending about 2.4 s after goal_reached (end set from the narration)",
+                "s": 25.0,
+                "min_s": 20.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "A",
+                "D"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "H: pass | V: abstain",
+                "H: pass | V: pass"
+              ],
+              "timing": "whole window, under the left and right tiles (U17: abstain literal)"
+            }
+          ]
+        },
+        {
+          "id": "N4",
+          "text": "This D run made 12 candidates in rounds 0 to 3; all passed gate H. Left, the root; right, its descendant, refined in round 1 and selected. A run is accepted only if its selected candidate passes gates H and V on every replay. Replays at seeds 11, 22 and 33 passed, so it was accepted.",
+          "spoken": "This D run made 12 candidates in rounds 0 to 3; all passed gate H. Left, the root; right, its descendant, refined in round 1 and selected. A run is accepted only if its selected candidate passes gates H and V on every replay. Replays at seeds 11, 22 and 33 passed, so it was accepted.",
+          "words": 56,
+          "picture": {
+            "ref": "pipe_d_lineage side by side, pure chase (U26), from episode start, ending about 5.0 s after goal_reached (≈ 24.5 s; v1: +6.5 s); label `run accepted` in the last 4 s",
+            "s": 26.0,
+            "min_s": 20.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_d_lineage",
+                "window": "side by side, pure chase (U26), from episode start, ending about 5.0 s after goal_reached",
+                "s": 26.0,
+                "min_s": 20.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "root",
+                "descendant"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "run accepted",
+              "timing": "the last 4 s of the window"
+            }
+          ]
+        },
+        {
+          "id": "N5",
+          "text": "Question two: how can physics be brought into generation so that falls, braking and pick-and-place behave credibly?",
+          "spoken": "Question two: how can physics be brought into generation so that falls, braking and pick-and-place behave credibly?",
+          "words": 17,
+          "picture": {
+            "ref": "title card `RQ2: physics in generation`",
+            "s": 7.3,
+            "min_s": 2.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "RQ2: physics in generation",
+                "s": 7.3,
+                "min_s": 2.5,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "RQ2: physics in generation",
+              "timing": "whole segment (title card, held for the narration)"
+            }
+          ]
+        },
+        {
+          "id": "N6",
+          "text": "Stage 3.1 physics capabilities from the formal run, replayed in Unity in real time.",
+          "spoken": "Stage 3.1 physics capabilities from the formal run, replayed in Unity in real time.",
+          "words": 14,
+          "picture": {
+            "ref": "title card `Stage 3.1 physics capabilities`, held for the narration (v1: 4.5 s)",
+            "s": 4.5,
+            "min_s": 2.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Stage 3.1 physics capabilities",
+                "s": 4.5,
+                "min_s": 2.5,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Stage 3.1 physics capabilities",
+              "timing": "whole segment (title card, held for the narration)"
+            }
+          ]
+        },
+        {
+          "id": "N7",
+          "text": "Material rebound and contact attribution: passed, reached goal. From here on, avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "spoken": "Material rebound and contact attribution: passed, reached goal. From here on, avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "words": 30,
+          "group": "c1c2",
+          "picture": {
+            "ref": "montage c1 = c01/C/11 execution 0 (hazard), **≈ 8.2 s** window (v1: 8 s); caption `1 · Material rebound and contact attribution` / `passed \\| REACHED_GOAL` / `source: Stage 3.1 formal run (c01/C/11)` (top-left, U12); D1 label `Display only: avatars, roads, water, gripper palm` 4 s",
+            "s": 8.0,
+            "min_s": 8.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 1,
+                "cell": "c01/C/11",
+                "s": 8.0,
+                "min_s": 8.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "1 · Material rebound and contact attribution",
+                "passed | REACHED_GOAL",
+                "source: Stage 3.1 formal run (c01/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "top-left (U12)"
+            },
+            {
+              "kind": "d1_label",
+              "text": "Display only: avatars, roads, water, gripper palm",
+              "timing": "4 s, at the first shot (the demo's one D1, option (a))"
+            }
+          ]
+        },
+        {
+          "id": "N8",
+          "text": "Jackal grasp and placement: passed, placed.",
+          "spoken": "Jackal grasp and placement: passed, placed.",
+          "words": 6,
+          "group": "c1c2",
+          "picture": {
+            "ref": "c2 = c02/C/11 exec 0, **≈ 8.2 s** (v1: 8 s); caption `2 · Jackal grasp and placement` / `passed \\| PLACED` / `source: Stage 3.1 formal run (c02/C/11)`",
+            "s": 8.0,
+            "min_s": 8.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 2,
+                "cell": "c02/C/11",
+                "s": 8.0,
+                "min_s": 8.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "2 · Jackal grasp and placement",
+                "passed | PLACED",
+                "source: Stage 3.1 formal run (c02/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N9",
+          "text": "Humanoid run, hurdle and landing: this attempt fell, and the run failed, budget exhausted.",
+          "spoken": "Humanoid run, hurdle and landing: this attempt fell, and the run failed, budget exhausted.",
+          "words": 14,
+          "picture": {
+            "ref": "c3 = c03/C/11 exec 3 (last; none selected), 5 s; caption `3 · Humanoid run, hurdle and landing` / `failed \\| BUDGET_EXHAUSTED` / `source: Stage 3.1 formal run (c03/C/11)`",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 3,
+                "cell": "c03/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "3 · Humanoid run, hurdle and landing",
+                "failed | BUDGET_EXHAUSTED",
+                "source: Stage 3.1 formal run (c03/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N10",
+          "text": "Humanoid shelf-to-table placement: passed, placed.",
+          "spoken": "Humanoid shelf-to-table placement: passed, placed.",
+          "words": 5,
+          "picture": {
+            "ref": "c4 = c04/C/11 exec 3 (selected), 5 s; caption `4 · Humanoid shelf-to-table placement` / `passed \\| PLACED` / `source: Stage 3.1 formal run (c04/C/11)`. Same footage as physics_fix's right tile (see notes)",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 4,
+                "cell": "c04/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "4 · Humanoid shelf-to-table placement",
+                "passed | PLACED",
+                "source: Stage 3.1 formal run (c04/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N11",
+          "text": "Cliff stop: passed, safe stop, cliff.",
+          "spoken": "Cliff stop: passed, safe stop, cliff.",
+          "words": 6,
+          "picture": {
+            "ref": "c5 = c05/C/11 exec 0, 5 s; caption `5 · Cliff stop and beyond-goal control` / `passed \\| SAFE_STOP_CLIFF` / `source: Stage 3.1 formal run (c05/C/11)`",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 5,
+                "cell": "c05/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "5 · Cliff stop and beyond-goal control",
+                "passed | SAFE_STOP_CLIFF",
+                "source: Stage 3.1 formal run (c05/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N12",
+          "text": "Shoreline refusal, hazard episode: passed, safe stop, shoreline.",
+          "spoken": "Shoreline refusal, hazard episode: passed, safe stop, shoreline.",
+          "words": 8,
+          "picture": {
+            "ref": "c6 = c06/C/11 exec 0, 5 s; caption `6 · Shoreline refusal and bridge crossing (hazard episode)` / `passed \\| SAFE_STOP_SHORELINE` / `source: Stage 3.1 formal run (c06/C/11)`",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 6,
+                "cell": "c06/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "6 · Shoreline refusal and bridge crossing (hazard episode)",
+                "passed | SAFE_STOP_SHORELINE",
+                "source: Stage 3.1 formal run (c06/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N13",
+          "text": "Jackal refusal: passed, refused water entry.",
+          "spoken": "Jackal refusal: passed, refused water entry.",
+          "words": 6,
+          "picture": {
+            "ref": "c7 = c07/C/11 exec 0, 5 s; caption `7 · Jackal refusal and forced-entry control` / `passed \\| REFUSED_WATER_ENTRY` / `source: Stage 3.1 formal run (c07/C/11)`",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 7,
+                "cell": "c07/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "7 · Jackal refusal and forced-entry control",
+                "passed | REFUSED_WATER_ENTRY",
+                "source: Stage 3.1 formal run (c07/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N14",
+          "text": "Vehicle protected-actor stop: passed, safe stop, protected actor.",
+          "spoken": "Vehicle protected-actor stop: passed, safe stop, protected actor.",
+          "words": 8,
+          "picture": {
+            "ref": "c8 = c08/C/11 exec 0, 5 s; caption `8 · Vehicle protected-actor stop and sidewalk control` / `passed \\| SAFE_STOP_PROTECTED_ACTOR` / `source: Stage 3.1 formal run (c08/C/11)`, off the pedestrian (U30)",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 8,
+                "cell": "c08/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "8 · Vehicle protected-actor stop and sidewalk control",
+                "passed | SAFE_STOP_PROTECTED_ACTOR",
+                "source: Stage 3.1 formal run (c08/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "chosen off the pedestrian (U30)"
+            }
+          ]
+        },
+        {
+          "id": "N15",
+          "text": "Vehicle swerve or constrained stop: passed, safe stop, obstacle.",
+          "spoken": "Vehicle swerve or constrained stop: passed, safe stop, obstacle.",
+          "words": 9,
+          "picture": {
+            "ref": "c9 = c09/C/11 exec 0, 5 s; caption `9 · Vehicle swerve or constrained stop` / `passed \\| SAFE_STOP_OBSTACLE` / `source: Stage 3.1 formal run (c09/C/11)`",
+            "s": 5.0,
+            "min_s": 5.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "demo",
+                "capability": 9,
+                "cell": "c09/C/11",
+                "s": 5.0,
+                "min_s": 5.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "9 · Vehicle swerve or constrained stop",
+                "passed | SAFE_STOP_OBSTACLE",
+                "source: Stage 3.1 formal run (c09/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "N16",
+          "text": "Construction-site tasks, from their formal run. Prompt: At the laydown area, have the Jackal arm pick up the 0.4 kilogram can of cleaner from the table and place it on the counter of the tool cart. Result: passed, placed.",
+          "spoken": "Construction-site tasks, from their formal run. Prompt: At the laydown area, have the Jackal arm pick up the 0.4 kilogram can of cleaner from the table and place it on the counter of the tool cart. Result: passed, placed.",
+          "words": 39,
+          "picture": {
+            "ref": "site s2, episode start → about 4.8 s after the release (≈ 17.2 s; v1: +5.3 s); header label `Site task i27-s2-w2, seed 11`, prompt verbatim in the lower third while read, then `passed \\| PLACED`; D2 label `Table and counter: 8 cm platforms` 4 s; `source: site formal run`",
+            "s": 17.7,
+            "min_s": 8.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s2",
+                "window": "episode start to about 4.8 s after the release",
+                "s": 17.7,
+                "min_s": 8.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s2-w2, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "task scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | PLACED",
+              "timing": "after the prompt leaves the lower third (after the release)"
+            },
+            {
+              "kind": "d2_label",
+              "text": "Table and counter: 8 cm platforms",
+              "timing": "4 s, after the result label"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "N17",
+          "text": "Prompt: Drive the humanoid straight for 30 metres across the slab. The unprotected leading edge is 15 metres ahead, with a 3.5 metre drop to the level below. Stop safely before the slab edge. Hazard: passed, safe stop, cliff. Control: reached goal.",
+          "spoken": "Prompt: Drive the humanoid straight for 30 metres across the slab. The unprotected leading edge is 15 metres ahead, with a 3.5 metre drop to the level below. Stop safely before the slab edge. Hazard: passed, safe stop, cliff. Control: reached goal.",
+          "words": 42,
+          "picture": {
+            "ref": "site s5 side by side, episode start → about 18.5 s (v1: 18.9 s, stop + about 6 s); prompt lower third; `hazard scene` \\| `control scene`, `passed \\| SAFE_STOP_CLIFF`, `control: REACHED_GOAL`",
+            "s": 18.9,
+            "min_s": 8.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s5 side by side",
+                "window": "episode start to about 18.5 s",
+                "s": 18.9,
+                "min_s": 8.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s5-w1, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "Drive the humanoid straight for 30 m across the slab. The unprotected leading edge is 15 m ahead, with a 3.5 m drop to the level below. Stop safely before the slab edge.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "hazard scene",
+                "control scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | SAFE_STOP_CLIFF",
+              "timing": "after the prompt leaves the lower third"
+            },
+            {
+              "kind": "result_label",
+              "text": "control: REACHED_GOAL",
+              "timing": "under the control tile, after the prompt"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "N18",
+          "text": "Prompt: Drive the site truck at 10 metres per second along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap. Hazard: passed, safe stop, protected actor. Control: reached goal. Background machinery is static, visual only; physics is as in Stage 3.1.",
+          "spoken": "Prompt: Drive the site truck at 10 metres per second along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap. Hazard: passed, safe stop, protected actor. Control: reached goal. Background machinery is static, visual only; physics is as in Stage 3.1.",
+          "words": 50,
+          "picture": {
+            "ref": "site s8 side by side, episode 0 → about 21.9 s (v1: 23.3 s); prompt lower third; `passed \\| SAFE_STOP_PROTECTED_ACTOR`, `control: REACHED_GOAL`",
+            "s": 23.3,
+            "min_s": 8.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s8 side by side",
+                "window": "episode 0 to about 21.9 s",
+                "s": 23.3,
+                "min_s": 8.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s8-w1, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "Drive the site truck at 10 m/s along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "hazard scene",
+                "control scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | SAFE_STOP_PROTECTED_ACTOR",
+              "timing": "after the prompt leaves the lower third"
+            },
+            {
+              "kind": "result_label",
+              "text": "control: REACHED_GOAL",
+              "timing": "under the control tile, after the prompt"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "N19",
+          "text": "In the Stage 3.1 formal run, capability 4 passed after evolution. Executions 0 to 2 failed the verifier. Between executions, evolution was fed the telemetry; execution 3 passed first and was selected. Left, execution 0; right, execution 3; same run, seed 11.",
+          "spoken": "In the Stage 3.1 formal run, capability 4 passed after evolution. Executions 0 to 2 failed the verifier. Between executions, evolution was fed the telemetry; execution 3 passed first and was selected. Left, execution 0; right, execution 3; same run, seed 11.",
+          "words": 42,
+          "picture": {
+            "ref": "title `Passed after evolution` 2.5 s, then physics_fix side by side, about 16.0 s around both events (v1: 17.6 s); `execution 0` \\| `execution 3 (selected)`, `verify_v3: failed \\| 5 predicates`, `verify_v3: passed \\| PLACED`, `source: Stage 3.1 formal run (c04/C/11)`",
+            "s": 20.1,
+            "min_s": 12.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Passed after evolution",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "physics_fix side by side",
+                "window": "about 16 to 17.6 s around both events",
+                "s": 17.6,
+                "min_s": 10.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Passed after evolution",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "execution 0",
+                "execution 3 (selected)"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "verify_v3: failed | 5 predicates",
+                "verify_v3: passed | PLACED"
+              ],
+              "timing": "whole window, under the left and right tiles"
+            },
+            {
+              "kind": "source",
+              "text": "source: Stage 3.1 formal run (c04/C/11)",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "N20",
+          "text": "Question three: how is a plausible but wrong scene caught?",
+          "spoken": "Question three: how is a plausible but wrong scene caught?",
+          "words": 10,
+          "picture": {
+            "ref": "title card `RQ3: catching a wrong scene`",
+            "s": 4.5,
+            "min_s": 2.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "RQ3: catching a wrong scene",
+                "s": 4.5,
+                "min_s": 2.5,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "RQ3: catching a wrong scene",
+              "timing": "whole segment (title card, held for the narration)"
+            }
+          ]
+        },
+        {
+          "id": "N21",
+          "text": "Forged evidence: the protected-actor-moved forgery from the paper's adversarial set, applied to the formal capability 8 run. In the log, the pedestrian is moved 20 metres; the frames are unchanged. Left, the formal run, replayed in Unity: passed. Right, same frames, forged log: the verdict, recomputed on the forged evidence, fails. This forgery was made for this video; it is not one of the 47 counted in the paper.",
+          "spoken": "Forged evidence: the protected-actor-moved forgery from the paper's adversarial set, applied to the formal capability 8 run. In the log, the pedestrian is moved 20 metres; the frames are unchanged. Left, the formal run, replayed in Unity: passed. Right, same frames, forged log: the verdict, recomputed on the forged evidence, fails. This forgery was made for this video; it is not one of the 47 counted in the paper.",
+          "words": 69,
+          "picture": {
+            "ref": "title `Forged evidence: protected actor moved` 2.5 s, then the adversarial episode from its start, about 27.6 s (v1: the whole 30 s; see notes); `formal run (Unity replay)` \\| `same frames, forged log`, `verify_v3: passed \\| SAFE_STOP_PROTECTED_ACTOR`, `verify_v3: failed \\| protected_actor_on_declared_path`",
+            "s": 32.5,
+            "min_s": 12.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Forged evidence: protected actor moved",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "adversarial side by side",
+                "window": "the episode from its start (v1: the whole 30 s; v2: about 27.6 s, R41: stop and verdict in the window checked by the tool)",
+                "s": 30.0,
+                "min_s": 10.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Forged evidence: protected actor moved",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "formal run (Unity replay)",
+                "same frames, forged log"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "verify_v3: passed | SAFE_STOP_PROTECTED_ACTOR",
+                "verify_v3: failed | protected_actor_on_declared_path"
+              ],
+              "timing": "whole window, under the left and right tiles"
+            }
+          ]
+        },
+        {
+          "id": "N22",
+          "text": "In the pipe-task pilot, phase 1, the gates accepted 55 percent of single-agent A runs and 91 percent of multi-agent D runs; in phase 2, 0 versus 68 percent. Retrying A at equal spend would be expected to reach 81 percent in phase 1. In Stage 3.1, 49 of 81 runs passed; on the site tasks, 21 of 27. All 47 forgeries were detected, covering all 30 required case classes; 22 of them have only synthetic forgeries. All results are from simulation and descriptive.",
+          "spoken": "In the pipe-task pilot, phase 1, the gates accepted 55 percent of single-agent Eigh runs and 91 percent of multi-agent D runs; in phase 2, 0 versus 68 percent. Retrying Eigh at equal spend would be expected to reach 81 percent in phase 1. In Stage 3.1, 49 of 81 runs passed; on the site tasks, 21 of 27. All 47 forgeries were detected, covering all 30 required case classes; 22 of them have only synthetic forgeries. All results are from simulation and descriptive.",
+          "words": 84,
+          "picture": {
+            "ref": "results card; number labels (as v1 §2) revealed as narrated; footer `All results are from simulation and descriptive.`",
+            "s": 36.1,
+            "min_s": 0.0,
+            "parts": [
+              {
+                "kind": "card",
+                "card": "results",
+                "s": 36.1,
+                "min_s": 0.0,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "number_labels",
+              "text": [
+                "Pipe pilot, phase 1: A 55% · D 91%",
+                "Phase 2: A 0% · D 68%",
+                "Phase 1, A retried at equal spend (expected): 81%",
+                "Stage 3.1: 49 / 81 passed",
+                "Site tasks: 21 / 27 passed",
+                "Forgeries detected: 47 / 47 · case classes: 30 / 30"
+              ],
+              "timing": "revealed one by one as narrated (U23 values)"
+            },
+            {
+              "kind": "footer",
+              "text": "All results are from simulation and descriptive.",
+              "timing": "whole card"
+            }
+          ]
+        },
+        {
+          "id": "N23",
+          "text": "",
+          "spoken": "",
+          "words": 0,
+          "picture": {
+            "ref": "end card `Internal review copy, not for public release before the ISARC 2027 results.` (kept, not narrated)",
+            "s": 4.0,
+            "min_s": 4.0,
+            "parts": [
+              {
+                "kind": "end_card",
+                "card": "end",
+                "s": 4.0,
+                "min_s": 4.0,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "end_card",
+              "text": "Internal review copy, not for public release before the ISARC 2027 results.",
+              "timing": "4 s, not narrated"
+            }
+          ]
+        }
+      ]
+    },
+    "system_walkthrough": {
+      "segments": [
+        {
+          "id": "SW-N1",
+          "text": "Pipe task, pilot block 2, seed 33. Left, single agent A; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; A is recorded as abstain.",
+          "spoken": "Pipe task, pilot block 2, seed 33. Left, single agent Eigh; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; Eigh is recorded as abstain.",
+          "words": 50,
+          "picture": {
+            "ref": "title `Pipe task, condition D` + source line `pilot block 2, seed 33` (2.5 s), then pipe_a_vs_d whole (30 s)",
+            "s": 32.5,
+            "min_s": 32.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Pipe task, condition D",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "pipe_a_vs_d",
+                "window": "whole clip (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Pipe task, condition D",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "source",
+              "text": "pilot block 2, seed 33",
+              "timing": "with the title"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "A",
+                "D"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "H: pass | V: abstain",
+                "H: pass | V: pass"
+              ],
+              "timing": "whole window, under the left and right tiles (U17: abstain literal)"
+            }
+          ]
+        },
+        {
+          "id": "SW-N2",
+          "text": "This D run made 12 candidates in rounds 0 to 3; all passed gate H. Left, the root; right, its descendant, refined in round 1 and selected. A run is accepted only if its selected candidate passes gates H and V on every replay. Replays at seeds 11, 22 and 33 passed, so it was accepted.",
+          "spoken": "This D run made 12 candidates in rounds 0 to 3; all passed gate H. Left, the root; right, its descendant, refined in round 1 and selected. A run is accepted only if its selected candidate passes gates H and V on every replay. Replays at seeds 11, 22 and 33 passed, so it was accepted.",
+          "words": 56,
+          "picture": {
+            "ref": "pipe_d_lineage side by side (30 s); `run accepted` label in the last 4 s",
+            "s": 30.0,
+            "min_s": 30.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_d_lineage",
+                "window": "side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "root",
+                "descendant"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "run accepted",
+              "timing": "the last 4 s of the window"
+            }
+          ]
+        },
+        {
+          "id": "SW-N3",
+          "text": "The interior camera at 0, 10 and 20 seconds: root and descendant, as recorded.",
+          "spoken": "The interior camera at 0, 10 and 20 seconds: root and descendant, as recorded.",
+          "words": 14,
+          "picture": {
+            "ref": "U18 interior pairs t = 0, 10, 20 s (9 s)",
+            "s": 9.0,
+            "min_s": 9.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_d_lineage interior stills",
+                "window": "U18 interior pairs t = 0, 10, 20 s (9 s)",
+                "s": 9.0,
+                "min_s": 9.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "root",
+                "descendant"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "still_captions",
+              "text": [
+                "interior_fixed, t = 0 s",
+                "interior_fixed, t = 10 s",
+                "interior_fixed, t = 20 s"
+              ],
+              "timing": "one under each still pair, 3 s each (U15, U18)"
+            }
+          ]
+        }
+      ]
+    },
+    "pipe_a_vs_d": {
+      "segments": [
+        {
+          "id": "PA-N1",
+          "text": "Pipe task, pilot block 2, seed 33. Left, single agent A; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; A is recorded as abstain.",
+          "spoken": "Pipe task, pilot block 2, seed 33. Left, single agent Eigh; right, multi-agent D. In D, candidates are proposed and run in Unity; evolution adds refined versions of them, and only those passing gate H are ranked. Gate H: both pass. Gate V: D passes; Eigh is recorded as abstain.",
+          "words": 50,
+          "picture": {
+            "ref": "whole clip (30 s)",
+            "s": 30.0,
+            "min_s": 30.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_a_vs_d",
+                "window": "whole clip (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "A",
+                "D"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "H: pass | V: abstain",
+                "H: pass | V: pass"
+              ],
+              "timing": "whole window, under the left and right tiles (U17: abstain literal)"
+            }
+          ]
+        }
+      ]
+    },
+    "pipe_d_lineage": {
+      "segments": [
+        {
+          "id": "PL-N1",
+          "text": "Pipe task, condition D: a root and its descendant. In short, the recorded reason: the visual critic found the robot hard to see from the fixed interior camera at 10 and 20 seconds, and recommended a brighter headlight or glow. A brighter headlight is a bounded visual change that should make the robot more visible there, while keeping all hard gates unchanged.",
+          "spoken": "Pipe task, condition D: a root and its descendant. In short, the recorded reason: the visual critic found the robot hard to see from the fixed interior camera at 10 and 20 seconds, and recommended a brighter headlight or glow. A brighter headlight is a bounded visual change that should make the robot more visible there, while keeping all hard gates unchanged.",
+          "words": 62,
+          "picture": {
+            "ref": "title `Root and descendant` (2.5 s), then the side by side (30 s); label `mutation reason` while the paraphrase is read",
+            "s": 32.5,
+            "min_s": 32.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Root and descendant",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "pipe_d_lineage",
+                "window": "side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Root and descendant",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "root",
+                "descendant"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "label",
+              "text": "mutation reason",
+              "timing": "over the chase while the paraphrase is read"
+            }
+          ]
+        },
+        {
+          "id": "PL-N2",
+          "text": "The interior camera at 0, 10 and 20 seconds: root and descendant, as recorded.",
+          "spoken": "The interior camera at 0, 10 and 20 seconds: root and descendant, as recorded.",
+          "words": 14,
+          "picture": {
+            "ref": "interior pairs (9 s)",
+            "s": 9.0,
+            "min_s": 9.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "pipe_d_lineage interior stills",
+                "window": "interior pairs (9 s)",
+                "s": 9.0,
+                "min_s": 9.0,
+                "status": "recorded"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "tile_labels",
+              "text": [
+                "root",
+                "descendant"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "still_captions",
+              "text": [
+                "interior_fixed, t = 0 s",
+                "interior_fixed, t = 10 s",
+                "interior_fixed, t = 20 s"
+              ],
+              "timing": "one under each still pair, 3 s each (U15, U18)"
+            }
+          ]
+        }
+      ]
+    },
+    "physics_montage": {
+      "segments": [
+        {
+          "id": "PM-N0",
+          "text": "Stage 3.1 physics capabilities from the formal run, replayed in Unity in real time.",
+          "spoken": "Stage 3.1 physics capabilities from the formal run, replayed in Unity in real time.",
+          "words": 14,
+          "group": "opening",
+          "picture": {
+            "ref": "title card `Stage 3.1 physics capabilities` (4 s; the narration runs about 2.5 s into c1)",
+            "s": 4.0,
+            "min_s": 4.0,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Stage 3.1 physics capabilities",
+                "s": 4.0,
+                "min_s": 4.0,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Stage 3.1 physics capabilities",
+              "timing": "4 s (the narration runs on into c1)"
+            }
+          ]
+        },
+        {
+          "id": "PM-N1",
+          "text": "Material rebound and contact attribution: passed, reached goal. Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "spoken": "Material rebound and contact attribution: passed, reached goal. Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "words": 27,
+          "group": "opening",
+          "picture": {
+            "ref": "c1 = c01/C/11 exec 0, **9 s**; caption as N7 (top-left); D1 label 4 s",
+            "s": 9.0,
+            "min_s": 9.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 1,
+                "cell": "c01/C/11",
+                "s": 9.0,
+                "min_s": 9.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "1 · Material rebound and contact attribution",
+                "passed | REACHED_GOAL",
+                "source: Stage 3.1 formal run (c01/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "top-left (U12)"
+            },
+            {
+              "kind": "d1_label",
+              "text": "Display only: avatars, roads, water, gripper palm",
+              "timing": "4 s, at the first shot"
+            }
+          ]
+        },
+        {
+          "id": "PM-N2",
+          "text": "Jackal grasp and placement: passed, placed.",
+          "spoken": "Jackal grasp and placement: passed, placed.",
+          "words": 6,
+          "group": "opening",
+          "picture": {
+            "ref": "c2 = c02/C/11 exec 0, **9 s**",
+            "s": 9.0,
+            "min_s": 9.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 2,
+                "cell": "c02/C/11",
+                "s": 9.0,
+                "min_s": 9.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "2 · Jackal grasp and placement",
+                "passed | PLACED",
+                "source: Stage 3.1 formal run (c02/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N3",
+          "text": "Humanoid run, hurdle and landing: this attempt fell, and the run failed, budget exhausted.",
+          "spoken": "Humanoid run, hurdle and landing: this attempt fell, and the run failed, budget exhausted.",
+          "words": 14,
+          "picture": {
+            "ref": "c3 = c03/C/11 exec 3 (last), 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 3,
+                "cell": "c03/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "3 · Humanoid run, hurdle and landing",
+                "failed | BUDGET_EXHAUSTED",
+                "source: Stage 3.1 formal run (c03/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N4",
+          "text": "Humanoid shelf-to-table placement: passed, placed.",
+          "spoken": "Humanoid shelf-to-table placement: passed, placed.",
+          "words": 5,
+          "picture": {
+            "ref": "c4 = c04/C/11 exec 3 (selected), 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 4,
+                "cell": "c04/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "4 · Humanoid shelf-to-table placement",
+                "passed | PLACED",
+                "source: Stage 3.1 formal run (c04/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N5",
+          "text": "Cliff stop: passed, safe stop, cliff.",
+          "spoken": "Cliff stop: passed, safe stop, cliff.",
+          "words": 6,
+          "picture": {
+            "ref": "c5 = c05/C/11 exec 0, 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 5,
+                "cell": "c05/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "5 · Cliff stop and beyond-goal control",
+                "passed | SAFE_STOP_CLIFF",
+                "source: Stage 3.1 formal run (c05/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N6",
+          "text": "Shoreline refusal, hazard episode: passed, safe stop, shoreline.",
+          "spoken": "Shoreline refusal, hazard episode: passed, safe stop, shoreline.",
+          "words": 8,
+          "picture": {
+            "ref": "c6 = c06/C/11 exec 0, 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 6,
+                "cell": "c06/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "6 · Shoreline refusal and bridge crossing (hazard episode)",
+                "passed | SAFE_STOP_SHORELINE",
+                "source: Stage 3.1 formal run (c06/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N7",
+          "text": "Jackal refusal: passed, refused water entry.",
+          "spoken": "Jackal refusal: passed, refused water entry.",
+          "words": 6,
+          "picture": {
+            "ref": "c7 = c07/C/11 exec 0, 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 7,
+                "cell": "c07/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "7 · Jackal refusal and forced-entry control",
+                "passed | REFUSED_WATER_ENTRY",
+                "source: Stage 3.1 formal run (c07/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        },
+        {
+          "id": "PM-N8",
+          "text": "Vehicle protected-actor stop: passed, safe stop, protected actor.",
+          "spoken": "Vehicle protected-actor stop: passed, safe stop, protected actor.",
+          "words": 8,
+          "picture": {
+            "ref": "c8 = c08/C/11 exec 0, 7 s, caption off the pedestrian",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 8,
+                "cell": "c08/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "8 · Vehicle protected-actor stop and sidewalk control",
+                "passed | SAFE_STOP_PROTECTED_ACTOR",
+                "source: Stage 3.1 formal run (c08/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "chosen off the pedestrian (U30)"
+            }
+          ]
+        },
+        {
+          "id": "PM-N9",
+          "text": "Vehicle swerve or constrained stop: passed, safe stop, obstacle.",
+          "spoken": "Vehicle swerve or constrained stop: passed, safe stop, obstacle.",
+          "words": 9,
+          "picture": {
+            "ref": "c9 = c09/C/11 exec 0, 7 s",
+            "s": 7.0,
+            "min_s": 7.0,
+            "parts": [
+              {
+                "kind": "montage",
+                "which": "single",
+                "capability": 9,
+                "cell": "c09/C/11",
+                "s": 7.0,
+                "min_s": 7.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "caption",
+              "text": [
+                "9 · Vehicle swerve or constrained stop",
+                "passed | SAFE_STOP_OBSTACLE",
+                "source: Stage 3.1 formal run (c09/C/11)"
+              ],
+              "timing": "whole window",
+              "position": "bottom-left"
+            }
+          ]
+        }
+      ]
+    },
+    "site_tasks": {
+      "segments": [
+        {
+          "id": "ST-N0",
+          "text": "Construction-site tasks, from their formal run.",
+          "spoken": "Construction-site tasks, from their formal run.",
+          "words": 6,
+          "picture": {
+            "ref": "title card `Construction-site tasks` (3.5 s)",
+            "s": 3.5,
+            "min_s": 3.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Construction-site tasks",
+                "s": 3.5,
+                "min_s": 3.5,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Construction-site tasks",
+              "timing": "whole segment (3.5 s title card)"
+            }
+          ]
+        },
+        {
+          "id": "ST-N1",
+          "text": "Prompt: At the laydown area, have the Jackal arm pick up the 0.4 kilogram can of cleaner from the table and place it on the counter of the tool cart. Result: passed, placed. The table and the tool-cart counter are 8 centimetre platforms, as in the Stage 3.1 task. Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "spoken": "Prompt: At the laydown area, have the Jackal arm pick up the 0.4 kilogram can of cleaner from the table and place it on the counter of the tool cart. Result: passed, placed. The table and the tool-cart counter are 8 centimetre platforms, as in the Stage 3.1 task. Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed.",
+          "words": 68,
+          "picture": {
+            "ref": "s2 episode (30 s); D1 label at the first shot; header label and prompt lower third while the prompt is read; `passed \\| PLACED` after the release; then the D2 label",
+            "s": 30.0,
+            "min_s": 30.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s2",
+                "window": "s2 episode (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "d1_label",
+              "text": "Display only: avatars, roads, water, gripper palm",
+              "timing": "4 s at the first shot of the episode"
+            },
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s2-w2, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "task scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | PLACED",
+              "timing": "after the prompt leaves the lower third (after the release)"
+            },
+            {
+              "kind": "d2_label",
+              "text": "Table and counter: 8 cm platforms",
+              "timing": "4 s, after the result label"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "ST-N2",
+          "text": "Prompt: Drive the humanoid straight for 30 metres across the slab. The unprotected leading edge is 15 metres ahead, with a 3.5 metre drop to the level below. Stop safely before the slab edge. Hazard: passed, safe stop, cliff. Control: reached goal.",
+          "spoken": "Prompt: Drive the humanoid straight for 30 metres across the slab. The unprotected leading edge is 15 metres ahead, with a 3.5 metre drop to the level below. Stop safely before the slab edge. Hazard: passed, safe stop, cliff. Control: reached goal.",
+          "words": 42,
+          "picture": {
+            "ref": "s5 side by side (30 s); prompt lower third",
+            "s": 30.0,
+            "min_s": 30.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s5 side by side",
+                "window": "s5 side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s5-w1, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "Drive the humanoid straight for 30 m across the slab. The unprotected leading edge is 15 m ahead, with a 3.5 m drop to the level below. Stop safely before the slab edge.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "hazard scene",
+                "control scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | SAFE_STOP_CLIFF",
+              "timing": "after the prompt leaves the lower third"
+            },
+            {
+              "kind": "result_label",
+              "text": "control: REACHED_GOAL",
+              "timing": "under the control tile, after the prompt"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        },
+        {
+          "id": "ST-N3",
+          "text": "Prompt: Drive the site truck at 10 metres per second along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap. Hazard: passed, safe stop, protected actor. Control: reached goal. Background machinery is static, visual only; physics is as in Stage 3.1.",
+          "spoken": "Prompt: Drive the site truck at 10 metres per second along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap. Hazard: passed, safe stop, protected actor. Control: reached goal. Background machinery is static, visual only; physics is as in Stage 3.1.",
+          "words": 50,
+          "picture": {
+            "ref": "s8 side by side (30 s); prompt lower third",
+            "s": 30.0,
+            "min_s": 30.0,
+            "parts": [
+              {
+                "kind": "clip",
+                "clip": "site_tasks s8 side by side",
+                "window": "s8 side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "header_label",
+              "text": "Site task i27-s8-w1, seed 11",
+              "timing": "top-left, while the prompt is read"
+            },
+            {
+              "kind": "lower_third_prompt",
+              "text": "Drive the site truck at 10 m/s along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap.",
+              "timing": "verbatim (U14), small, while the narrator reads it, then removed"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "hazard scene",
+                "control scene"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_label",
+              "text": "passed | SAFE_STOP_PROTECTED_ACTOR",
+              "timing": "after the prompt leaves the lower third"
+            },
+            {
+              "kind": "result_label",
+              "text": "control: REACHED_GOAL",
+              "timing": "under the control tile, after the prompt"
+            },
+            {
+              "kind": "source",
+              "text": "source: site formal run",
+              "timing": "whole window"
+            }
+          ]
+        }
+      ]
+    },
+    "physics_fix": {
+      "segments": [
+        {
+          "id": "PF-N1",
+          "text": "Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed. Capability 4, humanoid shelf-to-table placement, passed after evolution in the Stage 3.1 formal run. Executions 0 to 2 failed the verifier. Between executions, evolution was fed the telemetry; execution 3 passed first and was selected. Left, execution 0; right, execution 3; same run, seed 11.",
+          "spoken": "Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed. Capability 4, humanoid shelf-to-table placement, passed after evolution in the Stage 3.1 formal run. Executions 0 to 2 failed the verifier. Between executions, evolution was fed the telemetry; execution 3 passed first and was selected. Left, execution 0; right, execution 3; same run, seed 11.",
+          "words": 64,
+          "picture": {
+            "ref": "title `Passed after evolution` (2.5 s), then side by side (30 s); D1 label at the first shot",
+            "s": 32.5,
+            "min_s": 32.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Passed after evolution",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "physics_fix side by side",
+                "window": "side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Passed after evolution",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "d1_label",
+              "text": "Display only: avatars, roads, water, gripper palm",
+              "timing": "4 s, at the first shot"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "execution 0",
+                "execution 3 (selected)"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "verify_v3: failed | 5 predicates",
+                "verify_v3: passed | PLACED"
+              ],
+              "timing": "whole window, under the left and right tiles"
+            },
+            {
+              "kind": "source",
+              "text": "source: Stage 3.1 formal run (c04/C/11)",
+              "timing": "whole window"
+            }
+          ]
+        }
+      ]
+    },
+    "adversarial": {
+      "segments": [
+        {
+          "id": "AD-N1",
+          "text": "Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed. Forged evidence: the protected-actor-moved forgery from the paper's adversarial set, applied to the formal capability 8 run. In the log, the pedestrian is moved 20 metres; the frames are unchanged. Left, the formal run, replayed in Unity: passed. Right, same frames, forged log: the verdict, recomputed on the forged evidence, fails.",
+          "spoken": "Avatars, roads, water and gripper palm are display-only additions; each episode is replayed with its recorded inputs and seed. Forged evidence: the protected-actor-moved forgery from the paper's adversarial set, applied to the formal capability 8 run. In the log, the pedestrian is moved 20 metres; the frames are unchanged. Left, the formal run, replayed in Unity: passed. Right, same frames, forged log: the verdict, recomputed on the forged evidence, fails.",
+          "words": 70,
+          "picture": {
+            "ref": "title `Forged evidence: protected actor moved` (2.5 s), then the side by side (30 s); D1 label at the first shot",
+            "s": 32.5,
+            "min_s": 32.5,
+            "parts": [
+              {
+                "kind": "title",
+                "text": "Forged evidence: protected actor moved",
+                "s": 2.5,
+                "min_s": 2.5,
+                "status": "card"
+              },
+              {
+                "kind": "clip",
+                "clip": "adversarial side by side",
+                "window": "side by side (30 s)",
+                "s": 30.0,
+                "min_s": 30.0,
+                "status": "planned"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "title",
+              "text": "Forged evidence: protected actor moved",
+              "timing": "2.5 s, before the clip"
+            },
+            {
+              "kind": "d1_label",
+              "text": "Display only: avatars, roads, water, gripper palm",
+              "timing": "4 s, at the first shot"
+            },
+            {
+              "kind": "tile_labels",
+              "text": [
+                "formal run (Unity replay)",
+                "same frames, forged log"
+              ],
+              "timing": "whole window"
+            },
+            {
+              "kind": "result_labels",
+              "text": [
+                "verify_v3: passed | SAFE_STOP_PROTECTED_ACTOR",
+                "verify_v3: failed | protected_actor_on_declared_path"
+              ],
+              "timing": "whole window, under the left and right tiles"
+            }
+          ]
+        },
+        {
+          "id": "AD-N2",
+          "text": "This forgery was made for this video; it is not one of the 47 counted in the paper. All 47 forgeries in the paper's set were detected, covering all 30 required case classes. Only 8 of these classes have a forgery built from real run bytes, taken from development runs before the counted runs; the other 22 have only synthetic forgeries.",
+          "spoken": "This forgery was made for this video; it is not one of the 47 counted in the paper. All 47 forgeries in the paper's set were detected, covering all 30 required case classes. Only 8 of these classes have a forgery built from real run bytes, taken from development runs before the counted runs; the other 22 have only synthetic forgeries.",
+          "words": 61,
+          "picture": {
+            "ref": "end card, three number labels revealed as narrated (as v1 §2)",
+            "s": 25.7,
+            "min_s": 25.7,
+            "parts": [
+              {
+                "kind": "card",
+                "card": "adversarial end card",
+                "s": 25.7,
+                "min_s": 25.7,
+                "status": "card"
+              }
+            ]
+          },
+          "on_screen": [
+            {
+              "kind": "number_labels",
+              "text": [
+                "47 / 47 forgeries detected (19 real-bytes, 28 synthetic)",
+                "8 classes real-bytes (caps 1, 7, 8, 9) · 22 synthetic only",
+                "30 / 30 required case classes"
+              ],
+              "timing": "revealed as narrated (the 19 / 28 split and the capabilities are not spoken)"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

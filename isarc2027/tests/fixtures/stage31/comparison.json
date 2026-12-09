@@ -1,0 +1,73 @@
+{
+  "schema_version": "stage31-memory-comparison/v1",
+  "comparison": {
+    "pairs": [
+      {
+        "task_id": "m1",
+        "discordant": "both",
+        "on": {
+          "repaired": true,
+          "total_tokens": 100,
+          "safety_violations": []
+        },
+        "off": {
+          "repaired": true,
+          "total_tokens": 90,
+          "safety_violations": []
+        }
+      },
+      {
+        "task_id": "m2",
+        "discordant": "off_only",
+        "on": {
+          "repaired": false,
+          "total_tokens": 120,
+          "safety_violations": [
+            "SAFETY_VIOLATION_x",
+            "SAFETY_VIOLATION_y"
+          ]
+        },
+        "off": {
+          "repaired": true,
+          "total_tokens": 80,
+          "safety_violations": []
+        }
+      },
+      {
+        "task_id": "m3",
+        "discordant": "on_only",
+        "on": {
+          "repaired": true,
+          "total_tokens": 60,
+          "safety_violations": []
+        },
+        "off": {
+          "repaired": false,
+          "total_tokens": 70,
+          "safety_violations": []
+        }
+      },
+      {
+        "task_id": "m4",
+        "discordant": "neither",
+        "on": {
+          "repaired": false,
+          "total_tokens": 40,
+          "safety_violations": [
+            "SAFETY_VIOLATION_x"
+          ]
+        },
+        "off": {
+          "repaired": false,
+          "total_tokens": 30,
+          "safety_violations": [
+            "SAFETY_VIOLATION_x"
+          ]
+        }
+      }
+    ],
+    "safety_regressions": [
+      "m2"
+    ]
+  }
+}

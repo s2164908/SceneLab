@@ -1,0 +1,112 @@
+{
+ "checks": {
+  "eval_v4": "Table 3's eval_v4 = the verdicts file's v1.0 overall, run by run on source (a) and the 8 parents (infeasible_for_robot a failure; not_evaluable on both sides or neither)",
+  "layers": "D15's layer column = WP10's layers recomputed from the verdicts file, by stratum and source"
+ },
+ "counts_check": {
+  "consistent": true,
+  "counted_at": "2026-11-23T19:08:03+11:00",
+  "early_count": false,
+  "form_closed_at": "2026-11-23T19:06:44+11:00",
+  "import_now": "2026-11-23T08:48:38+00:00",
+  "import_warnings": [],
+  "warnings": [],
+  "x5_cutoff": "2026-12-01T11:59:59+00:00"
+ },
+ "d15": {
+  "table": {
+   "N": {
+    "clean": {
+     "layer": 1,
+     "over_cap": 0,
+     "sent": 1
+    },
+    "known_errors": {
+     "layer": 0,
+     "over_cap": 0,
+     "sent": 0
+    },
+    "parents": {
+     "layer": 0,
+     "over_cap": 0,
+     "sent": 0
+    },
+    "parents_known_base": {
+     "layer": 0,
+     "over_cap": 0,
+     "sent": 0
+    }
+   },
+   "P": {
+    "clean": {
+     "layer": 32,
+     "over_cap": 30,
+     "sent": 2
+    },
+    "known_errors": {
+     "layer": 17,
+     "over_cap": 15,
+     "sent": 2
+    },
+    "parents": {
+     "layer": 4,
+     "over_cap": 4,
+     "sent": 0
+    },
+    "parents_known_base": {
+     "layer": 2,
+     "over_cap": 1,
+     "sent": 1
+    }
+   }
+  },
+  "total": {
+   "layer": 56,
+   "over_cap": 50,
+   "sent": 6
+  }
+ },
+ "inputs": {
+  "counts": {
+   "bytes": 1607,
+   "path": "data/v4/wp10_counts/counts.json",
+   "sha256": "4dfab11ae16aac1bf47df66867b450b239027c13c64a6d1308881fe682349f50"
+  },
+  "review_v1": {
+   "sha256": "1897d5513f427fbcc29e9931336f84b8bde199ef2bf9d0f860b95bc1358f6452",
+   "used": "wp3_old_runs (the sources of table V) and wp1_batch1 (the parents)"
+  },
+  "verdicts": {
+   "bytes": 40905,
+   "sha256": "bec87431c04fce0bac471aa8c5ecc42dc8509843f071f04840da9653a0c8ea34"
+  },
+  "wp10_deviations": {
+   "bytes_at_import": 107801,
+   "entries_used": [
+    "D8",
+    "D9",
+    "D10"
+   ],
+   "file": "WP10-expert-DEVIATIONS.md",
+   "prefix_bytes": 91144,
+   "prefix_sha256": "03a97cfbdf8fda011ab2ce3029256d478b253f5f1b422ea2b7581fa51e7f1760",
+   "sha256_at_import": "b466e42059ea7f669afa91d2bed4b935c6b9c84fe68de773168c49549eb8a1d3",
+   "through": "D8"
+  },
+  "wp3_deviations": {
+   "bytes_at_import": 67061,
+   "entry": "D15",
+   "file": "WP3-analysis-DEVIATIONS.md",
+   "prefix_bytes": 54256,
+   "prefix_sha256": "198ea9565f8e1069554e33fad75ba9537e695d1c29b5017ecdc8878349501414",
+   "sha256_at_import": "7429b5b7edec3e74b2dafbf6d5fddca453eebeb4f8d67011877a4d474fbff28f"
+  }
+ },
+ "renders": {
+  "rule": "every layer run's render_status is ok (WP10-expert-v1 3.5; WP10-expert-DEVIATIONS D4)",
+  "sha256": "58030772a3c4c82943fdb59c706eb5c5cee4ccc1f5c2cfcc3fc53e67176df067",
+  "unrenderable_layer_runs": 0
+ },
+ "schema": "wp10-sampling/v1",
+ "tool": "analysis/export_wp10_expert.py"
+}

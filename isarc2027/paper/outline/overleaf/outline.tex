@@ -1,0 +1,408 @@
+% outline.tex -- paper outline for discussion before the rewrite (scope change 2026-11-02, Task 16).
+% Self-contained: this file and references.bib in this folder are the whole Overleaf project; compile in this folder
+% with pdfLaTeX + BibTeX (Overleaf) or with tectonic. ASCII-only source.
+% Data numbers only through the number macros defined below (frozen copy of the v2 values);
+% numbers that exist in the data but have no macro yet are written \PH{Name} (red, defined below).
+% Checked by paper/outline/build_outline.py; the folder is the upload unit.
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[hmargin=2cm, top=1.7cm, bottom=1.9cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={}, pdftitle={Paper outline for discussion}, pdfsubject={}, pdfkeywords={}, pdfcreator={}, hidelinks}
+
+% placeholders.tex -- data-number placeholders (PM ruling R5).
+% Every number that comes from data is written as \PH{CamelCaseName} and is later replaced
+% mechanically by the generated macro \CamelCaseName from paper/tables/numbers.tex.
+% The list of names, their meaning and their sources is in paper/PLACEHOLDERS.md.
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+% Number macros: frozen copy of the values in dist/outline-overleaf-v2.zip (2026-11-03); edit here if a value must change.
+\newcommand{\AdversarialCaseCount}{30}% Stage 3.1: adversarial verifier cases
+\newcommand{\AdversarialDetected}{30}% Stage 3.1: adversarial cases detected
+\newcommand{\ChildCandidatesA}{0}% Condition A: child candidates, all runs
+\newcommand{\ChildCandidatesB}{0}% Condition B: child candidates, all runs
+\newcommand{\DesignReplaySeedOne}{11}% Design: final replay seed 1
+\newcommand{\DesignReplaySeedThree}{33}% Design: final replay seed 3
+\newcommand{\DesignReplaySeedTwo}{22}% Design: final replay seed 2
+\newcommand{\DesignReplaySeeds}{11, 22 and 33}% Design: final replay seeds
+\newcommand{\ExecAfterEvolution}{4}% Stage 3.1: passed after evolution
+\newcommand{\ExecCells}{81}% Stage 3.1: cells
+\newcommand{\ExecCompileFidelityPass}{176}% Stage 3.1: episodes passing compile fidelity
+\newcommand{\ExecEpisodes}{176}% Stage 3.1: executed episodes, official runs
+\newcommand{\ExecEvidenceReplayMismatches}{0}% Stage 3.1: verdicts recomputed from raw evidence that differ from the stored ones
+\newcommand{\ExecFail}{32}% Stage 3.1: failing cells
+\newcommand{\ExecFirstFail}{36}% Stage 3.1: cells whose first attempt failed
+\newcommand{\ExecFirstPass}{45}% Stage 3.1: passed on the first attempt
+\newcommand{\ExecHonest}{24}% Stage 3.1 failures: honest
+\newcommand{\ExecModelRefusals}{9}% Stage 3.1: official runs ending MODEL_REFUSAL
+\newcommand{\ExecPass}{49}% Stage 3.1: passing cells
+\newcommand{\ExecPassSetC}{21}% Stage 3.1: passing cells, task set C
+\newcommand{\ExecPassSetOOne}{16}% Stage 3.1: passing cells, set O1
+\newcommand{\ExecPassSetOTwo}{12}% Stage 3.1: passing cells, set O2
+\newcommand{\ExecUnsupportedCapability}{2}% Stage 3.1: official runs ending UNSUPPORTED_CAPABILITY
+\newcommand{\ExecUnwinnable}{3}% Stage 3.1 failures: unwinnable
+\newcommand{\ExecVerifierFalsePositive}{5}% Stage 3.1 failures: verifier false positive
+\newcommand{\HumanItemsPerStratum}{10}% Human study: items sampled per V verdict
+\newcommand{\InitialCandidatesA}{1}% Design: initial candidates, A
+\newcommand{\InitialCandidatesD}{3}% Design: initial candidates, D
+\newcommand{\McnDvsAOneB}{5}% McNemar D vs A, phase 1: b, blocks with only D accepted
+\newcommand{\McnDvsAOneC}{1}% McNemar D vs A, phase 1: c, blocks with only A accepted
+\newcommand{\McnDvsAOneP}{0.22}% McNemar D vs A, phase 1: exact two-sided p
+\newcommand{\McnDvsATwoB}{13}% McNemar D vs A, phase 2: b, blocks with only D accepted
+\newcommand{\McnDvsATwoC}{0}% McNemar D vs A, phase 2: c, blocks with only A accepted
+\newcommand{\McnDvsATwoP}{\ensuremath{<}0.001}% McNemar D vs A, phase 2: exact two-sided p
+\newcommand{\McnFvsEAllP}{0.12}% McNemar F vs E, pooled: exact two-sided p
+\newcommand{\MevPairs}{18}% MEV: paired cells
+\newcommand{\MevRepairedOff}{11}% MEV: repaired with MEV off
+\newcommand{\MevRepairedOn}{7}% MEV: repaired with MEV on
+\newcommand{\MevTokenIncreasePct}{15\%}% MEV: token increase, on over off
+\newcommand{\PhysCapabilityCount}{9}% Stage 3.1: capabilities
+\newcommand{\PhysSeeds}{11, 22 and 33}% Stage 3.1: seeds
+\newcommand{\PilotABFailedRuns}{49}% Conditions A and B, pooled: failed runs (all at V)
+\newcommand{\PilotAOneK}{6}% Condition A, phase 1: accepted runs k
+\newcommand{\PilotAOneN}{11}% Condition A, phase 1: runs n
+\newcommand{\PilotAOneRate}{55\%}% Condition A, phase 1: acceptance rate
+\newcommand{\PilotATwoRate}{0\%}% Condition A, phase 2: acceptance rate
+\newcommand{\PilotAVAbstain}{59}% Condition A: V verdicts abstain
+\newcommand{\PilotAVFail}{4}% Condition A: V verdicts fail
+\newcommand{\PilotAVPass}{26}% Condition A: V verdicts pass
+\newcommand{\PilotBAllK}{5}% Condition B, pooled: accepted runs k
+\newcommand{\PilotBVAbstain}{56}% Condition B: V verdicts abstain
+\newcommand{\PilotBVFail}{6}% Condition B: V verdicts fail
+\newcommand{\PilotBVPass}{28}% Condition B: V verdicts pass
+\newcommand{\PilotCAllK}{14}% Condition C, pooled: accepted runs k
+\newcommand{\PilotDAllK}{23}% Condition D, pooled: accepted runs k
+\newcommand{\PilotDOneMatchedM}{4.4}% D vs A, phase 1: matched-retry m
+\newcommand{\PilotDOneMatchedV}{81\%}% D vs A, phase 1: matched-retry v (percent)
+\newcommand{\PilotDOneRate}{91\%}% Condition D, phase 1: acceptance rate
+\newcommand{\PilotDTwoRate}{68\%}% Condition D, phase 2: acceptance rate
+\newcommand{\PilotDvsAOneIcer}{\$0.57}% ICER D vs A, phase 1
+\newcommand{\PilotDvsATwoIcer}{\$0.34}% ICER D vs A, phase 2
+\newcommand{\PilotEAllK}{23}% Condition E, pooled: accepted runs k
+\newcommand{\PilotFAllK}{16}% Condition F, pooled: accepted runs k
+\newcommand{\PilotPrompts}{10}% Pilot: distinct held-out prompts
+\newcommand{\PilotRunsPerCondition}{30}% Pilot: runs per condition, both phases
+\newcommand{\PilotRunsTotal}{180}% Pilot: runs, all conditions and phases
+\newcommand{\PilotSeeds}{3}% Pilot: distinct seeds
+\newcommand{\RatingScale}{1--5}% Human study: range of the ordinal rating scales
+\newcommand{\SiteObjectMassKg}{0.4}% Site: grasped-object mass (kg)
+\newcommand{\SiteRunsTotal}{27}% Site: runs (tasks x phrasings x seeds)
+\newcommand{\SiteSlabDropM}{3.5}% Site: official slab drop height (m)
+\newcommand{\SiteSlabDropTolM}{0.25}% Site: tolerance of the stated slab drop (m)
+\newcommand{\SiteSlabStopDistM}{1.0}% Site: minimum stop distance before the slab edge (m)
+\newcommand{\SiteTaskCount}{3}% Site: construction-site tasks
+\newcommand{\SiteVehicleSpeedMps}{10}% Site: official vehicle speed on the haul road (m/s)
+\newcommand{\SiteWorkerClearanceM}{1.5}% Site: minimum person-vehicle clearance (m)
+\newcommand{\VCalibrationRaterCount}{2}% Design: AI-agent raters that calibrated V
+\newcommand{\VisualCriticsF}{3}% Design: visual-critic trajectories per candidate, F
+
+\setlist{noitemsep, topsep=2pt, leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+% Tighter section headings (plain LaTeX, no extra package).
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.5ex minus -.2ex}{0.6ex plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\renewcommand{\bibfont}{\fontsize{9}{10.4}\selectfont}
+\setlength{\bibsep}{0pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\pending}[1]{\textit{pending (#1)}}
+
+\begin{document}
+\begin{center}
+{\LARGE Paper outline for discussion}\\[6pt]
+{\large Working title: Grounded Feedback, Not More Agents: LLM-Generated, Physically Verified Robot Simulation Scenes for Construction}\\[6pt]
+Anonymous submission \quad\textbullet\quad Outline v1, 2 November 2026
+\end{center}
+
+\noindent\textbf{How to read this outline.}
+It re-organises the current draft around three research questions (RQ1--RQ3) and a construction framing; no result is new.
+Missing evidence is marked \pending{Task~n}.
+All results are from simulation and descriptive (small samples); pilot acceptance always means acceptance as judged by the gates H and V.
+
+%======================================================================
+\section{Title options}
+
+\begin{enumerate}[label=T\arabic*.]
+\item (current; puts the mechanism finding first) \emph{Grounded Feedback, Not More Agents: LLM-Generated, Physically Verified Robot Simulation Scenes for Construction}
+\item \emph{Generating Construction Safety-Training Scenes with LLM Agents: When Do More Agents Help?}
+\item \emph{From Text to Verified Construction-Site Simulations: Single- versus Multi-Agent LLM Scene Generation with Engine Evidence}
+\item \emph{Can LLM Agents Build Credible Construction Simulation Scenes? Hazards, Physics and Hallucination Checked against the Engine}
+\end{enumerate}
+
+%======================================================================
+\section{Storyline}
+\begin{enumerate}[label=S\arabic*.]
+\item \textbf{Construction uses VR and simulation widely.} The main thread is safety training and hazard recognition \citep{li2018critical,eiris2020desktop,hussain2024exploring}; planning and 4D BIM \citep{getuli2020bim,boton2018constructability}, equipment-operation training \citep{chen2025cranecoach,vahdatikhaki2022excavatorfeedback}, remote inspection \citep{halder2021quadruped,neece2025remotesite} and BIM visualisation \citep{johansson2024bimvr} are further uses (one or two sentences each).
+\item \textbf{Scenes are mostly built by hand or converted from BIM, at high cost.} Abstracts describe this as costly \citep{speiser2024virtualsafecon,eiris2020desktop,wu2026xrautogen}, and several report one case or scenario \citep{getuli2020bim,boton2018constructability,neece2025remotesite}. The abstracts we read evaluate usability, training outcomes or detector accuracy; none reports a check of the scene's physics or hazards.
+\item \textbf{LLM agents can generate such scenes from text}, but three questions decide whether this is useful: is a multi-agent system worth it (RQ1), is the physics credible (RQ2), and can a scene that ``looks right but is wrong'' be caught (RQ3)?
+\item \textbf{Our scenes map onto construction uses and hazards.} The slab-edge task corresponds to falls from height and the haul-road vehicle to struck-by incidents, two of the four leading causes of fatal construction incidents named by OSHA's Focus Four program \citep{albert2020fatalfour} (a program statement, not our statistic). Material handling corresponds to site logistics, the pipe task to remote inspection, and the Stage~3.1 capabilities form the physics benchmark. The same generated, verified hazard scene could serve as VR content for hazard-recognition training and as a test bed for robots near the hazard; we evaluate the second (robot behaviour), and the first is the motivating use.
+\item \textbf{SceneLab grounds every judgement in engine evidence.} Agents write a typed scene specification, deterministic Unity code (not an LLM) builds and runs it, and gates recompute every hard verdict from frames and telemetry, never from an agent's self-report or the simulator's own flag; the one model judgement left (V's fixed-prompt visual critic, which reads the rendered frames) is checked against people.
+\item \textbf{Results answer RQ1--RQ3 in turn}: which agents add value and at what model-call spend; how telemetry makes falls, braking and pick-and-place checkable; which checks catch plausible but wrong scenes. Simulation only, small samples, descriptive; no claim of transfer to real robots or sites.
+\end{enumerate}
+
+%======================================================================
+\section{Research questions, evidence and current numbers}
+Conditions (Table~\ref{tab:conditions}) are cumulative; F changes two settings, treated as one.
+Results are per phase: the model alias moved mid-pilot, so a phase most probably corresponds to a served-model change (inferred from dates, not proven), and phase almost coincides with prompt set.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Pilot conditions and the single- versus multi-agent split used for RQ1. Initial-candidate counts are design settings; some runs produced fewer.}
+\label{tab:conditions}
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+Cond. & Class & Mechanism added (cumulative) \\
+\midrule
+A & single agent & One generation agent (goal compiler and planner in fixed order), \InitialCandidatesA{} initial candidate by design; only compiler errors reach repair. \\
+B & single agent in the pilot & Adds to A a functional-critic agent, called only when a hard gate fails and then driving repair; in the pilot every initial candidate passed H, so it never fired (\ChildCandidatesB{} children). \\
+C & multi-agent & Independent visual critic reading the rendered frames, with refinement children: the first multi-agent step. \\
+D & multi-agent & Candidate branching: \InitialCandidatesD{} initial candidates by design, pairwise ranking, evolution rounds. \\
+E & multi-agent & Targeted search agent with cited sources (kept in F). \\
+F & multi-agent & Repeated deliberation: \VisualCriticsF{} visual-critic trajectories per candidate and a meta-review per round (two settings). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{RQ1 -- What do several specialised agents gain over a single agent when generating construction simulation scenes, and at what cost?}
+\begin{description}[style=nextline, leftmargin=1.2em]
+\item[Evidence]
+Pilot A--F on \PilotPrompts{} held-out rewordings of the pipe task, \PilotSeeds{} seeds each (\PilotRunsTotal{} runs); Table~A (acceptance, cost per acceptance) and Table~B (ICER, matched-retry baseline); McNemar tests by block; cross-run memory (physics configuration); phase-split re-run \pending{Task 9}.
+\item[Current numbers] Acceptance as judged by the gates H and V; per phase unless marked pooled.
+\begin{itemize}
+\item \emph{Single agent (A, B), stated as it happened.} B's execution-feedback channel never fired: child candidates were \ChildCandidatesA{} for A and \ChildCandidatesB{} for B, because every initial candidate of A and B passed H; all \PilotABFailedRuns{} failed runs of A and B (both phases) failed at V. In the pilot, A and B were therefore in effect one single-agent generation.
+\item A accepted \PilotAOneK{} of \PilotAOneN{} runs in phase~1 (\PilotAOneRate{}) and \PilotATwoRate{} in phase~2.
+\item \emph{First multi-agent step, B to C (pooled over phases):} \PilotBAllK{} to \PilotCAllK{} accepted runs, of \PilotRunsPerCondition{} each.
+\item \emph{Branching (D):} from A to D, acceptance rose from \PilotAOneRate{} to \PilotDOneRate{} in phase~1 and from \PilotATwoRate{} to \PilotDTwoRate{} in phase~2; McNemar $p$ = \McnDvsAOneP{} (\McnDvsAOneB{}:\McnDvsAOneC{}) and \McnDvsATwoP{} (\McnDvsATwoB{}:\McnDvsATwoC{}), uncorrected, descriptive (brackets: discordant blocks favouring D:A).
+\item \emph{Cost:} each extra acceptance of D over A cost \PilotDvsAOneIcer{} (phase~1) and \PilotDvsATwoIcer{} (phase~2). Same money, single agent retried: in phase~1, retrying A at D's spend (\PilotDOneMatchedM{} times an A run) has an expected acceptance rate of \PilotDOneMatchedV{}, so most of D's phase-1 gain is what that spend buys; in phase~2 A accepted no run, so this baseline is zero.
+\item \emph{Search and deliberation:} pooled, E accepted \PilotEAllK{} and D \PilotDAllK{} (no consistent change across phases); F accepted \PilotFAllK{} and was dominated by E in both phases (Table~B; McNemar F vs.\ E pooled $p$ = \McnFvsEAllP{}).
+\item \emph{Cross-run memory} (physics configuration): memory-on repaired \MevRepairedOn{} and memory-off \MevRepairedOff{} of \MevPairs{} frozen failing candidates, with \MevTokenIncreasePct{} more tokens for memory-on.
+\end{itemize}
+\item[Planned answer (expected reading, to follow the data)]
+Agents that bring new evidence on the failing dimension (a critic reading rendered frames; several candidates with ranking) raised acceptance; agents that deliberate again over the same evidence (critic ensemble, meta-review), retrieval and cross-run memory did not help in our runs. In phase~1, most of the branching gain is matched by retrying the single agent at the same spend. Limitation: no one-call baseline writing a SceneSpec directly; no new experiment.
+\end{description}
+
+\subsection*{RQ2 -- How can physics be brought into generation so that falls, vehicle braking and pick-and-place behave credibly?}
+\begin{description}[style=nextline, leftmargin=1.2em]
+\item[Evidence]
+Stage~3.1 benchmark (\PhysCapabilityCount{} capabilities; public set C, sealed O1 and O2; seeds \PhysSeeds{}): failure split, first pass vs.\ after evolution; the site tasks (Table~\ref{tab:scene-use}).
+\item[Current numbers] Stage~3.1: one run per cell; verdicts recomputed from raw evidence.
+\begin{itemize}
+\item \ExecPass{} of \ExecCells{} benchmark cells passed: \ExecPassSetC{} on C, \ExecPassSetOOne{} on O1, \ExecPassSetOTwo{} on O2 (sealed sets lower).
+\item \ExecFirstPass{} passed with the first executed candidate; \ExecAfterEvolution{} passed only after evolution (capabilities 4 and 9), of the \ExecFirstFail{} cells that did not pass at the first attempt.
+\item Of \ExecFail{} failed cells: \ExecHonest{} honest, \ExecVerifierFalsePositive{} verifier false positives (capability~6), \ExecUnwinnable{} unwinnable (a sealed-task defect).
+\item Cliff safety (capability~5) and vehicle--human safety (capability~8), the parents of the slab and haul-road tasks, passed every cell.
+\item Site tasks: \SiteTaskCount{} tasks, \SiteRunsTotal{} runs; passes \pending{Task 11}. Pass thresholds: stop at least \SiteSlabStopDistM{}\,m before a slab edge with a \SiteSlabDropM{}\,m drop; at \SiteVehicleSpeedMps{}\,m/s keep at least \SiteWorkerClearanceM{}\,m from the crossing worker without contact.
+\end{itemize}
+\item[Planned answer (expected reading, to follow the data)]
+Physics telemetry is both the feedback that drives repair and the basis of the verdict; every mover is physics-driven and safety decisions such as stopping are code, not the model. Most passes came at the first attempt and evolution repaired a small share of first failures, so the role of telemetry in repair is descriptive (no control withholds it). The site tasks test whether the slab-edge and braking capabilities carry over to site shells.
+\end{description}
+
+\subsection*{RQ3 -- How can a scene that looks right but is wrong be caught (a missing or misplaced hazard, an unsupported action faked, a simulator reporting its own success)?}
+\begin{description}[style=nextline, leftmargin=1.2em]
+\item[Evidence]
+Closed grammar with typed rejection; compile fidelity against a hidden task-truth record; verdicts recomputed from raw evidence; adversarial forgeries from real run bytes or synthetic evidence; V vs.\ blind human ratings.
+\item[Current numbers] Stage~3.1 records and pilot; human data to come.
+\begin{itemize}
+\item Typed rejection in the Stage~3.1 runs: \ExecModelRefusals{} runs ended because the model's reply failed the typed checks twice (outcome MODEL\_REFUSAL, e.g.\ an unsupported action named) and \ExecUnsupportedCapability{} ended in UNSUPPORTED\_CAPABILITY.
+\item Compile fidelity: in Stage~3.1, \ExecCompileFidelityPass{} of \ExecEpisodes{} executed episodes passed, so Stage~3.1 has no caught case. Positive cases can only come from the stricter site checks (site shell, stated slab drop), \pending{Task 11}; if none occur, the paper says ``not observed''.
+\item Verdict recomputation: replaying the \ExecEpisodes{} executions from raw evidence gave \ExecEvidenceReplayMismatches{} verdicts that differed from the stored ones or could not be replayed.
+\item Adversarial cases: \AdversarialDetected{} of \AdversarialCaseCount{} detected. The verifier itself erred: \ExecVerifierFalsePositive{} false positives in Stage~3.1 (reported, not hidden).
+\item Visual gate V: V judgements (pooled, per candidate replay, not per run) pass/fail/abstain were \PilotAVPass{}/\PilotAVFail{}/\PilotAVAbstain{} for A and \PilotBVPass{}/\PilotBVFail{}/\PilotBVAbstain{} for B; V was calibrated by \VCalibrationRaterCount{} AI-agent raters. Human ratings (\HumanItemsPerStratum{} items per V verdict, scale \RatingScale{}) and V-versus-human agreement \pending{Tasks 10 and 12}.
+\end{itemize}
+\item[Planned answer (expected reading, to follow the data)]
+The verdict trusts no agent's self-report or simulator flag, only engine evidence recomputed by code; typed rejection stops unsupported actions before they are faked. V's critic, the remaining model judgement, is checked against people; the verifier's own false positives bound the claim.
+\end{description}
+
+%======================================================================
+\section{Section plan and page allocation}
+Table~\ref{tab:plan} gives the key points and the new page allocation for the 8-page limit (the current paper structure stays unchanged until the outline is agreed).
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Section plan and page allocation.}
+\label{tab:plan}
+\begin{tabularx}{\linewidth}{@{}p{2.9cm}Lr@{}}
+\toprule
+Section & Key points & Pages \\
+\midrule
+1 Introduction & \textbullet\ Construction need: VR for safety training and hazard recognition; other uses briefly\newline \textbullet\ Bottleneck: hand-built scenes are costly and few, physics and hazards unverified\newline \textbullet\ LLM generation and its risk: scenes that look right but are wrong\newline \textbullet\ RQ1--RQ3\newline \textbullet\ Contributions: system; single- vs.\ multi-agent ablation with cost; physics and site extension & 1.0 \\
+\addlinespace
+2 Background and related work & \textbullet\ Uses of construction VR and simulation (new literature, Section~\ref{sec:lit})\newline \textbullet\ LLM-generated scenes and simulations\newline \textbullet\ The single- vs.\ multi-agent debate and multi-agent research systems\newline \textbullet\ Verification, model judges and hallucination; embodied-agent safety\newline \textbullet\ Gap statement (the two arguments of Section~\ref{sec:lit}) & 0.9 \\
+\addlinespace
+3 SceneLab system & \textbullet\ Figure~\ref{fig:architecture}; typed SceneSpec and deterministic builder and executor\newline \textbullet\ Agents on the candidate graph\newline \textbullet\ Gates H and V; acceptance only when both hold on every replay\newline \textbullet\ Conditions A--F with the single/multi-agent column (Table~\ref{tab:conditions})\newline \textbullet\ Physics and site configuration & 1.0 \\
+\addlinespace
+4 Scenes and evaluation & \textbullet\ Scene--use--hazard table (Table~\ref{tab:scene-use}) and Figure~2\newline \textbullet\ Pipe pilot: held-out prompts, seeds, phases, re-run\newline \textbullet\ Cost-normalised measures (ApD, CPA, ICER, matched retry)\newline \textbullet\ Stage~3.1 benchmark and site tasks; verification method\newline \textbullet\ Blind human check of V & 0.9 \\
+\addlinespace
+5 Results by RQ & \textbullet\ RQ1 (1.0): Tables A and B; the B to C step; branching; matched retry; search, deliberation, memory; re-run\newline \textbullet\ RQ2 (0.7): Stage~3.1 table; first pass vs.\ after evolution; site table\newline \textbullet\ RQ3 (0.6): typed rejection, compile fidelity, recomputation, adversarial cases, V vs.\ human & 2.3 \\
+\addlinespace
+6 Discussion and limitations & \textbullet\ Implications for construction sites: what verified generated scenes could support in training and rehearsal\newline \textbullet\ Phase/prompt confound; V shares prompt and alias with the in-loop critic\newline \textbullet\ No one-call baseline; B's feedback never fired\newline \textbullet\ One pipe task family; conservative physics regime; simulation only & 0.6 \\
+\addlinespace
+7 Conclusion & \textbullet\ One answer per RQ at the strength of the evidence & 0.2 \\
+\addlinespace
+References & \textbullet\ The 23 current entries plus the new construction literature & 0.9 \\
+\midrule
+\textbf{Total} & & \textbf{7.8} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Figures and tables plan}\label{sec:figtab}
+% Figure 1 is the paper's figure. Its node widths are fixed for the paper's narrower 8pt/7pt Times text;
+% with this outline's Computer/Latin Modern fonts, 7pt/6pt keep the same line breaks.
+{\renewcommand\footnotesize{\fontsize{7}{8.4}\selectfont}\renewcommand\scriptsize{\fontsize{6}{7.2}\selectfont}
+% fig1_architecture.tex -- Figure 1: SceneLab architecture (TikZ).
+% Redrawn from the hierarchy and workflow figures of the original proposal (docs/source/proposal.tex,
+% fig:hierarchy and fig:main) to match the system as built: typed SceneSpec, deterministic builder and rule-based
+% executor (code, not an LLM), agents on the candidate graph, evidence = frames + telemetry, verdicts by gates H and V.
+% Builder output is reproducible, execution is not bit-reproducible (Task 17), hence "rule-based", not "deterministic", on the node.
+% Encoding without colour: solid thick border = rule-based code (not an LLM); dashed border = LLM agent;
+% double border = gate V (code measurements + visual critic with fixed prompt/rubric and model alias, shared with the in-loop visual critic).
+% Which condition switches each agent on is given only in Table 1 (no per-agent labels here, PM ruling R16).
+% Layout tightened vertically in Task 13a fix round 1 (R17); fonts unchanged (footnotesize 8 pt, scriptsize 7 pt labels).
+% Ranking input checked: pilot-v1 src/scenelab/agents/ranker.py _side() sends each eligible (H-passing) candidate's critiques (critic_id, decision, scores).
+\begin{figure*}[!t]
+\centering
+% Scaled to 0.9 of the text width for the page fit (fix round 1 of Task 18a; R17 allows scaling if legible: 7.2 pt / 6.3 pt).
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  base/.style={rounded corners=2pt, align=center, inner sep=2.5pt, minimum height=0.95cm},
+  det/.style={base, draw, line width=1.0pt, text width=2.75cm},
+  agent/.style={base, draw, dashed, line width=0.6pt, text width=2.0cm},
+  io/.style={align=center, inner sep=1pt, text width=2.7cm},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.5pt},
+  lab/.style={font=\scriptsize, inner sep=1.5pt, align=center}
+]
+% Main row: generation -> SceneSpec -> builder/executor -> evidence -> gates
+\node[base, draw, dashed, line width=0.6pt, text width=2.55cm] (gen) at (0,0) {\textbf{Generation}\\goal compiler, planner};
+\node[det]  (spec)  at (3.35,0)  {\textbf{Typed SceneSpec}\\validated, immutable, with lineage};
+\node[det]  (exec)  at (6.7,0)   {\textbf{Unity builder and executor}\\rule-based, not an LLM};
+\node[det]  (evid)  at (10.05,0) {\textbf{Raw evidence}\\rendered frames, physics telemetry, test logs};
+\node[det, text width=2.3cm, minimum height=0.55cm] (gH) at (13.4,0.33) {\textbf{Gate H}: code};
+\node[base, draw, double, double distance=1pt, line width=0.5pt, text width=2.3cm, minimum height=0.55cm] (gV) at (13.4,-0.42) {\textbf{Gate V}: code + fixed-prompt critic};
+\node[io]   (prompt) at (0,1.2)    {Prompt (natural language)};
+\node[io, text width=4.0cm, align=right] (acc) at (12.3,1.15) {Accepted: H and V hold on replays, seeds \DesignReplaySeedOne, \DesignReplaySeedTwo{} and \DesignReplaySeedThree};
+\draw[arr] (prompt) -- (gen);
+\draw[arr] (gen) -- (spec);
+\draw[arr] (spec) -- (exec);
+\draw[arr] (exec) -- (evid);
+\draw[arr] (evid.east |- gH.west) -- (gH.west);
+\draw[arr] (evid.east |- gV.west) -- (gV.west);
+\coordinate (j) at ($(gV.east)+(0.14,0)$);
+\draw (gV.east) -- (j) -- (j |- acc.east);
+\draw (gH.east) -- (gH.east -| j);
+\draw[arr] (j |- acc.east) -- (acc.east);
+
+% Agent row: search, evolution, ranking / meta-review, critics
+\node[agent] (search) at (0,-1.9)    {\textbf{Search}\\cited retrieval};
+\node[agent] (evo)    at (3.35,-1.9) {\textbf{Evolution}\\typed patch};
+\node[agent, text width=2.3cm, minimum height=0.7cm] (rank) at (6.7,-1.6) {\textbf{Ranking}\\pairwise};
+\node[agent, text width=2.3cm, minimum height=0.7cm] (meta) at (6.7,-2.5)  {\textbf{Meta-review}\\per round};
+\node[agent, text width=2.3cm] (func) at (10.05,-1.9) {\textbf{Functional critic}\\diagnoses failures};
+\node[agent, text width=2.3cm] (vis)  at (13.4,-1.9)  {\textbf{Visual critic}\\rates frames};
+\node[det, text width=3.0cm, minimum height=0.6cm, line width=0.8pt, font=\scriptsize] (sched) at (0,-2.95) {\textbf{Scheduler} (code): caps, stop};
+
+\draw[arr] (evid) -- node[lab, right] {telemetry,\\gate values} (func);
+\draw[arr] (evid.south east) -- node[lab, above right=-1pt] {frames} (vis.north west);
+\draw[densely dotted, line width=0.6pt] (gV.south) -- node[lab, right] {same prompt\\and alias} (vis.north);
+\draw[arr] (search) -- node[lab, above] {sources} (evo);
+\draw[arr] (rank.west) -- node[lab, above] {parents} (evo.east |- rank.west);
+\draw[arr] (meta.west) -- node[lab, below] {stop/go} (evo.east |- meta.west);
+\draw[arr] (func.west) -- node[lab, above] {decisions} (rank.east |- func.west);
+\draw[arr] (evo) -- node[lab, left] {child\\candidate} (spec);
+% findings bus from both critics to evolution
+\draw[arr] (vis.south) -- ++(0,-0.75) -| node[lab, pos=0.25, below] {critic findings to evolution} ($(evo.south)+(0.5,0)$);
+\draw (func.south) -- ($(func.south)+(0,-0.75)$);
+\end{tikzpicture}}
+\caption{SceneLab architecture. Solid thick borders are rule-based code or its data (no LLM); dashed borders are LLM agents on the candidate graph. Gate V (double border) combines code measurements with a fixed-prompt visual critic that shares its prompt and model alias with the in-loop visual critic. Table~\ref{tab:conditions} gives the condition that switches each agent on.}
+\label{fig:architecture}
+\end{figure*}}
+\begin{itemize}
+\item \textbf{Figure 1} -- architecture (current figure, Figure~\ref{fig:architecture}).
+\item \textbf{Figure 2} -- scene mosaic: pipe inspection plus the three site scenes with background machinery, frames \pending{Task 17}. The caption states that background machinery is static and changes appearance only.
+\item \textbf{Scene--use--hazard table} -- draft in Table~\ref{tab:scene-use}.
+\item \textbf{Tables A and B} (existing) -- acceptance and cost per condition and phase; ICER and matched retry.
+\item \textbf{Stage~3.1 and site tables} -- passes, first pass vs.\ after evolution, failure split (site \pending{Task 11}).
+\item \textbf{Optional RQ3 table} -- one row per check (typed rejection, compile fidelity, recomputation, adversarial, V vs.\ human) with its count.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Draft scene--use--hazard mapping (for Section 4 of the paper).}
+\label{tab:scene-use}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.7cm}L@{}}
+\toprule
+Scene / task & Construction use & Hazard category & What is verified \\
+\midrule
+Pipe task (pilot A--F) & Remote inspection; inspection-robot rehearsal & Poor visibility in a dark confined space (no hazard predicate) & H: build, tests, pipe length within tolerance; V: framing, exposure, robot visibility, prompt adherence; replay on seeds \DesignReplaySeeds{} \\
+\addlinespace
+\texttt{site\_slab\_v1} (capability~5) & Safety training, hazard recognition & Falls from height (unprotected slab edge) & Humanoid stops at least \SiteSlabStopDistM{}\,m before an edge with a \SiteSlabDropM{}\,m drop; stated drop checked at compile time (tolerance \SiteSlabDropTolM{}\,m) \\
+\addlinespace
+\texttt{site\_road\_v1} (capability~8) & Safety training, hazard recognition & Struck-by (vehicle on haul road) & Vehicle at \SiteVehicleSpeedMps{}\,m/s yields to a crossing worker, at least \SiteWorkerClearanceM{}\,m clearance, no contact; benign control episode \\
+\addlinespace
+\texttt{site\_laydown\_v1} (capability~2) & Site logistics, material handling & None assigned (logistics task) & Arm moves a \SiteObjectMassKg{}\,kg object from the laydown area to a tool cart; physics-driven motion \\
+\addlinespace
+Stage~3.1 benchmark (\PhysCapabilityCount{} capabilities) & Physics benchmark behind all site tasks & Safety capabilities incl.\ cliff (5), water entry (6), vehicle--human (8) & Recomputed predicates, compile fidelity, benign control, momentum audit, adversarial forgeries (real-run or synthetic) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+All site scenes: the site shell's collider list equals the base shell's. Planned (Task 17): background machinery (crane or lift by the slab, excavator and dump truck by the road, loader or forklift by the laydown area) will be static, collider-free and outside the commanded route and hazard zones. The moving vehicle keeps the benchmark's light-vehicle physics and takes a site-pickup appearance only.
+\end{minipage}
+\end{table}
+
+%======================================================================
+\section{Literature groups}\label{sec:lit}
+\textbf{Existing entries, by role.} \emph{LLM-generated scenes and simulations:} \citep{yang2024holodeck,wang2023gensim,wang2023robogen,delatorre2024llmr,yang2025unigen,yang2025sceneweaver}. \emph{Multi-agent research systems (roles we ablate):} \citep{gottweis2026coscientist,ghareeb2026robin,lu2026aiscientist}. \emph{Single- versus multi-agent debate:} \citep{li2024moreagents,wang2024rethinking,tran2026singleagent,cemri2025mast}. \emph{Reliability of model judges (why V is checked by people):} \citep{zheng2023judging,chen2024mllmjudge}. \emph{Language models in construction robotics:} \citep{park2024naturallanguage,du2026typedassembly,ye2026digitaltwin,xu2026safetystandards}. \emph{Safety and verification for embodied LLM agents:} \citep{yin2024safeagentbench,lu2025isbench,grigorev2025verifyllm,khan2025safer}.
+
+\textbf{New group: uses of construction VR and simulation} (16 entries, from abstracts; not yet in the paper).
+\begin{itemize}
+\item \emph{Safety training and hazard recognition (main thread):} \citet{li2018critical} (VR/AR review), \citet{eiris2020desktop} (VR versus panorama), \citet{hussain2024exploring} (attention to struck-by hazards), \citet{albert2020fatalfour} (``fatal four'' hazard recognition), \citet{speiser2024virtualsafecon} (data schema from BIM and location tracking, one metro case); \citet{wong2016association} analyses fatal falls from height in Hong Kong (accident analysis, not VR; motivation for the slab-edge task).
+\item \emph{Planning, 4D, BIM visualisation:} \citet{getuli2020bim} (workspace planning, one case), \citet{boton2018constructability} (4D meetings, one case), \citet{johansson2024bimvr} (VR from IFC models, several projects).
+\item \emph{Remote inspection:} \citet{halder2021quadruped} (BIM-linked Unity environment, quadruped robot), \citet{neece2025remotesite} (point-cloud model in VR, one case). \emph{Equipment training:} \citet{chen2025cranecoach} (crane, a training scenario), \citet{vahdatikhaki2022excavatorfeedback} (excavator feedback).
+\item \emph{Automated generation:} \citet{wu2026xrautogen} (nearest prior work), \citet{liu2026vlmfire} (VLM-driven fire-hazard scenarios, human correction), \citet{barrera2023syntheticdatasets} (synthetic site images, detector metrics).
+\end{itemize}
+\textbf{Nearest prior work.} \citet{wu2026xrautogen} combine an LLM pipeline with procedural content generation that places assets and hazards under safety constraints for XR safety training, and propose a multimodal evaluation of usability and pedagogical effectiveness (a framework paper; the abstract reports no results). Their abstract mentions no physics or hazard check from engine evidence and no single- versus multi-agent comparison. Here, agents write a typed scene specification that deterministic code builds, gates recompute every hard verdict from engine evidence, and RQ1 measures which agents pay for their spend. Their proposed evaluation is with human trainees; ours is by robot behaviour and engine evidence.
+
+\textbf{Argument (i): current practice is not enough.}
+Four abstracts state a cost: considerable resources for expert-made scenarios \citep{speiser2024virtualsafecon}, long development times \citep{eiris2020desktop}, months of work \citep{wu2026xrautogen}, labor-intensive manual and BIM-to-VR pipelines \citep{liu2026vlmfire}. \citet{johansson2024bimvr} note that real-world construction VR studies are scarce. Abstracts only.
+
+\textbf{Argument (ii): the question is open.}
+These works evaluate usability, training outcomes, attention, schema consistency or detector accuracy \citep{eiris2020desktop,hussain2024exploring,chen2025cranecoach,vahdatikhaki2022excavatorfeedback,speiser2024virtualsafecon,barrera2023syntheticdatasets}; none of their abstracts reports a check that a scene's physics or hazards are correct (absence from an abstract is not evidence that a paper has none). The claim covers construction generators only; we make none about the general scene generators listed above. We found no study weighing whether several agents pay off for scene generation (search not exhaustive).
+
+%======================================================================
+\section{Questions for discussion}
+\begin{enumerate}[label=Q\arabic*.]
+\item \textbf{Title:} which of T1--T4, or another wording?
+\item \textbf{Framing:} is it acceptable to present robot-simulation scenes under VR safety training, or should the use be stated as robot rehearsal near site hazards?
+\item \textbf{Pipe task:} is it acceptable to present it under remote inspection and inspection-robot rehearsal?
+\item \textbf{Scene--use--hazard mapping:} is Table~\ref{tab:scene-use} right (laydown hazard, pipe visibility)?
+\item \textbf{Single-agent condition:} B adds a functional-critic agent that is called only on a failed hard gate and never fired; is counting A/B as the single-agent condition acceptable, given that no one-call baseline is run (a stated limitation)?
+\item \textbf{Background machinery:} is static, appearance-only machinery enough for the site scenes?
+\item \textbf{Compile fidelity:} if site runs show no caught case, is ``not observed'' acceptable?
+\item \textbf{Page allocation:} is the section plan's split (2.3 pages of results) right?
+\end{enumerate}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

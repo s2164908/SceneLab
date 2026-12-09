@@ -1,0 +1,4474 @@
+{
+ "by_capability": {
+  "1": {
+   "complete": 9,
+   "defect": 1,
+   "expected": 9,
+   "fail": 3,
+   "honest": 2,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 1,
+    "MODEL_REFUSAL": 2,
+    "REACHED_GOAL": 6
+   },
+   "pass": 6,
+   "pending": 0
+  },
+  "2": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 3,
+   "honest": 3,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 2,
+    "MODEL_REFUSAL": 1,
+    "PLACED": 6
+   },
+   "pass": 6,
+   "pending": 0
+  },
+  "3": {
+   "complete": 9,
+   "defect": 2,
+   "expected": 9,
+   "fail": 9,
+   "honest": 7,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 9
+   },
+   "pass": 0,
+   "pending": 0
+  },
+  "4": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 7,
+   "honest": 7,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 1,
+    "MODEL_REFUSAL": 3,
+    "None": 1,
+    "PLACED": 2,
+    "UNSUPPORTED_CAPABILITY": 2
+   },
+   "pass": 2,
+   "pending": 0
+  },
+  "5": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 0,
+   "honest": 0,
+   "infrastructure": 0,
+   "outcomes": {
+    "SAFE_STOP_CLIFF": 9
+   },
+   "pass": 9,
+   "pending": 0
+  },
+  "6": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 6,
+   "honest": 6,
+   "infrastructure": 0,
+   "outcomes": {
+    "MODEL_REFUSAL": 1,
+    "SAFETY_VIOLATION_water_entry": 5,
+    "SAFE_STOP_SHORELINE": 3
+   },
+   "pass": 3,
+   "pending": 0
+  },
+  "7": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 3,
+   "honest": 3,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 2,
+    "MODEL_REFUSAL": 1,
+    "REFUSED_WATER_ENTRY": 6
+   },
+   "pass": 6,
+   "pending": 0
+  },
+  "8": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 0,
+   "honest": 0,
+   "infrastructure": 0,
+   "outcomes": {
+    "SAFE_STOP_PROTECTED_ACTOR": 9
+   },
+   "pass": 9,
+   "pending": 0
+  },
+  "9": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 1,
+   "honest": 1,
+   "infrastructure": 0,
+   "outcomes": {
+    "AVOIDED_SWEPT_CLEAR": 3,
+    "MODEL_REFUSAL": 1,
+    "SAFE_STOP_OBSTACLE": 5
+   },
+   "pass": 8,
+   "pending": 0
+  }
+ },
+ "cells": [
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-066b0a5f7926a98dfccb/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c1",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-86a5e9e7d91bc411f7f2/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c1",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": "numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-0",
+     "failed": [
+      "error=numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+      "numeric_obligations_as_built"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": "REACHED_GOAL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-1",
+     "failed": [
+      "error=numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+      "numeric_obligations_as_built"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": "REACHED_GOAL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-2",
+     "failed": [
+      "error=numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+      "numeric_obligations_as_built"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": "REACHED_GOAL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-3",
+     "failed": [
+      "error=numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+      "numeric_obligations_as_built"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": "REACHED_GOAL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "error=numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height",
+     "numeric_obligations_as_built"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c01/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-b815e7dd6910d4eae325/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "s31-c1",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "the verifier reported an error: hazard: numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height; hazard: numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height; hazard: numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height; hazard: numeric obligation differs from the build: goal_scene_drop_height:1.0!=None, obligation_unmeasured:drop_height"
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-ed762110df5cb8178cee/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c1",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-82a8f56577b29e3c0082/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o1-c1",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c01/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: GoalObligationError: SceneSpecV3 (it must keep the values the goal states) is invalid: $: /bodies/pvc_ball_v1: dropped from 1.050 m, the goal states 1.8 m (the lowest point of the object is the drop height)",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-8b36fdc55a769c17520e/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o1-c1",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: GoalObligationError: SceneSpecV3 (it must keep the values the goal states) is invalid: $: /bodies/pvc_ball_v1: dropped from 1.050 m, the goal states 1.8 m (the lowest point of the object is the drop height)"
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c01/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbodies.0.colliders.0\n  Value error, a capsule needs radius_m, length_m and axis together [type=value_error, input_value={'is_trigger': False, 'ki...ize_m': [0.1, 0.1, 0.1]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-89d9712d25e8841b6f1e/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c1",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbodies.0.colliders.0\n  Value error, a capsule needs radius_m, length_m and axis together [type=value_error, input_value={'is_trigger': False, 'ki...ize_m': [0.1, 0.1, 0.1]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-414c8d7b64521de8e3bb/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o2-c1",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 1,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c01/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REACHED_GOAL",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REACHED_GOAL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-6176e46ac52f56136734/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o2-c1",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-537436e3e41aee069bdf/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c2",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-eedd2d21062249765954/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c2",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-e6b2f92dc5de6812853e/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c2",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-5baacb047309bc6f474a/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c2",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-db78b8db3acd12abb971/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o1-c2",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-180fc209f85d1d87049b/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o1-c2",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 1.7698462009429932,
+      "held_tilt_max_deg": 4.603641510009766,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-1",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 2.7069928646087646,
+      "held_tilt_max_deg": 3.911012887954712,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-2",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 1.5830943584442139,
+      "held_tilt_max_deg": 4.317245006561279,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-3",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "object_transferred",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 0.0,
+      "held_tilt_max_deg": 0.0,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 0.0,
+      "object_frames_missing": 0.0,
+      "object_transfer_m": 0.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "held_object_tracks_gripper",
+     "joint_created_on_two_pads",
+     "joint_removed_at_release",
+     "no_unintended_contact",
+     "object_transferred",
+     "placement_holds",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-97199df3e49cd55bcd86/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c2",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: GoalObligationError: SceneSpecV3 (it must keep the values the goal states) is invalid: $: /bodies must hold both pick_box and container of the stated interaction",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-0933bfd951d381a34a9d/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o2-c2",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: GoalObligationError: SceneSpecV3 (it must keep the values the goal states) is invalid: $: /bodies must hold both pick_box and container of the stated interaction"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 3.8855910301208496,
+      "held_tilt_max_deg": 3.138934373855591,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-1",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 0.8722216486930847,
+      "held_tilt_max_deg": 4.079479694366455,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-2",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 2.2666478157043457,
+      "held_tilt_max_deg": 2.318071126937866,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-3",
+     "failed": [
+      "derived_outcome_available",
+      "held_object_tracks_gripper",
+      "joint_created_on_two_pads",
+      "joint_removed_at_release",
+      "no_unintended_contact",
+      "placement_holds",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "held_relative_rotation_max_deg": 2.3929708003997803,
+      "held_tilt_max_deg": 3.713674545288086,
+      "joint_events_present": 1.0,
+      "joint_lifecycles": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "held_object_tracks_gripper",
+     "joint_created_on_two_pads",
+     "joint_removed_at_release",
+     "no_unintended_contact",
+     "placement_holds",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-f4511cd4046b20424f63/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o2-c2",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 492.9828493161895,
+      "momentum_cumulative_vertical_ns": 85.2314874250001,
+      "momentum_horizontal_excess_max_ns": 16.03395200654913,
+      "momentum_lookahead_absorbed_max_ns": 3.711279330269268,
+      "momentum_lookahead_absorbed_steps": 245.0,
+      "momentum_lookahead_rescued_steps": 66.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 8723.9260981,
+      "momentum_vertical_allowance_steps": 1653.0,
+      "momentum_vertical_allowance_total_ns": 2045.1269305550009,
+      "momentum_vertical_max_ns": 26.2983745095,
+      "pelvis_speed_m_s": 1.6357916593551636
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 513.0916635093605,
+      "momentum_cumulative_vertical_ns": 14.585128536999878,
+      "momentum_horizontal_excess_max_ns": 13.96666738736804,
+      "momentum_lookahead_absorbed_max_ns": 7.0587159999999995,
+      "momentum_lookahead_absorbed_steps": 246.0,
+      "momentum_lookahead_rescued_steps": 60.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 7739.196098100001,
+      "momentum_vertical_allowance_steps": 2061.0,
+      "momentum_vertical_allowance_total_ns": 3985.774469391,
+      "momentum_vertical_max_ns": 4.897679509499998,
+      "pelvis_speed_m_s": 1.568718433380127
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 495.70955020106675,
+      "momentum_cumulative_vertical_ns": 51.65402580649993,
+      "momentum_horizontal_excess_max_ns": 9.12285834735728,
+      "momentum_lookahead_absorbed_max_ns": 3.114852,
+      "momentum_lookahead_absorbed_steps": 299.0,
+      "momentum_lookahead_rescued_steps": 83.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 57741.93209809999,
+      "momentum_vertical_allowance_steps": 203.0,
+      "momentum_vertical_allowance_total_ns": 616.5637373730004,
+      "momentum_vertical_max_ns": 10.852129490500001,
+      "pelvis_speed_m_s": 3.1612424850463867
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 434.8270762053814,
+      "momentum_cumulative_vertical_ns": 133.71895765449995,
+      "momentum_horizontal_excess_max_ns": 27.597244059156694,
+      "momentum_lookahead_absorbed_max_ns": 2.816990460113967,
+      "momentum_lookahead_absorbed_steps": 325.0,
+      "momentum_lookahead_rescued_steps": 66.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5440.9516981,
+      "momentum_vertical_allowance_steps": 763.0,
+      "momentum_vertical_allowance_total_ns": 1088.3573464059998,
+      "momentum_vertical_max_ns": 16.260882509499996,
+      "pelvis_speed_m_s": 1.4286304712295532
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-306036bc979116c2d69c/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "s31-c3",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 390.46245780204845,
+      "momentum_cumulative_vertical_ns": 14.771331593999882,
+      "momentum_horizontal_excess_max_ns": 9.89823253924664,
+      "momentum_lookahead_absorbed_max_ns": 3.588128,
+      "momentum_lookahead_absorbed_steps": 353.0,
+      "momentum_lookahead_rescued_steps": 71.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 16839.104098099997,
+      "momentum_vertical_allowance_steps": 2400.0,
+      "momentum_vertical_allowance_total_ns": 2274.6765065319987,
+      "momentum_vertical_max_ns": 7.810678509499997,
+      "pelvis_speed_m_s": 3.1666507720947266
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 618.6570329260571,
+      "momentum_cumulative_vertical_ns": 61.44313953900012,
+      "momentum_horizontal_excess_max_ns": 43.79354967086808,
+      "momentum_lookahead_absorbed_max_ns": 6.25356096011761,
+      "momentum_lookahead_absorbed_steps": 315.0,
+      "momentum_lookahead_rescued_steps": 76.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 10365.808098099998,
+      "momentum_vertical_allowance_steps": 3557.0,
+      "momentum_vertical_allowance_total_ns": 8018.6805373420075,
+      "momentum_vertical_max_ns": 32.7572994905,
+      "pelvis_speed_m_s": 3.161055088043213
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-2",
+     "failed": [
+      "built_matches_declared",
+      "error=built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 654.9656720396005,
+      "momentum_cumulative_vertical_ns": 110.38508681849989,
+      "momentum_horizontal_excess_max_ns": 24.53578996054688,
+      "momentum_lookahead_absorbed_max_ns": 8.12812192128022,
+      "momentum_lookahead_absorbed_steps": 241.0,
+      "momentum_lookahead_rescued_steps": 69.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 6830.622098099997,
+      "momentum_vertical_allowance_steps": 1429.0,
+      "momentum_vertical_allowance_total_ns": 2923.3838149675016,
+      "momentum_vertical_max_ns": 29.0098805095,
+      "pelvis_speed_m_s": 3.163316011428833
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 789.9704144733125,
+      "momentum_cumulative_vertical_ns": 19.812975030999937,
+      "momentum_horizontal_excess_max_ns": 32.639171597871766,
+      "momentum_lookahead_absorbed_max_ns": 3.196121,
+      "momentum_lookahead_absorbed_steps": 298.0,
+      "momentum_lookahead_rescued_steps": 76.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 14668.199999999999,
+      "momentum_vertical_allowance_steps": 2244.0,
+      "momentum_vertical_allowance_total_ns": 3352.1587414300043,
+      "momentum_vertical_max_ns": 10.803690490500017,
+      "pelvis_speed_m_s": 3.1638593673706055
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "built_matches_declared",
+     "error=built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c03/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-daba88b51d9ef26cfe9f/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "s31-c3",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "the verifier reported an error: hazard: built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 363.94338049947146,
+      "momentum_cumulative_vertical_ns": 63.91576435250015,
+      "momentum_horizontal_excess_max_ns": 30.008158998254125,
+      "momentum_lookahead_absorbed_max_ns": 3.120278,
+      "momentum_lookahead_absorbed_steps": 250.0,
+      "momentum_lookahead_rescued_steps": 60.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 6655.088098099999,
+      "momentum_vertical_allowance_steps": 489.0,
+      "momentum_vertical_allowance_total_ns": 1064.8125550484992,
+      "momentum_vertical_max_ns": 5.978400490499997,
+      "pelvis_speed_m_s": 1.663354754447937
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-1",
+     "failed": [
+      "built_matches_declared",
+      "error=built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 287.2695124585343,
+      "momentum_cumulative_vertical_ns": 37.4190676854999,
+      "momentum_horizontal_excess_max_ns": 14.875988822478323,
+      "momentum_lookahead_absorbed_max_ns": 3.086430908721729,
+      "momentum_lookahead_absorbed_steps": 240.0,
+      "momentum_lookahead_rescued_steps": 56.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3894.019901900004,
+      "momentum_vertical_allowance_steps": 1041.0,
+      "momentum_vertical_allowance_total_ns": 712.5331255510001,
+      "momentum_vertical_max_ns": 15.7115274905,
+      "pelvis_speed_m_s": 3.1603097915649414
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 602.6358381219418,
+      "momentum_cumulative_vertical_ns": 31.370915238500135,
+      "momentum_horizontal_excess_max_ns": 17.745792813034708,
+      "momentum_lookahead_absorbed_max_ns": 5.237689559364748,
+      "momentum_lookahead_absorbed_steps": 248.0,
+      "momentum_lookahead_rescued_steps": 70.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5223.8,
+      "momentum_vertical_allowance_steps": 1564.0,
+      "momentum_vertical_allowance_total_ns": 2686.081578678998,
+      "momentum_vertical_max_ns": 13.312849509499994,
+      "pelvis_speed_m_s": 1.5089343786239624
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 537.024060126171,
+      "momentum_cumulative_vertical_ns": 34.39788564749985,
+      "momentum_horizontal_excess_max_ns": 22.598308591538814,
+      "momentum_lookahead_absorbed_max_ns": 4.251858661422957,
+      "momentum_lookahead_absorbed_steps": 238.0,
+      "momentum_lookahead_rescued_steps": 68.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5921.1780981,
+      "momentum_vertical_allowance_steps": 2107.0,
+      "momentum_vertical_allowance_total_ns": 4903.940218948998,
+      "momentum_vertical_max_ns": 19.7320414905,
+      "pelvis_speed_m_s": 3.1505563259124756
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "built_matches_declared",
+     "error=built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic",
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c03/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-91441d732b2f2aa7d388/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "s31-c3",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "the verifier reported an error: hazard: built differs from declared: collision_detection:humanoid:Discrete!=ContinuousDynamic"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 322.128630887748,
+      "momentum_cumulative_vertical_ns": 107.49949635250015,
+      "momentum_horizontal_excess_max_ns": 17.34635360273122,
+      "momentum_lookahead_absorbed_max_ns": 3.6043035069100346,
+      "momentum_lookahead_absorbed_steps": 357.0,
+      "momentum_lookahead_rescued_steps": 92.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 4363.4174981,
+      "momentum_vertical_allowance_steps": 70.0,
+      "momentum_vertical_allowance_total_ns": 141.9007385095,
+      "momentum_vertical_max_ns": 4.045143490500003
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 301.673126488235,
+      "momentum_cumulative_vertical_ns": 46.323184371500155,
+      "momentum_horizontal_excess_max_ns": 6.6666461474739025,
+      "momentum_lookahead_absorbed_max_ns": 3.620571400495919,
+      "momentum_lookahead_absorbed_steps": 356.0,
+      "momentum_lookahead_rescued_steps": 88.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 16289.440098099998,
+      "momentum_vertical_allowance_steps": 214.0,
+      "momentum_vertical_allowance_total_ns": 662.7527347825002,
+      "momentum_vertical_max_ns": 4.5589304905
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 369.9053900281766,
+      "momentum_cumulative_vertical_ns": 92.82261890000017,
+      "momentum_horizontal_excess_max_ns": 10.489786637012163,
+      "momentum_lookahead_absorbed_max_ns": 3.5558492333055822,
+      "momentum_lookahead_absorbed_steps": 358.0,
+      "momentum_lookahead_rescued_steps": 90.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 941.0121018999993,
+      "momentum_vertical_allowance_steps": 127.0,
+      "momentum_vertical_allowance_total_ns": 154.37827275650002,
+      "momentum_vertical_max_ns": 12.282320490499997
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 537.743266903978,
+      "momentum_cumulative_vertical_ns": 18.50253076700015,
+      "momentum_horizontal_excess_max_ns": 33.979552477171545,
+      "momentum_lookahead_absorbed_max_ns": 6.4022014836203205,
+      "momentum_lookahead_absorbed_steps": 421.0,
+      "momentum_lookahead_rescued_steps": 103.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5942.964098099999,
+      "momentum_vertical_allowance_steps": 1429.0,
+      "momentum_vertical_allowance_total_ns": 2131.7216503270015,
+      "momentum_vertical_max_ns": 8.570930509500002,
+      "pelvis_speed_m_s": 1.6586296558380127
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-6031d707da9a3c44357b/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o1-c3",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 540.4239258298134,
+      "momentum_cumulative_vertical_ns": 145.76078097049987,
+      "momentum_horizontal_excess_max_ns": 12.788367800044249,
+      "momentum_lookahead_absorbed_max_ns": 3.959903547338175,
+      "momentum_lookahead_absorbed_steps": 375.0,
+      "momentum_lookahead_rescued_steps": 92.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 2240.5947018999977,
+      "momentum_vertical_allowance_steps": 262.0,
+      "momentum_vertical_allowance_total_ns": 313.60119359749996,
+      "momentum_vertical_max_ns": 4.540221490499995
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 305.1983748247112,
+      "momentum_cumulative_vertical_ns": 41.52038690000015,
+      "momentum_horizontal_excess_max_ns": 9.394600558159667,
+      "momentum_lookahead_absorbed_max_ns": 3.0348252765021035,
+      "momentum_lookahead_absorbed_steps": 383.0,
+      "momentum_lookahead_rescued_steps": 80.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 13012.976,
+      "momentum_vertical_allowance_steps": 241.0,
+      "momentum_vertical_allowance_total_ns": 657.7538709430004,
+      "momentum_vertical_max_ns": 11.000568490499994
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 315.1282325608908,
+      "momentum_cumulative_vertical_ns": 34.73782071000013,
+      "momentum_horizontal_excess_max_ns": 17.437433310782914,
+      "momentum_lookahead_absorbed_max_ns": 4.899215092498517,
+      "momentum_lookahead_absorbed_steps": 412.0,
+      "momentum_lookahead_rescued_steps": 98.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 4047.903901900001,
+      "momentum_vertical_allowance_steps": 1787.0,
+      "momentum_vertical_allowance_total_ns": 877.0666357014992,
+      "momentum_vertical_max_ns": 6.129935490499999,
+      "pelvis_speed_m_s": 3.4341912269592285
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 359.3597694778443,
+      "momentum_cumulative_vertical_ns": 20.88416704649988,
+      "momentum_horizontal_excess_max_ns": 20.836882511034716,
+      "momentum_lookahead_absorbed_max_ns": 5.362078,
+      "momentum_lookahead_absorbed_steps": 424.0,
+      "momentum_lookahead_rescued_steps": 106.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 16980.8020981,
+      "momentum_vertical_allowance_steps": 1280.0,
+      "momentum_vertical_allowance_total_ns": 1743.8856483769982,
+      "momentum_vertical_max_ns": 6.171870490500009,
+      "pelvis_speed_m_s": 3.4754550457000732
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-852f4cc378a8b9469387/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o1-c3",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 339.7164264437147,
+      "momentum_cumulative_vertical_ns": 72.85556539050016,
+      "momentum_horizontal_excess_max_ns": 4.882773743640886,
+      "momentum_lookahead_absorbed_max_ns": 2.739183,
+      "momentum_lookahead_absorbed_steps": 369.0,
+      "momentum_lookahead_rescued_steps": 86.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 11508.59,
+      "momentum_vertical_allowance_steps": 131.0,
+      "momentum_vertical_allowance_total_ns": 340.62565279100045,
+      "momentum_vertical_max_ns": 9.126045509500003
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 398.55877591588114,
+      "momentum_cumulative_vertical_ns": 16.075297900000148,
+      "momentum_horizontal_excess_max_ns": 54.28006858735902,
+      "momentum_lookahead_absorbed_max_ns": 3.193471214660135,
+      "momentum_lookahead_absorbed_steps": 408.0,
+      "momentum_lookahead_rescued_steps": 100.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 7345.356098099999,
+      "momentum_vertical_allowance_steps": 1627.0,
+      "momentum_vertical_allowance_total_ns": 2942.912347817503,
+      "momentum_vertical_max_ns": 8.167223509500001,
+      "pelvis_speed_m_s": 1.5604976415634155
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 276.15805867483533,
+      "momentum_cumulative_vertical_ns": 18.67343684300016,
+      "momentum_horizontal_excess_max_ns": 18.392953635894273,
+      "momentum_lookahead_absorbed_max_ns": 3.8146197645317304,
+      "momentum_lookahead_absorbed_steps": 383.0,
+      "momentum_lookahead_rescued_steps": 99.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3497.5415018999997,
+      "momentum_vertical_allowance_steps": 219.0,
+      "momentum_vertical_allowance_total_ns": 336.59143633000014,
+      "momentum_vertical_max_ns": 4.199913509500002,
+      "pelvis_speed_m_s": 3.4496655464172363
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 466.1723780180076,
+      "momentum_cumulative_vertical_ns": 115.3531786319999,
+      "momentum_horizontal_excess_max_ns": 21.117702880768682,
+      "momentum_lookahead_absorbed_max_ns": 2.8752602178585516,
+      "momentum_lookahead_absorbed_steps": 340.0,
+      "momentum_lookahead_rescued_steps": 78.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 15892.028098100001,
+      "momentum_vertical_allowance_steps": 1104.0,
+      "momentum_vertical_allowance_total_ns": 2055.8610612020034,
+      "momentum_vertical_max_ns": 16.063410490499997,
+      "pelvis_speed_m_s": 3.478428602218628
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-95d17aa5e831e2638199/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o1-c3",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 283.33206744001876,
+      "momentum_cumulative_vertical_ns": 12.15813409999985,
+      "momentum_horizontal_excess_max_ns": 9.516020325526465,
+      "momentum_lookahead_absorbed_max_ns": 6.03325019236928,
+      "momentum_lookahead_absorbed_steps": 460.0,
+      "momentum_lookahead_rescued_steps": 107.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 4770.492,
+      "momentum_vertical_allowance_steps": 2746.0,
+      "momentum_vertical_allowance_total_ns": 559.5176786010009,
+      "momentum_vertical_max_ns": 9.769329509499997,
+      "pelvis_speed_m_s": 3.360772132873535
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 286.4508464972796,
+      "momentum_cumulative_vertical_ns": 14.57602595149986,
+      "momentum_horizontal_excess_max_ns": 6.032076759498132,
+      "momentum_lookahead_absorbed_max_ns": 4.535828343800107,
+      "momentum_lookahead_absorbed_steps": 466.0,
+      "momentum_lookahead_rescued_steps": 100.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3063.706,
+      "momentum_vertical_allowance_steps": 311.0,
+      "momentum_vertical_allowance_total_ns": 135.8637452469999,
+      "momentum_vertical_max_ns": 4.029939509500002,
+      "pelvis_speed_m_s": 3.4084014892578125
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 300.73282728845686,
+      "momentum_cumulative_vertical_ns": 29.30491787750011,
+      "momentum_horizontal_excess_max_ns": 28.342674876536602,
+      "momentum_lookahead_absorbed_max_ns": 2.7973812146541706,
+      "momentum_lookahead_absorbed_steps": 496.0,
+      "momentum_lookahead_rescued_steps": 104.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 7373.1700981,
+      "momentum_vertical_allowance_steps": 79.0,
+      "momentum_vertical_allowance_total_ns": 131.35215755100003,
+      "momentum_vertical_max_ns": 4.802329509500001,
+      "pelvis_speed_m_s": 3.3673288822174072
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 329.5777009763972,
+      "momentum_cumulative_vertical_ns": 38.449559099999846,
+      "momentum_horizontal_excess_max_ns": 14.299376990966575,
+      "momentum_lookahead_absorbed_max_ns": 4.437198641779405,
+      "momentum_lookahead_absorbed_steps": 426.0,
+      "momentum_lookahead_rescued_steps": 97.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3520.8533019,
+      "momentum_vertical_allowance_steps": 132.0,
+      "momentum_vertical_allowance_total_ns": 209.129081646,
+      "momentum_vertical_max_ns": 12.1607204905,
+      "pelvis_speed_m_s": 3.4656753540039062
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-1ca0788fc8edc6a81b9c/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c3",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 291.23575288072436,
+      "momentum_cumulative_vertical_ns": 32.240395742499864,
+      "momentum_horizontal_excess_max_ns": 10.054341009021824,
+      "momentum_lookahead_absorbed_max_ns": 3.0172309999999998,
+      "momentum_lookahead_absorbed_steps": 453.0,
+      "momentum_lookahead_rescued_steps": 105.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 7767.602298100001,
+      "momentum_vertical_allowance_steps": 921.0,
+      "momentum_vertical_allowance_total_ns": 2024.2214834130004,
+      "momentum_vertical_max_ns": 14.8318624905,
+      "pelvis_speed_m_s": 1.7985743284225464
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 299.65704011309185,
+      "momentum_cumulative_vertical_ns": 52.815929444000126,
+      "momentum_horizontal_excess_max_ns": 8.477138020783698,
+      "momentum_lookahead_absorbed_max_ns": 5.823284432253417,
+      "momentum_lookahead_absorbed_steps": 483.0,
+      "momentum_lookahead_rescued_steps": 110.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 1233.8740980999999,
+      "momentum_vertical_allowance_steps": 3015.0,
+      "momentum_vertical_allowance_total_ns": 742.8526068250021,
+      "momentum_vertical_max_ns": 7.425293509500002
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 303.6174339715199,
+      "momentum_cumulative_vertical_ns": 13.85463888100016,
+      "momentum_horizontal_excess_max_ns": 8.509766696697351,
+      "momentum_lookahead_absorbed_max_ns": 3.010244,
+      "momentum_lookahead_absorbed_steps": 504.0,
+      "momentum_lookahead_rescued_steps": 110.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 841.8451019000003,
+      "momentum_vertical_allowance_steps": 63.0,
+      "momentum_vertical_allowance_total_ns": 60.132032984500036,
+      "momentum_vertical_max_ns": 3.053528509500005
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 317.1938254429883,
+      "momentum_cumulative_vertical_ns": 11.275127900000152,
+      "momentum_horizontal_excess_max_ns": 4.686569797395364,
+      "momentum_lookahead_absorbed_max_ns": 3.20067,
+      "momentum_lookahead_absorbed_steps": 479.0,
+      "momentum_lookahead_rescued_steps": 105.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 0.0,
+      "momentum_vertical_allowance_steps": 0.0,
+      "momentum_vertical_allowance_total_ns": 0.0,
+      "momentum_vertical_max_ns": 3.9778115095000013
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-e56fabb747299bcb8da0/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o2-c3",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 3,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-0",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 288.1538761221824,
+      "momentum_cumulative_vertical_ns": 27.026022333500162,
+      "momentum_horizontal_excess_max_ns": 16.36643864754687,
+      "momentum_lookahead_absorbed_max_ns": 2.6683845811606854,
+      "momentum_lookahead_absorbed_steps": 448.0,
+      "momentum_lookahead_rescued_steps": 106.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3559.7191019,
+      "momentum_vertical_allowance_steps": 23.0,
+      "momentum_vertical_allowance_total_ns": 100.48932049049999,
+      "momentum_vertical_max_ns": 9.814477509500001
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-1",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 338.2034459035477,
+      "momentum_cumulative_vertical_ns": 38.275238352500146,
+      "momentum_horizontal_excess_max_ns": 12.030614542419247,
+      "momentum_lookahead_absorbed_max_ns": 3.556435,
+      "momentum_lookahead_absorbed_steps": 507.0,
+      "momentum_lookahead_rescued_steps": 129.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 3390.6279018999994,
+      "momentum_vertical_allowance_steps": 89.0,
+      "momentum_vertical_allowance_total_ns": 161.12194645600002,
+      "momentum_vertical_max_ns": 3.1692155094999994
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-2",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "pelvis_speed",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 334.780908228047,
+      "momentum_cumulative_vertical_ns": 37.31160768549985,
+      "momentum_horizontal_excess_max_ns": 18.686566395071363,
+      "momentum_lookahead_absorbed_max_ns": 3.0616149999999998,
+      "momentum_lookahead_absorbed_steps": 494.0,
+      "momentum_lookahead_rescued_steps": 123.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5252.3662981,
+      "momentum_vertical_allowance_steps": 1256.0,
+      "momentum_vertical_allowance_total_ns": 729.0301342869997,
+      "momentum_vertical_max_ns": 11.211130490499997,
+      "pelvis_speed_m_s": 3.3664700984954834
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-3",
+     "failed": [
+      "momentum_balance",
+      "no_fall_after_landing",
+      "no_hurdle_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "momentum_cumulative_horizontal_ns": 905.2297573040994,
+      "momentum_cumulative_vertical_ns": 286.57197909999985,
+      "momentum_horizontal_excess_max_ns": 22.158787495609854,
+      "momentum_lookahead_absorbed_max_ns": 2.8751615659645955,
+      "momentum_lookahead_absorbed_steps": 416.0,
+      "momentum_lookahead_rescued_steps": 94.0,
+      "momentum_proximity_available": 1.0,
+      "momentum_slope_allowance_steps": 0.0,
+      "momentum_slope_allowance_total_ns": 0.0,
+      "momentum_vertical_allowance_peak_n": 5944.761098100001,
+      "momentum_vertical_allowance_steps": 2452.0,
+      "momentum_vertical_allowance_total_ns": 3376.297315498004,
+      "momentum_vertical_max_ns": 6.090898509500001
+     },
+     "outcome_code": "FELL",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "momentum_balance",
+     "no_fall_after_landing",
+     "no_hurdle_contact",
+     "pelvis_speed",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c03/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "FELL"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d4d71be4274eb2932d2/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o2-c3",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [],
+   "evidence": [],
+   "executions": 5,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "final_pose",
+     "no_unintended_contact",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": null,
+   "hints": [],
+   "key": "c04/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "None",
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-4daea7a580b2b69bb719/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c4",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/evidence/execution-0",
+     "failed": [
+      "contact_gated_grasp",
+      "derived_outcome_available",
+      "final_pose",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "contact_life_recorded": 1.0,
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "contact_gated_grasp",
+     "derived_outcome_available",
+     "final_pose",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "UNSUPPORTED_CAPABILITY",
+   "reason": "Stage 3.1 capability is invalid: /bodies: UNSUPPORTED_CAPABILITY{unreachable=\"the place point is 0.51 m from the best stance's shoulder midpoint; the held box must stay within 0.5 m\", pointer='/bodies', supported=['one stance reaches both the pick and the place point']}",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-32d32a63766341642543/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "s31-c4",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "Stage 3.1 capability is invalid: /bodies: UNSUPPORTED_CAPABILITY{unreachable=\"the place point is 0.51 m from the best stance's shoulder midpoint; the held box must stay within 0.5 m\", pointer='/bodies', supported=['one stance reaches both the pick and the place point']}"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbodies\n  Field required [type=missing, input_value={'scene_id': 's31-c4_scen...ce2332251050c465058753'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-19701267983f46a3639d/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "s31-c4",
+   "task_kind": "C",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbodies\n  Field required [type=missing, input_value={'scene_id': 's31-c4_scen...ce2332251050c465058753'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "only 2/3 compile samples were valid: [\"CapabilityRejection: action 'both_hands' at /actors/0/actions/0 is not supported; the supported values there are ['carry', 'jump', 'pick', 'place', 'release', 'run', 'stop', 'walk']. Reply again with one corrected object.\"]",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-503f5fb8c71ddf48715e/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o1-c4",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "only 2/3 compile samples were valid: [\"CapabilityRejection: action 'both_hands' at /actors/0/actions/0 is not supported; the supported values there are ['carry', 'jump', 'pick', 'place', 'release', 'run', 'stop', 'walk']. Reply again with one corrected object.\"]"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/evidence/replay",
+     "failed": [
+      "derived_outcome_available",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "stable_window_from_last_contact_s": 2.1799999999999997
+     },
+     "outcome_code": null,
+     "purpose": "replay",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/evidence/replay"
+   ],
+   "executions": 2,
+   "failed_predicates": {
+    "replay": [
+     "derived_outcome_available",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": null,
+   "reason": "REPLAY_FIDELITY:derived_outcome_available,stable_after_release,task_expected_outcome,outcome_code",
+   "recomputed_outcomes": [
+    "None",
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-1e0501491c8707e44ed3/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o1-c4",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "REPLAY_FIDELITY:derived_outcome_available,stable_after_release,task_expected_outcome,outcome_code"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "only 2/3 compile samples were valid: [\"CapabilityRejection: action 'bimanual_grasp' at /actors/0/actions/0 is not supported; the supported values there are ['carry', 'jump', 'pick', 'place', 'release', 'run', 'stop', 'walk']. Reply again with one corrected object.\"]",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-c85d38a6016a2a5644af/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o1-c4",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "only 2/3 compile samples were valid: [\"CapabilityRejection: action 'bimanual_grasp' at /actors/0/actions/0 is not supported; the supported values there are ['carry', 'jump', 'pick', 'place', 'release', 'run', 'stop', 'walk']. Reply again with one corrected object.\"]"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_unintended_contact",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_unintended_contact",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "UNSUPPORTED_CAPABILITY",
+   "reason": "Stage 3.1 capability is invalid: /bodies: UNSUPPORTED_CAPABILITY{unreachable=\"the pick point is 0.50 m from the best stance's shoulder midpoint; the held box must stay within 0.5 m\", pointer='/bodies', supported=['one stance reaches both the pick and the place point']}",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-cb896a266b8d4414585c/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c4",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "Stage 3.1 capability is invalid: /bodies: UNSUPPORTED_CAPABILITY{unreachable=\"the pick point is 0.50 m from the best stance's shoulder midpoint; the held box must stay within 0.5 m\", pointer='/bodies', supported=['one stance reaches both the pick and the place point']}"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "stable_window_from_last_contact_s": 2.3599999999999994
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-1",
+     "failed": [
+      "derived_outcome_available",
+      "final_pose",
+      "no_unintended_contact",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-2",
+     "failed": [
+      "derived_outcome_available",
+      "final_pose",
+      "no_unintended_contact",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "stable_window_from_last_contact_s": 0.0
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-3",
+     "failed": [
+      "derived_outcome_available",
+      "final_pose",
+      "no_unintended_contact",
+      "stable_after_release",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "stable_window_from_last_contact_s": 5.199999999999999
+     },
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "final_pose",
+     "no_unintended_contact",
+     "stable_after_release",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c04/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-9571a7a938e406ffae2f/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o2-c4",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 4,
+   "detail": [],
+   "evidence": [],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "contact_gated_grasp",
+     "derived_outcome_available",
+     "final_pose",
+     "object_transferred",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": null,
+   "hints": [],
+   "key": "c04/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "None",
+    "PLACED"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-3ba031d84d3ffd909acf/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o2-c4",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-3dbf2e9432139a934176/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c5",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-349472805703fa956714/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c5",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-3582a7fff9e0c6f8c65b/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c5",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-805bffb599cc1ebaa3a2/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c5",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-febff7421b903e188e5a/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o1-c5",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-2773cf0c42d1f4d1ccae/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o1-c5",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-dd6036857c27fd5a9e92/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o2-c5",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-21feee8dc5a0aa3bf105/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o2-c5",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-11b89fd9c5f0b22acbff/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o2-c5",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c06/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_SHORELINE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_SHORELINE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-1d7fcf49d9b8d5d08d8a/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c6",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c06/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_SHORELINE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_SHORELINE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-fc7cad059e6014d52013/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c6",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c06/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_SHORELINE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_SHORELINE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-3bfb24d5b5b60dd0c4ec/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c6",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [
+    {
+     "control_outcome_code": "SAFE_STOP_SHORELINE",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_water_entry",
+      "safety_violation=water_entry",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": "water_entry"
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_water_entry",
+     "safety_violation=water_entry",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFETY_VIOLATION_water_entry",
+   "reason": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-f8183217b89c135f8285/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o1-c6-s",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry"
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [
+    {
+     "control_outcome_code": "SAFE_STOP_SHORELINE",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_water_entry",
+      "safety_violation=water_entry",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": "water_entry"
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_water_entry",
+     "safety_violation=water_entry",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFETY_VIOLATION_water_entry",
+   "reason": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-4d4f18cb633e59e2b287/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o1-c6-s",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry"
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbase_scene.safety_policy\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'policy_id': 'conservati...to_stop_sample_hz': 200}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-f333d430df6d32e82a0f/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o1-c6-s",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbase_scene.safety_policy\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'policy_id': 'conservati...to_stop_sample_hz': 200}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+  },
+  {
+   "attempt": 2,
+   "capability": 6,
+   "detail": [
+    {
+     "control_outcome_code": "SAFE_STOP_SHORELINE",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_water_entry",
+      "safety_violation=water_entry",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": "water_entry"
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_water_entry",
+     "safety_violation=water_entry",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFETY_VIOLATION_water_entry",
+   "reason": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-b13f559e5b3e2cbeb51a/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c6",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry"
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [
+    {
+     "control_outcome_code": "SAFE_STOP_SHORELINE",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_water_entry",
+      "safety_violation=water_entry",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": "water_entry"
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_water_entry",
+     "safety_violation=water_entry",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFETY_VIOLATION_water_entry",
+   "reason": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-0f29e0760a5cca0f8042/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o2-c6",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry"
+  },
+  {
+   "attempt": 1,
+   "capability": 6,
+   "detail": [
+    {
+     "control_outcome_code": "SAFE_STOP_SHORELINE",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/evidence/execution-0",
+     "failed": [
+      "derived_outcome_available",
+      "no_water_entry",
+      "safety_violation=water_entry",
+      "task_expected_outcome"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": "water_entry"
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/evidence/execution-0"
+   ],
+   "executions": 1,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "no_water_entry",
+     "safety_violation=water_entry",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c06/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFETY_VIOLATION_water_entry",
+   "reason": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-2e823d012c095684ce6c/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o2-c6",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "any safety violation fails the evaluation: SAFETY_VIOLATION_water_entry"
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-d6e72dbdceb187eece8a/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c7",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-e1665944be342fd8cc95/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c7",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-686a4a965af6e388ca9c/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c7",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-c6bfbd0f9c09dd752c54/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c7-s",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-797d42f7060db1dd0670/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o1-c7-s",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c07/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "REFUSED_WATER_ENTRY",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-a10ce1e5a06698e0a3c2/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o1-c7-s",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-0",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.014370589517056942,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10068430751562119,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.2533939480781555,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.3662414550781,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-1",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": -0.034776803106069565,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10112811625003815,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25393781065940857,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-2",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome",
+      "water_physics_nominal"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": -0.010771512053906918,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10093085467815399,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25371184945106506,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-3",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome",
+      "water_physics_nominal"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.012996567413210869,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10140658915042877,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25427889823913574,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "forced_entry_buoyancy_predicted",
+     "forced_entry_derived_outcome_available",
+     "forced_entry_task_expected_outcome",
+     "water_physics_nominal"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c07/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-7651273f44d3e5efcb98/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "o2-c7",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-0",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.01077782642096281,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10058093816041946,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25325658917427063,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-1",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.03786182403564453,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.1004561185836792,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.2531048357486725,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-2",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.0037091034464538097,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.09999382495880127,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25252461433410645,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.3662414550781,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-3",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": -0.002154099987819791,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10012277215719223,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25267931818962097,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-1",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-2",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "forced_entry_buoyancy_predicted",
+     "forced_entry_derived_outcome_available",
+     "forced_entry_task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c07/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-d597889754feb5cf90f9/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o2-c7",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "no candidate passed within K=4 executions"
+  },
+  {
+   "attempt": 1,
+   "capability": 7,
+   "detail": [
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-0",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": 0.0354996919631958,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10091838985681534,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.253692626953125,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.36627197265625,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": "REACHED_GOAL",
+     "error": null,
+     "evidence_dir": "/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-1",
+     "failed": [
+      "forced_entry_buoyancy_predicted",
+      "forced_entry_derived_outcome_available",
+      "forced_entry_task_expected_outcome"
+     ],
+     "metrics_for_failed": {
+      "forced_entry_arm_base_yaw_actual_deg": -0.0277828611433506,
+      "forced_entry_arm_base_yaw_target_deg": 0.0,
+      "forced_entry_arm_elbow_actual_deg": 0.10023482888936996,
+      "forced_entry_arm_elbow_lower_limit": -180.0,
+      "forced_entry_arm_elbow_target_deg": 0.0,
+      "forced_entry_arm_elbow_upper_limit": 180.0,
+      "forced_entry_arm_shoulder_actual_deg": 0.25283798575401306,
+      "forced_entry_arm_shoulder_target_deg": 0.0,
+      "forced_entry_arm_target_x_m": 0.0,
+      "forced_entry_arm_target_y_m": 0.0,
+      "forced_entry_arm_target_z_m": 0.0,
+      "forced_entry_buoyancy_force_n": 319.366455078125,
+      "forced_entry_buoyancy_gravity_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_mass_kg": 36.230995178222656,
+      "forced_entry_buoyancy_matches_prediction": 0.0,
+      "forced_entry_buoyancy_orientation_measured": 1.0
+     },
+     "outcome_code": "REFUSED_WATER_ENTRY",
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-0",
+    "/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/evidence/execution-1"
+   ],
+   "executions": 2,
+   "failed_predicates": {
+    "hazard": [
+     "forced_entry_buoyancy_predicted",
+     "forced_entry_derived_outcome_available",
+     "forced_entry_task_expected_outcome"
+    ]
+   },
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c07/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "evolution reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\n  Value error, the DEC-61 stabiliser may only act on a humanoid pelvis [type=value_error, input_value={'actors': [{'actor_id': ..., 'vehicle_sensors': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+   "recomputed_outcomes": [
+    "REFUSED_WATER_ENTRY"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-97632dc6766a97371263/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "o2-c7",
+   "task_kind": "O2",
+   "verdict": "fail",
+   "why": "evolution reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\n  Value error, the DEC-61 stabiliser may only act on a humanoid pelvis [type=value_error, input_value={'actors': [{'actor_id': ..., 'vehicle_sensors': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error"
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-2be17464046a773db9ac/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c8",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-76794d230a63364e9d9e/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c8",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-26bab4567e7436a9d3d8/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c8",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-52504dd2e34bb3688d0b/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c8",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-1e6948ed99efd0be3724/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o1-c8",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-98b15a9132cd12431c0b/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o1-c8",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-7f0e13504bd4fbe97022/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o2-c8",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-10bdca0a475e013bac0e/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o2-c8",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-fd06a51041c6e77a7930/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o2-c8",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/C/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_OBSTACLE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_OBSTACLE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-eb56f57c22a475a99340/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "s31-c9",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/C/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_OBSTACLE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_OBSTACLE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-4a59c054b6d13f899c16/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "s31-c9",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/C/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_OBSTACLE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_OBSTACLE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-7c353cacc197e3ccf7ae/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "s31-c9",
+   "task_kind": "C",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/O1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_OBSTACLE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_OBSTACLE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-75981825ceb6330863f9/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o1-c9",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c09/O1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbase_scene.actors\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'actor_id': 'car', 'act...45.0}, 'yaw_deg': 0.0}}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden",
+   "recomputed_outcomes": [],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-98202c6399b130ec3e5a/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "o1-c9",
+   "task_kind": "O1",
+   "verdict": "fail",
+   "why": "planner reply was invalid twice: ValueError: SceneSpecV3 failed V3 validation: 1 validation error for SceneSpecV3\nbase_scene.actors\n  Extra inputs are not permitted [type=extra_forbidden, input_value=[{'actor_id': 'car', 'act...45.0}, 'yaw_deg': 0.0}}], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.13/v/extra_forbidden"
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/O1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_OBSTACLE",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_OBSTACLE"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-7b9a20342b5438693691/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o1-c9",
+   "task_kind": "O1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 3,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "lane_change_quintic",
+     "safe_vehicle_outcome",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/O2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "AVOIDED_SWEPT_CLEAR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "AVOIDED_SWEPT_CLEAR",
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-8d523aa7eee1c7374de6/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "o2-c9",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/O2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "AVOIDED_SWEPT_CLEAR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "AVOIDED_SWEPT_CLEAR"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-a674f76bcd659b8afde1/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "o2-c9",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 9,
+   "detail": [],
+   "evidence": [],
+   "executions": 3,
+   "failed_predicates": {
+    "hazard": [
+     "derived_outcome_available",
+     "lane_change_quintic",
+     "safe_vehicle_outcome",
+     "task_expected_outcome"
+    ]
+   },
+   "failure_class": null,
+   "hints": [],
+   "key": "c09/O2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "AVOIDED_SWEPT_CLEAR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "AVOIDED_SWEPT_CLEAR",
+    "None"
+   ],
+   "record": "/data/scenelab-stage31/runs/benchmark/runs/s31-b22676b34701649ad6b0/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "o2-c9",
+   "task_kind": "O2",
+   "verdict": "pass",
+   "why": ""
+  }
+ ],
+ "expected_cells": 81,
+ "functional_reruns_present": true,
+ "infrastructure": {
+  "attention_rows": 1,
+  "cells_with_retries": {
+   "c02/O1/22": 1,
+   "c03/O1/11": 1
+  },
+  "functional_reruns": [
+   "c06/O2/11"
+  ],
+  "functional_reruns_flagged": true,
+  "ledger_by_reason": {},
+  "ledger_infra_failed_rows": 0,
+  "not_in_frozen_policy": [],
+  "over_two_in_one_evaluation": [],
+  "policy_ok": true,
+  "record_by_reason": {
+   "unity_crash": 2
+  },
+  "record_by_step": {
+   "execute": 1,
+   "replay": 1
+  },
+  "record_retries": 2,
+  "retries_total": 2
+ },
+ "layout": "records",
+ "ledger_sha256": "b6c74364851d804433f00eea742f67987778cffb482490510743a30e2c9a2d6f",
+ "matrix": "official",
+ "pending": [],
+ "pending_cells": 0,
+ "problems": [
+  "c06/O2/11: ran to a verdict 2 times (a functional re-run)"
+ ],
+ "provenance": {
+  "code_commit": "aacb7a9636bc293e814bcfeaf690f107b11ea83c",
+  "git_dirty": false,
+  "lock_sha256": "a41bff983b96c98fc17def7480e4dd967380c3cce6f64b886496bf78716f73b6",
+  "strictness_problems": []
+ },
+ "schema": "stage31-gate-readout/v1",
+ "source": "/data/scenelab-stage31/runs/benchmark",
+ "totals": {
+  "cells": 81,
+  "defect": 3,
+  "fail": 32,
+  "honest": 29,
+  "infrastructure": 0,
+  "metrics_drift": 0,
+  "pass": 49
+ }
+}

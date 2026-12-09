@@ -1,0 +1,129 @@
+{
+  "schema": "eval_v4/legacy_geometry/v1",
+  "name": "legacy_street",
+  "description": "Road geometry of the old (development-set) runs, which the build manifest does not record: the road, lanes, sidewalks and shoulders are drawn at fixed world coordinates, visual only, with no collider (DESIGN 2.5.2). eval_v4 uses this table only for legacy runs and marks the output geometry_source: legacy_fixed. World frame: the car drives along +z, x is lateral, y up; all values in metres.",
+  "source_tree": {
+    "repository": "old SceneLab repository",
+    "commit": "002a0e58",
+    "base": "UnityProjectV3/Assets/SceneLabV3/",
+    "note": "file:line citations are relative to base; read with git show 002a0e58:<base><path>"
+  },
+  "selection": {
+    "rule": "a scene whose base_scene.family is street_yard_v1 and which has a car actor is dressed: with the street_v1 dressing when its dress shell is not a site shell, with the site_road_v1 dressing when the dress shell is site_road_v1. The dress shell is the GoalSpec's shell_id when the job carries one, else the scene's own shell id.",
+    "source": "Editor/Build/SceneBuilderV3.cs:56-60, 73-77, 151 and 1922-1939 (HasStreetCar); Editor/Build/SiteDressingV3.cs:94-99 (site_road_v1 is built as street_v1), 118-121 (IsSiteShell), 130-138 (ShellOf)",
+    "visual_only": "Editor/Build/StreetDressingV3.cs:1-4, 47; Editor/Build/SiteDressingV3.cs:1-7, 693-697 (no collider, no body; VisualOnlyV3 marker)"
+  },
+  "layouts": {
+    "street_v1": {
+      "carriageway_x_m": {
+        "range": [
+          -1.8,
+          5.4
+        ],
+        "source": "Editor/Build/StreetDressingV3.cs:18-19 RoadMinX, RoadMaxX; 55-57 (road quad)"
+      },
+      "road_z_m": {
+        "range": [
+          -5.0,
+          55.0
+        ],
+        "source": "Editor/Build/StreetDressingV3.cs:37-38 RoadStartZ -5, RoadLengthM 60; 51-52"
+      },
+      "lane_width_m": {
+        "value": 3.6,
+        "source": "Editor/Build/StreetDressingV3.cs:17 LaneWidthM"
+      },
+      "lanes_x_m": {
+        "car_lane": [
+          -1.8,
+          1.8
+        ],
+        "second_lane": [
+          1.8,
+          5.4
+        ],
+        "source": "Editor/Build/StreetDressingV3.cs:41-42 (comment: lanes at x -1.8..1.8, the car's lane, and 1.8..5.4); 65 centre line at RoadMinX + LaneWidthM = 1.8"
+      },
+      "sidewalk_width_m": {
+        "value": 4.0,
+        "source": "Editor/Build/StreetDressingV3.cs:39 SidewalkWidthM"
+      },
+      "sidewalk_left_x_m": {
+        "range": [
+          -5.8,
+          -1.8
+        ],
+        "source": "Editor/Build/StreetDressingV3.cs:58-60 (centre RoadMinX - SidewalkWidthM/2, width SidewalkWidthM, same z span as the road)"
+      },
+      "sidewalk_right_x_m": {
+        "range": [
+          5.4,
+          9.4
+        ],
+        "source": "Editor/Build/StreetDressingV3.cs:61-63 (centre RoadMaxX + SidewalkWidthM/2)"
+      },
+      "shoulder_width_m": {
+        "value": 0.0,
+        "source": "street_v1 draws no shoulder (Editor/Build/StreetDressingV3.cs:43-76 adds only road, sidewalks and markings)"
+      },
+      "edge_lines_x_m": {
+        "left": -1.65,
+        "right": 5.25,
+        "width": 0.1,
+        "source": "Editor/Build/StreetDressingV3.cs:72-75 (RoadMinX + 0.15, RoadMaxX - 0.15, painted 0.1 m wide)"
+      }
+    },
+    "site_road_v1": {
+      "carriageway_x_m": {
+        "range": [
+          -1.8,
+          5.4
+        ],
+        "source": "Editor/Build/SiteDressingV3.cs:283-289 (haul road surface from StreetDressingV3.RoadMinX to RoadMaxX); Editor/Build/StreetDressingV3.cs:18-19"
+      },
+      "road_z_m": {
+        "range": [
+          -5.0,
+          55.0
+        ],
+        "source": "Editor/Build/SiteDressingV3.cs:280-281 (StreetDressingV3.RoadStartZ, RoadLengthM); Editor/Build/StreetDressingV3.cs:37-38"
+      },
+      "lane_width_m": {
+        "value": 3.6,
+        "source": "the same road as street_v1 (Editor/Build/SiteDressingV3.cs:94-99); site_road_v1 paints no lane markings (Editor/Build/SiteDressingV3.cs:269-299)"
+      },
+      "shoulder_width_m": {
+        "value": 1.0,
+        "source": "Editor/Build/SiteDressingV3.cs:79-80 RoadShoulderWidthM"
+      },
+      "shoulder_left_x_m": {
+        "range": [
+          -2.8,
+          -1.8
+        ],
+        "source": "Editor/Build/SiteDressingV3.cs:290-294 (centre roadMin - RoadShoulderWidthM/2, width RoadShoulderWidthM)"
+      },
+      "shoulder_right_x_m": {
+        "range": [
+          5.4,
+          6.4
+        ],
+        "source": "Editor/Build/SiteDressingV3.cs:295-299 (centre roadMax + RoadShoulderWidthM/2)"
+      },
+      "sidewalk": {
+        "value": null,
+        "source": "no sidewalk is drawn: StreetDressingV3.Apply is skipped for a site shell (Editor/Build/SceneBuilderV3.cs:73-77)"
+      },
+      "decoration_free_band_x_m": {
+        "range": [
+          -3.8,
+          7.4
+        ],
+        "source": "Editor/Build/SiteDressingV3.cs:79-81, 300-302 (decorations only beyond left = roadMin - 1 - 1 and right = roadMax + 1 + 1); information only"
+      }
+    }
+  },
+  "cross_check": {
+    "safety_params": "extensions.vehicle_pedestrian.carriageway_x_m = [-1.8, 5.4] and on_zone (site_road_v1 = carriageway + on_zone_shoulder_m 1.0 each side; street_v1 = carriageway only) in Lane G's safety_params.json f2eb9ac5... agree with this table"
+  }
+}

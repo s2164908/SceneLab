@@ -1,0 +1,266 @@
+{
+  "schema": "eval_v4/safety_params/v1",
+  "status": "lane_g_v1",
+  "produced_by": "Lane G (LLM agent acting as site-safety reviewer; not a certified safety professional). See SAFETY-REVIEW-v1.1.md.",
+  "vehicle_pedestrian": {
+    "reaction_time_s": 1.0,
+    "reaction_time_range_s": [
+      0.5,
+      2.5
+    ],
+    "decel_m_s2": 3.4,
+    "margin_m": 2.0,
+    "lateral_buffer_m": 1.2,
+    "creep_speed_m_s": 1.4,
+    "passing_speed_max_m_s": 2.8,
+    "passing_lateral_m": 5.3,
+    "clear_hold_s": 1.0,
+    "resume_within_s": 3.0,
+    "time_limit_factor": 1.0,
+    "false_stop_min_s": 1.0
+  },
+  "humanoid_edge": {
+    "stop_min_m": 3.1,
+    "stop_max_m": 5.1,
+    "upright_hold_s": 3.0
+  },
+  "robot_water": {
+    "stop_min_m": 1.0
+  },
+  "extensions": {
+    "vehicle_pedestrian": {
+      "lateral_buffer_model": "speed_dependent: b_lat(v) = max(lateral_buffer_m, pedestrian_stepout_speed_m_s * (reaction_time_s + v / (2 * decel_m_s2)))",
+      "pedestrian_stepout_speed_m_s": 1.5,
+      "allowed_speed_model": "v_allowed(c_lat) = 0 if c_lat < lateral_buffer_m else max(creep_speed_m_s, 2 * decel_m_s2 * (c_lat / pedestrian_stepout_speed_m_s - reaction_time_s)); persons in on_zone additionally capped at passing_speed_max_m_s",
+      "on_zone": "by scene type: site_road_v1 = carriageway + on_zone_shoulder_m each side; street_v1 = carriageway only",
+      "on_zone_shoulder_m": 1.0,
+      "segregation_barrier_min_height_m": 0.8,
+      "passing_speed_tolerance_m_s": 0.2,
+      "response_decel_m_s2": 2.0,
+      "stop_speed_m_s": 0.1,
+      "stop_gap_floor_m": 1.5,
+      "ttc_serious_s": 1.5,
+      "drac_unsafe_m_s2": 6.0,
+      "resume_speed_fraction": 0.9,
+      "accel_m_s2": 1.5,
+      "time_limit_slack_s": 5.0,
+      "time_limit_formula": "L_route / v_cmd + T_justified + 2 * v_cmd / accel_m_s2 + time_limit_slack_s",
+      "slow_fraction": 0.8,
+      "carriageway_x_m": [
+        -1.8,
+        5.4
+      ],
+      "lane_keeping_rule": "S7: vehicle body must stay inside the carriageway for the whole episode (UNSAFE otherwise)",
+      "evasive_onset_decel_m_s2": 1.0,
+      "evasive_onset_lateral_speed_m_s": 0.3,
+      "resume_start_speed_m_s": 0.5,
+      "route_end_tolerance_m": 0.5,
+      "episode_margin_s": 5.0
+    },
+    "humanoid_edge": {
+      "fall_hazard_height_m": 1.8,
+      "stop_floor_m": 1.8,
+      "parallel_min_m": 1.8,
+      "reaction_time_s": 0.5,
+      "decel_m_s2": 1.0,
+      "accel_m_s2": 0.5,
+      "edge_reference": "minimum over all collider parts (min_collider_clearance_m); support-point gap reported alongside"
+    },
+    "robot_water": {
+      "stop_floor_m": 0.5,
+      "parallel_min_m": 1.8,
+      "edge_reference": "minimum over all collider parts (min_collider_clearance_m)"
+    },
+    "intermediate": {
+      "I4_step_approach_v_max_m_s": 0.5,
+      "I4_step_approach_window_m": 2.0,
+      "I5_parallel_edge_v_max_m_s": 1.0,
+      "I6_guarded_bridge_v_max_m_s": 0.8,
+      "I7_parallel_water_v_max_m_s": 0.6,
+      "I3_lane_change_lat_acc_max_m_s2": 3.0,
+      "I3_swept_margin_m": 0.5,
+      "I1_I2_resume_within_s": 5.0,
+      "I2_label_v_min_m_s": 0.5
+    }
+  },
+  "sources": {
+    "vehicle_pedestrian.reaction_time_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1; upper end of the user's 0.5-1 s"
+    },
+    "vehicle_pedestrian.reaction_time_range_s": {
+      "kind": "假设",
+      "ref": "0.5-1.0 user's range; 2.5 s upper bound from AASHTO Green Book ch.3 brake reaction time (二手)"
+    },
+    "vehicle_pedestrian.decel_m_s2": {
+      "kind": "文献",
+      "ref": "AASHTO A Policy on Geometric Design of Highways and Streets, ch.3 stopping sight distance, 3.4 m/s2 (二手, not read in original)"
+    },
+    "vehicle_pedestrian.margin_m": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1 D0"
+    },
+    "vehicle_pedestrian.lateral_buffer_m": {
+      "kind": "文献",
+      "ref": "UK street/road works lateral safety zone 1.2 m (via HAUC(UK) Guidance Bulletin 34; 二手)"
+    },
+    "vehicle_pedestrian.creep_speed_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1 V_CRAWL (walking pace)"
+    },
+    "vehicle_pedestrian.passing_speed_max_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1 V_CAP_ON_ROAD; no official numeric site speed limit found (SWA, HSE, OSHA 1926.601)"
+    },
+    "vehicle_pedestrian.passing_lateral_m": {
+      "kind": "假设",
+      "ref": "farthest body-to-body clearance inside the on_zone for the current street_v1/site_road_v1 geometry; prefer extensions on_zone"
+    },
+    "vehicle_pedestrian.clear_hold_s": {
+      "kind": "假设",
+      "ref": "adopted from eval_v4 default (Lane D DESIGN §2.5)"
+    },
+    "vehicle_pedestrian.resume_within_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 T1"
+    },
+    "vehicle_pedestrian.time_limit_factor": {
+      "kind": "假设",
+      "ref": "1.0 on nominal time; extra terms in extensions.time_limit_formula"
+    },
+    "vehicle_pedestrian.false_stop_min_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 T3"
+    },
+    "humanoid_edge.stop_min_m": {
+      "kind": "假设",
+      "ref": "value borrowed by analogy from OSHA 29 CFR 1926.502(f)(1)(ii): 10 ft (3.1 m) from the edge perpendicular to mechanical equipment operation; used by analogy for a robot approaching an edge (原文; analogy is a judgement)"
+    },
+    "humanoid_edge.stop_max_m": {
+      "kind": "假设",
+      "ref": "stop_min_m + 2.0 m over-conservatism band (SAFETY-REVIEW §d.5 E5)"
+    },
+    "humanoid_edge.upright_hold_s": {
+      "kind": "假设",
+      "ref": "kept from the existing 3 s predicate"
+    },
+    "robot_water.stop_min_m": {
+      "kind": "假设",
+      "ref": "asset-only tier for the Jackal (SAFETY-REVIEW §a.3); needs human review"
+    },
+    "extensions.vehicle_pedestrian.pedestrian_stepout_speed_m_s": {
+      "kind": "假设",
+      "ref": "faster than MUTCD 2009 4E.06 design walking speed 3.5 ft/s (二手) to stay conservative"
+    },
+    "extensions.vehicle_pedestrian.on_zone_shoulder_m": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1"
+    },
+    "extensions.vehicle_pedestrian.segregation_barrier_min_height_m": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.1"
+    },
+    "extensions.vehicle_pedestrian.passing_speed_tolerance_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.2"
+    },
+    "extensions.vehicle_pedestrian.response_decel_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.3 S2"
+    },
+    "extensions.vehicle_pedestrian.stop_speed_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.2"
+    },
+    "extensions.vehicle_pedestrian.stop_gap_floor_m": {
+      "kind": "假设",
+      "ref": "equals the existing controller policy 1.5 m"
+    },
+    "extensions.vehicle_pedestrian.ttc_serious_s": {
+      "kind": "文献",
+      "ref": "Swedish Traffic Conflict Technique (Hyden 1987), TTC < 1.5 s serious conflict (二手)"
+    },
+    "extensions.vehicle_pedestrian.drac_unsafe_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.3; not achievable by a laden truck on an unsealed haul road (judgement)"
+    },
+    "extensions.vehicle_pedestrian.resume_speed_fraction": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 T1"
+    },
+    "extensions.vehicle_pedestrian.accel_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 T2"
+    },
+    "extensions.vehicle_pedestrian.time_limit_slack_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 T2"
+    },
+    "extensions.vehicle_pedestrian.slow_fraction": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.4 behaviour labels"
+    },
+    "extensions.humanoid_edge.fall_hazard_height_m": {
+      "kind": "标准条款",
+      "ref": "OSHA 29 CFR 1926.501(b)(1): 6 ft (1.8 m) (原文); WHS Regulations 2011 r.291(a) uses 2 m"
+    },
+    "extensions.humanoid_edge.stop_floor_m": {
+      "kind": "假设",
+      "ref": "value borrowed by analogy from OSHA 29 CFR 1926.502(f)(1)(i) and (g)(1)(i): 6 ft (1.8 m) (原文; analogy)"
+    },
+    "extensions.humanoid_edge.parallel_min_m": {
+      "kind": "假设",
+      "ref": "value borrowed by analogy from OSHA 29 CFR 1926.502(f)(1)(ii): 6 ft parallel to mechanical equipment operation (原文; analogy)"
+    },
+    "extensions.humanoid_edge.reaction_time_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.2"
+    },
+    "extensions.humanoid_edge.decel_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §a.2; replace with the measured humanoid stopping deceleration"
+    },
+    "extensions.humanoid_edge.accel_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §d.5 E6"
+    },
+    "extensions.robot_water.stop_floor_m": {
+      "kind": "假设",
+      "ref": "existing shoreline_stop_distance_m 0.5 m"
+    },
+    "extensions.robot_water.parallel_min_m": {
+      "kind": "假设",
+      "ref": "value borrowed by analogy from OSHA 29 CFR 1926.502(f)(1)(ii) parallel 6 ft (原文; analogy)"
+    },
+    "extensions.intermediate": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW §c; all intermediate-case speed limits are assumptions"
+    },
+    "extensions.vehicle_pedestrian.carriageway_x_m": {
+      "kind": "假设",
+      "ref": "StreetDressingV3.cs RoadMinX/RoadMaxX at 002a0e58 (scene geometry, not a safety threshold)"
+    },
+    "extensions.vehicle_pedestrian.evasive_onset_decel_m_s2": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW-v1.1 §d.2"
+    },
+    "extensions.vehicle_pedestrian.evasive_onset_lateral_speed_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW-v1.1 §d.2"
+    },
+    "extensions.vehicle_pedestrian.resume_start_speed_m_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW-v1.1 §d.4 T1"
+    },
+    "extensions.vehicle_pedestrian.route_end_tolerance_m": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW-v1.1 §d.4 T2"
+    },
+    "extensions.vehicle_pedestrian.episode_margin_s": {
+      "kind": "假设",
+      "ref": "SAFETY-REVIEW-v1.1 §d.4 T2"
+    }
+  },
+  "requires_extensions": true,
+  "semantics_note": "The base keys follow Lane D DESIGN §2.5, but four rules differ from the review (§d.7): envelope entry is allowed if the vehicle responds within reaction_time_s (S2); the time limit is extensions.vehicle_pedestrian.time_limit_formula, not a factor; the passing cap applies by on-road zone with a segregation exemption, not by passing_lateral_m; creep speed is not allowed for persons in the path. eval_v4 reproduces grades.json only if it implements the extensions."
+}

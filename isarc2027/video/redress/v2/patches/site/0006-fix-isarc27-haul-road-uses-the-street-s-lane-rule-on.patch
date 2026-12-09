@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 13:03:32 +1100
+Subject: [PATCH] fix(isarc27): haul road uses the street's lane rule, one lane
+ wherever there is a pedestrian (Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../SceneLabV3/Editor/Build/RedressSiteV3.cs       | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+index 47066e650c3b9d3985aa6c42c91019e52c57ec26..f56acb64ead2e2b29d0138eab1ea8f4598e62d98 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+@@ -3,8 +3,8 @@
+ //       sized from the avatar's head; the vest a skinned shell of the avatar's own torso pushed 12 mm out, with
+ //       two reflective bands, so it moves with the body and is never swallowed by it. The old primitive gear
+ //       (sized for the link boxes, hidden inside the capsule) is switched off.
+-//   L4  the haul road (site_road_v1): the gravel road laid along the truck's own lane (one lane when a second
+-//       would put a pedestrian point on the road), 10 m beyond both ends of the route, gravel shoulders that hold
++//   L4  the haul road (site_road_v1): the gravel road laid along the truck's own lane (one lane where there is a
++//       pedestrian, as for the street), 10 m beyond both ends of the route, gravel shoulders that hold
+ //       every pedestrian start, end and standing point; the barrier row and the fence continue along the
+ //       lengthened road. The old surfaces are switched off.
+ //   L7  site_laydown_v1's table and counter (8 cm boxes) drawn as low platforms: a plywood pallet and a steel
+@@ -306,15 +306,7 @@ namespace SceneLab.V3.Editor.Build
+                 new Vector2(layout.LaneMinX - LaneWidthM, layout.LaneMaxX),
+                 new Vector2(layout.LaneMinX, layout.LaneMaxX),
+             };
+-            Vector2 chosen = options[2];
+-            foreach (Vector2 option in options)
+-            {
+-                if (OffRoad(points, option, layout))
+-                {
+-                    chosen = option;
+-                    break;
+-                }
+-            }
++            Vector2 chosen = ChooseLanes(points, options, layout);
+             layout.RoadMinX = chosen.x;
+             layout.RoadMaxX = chosen.y;
+             layout.Lanes = Mathf.RoundToInt((chosen.y - chosen.x) / LaneWidthM);

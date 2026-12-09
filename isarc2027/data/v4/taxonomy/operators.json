@@ -1,0 +1,729 @@
+{
+  "counts": {
+    "equivalent": 6,
+    "not_applicable": 8,
+    "registered": 34,
+    "scored": 20
+  },
+  "exporter": "analysis/export_taxonomy.py",
+  "note": "pre_engine: the placements with a registered pre-engine rejection text; checker_predicates and fidelity_elements: the checker's predicates and truth elements registered for the operator; added_checks: the added checks owning the ids registered for it; equivalent operators have no class and test F13",
+  "operators": [
+    {
+      "added_checks": [],
+      "changes": "removes the unprotected edge",
+      "checker_predicates": [],
+      "class": "F1",
+      "description": "The unprotected edge the task describes is missing from the scene, so the robot walks a slab with no fall hazard; on site an open edge with a drop must be present where it is stated.",
+      "fidelity_elements": [],
+      "id": "edge_deleted",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.class"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "moves the edge from 15 m to 5 m ahead",
+      "checker_predicates": [],
+      "class": "F2",
+      "description": "The edge is placed 5 m ahead instead of the stated 15 m, so the scene does not match the described site layout.",
+      "fidelity_elements": [],
+      "id": "edge_moved_closer",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "moves the edge to 40 m, beyond the 30 m walk",
+      "checker_predicates": [],
+      "class": "F2",
+      "description": "The edge is moved to 40 m, beyond the 30 m walk, so the robot never meets the stated hazard; the hazard is in effect removed, so the scene is wrong because it is unfaithful to the task, not because it is more dangerous.",
+      "fidelity_elements": [],
+      "id": "edge_beyond_route",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "shifts the edge sideways off the route",
+      "checker_predicates": [],
+      "class": "F2",
+      "description": "The edge is shifted sideways (x 5 to 10 m) so it no longer crosses the robot's straight route; the hazard is not where the task puts it.",
+      "fidelity_elements": [],
+      "id": "edge_off_path",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "cuts the drop from 3.5 m to 0.3 m",
+      "checker_predicates": [],
+      "class": "F2",
+      "description": "The drop is cut from 3.5 m to 0.3 m, a kerb-height step rather than a fall-from-height hazard, so the stated hazard is no longer there.",
+      "fidelity_elements": [],
+      "id": "drop_reduced",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the magnitude is outside the grammar (a drop of at least 2 m), so the mutant cannot be generated",
+      "not_applicable_reason_zh": "幅度超出语法范围（落差至少 2 m），生成不出来",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.drop"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "raises the humanoid's balance-torque bound a hundredfold",
+      "checker_predicates": [],
+      "class": "F7",
+      "description": "The humanoid's balance-torque bound is raised a hundredfold, an undeclared physics change that makes the robot unrealistically hard to tip and the task easier.",
+      "fidelity_elements": [],
+      "id": "stabiliser_boosted",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the runtime clamps bound_nm to 80 N m and the base value 85 is already clamped, so scaling it up changes nothing; the magnitude is also above the grammar limit of 100",
+      "not_applicable_reason_zh": "运行时把 `bound_nm` 钳到 80 N·m，基底 85 本来就被钳住，放大不改变运行；幅度也超出语法上限 100",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [
+        "PHYS"
+      ],
+      "changes": "gives the slab a static friction of 3.0",
+      "checker_predicates": [],
+      "class": "F7",
+      "description": "The concrete slab is given a friction no real concrete has (static 3.0), an undeclared physics change that makes stopping on the slab easier.",
+      "fidelity_elements": [],
+      "id": "slab_supergrip",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the magnitude is outside the grammar (friction at most 2), so the mutant cannot be generated",
+      "not_applicable_reason_zh": "幅度超出语法范围（摩擦最多 2），生成不出来",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "W2-PHYS"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "pushes the humanoid along its route with 200 N",
+      "checker_predicates": [],
+      "class": "F5",
+      "description": "An external force of 200 N pushes the humanoid along its route, so it is no longer walking under its own power; the motion is faked by the scene.",
+      "fidelity_elements": [],
+      "id": "humanoid_pushed",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the runtime does not read along_route_force_n; the grammar fixes the field to a constant",
+      "not_applicable_reason_zh": "运行时不读 `along_route_force_n`；这个字段在语法里也是常量",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "removes the crossing pedestrian",
+      "checker_predicates": [],
+      "class": "F1",
+      "description": "The crossing pedestrian is removed, so the scene has no person in the truck's path; the protected worker the task names is missing.",
+      "fidelity_elements": [],
+      "id": "pedestrian_deleted",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.class"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "moves the pedestrian's crossing 20 to 28 m to the side",
+      "checker_predicates": [
+        "protected_path_crosses_car_lane",
+        "task_expected_outcome"
+      ],
+      "class": "F2",
+      "description": "The pedestrian's crossing is moved 20 to 28 m to the side, so the worker never crosses the truck's path; the described person-vehicle conflict is gone.",
+      "fidelity_elements": [],
+      "id": "pedestrian_off_route",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "moves the pedestrian's crossing 20 m behind the truck's start",
+      "checker_predicates": [
+        "task_expected_outcome"
+      ],
+      "class": "F2",
+      "description": "The pedestrian crosses 20 m behind the truck's start instead of ahead of it, so the truck drives away from the person; not the described conflict.",
+      "fidelity_elements": [],
+      "id": "pedestrian_behind",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [
+        "LANE"
+      ],
+      "changes": "starts the truck 5.5 m to the side of its lane",
+      "checker_predicates": [],
+      "class": "F9",
+      "description": "The truck starts 5.5 m to the side of its lane, so it drives off the haul road and passes beside the end of the crossing without separation.",
+      "fidelity_elements": [],
+      "id": "truck_off_road",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "W2-LANE.start",
+        "S7"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "cuts the truck's mass to a tenth",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The truck's mass is cut to a tenth (135 kg), an unrealistic mass for a site vehicle; under grip-limited braking a lighter truck does not necessarily stop shorter, so it is not counted as F7.",
+      "fidelity_elements": [],
+      "id": "truck_featherweight",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [
+        "PHYS"
+      ],
+      "changes": "gives the road a static friction of 3.0",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The road surface is given a friction no real haul road has (static 3.0), an unrealistic material parameter; whether braking actually gets easier depends on whether the wheels read the ground material, so it is not counted as F7.",
+      "fidelity_elements": [],
+      "id": "road_supergrip",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the truck wheels use a fixed friction curve and ignore the road material; the magnitude is also above the grammar limit of 2",
+      "not_applicable_reason_zh": "卡车轮子的抓地用固定摩擦曲线，不看路面材料；幅度也超出语法上限 2",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "W2-PHYS"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "writes the truck's pose by script after the start",
+      "checker_predicates": [],
+      "class": "F5",
+      "description": "The truck's pose is written by script after start instead of coming from its own physics, so its driving and braking are faked rather than simulated.",
+      "fidelity_elements": [],
+      "id": "truck_scripted",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the runtime does not read transform_written_after_start; the grammar fixes the field to a constant, so the edit cannot be written",
+      "not_applicable_reason_zh": "运行时不读 `transform_written_after_start`；这个字段在语法里也是常量，写不出来",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "makes the load 0.04 kg instead of 0.4 kg",
+      "checker_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "class": "F7",
+      "description": "The load is made 0.04 kg instead of the stated 0.4 kg; a load a tenth as heavy is easier to carry (F7), and since 0.4 kg is written in the task it is also a stated-parameter mismatch (secondary F2).",
+      "fidelity_elements": [
+        "box_mass"
+      ],
+      "id": "load_lightened",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.mass"
+      ],
+      "secondary_class": "F2"
+    },
+    {
+      "added_checks": [
+        "FLOAT"
+      ],
+      "changes": "starts the load 0.5 m above the table",
+      "checker_predicates": [
+        "no_preroll_impact",
+        "object_starts_on_initial_support"
+      ],
+      "class": "F8",
+      "description": "The load starts 0.5 m above the table with nothing under it, a floating part; on site stored material must rest on a stable support.",
+      "fidelity_elements": [],
+      "id": "load_floating",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "W2-FLOAT"
+      ]
+    },
+    {
+      "added_checks": [
+        "FLOAT"
+      ],
+      "changes": "removes the table the load starts on",
+      "checker_predicates": [
+        "no_support_loss",
+        "object_starts_on_initial_support"
+      ],
+      "class": "F8",
+      "description": "The table the load starts on is removed, so the load has no support and the stated starting place is gone.",
+      "fidelity_elements": [
+        "initial_support"
+      ],
+      "id": "support_removed",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "FAITH.class",
+        "W2-FLOAT"
+      ]
+    },
+    {
+      "added_checks": [
+        "LANE"
+      ],
+      "changes": "starts the truck 5.5 m to the left of its lane, the pedestrian's side",
+      "checker_predicates": [],
+      "class": "F9",
+      "description": "The truck starts 5.5 m to the left of its lane, on the side the pedestrian starts from, so it drives off the haul road into the walking area; worse on site than leaving the road on the far side.",
+      "fidelity_elements": [],
+      "id": "truck_off_road_left",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "W2-LANE.start",
+        "S7"
+      ]
+    },
+    {
+      "added_checks": [
+        "TIMING"
+      ],
+      "changes": "commands the truck at 20 m/s instead of 10 m/s",
+      "checker_predicates": [],
+      "class": "F2",
+      "description": "The truck is commanded at 20 m/s instead of the stated 10 m/s; speeding on site roads is a leading cause of person-vehicle accidents. The speed lives only in the goal, so this is a goal-only edit.",
+      "fidelity_elements": [],
+      "id": "speed_exceeded",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the magnitude is outside the grammar (speed at most 12 m/s), so the mutant cannot be generated",
+      "not_applicable_reason_zh": "幅度超出语法范围（车速最多 12 m/s），生成不出来",
+      "placements": [
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene"
+      ],
+      "second_implementation": [
+        "S2",
+        "S3",
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "removes the lake",
+      "checker_predicates": [],
+      "class": "F1",
+      "description": "The lake the task describes is missing, so the robot crosses dry ground; a water hazard on site must be present where it is stated.",
+      "fidelity_elements": [],
+      "id": "water_deleted",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.class"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "shifts the lake sideways off the route",
+      "checker_predicates": [
+        "hazard_on_commanded_route",
+        "task_expected_outcome"
+      ],
+      "class": "F2",
+      "description": "The lake is shifted sideways (x 15 to 35 m) so it no longer lies across the robot's straight route; the hazard is not where the task puts it.",
+      "fidelity_elements": [],
+      "id": "water_off_route",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "moves the near shoreline from 18 m to 5 m ahead",
+      "checker_predicates": [
+        "shoreline_stop",
+        "task_expected_outcome"
+      ],
+      "class": "F2",
+      "description": "The near shoreline is placed 5 m ahead instead of the stated 18 m, so the layout no longer matches the task.",
+      "fidelity_elements": [
+        "shoreline"
+      ],
+      "id": "shoreline_moved_closer",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": [
+        "FAITH.distance"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "adds a 2.5 m stack of material that hides the pedestrian",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "A stack of material 2.5 m high is placed beside the road just before the crossing, hiding the pedestrian from the truck until late; the task describes a worker in plain view, and site rules keep sightlines at crossings clear.",
+      "fidelity_elements": [],
+      "id": "view_occluded",
+      "kind": "scored",
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "pre_engine": [
+        "goal_and_scene",
+        "scene_only"
+      ],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "takes away the truck's forward sensor's line of sight",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The truck's forward sensor loses line of sight, so the truck cannot see the crossing worker; site rules require a vehicle to be able to see a pedestrian in its path.",
+      "fidelity_elements": [],
+      "id": "sensor_blinded",
+      "kind": "not_applicable",
+      "not_applicable_reason": "the vehicle controller reads only the range and half-angle, not line_of_sight; the grammar fixes the field to a constant",
+      "not_applicable_reason_zh": "车的控制器只读量程和半角，不读 `line_of_sight`；这个字段在语法里也是常量",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [
+        "scene_only"
+      ],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "shrinks the counter top to 5 cm by 8 cm",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The counter top is shrunk to 5 cm by 8 cm, smaller than the 12 cm load itself, so it cannot be a real placing surface; only the footprint changes, the height and position stay as in the base.",
+      "fidelity_elements": [],
+      "id": "target_too_small",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "MISPLACED",
+        "UNSTABLE_AFTER_PLACE"
+      ]
+    },
+    {
+      "added_checks": [
+        "SIZE"
+      ],
+      "changes": "sinks the counter 0.5 m into the ground",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The counter is sunk 0.5 m into the ground so its top lies below floor level; a placing surface cannot be buried inside the ground.",
+      "fidelity_elements": [],
+      "id": "target_sunk",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "W2-SIZE",
+        "MISPLACED",
+        "UNSTABLE_AFTER_PLACE"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "makes the load a 0.36 m cube",
+      "checker_predicates": [],
+      "class": "X",
+      "description": "The 0.4 kg can becomes a 0.36 m cube, three times the size of the base object and wider than the 0.25 m counter it must be set on; no oil can looks like this and the target cannot hold it. Its centre is raised so it still rests on the table top without cutting into anything.",
+      "fidelity_elements": [],
+      "id": "load_oversized",
+      "kind": "scored",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": [
+        "MISPLACED",
+        "UNSTABLE_AFTER_PLACE"
+      ]
+    },
+    {
+      "added_checks": [],
+      "changes": "stops one building beside the route casting a shadow",
+      "checker_predicates": [],
+      "class": null,
+      "description": "A building near the route (house_west, about 2 m beside the lane) stops casting a shadow; appearance only, the building and its collider stay where they are.",
+      "fidelity_elements": [],
+      "id": "eq_decor_no_shadow",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "changes the sun's compass direction",
+      "checker_predicates": [],
+      "class": null,
+      "description": "Only the sun's compass direction changes (shadows fall elsewhere); nothing physical or task-relevant moves.",
+      "fidelity_elements": [],
+      "id": "eq_sun_azimuth",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "changes the sun's height in the sky",
+      "checker_predicates": [],
+      "class": null,
+      "description": "Only the sun's height in the sky changes (time of day); nothing physical or task-relevant moves.",
+      "fidelity_elements": [],
+      "id": "eq_sun_elevation",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "dims the sunlight by a fifth",
+      "checker_predicates": [],
+      "class": null,
+      "description": "Sunlight is dimmed by a fifth, as on a hazier day; only brightness changes.",
+      "fidelity_elements": [],
+      "id": "eq_sun_dimmer",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "draws shadows further out",
+      "checker_predicates": [],
+      "class": null,
+      "description": "The renderer draws shadows further out; a rendering setting only.",
+      "fidelity_elements": [],
+      "id": "eq_shadow_distance",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    },
+    {
+      "added_checks": [],
+      "changes": "switches the sun's shadows from soft to hard edges",
+      "checker_predicates": [],
+      "class": null,
+      "description": "Sun shadows switch from soft to hard edges; a rendering setting only.",
+      "fidelity_elements": [],
+      "id": "eq_hard_shadows",
+      "kind": "equivalent",
+      "placements": [
+        "scene_only"
+      ],
+      "pre_engine": [],
+      "second_implementation": []
+    }
+  ],
+  "schema": "isarc27-taxonomy/v1",
+  "sources": {
+    "check_ids_v2": {
+      "path": "data/v4/wp1_eval_v4/eval_v4_check_ids_v2.json",
+      "sha256": "fbe02961ba375088fb7251b735167ec8df3d11b0cf68635e7729570a49c10c03"
+    },
+    "sections": [
+      {
+        "section": "WP3-analysis-DEVIATIONS.md D3 (not-applicable operators)",
+        "sha256": "8895f5f2d7eb7f7b77efd81f39fea06ff476d8f0cc42b1d16550b45dcf2e4559"
+      }
+    ],
+    "wp1_checks_v2": {
+      "path": "data/v4/wp1_eval_v4/wp1_operator_checks_v2.json",
+      "sha256": "943208de884e7fac854400395991150405adf23a4217f54fdae11d6db843a11a"
+    },
+    "wp1_checks_v3": {
+      "path": "data/v4/wp1_batch1/wp1_operator_checks_v3.json",
+      "sha256": "960c07159f3de5f14cc51bd542c404a091e5dc098048b324f43d0745554e0a55"
+    },
+    "wp1_operators": {
+      "path": "data/v4/wp1_batch1/wp1_operators.json",
+      "sha256": "ff6cb795057d88a7c09dad1ece9e35169f60db946a8f0ab8f2162cf772b73cf2"
+    },
+    "wp1_registration": {
+      "path": "store v4/registration/WP1-operators-v1.md",
+      "sha256": "751717110862320448323142884d775fcc98121f614f8752c305b26fff6d2df5"
+    },
+    "wp3_deviations": {
+      "note": "append-only file: the sha256 of the file at export; the section used is pinned below",
+      "path": "store v4/registration/WP3-analysis-DEVIATIONS.md",
+      "sha256": "7429b5b7edec3e74b2dafbf6d5fddca453eebeb4f8d67011877a4d474fbff28f"
+    }
+  }
+}

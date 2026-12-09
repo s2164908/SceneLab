@@ -1,0 +1,65 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o2-c3",
+  "text": "The humanoid sets off in a straight line at a running pace of 3.45 m/s. A 0.14 m high hurdle crosses the route 24 m ahead, and the run lasts 34 m in total.",
+  "text_sha256": "58a562532831fd54926c9ffb48d0da065089e3209a805a42f498026a2d62e54f",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "hurdle": {
+      "catalogue_classes": [
+        "hurdle"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "hurdle.class",
+      "kind": "class",
+      "subject": "hurdle",
+      "source": "text",
+      "span": "hurdle"
+    },
+    {
+      "id": "hurdle.height",
+      "kind": "size",
+      "subject": "hurdle",
+      "value": 0.14,
+      "tol": 0.005,
+      "unit": "m",
+      "source": "text",
+      "span": "0.14 m high"
+    },
+    {
+      "id": "hurdle.distance",
+      "kind": "distance",
+      "subject": "hurdle",
+      "value": 24.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "24 m ahead",
+      "measure": "along_route"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "ff633f0625e14ff1605e1ae1c96392b41cc5897e1d726be660d01b5b02159de0"
+}

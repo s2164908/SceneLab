@@ -1,0 +1,170 @@
+{
+ "schema": "eval_v4/robot_card/v1",
+ "robot": "jackal_arm5",
+ "description": "Capability card of the Jackal with the 5-DoF arm (DESIGN 2.3.3). The W2-REACH block is copied verbatim from the registered threshold file; eval_v4 decides INFEASIBLE only from it and the constraint sheet. wheel_colliders adds what the build manifest lacks for the four wheel MeshColliders (ruling R-T1d).",
+ "registration": {
+  "file": "/mnt/cold/scenelab-isarc27/v4/registration/wp2_thresholds_v2.json",
+  "sha256": "0a22ce6308f18c784e0d93a86a549fd3c5188774f1c5d7f0960ad59309842465",
+  "check": "W2-REACH"
+ },
+ "source_tree": {
+  "repository": "old SceneLab repository",
+  "commit": "002a0e58",
+  "base": "UnityProjectV3/Assets/SceneLabV3/",
+  "note": "file:line citations below are relative to base; read with git show 002a0e58:<base><path>"
+ },
+ "W2-REACH": {
+  "matrix_cell": "F6",
+  "robot": "Jackal with 5-DoF arm, top grasp. The humanoid (cap4) has no reach model in v1: the only existing one is in the pipeline's contract code, which eval_v4 may not reuse (clean room); humanoid reach is marked not covered",
+  "quantity": "object height h_obj required at horizontal radius r for the pick and for the place; object mass",
+  "model": {
+   "place_and_carry": "h_obj <= z_base + sqrt(L_carry^2 - r^2) - d_wrist - d_tool (JackalArm5V3.cs:320-325)",
+   "pick": "h_obj <= min(z_base + sqrt(L_carry^2 - r^2) - d_wrist - d_tool, z_base + sqrt(L_ik^2 - r^2) - d_wrist - d_tool - approach_above_m) (JackalPickPlaceV3.cs:432-437, 459-467: the approach waypoint above the object is not clipped by MaxToolHeight)",
+   "defined_for": "r <= L_carry; beyond it the placement is infeasible"
+  },
+  "constants": {
+   "z_base_m": {
+    "value": 0.2475,
+    "kind": "derived",
+    "source": "chassis origin above ground 0.0635 (src/scenelab/stage31/jackal_as_built.py:47) + mid_mount 0.184 (U/Runtime/Arm/JackalRigV3.cs:19); base, yaw and shoulder coincide (JackalArm5V3.cs:206-236)"
+   },
+   "L_carry_m": {
+    "value": 0.495,
+    "kind": "code constant",
+    "source": "JackalPickPlaceV3.cs:47 CarryReachM"
+   },
+   "L_ik_m": {
+    "value": 0.5,
+    "kind": "code constant",
+    "source": "upper arm 0.26 + forearm 0.24 (JackalArm5V3.cs:45-46, 62-69)"
+   },
+   "d_wrist_m": {
+    "value": 0.18,
+    "kind": "code constant",
+    "source": "JackalArm5V3.cs:47"
+   },
+   "d_tool_m": {
+    "value": 0.11,
+    "kind": "code constant",
+    "source": "JackalArm5V3.cs:112"
+   },
+   "approach_above_m": {
+    "value": 0.08,
+    "kind": "code constant",
+    "source": "JackalPickPlaceV3.cs:432-437"
+   },
+   "shoulder_torque_max_n_m": {
+    "value": 50.0,
+    "kind": "code constant",
+    "source": "JackalArm5V3.cs:125-129 (elbow 40, wrist pitch 15)"
+   },
+   "payload_declared_kg": {
+    "value": 0.5,
+    "kind": "code constant",
+    "source": "declared capability in the task grammar (src/scenelab/contracts/v3/grammar.py:106)"
+   }
+  },
+  "decision": "infeasible if a required pick or place height is above the model's bound at its radius, or the object mass exceeds payload_declared_kg; unknown if the constraint sheet lacks a needed quantity",
+  "descriptive_only": {
+   "static_payload_bound_kg_at_r_0_42": 9.9,
+   "derivation": "(50 - 9 N m arm self-moment) / (9.81 x 0.42)",
+   "measured": "11/05 mass test, seed 11, one launch each: 5 kg placed, 10 kg not (mass_sensitivity.json ae5b159a...); refined by WP11"
+  },
+  "worked_values": {
+   "r_0.3985_pick_max_m": 0.18,
+   "r_0.42_pick_max_m": 0.149,
+   "r_0.42_place_max_m": 0.22,
+   "r_0_place_max_m": 0.4525,
+   "note": "a real table top (0.72-0.76 m, object centre 0.78-0.82 m) is out of reach at every radius"
+  },
+  "cross_check": "after implementation, compare against Unity's arm_target_reachable on the old runs (development set)",
+  "source": "Lane C reply 2026-11-06; code locations in the old repo at 002a0e58, U = UnityProjectV3/Assets/SceneLabV3/",
+  "pending_review": false,
+  "reviewed": "C 2026-11-06"
+ },
+ "wheel_colliders": {
+  "part_ids": {
+   "value": [
+    "wheel_lf",
+    "wheel_rf",
+    "wheel_lr",
+    "wheel_rr"
+   ],
+   "kind": "code constant",
+   "source": "Runtime/Arm/JackalRigV3.cs:30-33 WheelPartIds"
+  },
+  "collider_type": {
+   "value": "MeshCollider",
+   "kind": "as built",
+   "source": "build_manifest.json bodies[jackal].parts[wheel_*].collider_type (no size_m or radius_m written); the meshes come from the admitted A01 Jackal prefab (Runtime/Arm/JackalRigV3.cs:1-5), not from code"
+  },
+  "front_extent_ahead_of_chassis_origin_m": {
+   "value": 0.228,
+   "kind": "code comment",
+   "source": "Runtime/Arm/JackalRigV3.cs:23-24 ('front wheel meshes 0.228 m ahead of the chassis link origin')"
+  },
+  "outer_corner_radius_from_arm_axis_m": {
+   "value": 0.31,
+   "kind": "code comment",
+   "source": "Runtime/Arm/JackalPickPlaceV3.cs:456-457 ('the wheels' outer corners (0.31 m from the axis)'); the arm axis is the mid_mount frame at the chassis top centre (Runtime/Arm/JackalRigV3.cs:257-267)"
+  },
+  "radius_m": {
+   "value": 0.098,
+   "kind": "asset constant",
+   "source": "Lane C note .superpowers/sdd/PLAN-core-v1/c-jackal-wheels-2026-11-09.md (ruling R-T8a): prefab UnityProjectV3/Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab (blob 09f4dab9), <wheel>_link -> Collisions -> scale node localScale (0.196, 0.02, 0.196) rotated 90 deg about z -> Cylinder, MeshCollider convex = 1; mesh A01/Meshes/Cylinder.asset (blob faddb534) m_LocalAABB extent (0.5, 1.0, 0.497); source URDF A01/source/jackal.urdf:63-88 <cylinder radius=\"0.098\" length=\"0.04\"/>; identical at 002a0e58, 561a38b2, aacb7a96, isarc27/v4: radius 0.5 x 0.196 = 0.098 m"
+  },
+  "width_m": {
+   "value": 0.04,
+   "kind": "asset constant",
+   "source": "Lane C note .superpowers/sdd/PLAN-core-v1/c-jackal-wheels-2026-11-09.md (ruling R-T8a): prefab UnityProjectV3/Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab (blob 09f4dab9), <wheel>_link -> Collisions -> scale node localScale (0.196, 0.02, 0.196) rotated 90 deg about z -> Cylinder, MeshCollider convex = 1; mesh A01/Meshes/Cylinder.asset (blob faddb534) m_LocalAABB extent (0.5, 1.0, 0.497); source URDF A01/source/jackal.urdf:63-88 <cylinder radius=\"0.098\" length=\"0.04\"/>; identical at 002a0e58, 561a38b2, aacb7a96, isarc27/v4: width 2 x 1.0 x 0.02 = 0.04 m along the axle"
+  },
+  "shape": {
+   "value": "cylinder",
+   "kind": "asset constant",
+   "source": "Lane C note .superpowers/sdd/PLAN-core-v1/c-jackal-wheels-2026-11-09.md (ruling R-T8a): prefab UnityProjectV3/Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab (blob 09f4dab9), <wheel>_link -> Collisions -> scale node localScale (0.196, 0.02, 0.196) rotated 90 deg about z -> Cylinder, MeshCollider convex = 1; mesh A01/Meshes/Cylinder.asset (blob faddb534) m_LocalAABB extent (0.5, 1.0, 0.497); source URDF A01/source/jackal.urdf:63-88 <cylinder radius=\"0.098\" length=\"0.04\"/>; identical at 002a0e58, 561a38b2, aacb7a96, isarc27/v4. The convex hull is a polygonal prism (vertex radius 0.098 m, flat-side radius about 0.0975 m); eval_v4 models it as a prism of `prism_sides` sides with the vertex radius"
+  },
+  "axis": {
+   "value": 1,
+   "kind": "asset constant",
+   "source": "Lane C note .superpowers/sdd/PLAN-core-v1/c-jackal-wheels-2026-11-09.md (ruling R-T8a): prefab UnityProjectV3/Assets/SceneLabV2/Catalogue/A01/jackal_ab_v1.prefab (blob 09f4dab9), <wheel>_link -> Collisions -> scale node localScale (0.196, 0.02, 0.196) rotated 90 deg about z -> Cylinder, MeshCollider convex = 1; mesh A01/Meshes/Cylinder.asset (blob faddb534) m_LocalAABB extent (0.5, 1.0, 0.497); source URDF A01/source/jackal.urdf:63-88 <cylinder radius=\"0.098\" length=\"0.04\"/>; identical at 002a0e58, 561a38b2, aacb7a96, isarc27/v4: the mesh's height axis is its local y; build_manifest.json writes the 90 deg rotation as the part's rotation_xyzw (0, 0, -0.7071, 0.7071), so in the collider frame the axle is local y (index 1), lateral (Unity x) in the world"
+  },
+  "prism_sides": {
+   "value": 32,
+   "kind": "derived",
+   "source": "eval_v4 sampling of the cylinder (inscribed polygon, flat-side radius 0.098 cos(pi/32) = 0.0975 m, the mesh hull's flat-side radius in the Lane C note): a numerical model, not a threshold"
+  },
+  "centres_m": {
+   "value": {
+    "lateral": 0.187795,
+    "longitudinal": 0.131,
+    "height": 0.0345
+   },
+   "kind": "asset constant",
+   "source": "Lane C note: URDF joint origins relative to chassis_link (lateral +-0.187795, longitudinal +-0.131, height 0.0345); information only (eval_v4 poses the wheels from their telemetry)"
+  }
+ },
+ "chassis": {
+  "origin_height_above_floor_m": {
+   "value": 0.0635,
+   "kind": "code comment",
+   "source": "Runtime/Arm/JackalRigV3.cs:20-21 ('root height 0.0635 + 0.092')"
+  },
+  "collider_centre_height_m": {
+   "value": 0.1555,
+   "kind": "code constant",
+   "source": "Runtime/Arm/JackalRigV3.cs:22 ChassisCentreHeightM"
+  },
+  "mid_mount_height_m": {
+   "value": 0.184,
+   "kind": "code constant",
+   "source": "Runtime/Arm/JackalRigV3.cs:19 MidMountHeightM"
+  },
+  "base_footprint_front_m": {
+   "value": 0.229,
+   "kind": "code constant",
+   "source": "Runtime/Arm/JackalRigV3.cs:23-25 BaseFootprintFrontM (chassis box 0.21 m, front wheel meshes 0.228 m); the pipeline's own water policy distance is taken from this point (Runtime/Arm/JackalDriveV3.cs:350-353), information only"
+  }
+ },
+ "humanoid": "not covered in v1 (W2-REACH.robot)",
+ "confirmed_by": null
+}

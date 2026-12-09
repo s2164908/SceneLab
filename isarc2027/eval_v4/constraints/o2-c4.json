@@ -1,0 +1,82 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o2-c4",
+  "text": "Have the humanoid take the box off the shelf and place it on top of the table.",
+  "text_sha256": "9e8dd867069ddcec09294a22089f4e8d1f967ffc79d2c2c3ff0746f69225315d",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "shelf"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "the box"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "the shelf"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "the table"
+    },
+    {
+      "id": "target_support.top_height",
+      "kind": "size",
+      "subject": "target_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "ea1b60cac6d87b04ce1cf6ed5f2d5cc4a1e31cf561e5f0aed213f99d70169147"
+}

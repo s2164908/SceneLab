@@ -1,0 +1,24 @@
+# Anonymity denylist for the double-blind ISARC 2027 submission.
+# Format: one entry per line, matched as a case-insensitive literal substring.
+# Lines starting with "re:" are Python regular expressions (matched case-insensitively).
+# Lines starting with "#" are comments; blank lines are ignored.
+# Lines starting with "pdf:" are literal phrases checked only in the PDF text and metadata, not the .tex/.bib sources.
+# The system name is not typeset in the submission (PM R323, user U130); macro names and comments may keep it.
+Yvaro Zenthic
+Xaviel Zorvath
+# Single-word fallback (R327): still caught if the PDF text loses or mangles the space in the name above.
+Xaviel
+Zenthic, Y
+Zorvath, X
+University of Qorrin
+UQZR
+Qorrin.edu
+s2164908
+yzen0000
+SceneLab_Prototype
+SceneLab_ISARC2027
+github.com/s2164908
+pdf:SceneLab
+/home/yvaro
+Yvaro
+re:[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}

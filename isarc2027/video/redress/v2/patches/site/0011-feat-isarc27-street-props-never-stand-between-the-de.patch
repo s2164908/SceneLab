@@ -1,0 +1,602 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 15:34:31 +1100
+Subject: [PATCH] feat(isarc27): street props never stand between the demo
+ camera and a pedestrian; offline view check against the archived camera (PM
+ R44) (Task 19a)
+
+- RedressSceneryV3: a prop is also dropped when its post or its head (top 15 % of its bounds) stands between the
+  following camera's path and a pedestrian point (every 1 m of each declared path and each standing point, at 0.2
+  and 1.7 m); the corridors are checked against the prop's foot so a street light's arm over the road is allowed.
+- scripts/isarc27_redress_view_check.py: lays the street / haul-road props out as the builder does (model bounds from
+  the A06 FBX files) and, for every captured frame of the archived episodes, places the demo camera by
+  DemoFramingV3's follow rule on the archived car pose; reports per scene the frames checked, the smallest
+  prop-camera distance (>= 12 m) and the occluded frames (0).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Editor/Build/RedressSceneryV3.cs          |  66 ++-
+ scripts/isarc27_redress_view_check.py         | 476 ++++++++++++++++++
+ 2 files changed, 537 insertions(+), 5 deletions(-)
+ create mode 100644 scripts/isarc27_redress_view_check.py
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+index ede2bd44575ef13277c33e27ad7d7f2eadc8a14c..88b31f45665dd86590194d3d77c45edd43220574 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+@@ -219,6 +219,7 @@ namespace SceneLab.V3.Editor.Build
+             // PM R44: no prop within 12 m of the demo camera, which follows the car from its right (DemoFramingV3), and
+             // none between the camera and an actor: every prop stands on the left sidewalk, the far side from the camera.
+             FollowCamera camera = FollowCameraOf(car, route);
++            AddTargets(camera, points, paths);
+             int props = 0;
+             for (float z = layout.ZMin + 6f; z < layout.ZMax - 3f; z += StreetLightSpacingM)
+             {
+@@ -333,6 +334,30 @@ namespace SceneLab.V3.Editor.Build
+             public Vector3 From;
+             public Vector3 To;
+ 
++            // Pedestrian points the camera must see (path and standing points, at feet and head height).
++            public readonly List<Vector3> Targets = new List<Vector3>();
++
++            /// <summary>True when the box stands between a camera position on the path (every 2 m) and a target.</summary>
++            public bool Blocks(Bounds bounds)
++            {
++                float length = Vector3.Distance(From, To);
++                int steps = Mathf.Max(1, Mathf.CeilToInt(length / 2f));
++                for (int step = 0; step <= steps; step++)
++                {
++                    Vector3 eye = Vector3.Lerp(From, To, (float)step / steps);
++                    foreach (Vector3 target in Targets)
++                    {
++                        Vector3 ray = target - eye;
++                        float span = ray.magnitude;
++                        if (bounds.IntersectRay(new Ray(eye, ray / span), out float hit) && hit < span - 0.05f)
++                        {
++                            return true;
++                        }
++                    }
++                }
++                return false;
++            }
++
+             public float Distance(Bounds bounds)
+             {
+                 float length = Vector3.Distance(From, To);
+@@ -356,9 +381,30 @@ namespace SceneLab.V3.Editor.Build
+             return new FollowCamera { From = from, To = from + car.transform.forward * route };
+         }
+ 
+-        // A catalogue model at true height, standing on the ground, dressed, without collider; dropped when its
+-        // bounds would meet the keep-out (corridors 0-3 m high, so a street light's arm high over the road is allowed)
+-        // or come within CameraMinDistanceM of the following camera.
++        /// <summary>The pedestrian points (every 1 m along each declared path, and each standing point) at 0.2 and 1.7 m.</summary>
++        public static void AddTargets(FollowCamera camera, List<Vector2> points, List<Vector2[]> paths)
++        {
++            var flat = new List<Vector2>(points);
++            foreach (Vector2[] path in paths)
++            {
++                for (int index = 0; index + 1 < path.Length; index++)
++                {
++                    int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(path[index], path[index + 1])));
++                    for (int step = 0; step <= steps; step++)
++                    {
++                        flat.Add(Vector2.Lerp(path[index], path[index + 1], (float)step / steps));
++                    }
++                }
++            }
++            foreach (Vector2 point in flat)
++            {
++                camera.Targets.Add(new Vector3(point.x, 0.2f, point.y));
++                camera.Targets.Add(new Vector3(point.x, 1.7f, point.y));
++            }
++        }
++
++        // A catalogue model at true height, standing on the ground, dressed, without collider; dropped when its foot
++        // would meet the keep-out or its bounds come within CameraMinDistanceM of the following camera.
+         private static bool Prop(
+             Transform parent, string model, string name, Vector3 position, float yaw, float height, Material material,
+             List<Bounds> keepOut, FollowCamera camera = null)
+@@ -379,8 +425,18 @@ namespace SceneLab.V3.Editor.Build
+             bounds = RendererBounds(prop);
+             prop.transform.position += new Vector3(0f, -bounds.min.y, 0f);
+             bounds = RendererBounds(prop);
+-            bool clear = !keepOut.Exists(other => bounds.Intersects(other)) &&
+-                         (camera == null || camera.Distance(bounds) >= CameraMinDistanceM);
++            // The corridors (0-3 m high) are checked against the prop's foot (its post, 0.6 m across, 3 m high), so a
++            // street light's arm high over the road is allowed; the camera distance against its whole bounds.
++            var foot = new Bounds(position + Vector3.up * 1.5f, new Vector3(0.6f, 3f, 0.6f));
++            // Neither the post (full height) nor the head (the top 15 % of the bounds: a street light's arm, a signal or
++            // sign head) may stand between the camera path and a pedestrian point.
++            var post = new Bounds(position + Vector3.up * (bounds.size.y * 0.5f), new Vector3(0.5f, bounds.size.y, 0.5f));
++            var head = new Bounds(
++                new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * 0.075f, bounds.center.z),
++                new Vector3(bounds.size.x, bounds.size.y * 0.15f, bounds.size.z));
++            bool clear = !keepOut.Exists(other => foot.Intersects(other)) &&
++                         (camera == null || (camera.Distance(bounds) >= CameraMinDistanceM &&
++                                             !camera.Blocks(post) && !camera.Blocks(head)));
+             if (!clear)
+             {
+                 Object.DestroyImmediate(prop);
+diff --git a/scripts/isarc27_redress_view_check.py b/scripts/isarc27_redress_view_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a6a523e66fe2ef3cba2109be801781bcbd64fab3
+--- /dev/null
++++ b/scripts/isarc27_redress_view_check.py
+@@ -0,0 +1,476 @@
++#!/usr/bin/env python3
++"""Offline check of the redress street / haul-road props against the archived demo camera (Task 19a, PM R44).
++
++For every listed scene (an archived job with a car, and its archived telemetry) it lays out the redress props the way
++RedressSceneryV3 / RedressSiteV3 do (street: lights every 25 m on the far sidewalk with their arms over the road, a
++far-side traffic light and a warning sign at each crossing; haul road: the barrier row and fence continued past their
++far end), drops those the builder drops (declared corridors, 12 m from the camera path), and then, for every captured
++frame (25 fps, t = 0.04 (k + 1)), places the capture camera by DemoFramingV3's follow rule on the car's archived pose and
++checks:
++  - the distance from the camera to every prop (axis-aligned bounds) is at least 12 m;
++  - no prop lies between the camera and any visible actor point (car body corners and centre, every humanoid link,
++    the crossing pedestrian's feet / pelvis / head, the held box), i.e. no occlusion.
++Model bounds come from the A06 FBX files themselves (binary FBX vertex arrays); the haul-road panels are generous
++boxes around the rows' known lines. No Unity, no model call.
++
++    python3 scripts/isarc27_redress_view_check.py --scenes SCENES.json --out RESULTS.json
++SCENES.json: [{"label", "job", "telemetry", "scene_key": "scene"|"control_scene", "kind": "street"|"haul_road"}]
++"""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++import math
++import struct
++import sys
++import zlib
++from pathlib import Path
++
++REPO = Path(__file__).resolve().parent.parent
++A06 = REPO / "UnityProjectV3/Assets/SceneLabV2/Catalogue/A06"
++LANE = 3.6
++FRONT = 2.1
++BEYOND = 10.0
++CLEAR = 1.0
++CAMERA_MIN = 12.0
++FOV_V = math.radians(40.0)
++ASPECT = 16.0 / 9.0
++CAR_HALF = (0.9, 0.78, 2.1)
++LIGHT_H, SIGNAL_H, SIGN_H = 6.5, 3.6, 2.4
++
++
++# ---------------------------------------------------------------------------- FBX vertex bounds
++
++
++def fbx_bounds(path: Path):
++    data = path.read_bytes()
++    version = struct.unpack("<I", data[23:27])[0]
++    big = version >= 7500
++    lo = [math.inf] * 3
++    hi = [-math.inf] * 3
++
++    def node(off):
++        if big:
++            end, count, _ = struct.unpack("<QQQ", data[off : off + 24])
++            off += 24
++        else:
++            end, count, _ = struct.unpack("<III", data[off : off + 12])
++            off += 12
++        if end == 0:
++            return None, off + 1
++        length = data[off]
++        name = data[off + 1 : off + 1 + length].decode("latin1")
++        off += 1 + length
++        props = []
++        for _ in range(count):
++            kind = chr(data[off])
++            off += 1
++            if kind in "YCIFDL":
++                size = {"Y": 2, "C": 1, "I": 4, "F": 4, "D": 8, "L": 8}[kind]
++                props.append(None)
++                off += size
++            elif kind in "fdlib":
++                n, enc, clen = struct.unpack("<III", data[off : off + 12])
++                off += 12
++                raw = data[off : off + clen]
++                off += clen
++                if name == "Vertices" and kind in "fd":
++                    raw = zlib.decompress(raw) if enc else raw
++                    props.append(struct.unpack(f"<{n}{kind}", raw))
++                else:
++                    props.append(None)
++            elif kind in "SR":
++                n = struct.unpack("<I", data[off : off + 4])[0]
++                off += 4 + n
++                props.append(None)
++        if name == "Vertices" and props and props[0]:
++            values = props[0]
++            for axis in range(3):
++                lo[axis] = min(lo[axis], min(values[axis::3]))
++                hi[axis] = max(hi[axis], max(values[axis::3]))
++        while off < end:
++            child, off = node(off)
++            if child is None:
++                break
++        return name, end
++
++    off = 27
++    while off < len(data) - 200:
++        name, end = node(off)
++        if name is None:
++            break
++        off = end
++    return lo, hi
++
++
++def prop_box(model: str, x: float, z: float, yaw_deg: float, height: float):
++    lo, hi = fbx_bounds(A06 / model)
++    s = height / (hi[1] - lo[1])
++    corners = []
++    for cx in (lo[0], hi[0]):
++        for cz in (lo[2], hi[2]):
++            a = math.radians(yaw_deg)
++            # Unity's yaw about +y: x' = x cos a + z sin a, z' = -x sin a + z cos a
++            corners.append(
++                (
++                    cx * s * math.cos(a) + cz * s * math.sin(a),
++                    -cx * s * math.sin(a) + cz * s * math.cos(a),
++                )
++            )
++    xs = [c[0] for c in corners]
++    zs = [c[1] for c in corners]
++    return (x + min(xs), 0.0, z + min(zs)), (x + max(xs), height, z + max(zs))
++
++
++def parts(name, lo, hi, at):
++    """The boxes a prop's mesh is checked as: a street light is its post (0.5 m square, full height) and its arm (the
++    top 15 % of its bounds, out over the road); every other prop is its bounds."""
++    if name.startswith("street-light"):
++        return [
++            ((at[0] - 0.25, 0.0, at[1] - 0.25), (at[0] + 0.25, hi[1], at[1] + 0.25)),
++            ((lo[0], 0.85 * hi[1], lo[2]), hi),
++        ]
++    return [(lo, hi)]
++
++
++# ---------------------------------------------------------------------------- geometry
++
++
++def box_distance(lo, hi, p):
++    return math.sqrt(sum(max(lo[i] - p[i], 0.0, p[i] - hi[i]) ** 2 for i in range(3)))
++
++
++def segment_hits_box(a, b, lo, hi):
++    t0, t1 = 0.0, 1.0
++    for i in range(3):
++        d = b[i] - a[i]
++        if abs(d) < 1e-12:
++            if a[i] < lo[i] or a[i] > hi[i]:
++                return False
++            continue
++        u = (lo[i] - a[i]) / d
++        v = (hi[i] - a[i]) / d
++        if u > v:
++            u, v = v, u
++        t0, t1 = max(t0, u), min(t1, v)
++        if t0 > t1:
++            return False
++    return t1 > 0.0 and t0 < 0.999
++
++
++def boxes_meet(lo, hi, lo2, hi2):
++    return all(lo[i] <= hi2[i] and lo2[i] <= hi[i] for i in range(3))
++
++
++def camera_path(start, route, step_m):
++    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
++    cam = (start[0] + 0.55 * d, start[1] + 0.45 * d, start[2] - 0.8 * d)
++    steps = max(1, math.ceil(route / step_m))
++    return [(cam[0], cam[1], cam[2] + route * k / steps) for k in range(steps + 1)]
++
++
++def blocks(start, route, targets, lo, hi):
++    return any(
++        segment_hits_box(eye, t, lo, hi) for eye in camera_path(start, route, 2.0) for t in targets
++    )
++
++
++def camera_path_distance(start, route, lo, hi):
++    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
++    cam = (start[0] + 0.55 * d, start[1] + 0.45 * d, start[2] - 0.8 * d)
++    steps = max(1, math.ceil(route / 0.25))
++    return min(
++        box_distance(lo, hi, (cam[0], cam[1], cam[2] + route * k / steps)) for k in range(steps + 1)
++    )
++
++
++# ---------------------------------------------------------------------------- layout (mirrors RedressSceneryV3 / RedressSiteV3)
++
++
++def layout(job, key, kind):
++    scene = job[key]
++    goal = job.get("goal") or {}
++    route = float((goal.get("command") or {}).get("distance_m", 55.0))
++    car = next(
++        a
++        for a in scene["actors"]
++        if "car" in (a.get("prefab_id") or a.get("actor_kind") or a.get("actor_id"))
++    )
++    cx, cz = car["pose"]["position"]["x"], car["pose"]["position"]["z"]
++    size = scene["ground"][0]["size_m"]
++    gz = size[2] / 2
++    points, paths = [], []
++    for h in scene.get("hazards", []):
++        if h.get("kind") == "protected_actor" and h.get("path"):
++            path = [(p["x"], p["z"]) for p in h["path"]]
++            paths.append(path)
++            points.extend(path)
++    for a in scene["actors"]:
++        if a is not car and any(
++            h.get("actor_id") == a.get("actor_id") for h in scene.get("hazards", [])
++        ):
++            points.append((a["pose"]["position"]["x"], a["pose"]["position"]["z"]))
++    z_min = max(-gz, cz - FRONT - BEYOND)
++    z_max = min(gz, cz + route + FRONT + BEYOND)
++    road = (cx - LANE / 2, cx + LANE / 2)  # one lane wherever there is a pedestrian
++    keep = []
++    for path in paths:
++        for i in range(len(path)):
++            a, b = path[i], path[min(i + 1, len(path) - 1)]
++            half = 0.3 + CLEAR
++            keep.append(
++                (
++                    (min(a[0], b[0]) - half, -1.0, min(a[1], b[1]) - half),
++                    (max(a[0], b[0]) + half, 3.0, max(a[1], b[1]) + half),
++                )
++            )
++    for p in points:
++        keep.append(((p[0] - 1.3, -1.0, p[1] - 1.3), (p[0] + 1.3, 3.0, p[1] + 1.3)))
++    zc_mid = (z_min + z_max) / 2
++    keep.append(
++        (
++            (cx - 0.9 - CLEAR, -1.0, zc_mid - (z_max - z_min) / 2),
++            (cx + 0.9 + CLEAR, 3.0, zc_mid + (z_max - z_min) / 2),
++        )
++    )
++    start = (cx, 0.02 + CAR_HALF[1], cz)
++    candidates = []
++    if kind == "street":
++        z = z_min + 6.0
++        while z < z_max - 3.0:
++            candidates.append(
++                (
++                    f"street-light@{z:.1f}",
++                    prop_box("light-curved.fbx", road[0] - 0.7, z, -90.0, LIGHT_H),
++                    (road[0] - 0.7, z),
++                )
++            )
++            z += 25.0
++        crossings = []
++        for path in paths:
++            for i in range(len(path) - 1):
++                a, b = path[i], path[i + 1]
++                if min(a[0], b[0]) < road[0] and max(a[0], b[0]) > road[1] and abs(a[1] - b[1]) < 1:
++                    zc = (a[1] + b[1]) / 2
++                    if all(abs(zc - c) >= 3 for c in crossings):
++                        crossings.append(zc)
++        for zc in crossings:
++            candidates.append(
++                (
++                    f"traffic-light@{zc + 3.5:.1f}",
++                    prop_box("traffic-light.fbx", road[0] - 0.8, zc + 3.5, 90.0, SIGNAL_H),
++                    (road[0] - 0.8, zc + 3.5),
++                )
++            )
++            if zc - 25 > z_min + 2:
++                candidates.append(
++                    (
++                        f"warning-sign@{zc - 25:.1f}",
++                        prop_box("road-sign-warning.fbx", road[0] - 0.8, zc - 25, 90.0, SIGN_H),
++                        (road[0] - 0.8, zc - 25),
++                    )
++                )
++    else:
++        # Haul-road rows (SiteDressingV3 DressRoad: barriers at x 7.4 every 6 m from z -2, fence at x -6.3 every 2.6 m
++        # from z -3.5), continued past their far end; generous boxes around each panel.
++        rows = (
++            ("barrier", -2.0, 6.0, (6.6, 8.6), 1.4, 2.0),
++            ("fence", -3.5, 2.6, (-7.0, -5.6), 2.6, 1.6),
++        )
++        for name, first, step, xs, height, half in rows:
++            last = first
++            while last + step < 55.0 - 1.0:
++                last += step
++            z = last + step
++            while z <= z_max + 0.5 and z <= gz - 1.0:
++                box = ((xs[0], 0.0, z - half), (xs[1], height, z + half))
++                candidates.append((f"row-{name}@{z:.1f}", box, ((xs[0] + xs[1]) / 2, z)))
++                z += step
++    targets = []
++    flat = list(points)
++    for path in paths:
++        for i in range(len(path) - 1):
++            a, b = path[i], path[i + 1]
++            steps = max(1, math.ceil(math.dist(a, b)))
++            flat.extend(
++                (a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps)
++                for k in range(steps + 1)
++            )
++    for p in flat:
++        targets.extend([(p[0], 0.2, p[1]), (p[0], 1.7, p[1])])
++    kept, dropped = [], []
++    for name, (lo, hi), at in candidates:
++        why = []
++        # The builder checks the corridors against the prop's foot (0.6 m across, 3 m high) and the camera path
++        # against the whole bounds.
++        foot_lo, foot_hi = (at[0] - 0.3, 0.0, at[1] - 0.3), (at[0] + 0.3, 3.0, at[1] + 0.3)
++        if name.startswith("row-"):  # RedressSiteV3.ContinueRow checks a panel's whole bounds
++            foot_lo, foot_hi = lo, hi
++        if any(boxes_meet(foot_lo, foot_hi, k_lo, k_hi) for k_lo, k_hi in keep):
++            why.append("corridor")
++        if camera_path_distance(start, route, lo, hi) < CAMERA_MIN:
++            why.append("camera path < 12 m")
++        post = ((at[0] - 0.25, 0.0, at[1] - 0.25), (at[0] + 0.25, hi[1], at[1] + 0.25))
++        head = ((lo[0], 0.85 * hi[1], lo[2]), hi)
++        if not name.startswith("row-") and (
++            blocks(start, route, targets, *post) or blocks(start, route, targets, *head)
++        ):
++            why.append("stands between the camera path and a pedestrian point")
++        (dropped if why else kept).append((name, lo, hi, why, parts(name, lo, hi, at)))
++    return kept, dropped, route
++
++
++# ---------------------------------------------------------------------------- telemetry
++
++
++def read_rows(path: Path):
++    with path.open(newline="") as handle:
++        return list(csv.DictReader(handle))
++
++
++def quat_yaw(qx, qy, qz, qw):
++    return math.atan2(2 * (qw * qy + qx * qz), 1 - 2 * (qy * qy + qx * qx))
++
++
++def frames(telemetry: Path):
++    actors = read_rows(telemetry / "actors.csv")
++    rotations = {
++        (r["t"], r["actor_id"], r["part_id"]): r for r in read_rows(telemetry / "rotations.csv")
++    }
++    by_t = {}
++    for row in actors:
++        by_t.setdefault(round(float(row["t"]), 2), []).append(row)
++    return by_t, rotations
++
++
++def actor_points(rows, rotations):
++    points = []
++    car = None
++    for row in rows:
++        if row["role"] in ("support", "static", "furniture_top"):
++            continue
++        p = (float(row["pose_x"]), float(row["pose_y"]), float(row["pose_z"]))
++        if row["actor_id"] == "car" and row["part_id"] == "chassis":
++            q = rotations.get((row["t"], "car", "chassis"))
++            yaw = quat_yaw(*(float(q[k]) for k in ("qx", "qy", "qz", "qw"))) if q else 0.0
++            c = (p[0], p[1] + CAR_HALF[1], p[2])
++            car = c
++            for sx in (-1, 1):
++                for sy in (-1, 1):
++                    for sz in (-1, 1):
++                        lx, lz = sx * CAR_HALF[0], sz * CAR_HALF[2]
++                        points.append(
++                            (
++                                "car",
++                                (
++                                    c[0] + lx * math.cos(yaw) + lz * math.sin(yaw),
++                                    c[1] + sy * CAR_HALF[1] * 0.95,
++                                    c[2] - lx * math.sin(yaw) + lz * math.cos(yaw),
++                                ),
++                            )
++                        )
++            points.append(("car", c))
++        elif row["part_id"] == "pelvis" and row["actor_id"] != "car":
++            points.extend(
++                [
++                    (row["actor_id"], p),
++                    (row["actor_id"], (p[0], p[1] + 0.8, p[2])),
++                    (row["actor_id"], (p[0], max(0.05, p[1] - 0.8), p[2])),
++                ]
++            )
++        else:
++            points.append((row["actor_id"], p))
++    return car, points
++
++
++def check(scene):
++    job = json.loads(Path(scene["job"]).read_text())
++    kept, dropped, route = layout(job, scene["scene_key"], scene["kind"])
++    by_t, rotations = frames(Path(scene["telemetry"]))
++    times = sorted(t for t in by_t if t > 0)
++    anchor = None
++    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
++    tan_v = math.tan(FOV_V / 2)
++    tan_h = tan_v * ASPECT
++    checked, occluded_frames, min_distance, occlusions = 0, 0, math.inf, []
++    for k in range(750):
++        t = round(0.04 * (k + 1), 2)
++        if t not in by_t:
++            break
++        car, points = actor_points(by_t[t], rotations)
++        if car is None:
++            continue
++        if anchor is None:
++            first = actor_points(by_t[times[0]], rotations)[0]
++            anchor = first[1]
++        cam = (car[0] + 0.55 * d, anchor + 0.45 * d, car[2] - 0.8 * d)
++        target = (car[0], anchor, car[2] + 0.25 * d)
++        f = [target[i] - cam[i] for i in range(3)]
++        n = math.sqrt(sum(v * v for v in f))
++        f = [v / n for v in f]
++        r = [f[2], 0.0, -f[0]]
++        rn = math.sqrt(r[0] ** 2 + r[2] ** 2)
++        r = [v / rn for v in r]
++        u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
++        checked += 1
++        hit = False
++        for name, lo, hi, _, boxes in kept:
++            min_distance = min(min_distance, box_distance(lo, hi, cam))
++            for actor, p in points:
++                v = [p[i] - cam[i] for i in range(3)]
++                zc = sum(v[i] * f[i] for i in range(3))
++                if zc <= 0.1:
++                    continue
++                if (
++                    abs(sum(v[i] * r[i] for i in range(3)) / zc) > tan_h
++                    or abs(sum(v[i] * u[i] for i in range(3)) / zc) > tan_v
++                ):
++                    continue
++                if any(segment_hits_box(cam, p, b_lo, b_hi) for b_lo, b_hi in boxes):
++                    hit = True
++                    if len(occlusions) < 20:
++                        occlusions.append({"t": t, "prop": name, "actor": actor})
++        occluded_frames += int(hit)
++    return {
++        "label": scene["label"],
++        "job": scene["job"],
++        "telemetry": scene["telemetry"],
++        "scene_key": scene["scene_key"],
++        "kind": scene["kind"],
++        "route_m": route,
++        "props_kept": [p[0] for p in kept],
++        "props_dropped": [{"prop": p[0], "why": p[3]} for p in dropped],
++        "frames_checked": checked,
++        "props": [{"prop": p[0], "bounds": [p[1], p[2]], "checked_as": p[4]} for p in kept],
++        "min_prop_camera_distance_m": round(min_distance, 3) if kept else None,
++        "occluded_frames": occluded_frames,
++        "occlusions": occlusions,
++        "ok": occluded_frames == 0 and (not kept or min_distance >= CAMERA_MIN),
++    }
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    parser.add_argument("--scenes", type=Path, required=True)
++    parser.add_argument("--out", type=Path, required=True)
++    args = parser.parse_args(argv)
++    rows = [check(scene) for scene in json.loads(args.scenes.read_text())]
++    report = {
++        "schema": "isarc27-redress-view-check/v1",
++        "camera_min_m": CAMERA_MIN,
++        "all_ok": all(r["ok"] for r in rows),
++        "scenes": rows,
++    }
++    args.out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
++    for r in rows:
++        print(
++            f"{r['label']}: {r['frames_checked']} frames, {len(r['props_kept'])} props, min camera distance "
++            f"{r['min_prop_camera_distance_m']} m, occluded frames {r['occluded_frames']}, ok {r['ok']}"
++        )
++    return 0 if report["all_ok"] else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())

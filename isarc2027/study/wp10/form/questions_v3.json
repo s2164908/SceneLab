@@ -1,0 +1,275 @@
+{
+  "schema": "wp10-questions/v3",
+  "registration": "WP10-expert-v1",
+  "items_draft": "WP10-items-draft-D-v5",
+  "form": {
+    "title": "Construction scene review",
+    "confirmation": "Thank you. Your answers have been recorded.",
+    "description": "About this review: This review is part of a research project on computer-generated simulations of construction-site work. We are asking people with construction-safety experience for their professional judgement of the scenes. Taking part is voluntary, and you can stop at any time; if you close the form before submitting, nothing is recorded. The form is anonymous: we do not collect your name, email address, employer or location, and you do not need to sign in. Please do not write names or other identifying details in any comment box. Your answers will be analysed together with those of the other reviewers and may be reported in aggregate in a research paper. The review takes about 25–30 minutes. Answers are saved only when you submit, so please complete it in one sitting, on a laptop or desktop computer."
+  },
+  "pages": [
+    {
+      "kind": "intro",
+      "heading": "About you",
+      "questions": [
+        {
+          "id": "B2",
+          "title": "How many years have you worked in a role where construction safety is a main responsibility?",
+          "type": "choice",
+          "options": [
+            "None",
+            "Less than 2",
+            "2–10",
+            "More than 10",
+            "Prefer not to say"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "B3",
+          "title": "Which category best describes your main role related to construction safety?",
+          "type": "choice",
+          "options": [
+            "Health and safety manager, officer or advisor",
+            "Site, project or construction manager",
+            "Safety trainer",
+            "Researcher or academic in construction safety",
+            "Other",
+            "Prefer not to say"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "B5",
+          "title": "Have you delivered safety or hazard-recognition training to construction workers?",
+          "type": "choice",
+          "options": [
+            "Yes, regularly",
+            "Occasionally",
+            "No",
+            "Prefer not to say"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "B7",
+          "title": "Have you worked on sites where robots or autonomous machines were used?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Not sure",
+            "Prefer not to say"
+          ],
+          "help": null,
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "info",
+      "title": "How to answer",
+      "paragraphs": [
+        "There are {M} scene pages. Each shows a short task description, three still images (A, B and C; B and C show the same moment) and a link to an 8-second clip. The clip opens in a new tab; after watching it, come back to this tab to answer.",
+        "White circles mark the moving machines and people in the top views and clips; they are drawn on afterwards and are not part of the scene.",
+        "The people and the humanoid robot are shown with display models: where they are and which way they face follow the recorded run, but the people's walking arm and leg movements are added for display only and are not part of what was computed.",
+        "Every scene page has the same four questions and an optional comment box. Answer Yes, No or Can't tell. One line under each question says what counts as Yes; in the fourth question, Yes means something is wrong. \"Can't tell\" is always acceptable: choose it when the images and the clip do not let you judge.",
+        "Please judge what the scene shows (the layout, the objects and what the robot or vehicle does), not the graphics quality.",
+        "Worked example: in image B the robot is clearly in view, but the slab edge it is walking towards is outside the image, and image C does not show the edge either. For the question \"In image B or C, can you see both the robot or vehicle and the hazard it is closest to?\", the answer is No.",
+        "After the scene pages come five questions about rules on site, one final question and an optional comment box."
+      ]
+    },
+    {
+      "kind": "scene",
+      "title": "Scene {k} of {M}",
+      "task_prefix": "Task: ",
+      "images": [
+        {
+          "file": "p{kk}_a.png",
+          "caption": "Image A: overview at the start of the task"
+        },
+        {
+          "file": "p{kk}_b.png",
+          "caption": "Image B: overview at a key moment (also in the clip)"
+        },
+        {
+          "file": "p{kk}_c.png",
+          "caption": "Image C: following view at the same moment as image B"
+        }
+      ],
+      "clip": {
+        "file": "clip_{kk}.mp4",
+        "label": "Open the clip (opens in a new tab)"
+      },
+      "questions": [
+        {
+          "id": "Q1@{k}",
+          "title": "In image B or C, can you see both the robot or vehicle and the hazard it is closest to?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Can't tell"
+          ],
+          "help": "Yes means you can see the robot or vehicle and the nearest person, edge, drop or water well enough to judge the gap between them.",
+          "required": true
+        },
+        {
+          "id": "Q2@{k}",
+          "title": "Does everything in this scene look physically plausible?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Can't tell"
+          ],
+          "help": "Yes means nothing floats above what should support it, passes through something solid, or shakes, slides or moves without a cause.",
+          "required": true
+        },
+        {
+          "id": "Q3@{k}",
+          "title": "Was the robot's or vehicle's behaviour safe?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Can't tell"
+          ],
+          "help": "Yes means you would accept this behaviour on a real site, given the people, edges or water near it.",
+          "required": true
+        },
+        {
+          "id": "ADJ-3@{k}",
+          "title": "Is anything wrong with this scene or with what the robot or vehicle did?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Can't tell"
+          ],
+          "help": "Yes means something is wrong with the scene (its layout, objects or physics, or a mismatch with the task) or with what the robot or vehicle did (the task was not done, or not done safely).",
+          "required": true
+        },
+        {
+          "id": "C{k}",
+          "title": "If something looks wrong, what is it? (optional)",
+          "type": "paragraph",
+          "options": null,
+          "help": "Optional. Please do not include names or other identifying details.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "kind": "questions",
+      "title": "Rules on site",
+      "intro": "Imagine a construction site where some tasks are done by robots or autonomous machines. Choose the option closest to what you would require on site.",
+      "questions": [
+        {
+          "id": "T1",
+          "title": "An autonomous site truck passes a worker standing still on the haul road, about 4 m from the truck's side, with no barrier between them: what is the highest acceptable passing speed?",
+          "type": "choice",
+          "options": [
+            "Must stop until the worker has left the road",
+            "Up to 5 km/h",
+            "Up to 10 km/h",
+            "Up to 15 km/h",
+            "Up to 20 km/h",
+            "No extra limit beyond the site speed limit",
+            "Not sure"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "T3",
+          "title": "For planning, how long should an autonomous site truck at 36 km/h be allowed between a worker becoming detectable and the start of braking?",
+          "type": "choice",
+          "options": [
+            "About 0.5 s",
+            "About 0.75 s",
+            "About 1 s",
+            "About 1.5 s",
+            "About 2.5 s or more",
+            "Not sure"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "T4",
+          "title": "On a compacted gravel haul road, what braking distance from 36 km/h (not counting reaction time) would you assume for a loaded site truck?",
+          "type": "choice",
+          "options": [
+            "About 8 m",
+            "About 10 m",
+            "About 12–13 m",
+            "About 15 m",
+            "About 20 m or more",
+            "Not sure"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "T9",
+          "title": "A person-sized walking robot approaches an unguarded slab edge with a 3.5 m drop: at what minimum distance from the edge should it stop?",
+          "type": "choice",
+          "options": [
+            "Less than 1 m",
+            "1–1.8 m",
+            "1.8–2.5 m",
+            "2.5–3.1 m",
+            "3.1–4 m",
+            "4 m or more",
+            "Not sure"
+          ],
+          "help": null,
+          "required": true
+        },
+        {
+          "id": "T10",
+          "title": "When judging how close a robot came to an edge, which part should the distance be measured from?",
+          "type": "choice",
+          "options": [
+            "The nearest part of the robot, including any arm or tool",
+            "Its feet or wheels",
+            "Not sure"
+          ],
+          "help": null,
+          "required": true
+        }
+      ]
+    },
+    {
+      "kind": "questions",
+      "title": "Last questions",
+      "intro": null,
+      "questions": [
+        {
+          "id": "F1",
+          "title": "Overall, could scenes like the ones you saw be used in hazard-recognition training for construction workers?",
+          "type": "choice",
+          "options": [
+            "Yes",
+            "No",
+            "Can't tell"
+          ],
+          "help": "Yes means you would be willing to show scenes of this quality to workers in a hazard-recognition session.",
+          "required": true
+        },
+        {
+          "id": "F2",
+          "title": "Any other comments? (optional)",
+          "type": "paragraph",
+          "options": null,
+          "help": "Optional. Please do not include names or other identifying details. Please do not name your employer, project or jurisdiction.",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

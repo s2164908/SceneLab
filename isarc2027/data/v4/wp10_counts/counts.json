@@ -1,0 +1,35 @@
+{
+  "schema": "wp10-counts/v2",
+  "agreed": 5,
+  "withdrew": 4,
+  "on_time": 1,
+  "late": 0,
+  "form_closed_at": "2026-11-23T19:06:44+11:00",
+  "provenance": {
+    "given_by": "PM",
+    "counted_at": "2026-11-23T19:08:03+11:00",
+    "registration_entries": [
+      "WP10-expert-DEVIATIONS D8",
+      "WP10-expert-DEVIATIONS D9",
+      "WP10-expert-DEVIATIONS D10"
+    ],
+    "sources": {
+      "agreed": {
+        "by": "user",
+        "record": "The user told the PM that 5 reviewers agreed to take part (PM ledger U121 and U155; WP10-expert-DEVIATIONS D8)."
+      },
+      "withdrew": {
+        "by": "user",
+        "record": "The user told the PM that 4 of them withdrew (PM ledger U155), and on 2026-11-23 that this had not changed when the form was closed (PM ledger U174; WP10-expert-DEVIATIONS D9)."
+      },
+      "on_time": {
+        "by": "pm_timestamp_column",
+        "record": "Rows of the response CSV, exported after the form was closed, whose Timestamp is not after 30 November 2026 AoE. The PM read only the Timestamp column (WP10-expert-DEVIATIONS D8 item 4, D10). The CSV stays sealed with the PM; its sha256 is 40b0a115e3f1d54cc041839672b7d02b164a272dfbc41ecbf82b7149ea353d8f."
+      },
+      "late": {
+        "by": "pm_timestamp_column",
+        "record": "Rows of the same CSV whose Timestamp is after the cutoff. The count is 0 by construction: the form was closed before the cutoff and was not reopened (WP10-expert-DEVIATIONS D9, D10). form_closed_at is the upper bound of the closing time, the moment the PM read the user's message that the form was closed."
+      }
+    }
+  }
+}

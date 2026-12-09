@@ -1,0 +1,826 @@
+{
+  "calibration": {
+    "path": "/mnt/cold/scenelab-isarc27/v4/wp8-v2/brake-cal/calibration.json",
+    "sha256": "19aa26ae113780e650e36cbdea9c70ac5cad98a42169f0bd463771e1db6ba8bb"
+  },
+  "cap": 180,
+  "grid_items": {
+    "path": "/mnt/cold/scenelab-isarc27/v4/wp8-v2/grid/items/items.json",
+    "sha256": "52d4f0dc1e038d32ff4c092aaa898ac11c070c2606ccc4983c827db85b79267b"
+  },
+  "grid_results": {
+    "path": "/mnt/cold/scenelab-isarc27/v4/wp8-v2/grid/raw/results.json",
+    "sha256": "40feae435e6fb5620c5ce773c3f8c159c1e2f9bf3827cf567654ed8f959930e0"
+  },
+  "launch_count": {
+    "calibration": 12,
+    "coarse": 100,
+    "densify": 66
+  },
+  "planned_launches": 178,
+  "provenance": {
+    "config_tree": "92f0a8ddec753c4dd2cddd7b99bfa4a659109bde",
+    "dirty": false,
+    "git_head": "685ae30a0b37ca99498d8bc1d4c345d6b84cb774",
+    "repo_root": "/mnt/fast/scenelab-isarc27/lane-c/work/v4-wp8v2",
+    "scenelab_file": "/mnt/fast/scenelab-isarc27/lane-c/work/v4-wp8v2/src/scenelab/__init__.py",
+    "scenelab_tree": "658e408e812fc2b8b80f2ea98983ba53354ea92e",
+    "script": "/mnt/fast/scenelab-isarc27/lane-c/work/v4-wp8v2/scripts/v4_wp8v2_driver.py",
+    "verify_v3_tree": "41604c7a2d7269a1a115616c618a20614aa06a09"
+  },
+  "registration": "WP8-sweep-v2.md 37232613\u2026",
+  "registration_sha256": "3723261363dc27448188be94ce5b15f45c489eb1e77a36b10bdc7790bfc5d1e6",
+  "rule": {
+    "cells": "lo + (hi - lo)/3 and lo + 2(hi - lo)/3 (3 decimals) at seeds [77, 66], lo and hi at seed 77",
+    "flip": "levels without a verdict dropped, then the adjacent pair with different S1 of lowest TTC",
+    "order": [
+      [
+        "dry",
+        3
+      ],
+      [
+        "dry",
+        4
+      ],
+      [
+        "dry",
+        5
+      ],
+      [
+        "dry",
+        6
+      ],
+      [
+        "dry",
+        7
+      ],
+      [
+        "dry",
+        8
+      ],
+      [
+        "wet",
+        5
+      ],
+      [
+        "mud",
+        5
+      ],
+      [
+        "dry",
+        9
+      ],
+      [
+        "dry",
+        10
+      ],
+      [
+        "wet",
+        10
+      ],
+      [
+        "mud",
+        10
+      ]
+    ],
+    "s1": "a car-pedestrian begin contact (not at_start) in contacts.jsonl of the seed 22 coarse launch; no contacts.jsonl or an errored launch is no verdict"
+  },
+  "schema_version": "isarc27-v4-wp8v2-densify-plan/v1",
+  "series": [
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.613
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.613
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.787
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.787
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.44
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.96
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.96,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 0.87
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.39
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.91
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.44
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.96
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.44,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 3
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.297
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.297
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.443
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.443
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.15
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.59
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.59,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.26
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.7
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.15
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.59
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.04
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.15,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 4
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.42
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.42
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.55
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.55
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.29
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.68
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.68,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.49
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.89
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.29
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.68
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.08
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.29,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 5
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.133
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.133
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.257
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.257
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.01
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.38
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.38,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.65
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.01
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.38
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.75
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.11
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.01,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 6
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.217
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.217
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.333
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.333
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.1
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.45
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.45,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.76
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.1
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.45
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.79
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.14
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.1,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 7
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.607
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.607
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.713
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.713
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.5
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.82
+        }
+      ],
+      "friction": "dry",
+      "hi": 2.82,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.84
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.17
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.5
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.82
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.15
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.5,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 8
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.42
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.42
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.55
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.55
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.29
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.68
+        }
+      ],
+      "friction": "wet",
+      "hi": 2.68,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.49
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.89
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.29
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 2.68
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.08
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.29,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 0.484,
+      "v_cmd": 5
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.813
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.813
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.947
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.947
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.68
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.08
+        }
+      ],
+      "friction": "mud",
+      "hi": 3.08,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.49
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 1.89
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.29
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.68
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.08
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.48
+        }
+      ],
+      "lo": 2.68,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 0.27,
+      "v_cmd": 5
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.953
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.953
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.057
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 3.057
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.85
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.16
+        }
+      ],
+      "friction": "dry",
+      "hi": 3.16,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.9
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.22
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.53
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.85
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.16
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.48
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.63
+        }
+      ],
+      "lo": 2.85,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 9
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.973
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.973
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.077
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 3.077
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.87
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.18
+        }
+      ],
+      "friction": "dry",
+      "hi": 3.18,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.96
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.26
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.57
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.87
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.18
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.48
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.63
+        }
+      ],
+      "lo": 2.87,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 1.0,
+      "v_cmd": 10
+    },
+    {
+      "cells": [
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.973
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 2.973
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.077
+        },
+        {
+          "seed": 66,
+          "ttc0_set_s": 3.077
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 2.87
+        },
+        {
+          "seed": 77,
+          "ttc0_set_s": 3.18
+        }
+      ],
+      "friction": "wet",
+      "hi": 3.18,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.96
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.26
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.57
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.87
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.18
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.48
+        },
+        {
+          "s1": false,
+          "ttc0_set_s": 3.63
+        }
+      ],
+      "lo": 2.87,
+      "s1_hi": false,
+      "s1_lo": true,
+      "status": "densified",
+      "tyre_scale": 0.484,
+      "v_cmd": 10
+    },
+    {
+      "cells": [],
+      "friction": "mud",
+      "hi": null,
+      "levels": [
+        {
+          "s1": true,
+          "ttc0_set_s": 1.96
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.26
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.57
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 2.87
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.18
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.48
+        },
+        {
+          "s1": true,
+          "ttc0_set_s": 3.63
+        }
+      ],
+      "lo": null,
+      "s1_hi": null,
+      "s1_lo": null,
+      "status": "no_flip",
+      "tyre_scale": 0.27,
+      "v_cmd": 10
+    }
+  ]
+}

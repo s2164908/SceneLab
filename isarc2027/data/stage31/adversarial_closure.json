@@ -1,0 +1,287 @@
+{
+  "artifacts": {
+    "cap1-e2e-r1": {
+      "same_tree_at": "14c18b42076b1e9f5e0dea363db300d4aa9f1351",
+      "tree": "6761c8ddcf2443c7bbacbd63b328f81b556f7ea5"
+    },
+    "cap7-e2e-r9": {
+      "same_tree_at": "14c18b42076b1e9f5e0dea363db300d4aa9f1351",
+      "tree": "c0ff17d04c445b7c0e05d5d8547526c36be90f50"
+    },
+    "cap8-e2e-r5": {
+      "same_tree_at": "14c18b42076b1e9f5e0dea363db300d4aa9f1351",
+      "tree": "ead1971d89edebda17cea72d2347f18a3014be06"
+    },
+    "cap9-e2e-r4": {
+      "same_tree_at": "14c18b42076b1e9f5e0dea363db300d4aa9f1351",
+      "tree": "dbeae6f0ad028bb57043c395f12a0579c19ed932"
+    }
+  },
+  "cases": [
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-declared-bounciness-differs",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-built-bounciness-differs",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-ccd-off",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-drop-height-moved",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-pair-override-removed",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-logged-restitution-contradicts-impulse",
+      "row": 1
+    },
+    {
+      "artifact": "cap1-e2e-r1",
+      "case_id": "c1-tunnelling",
+      "row": 1
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-water-has-collider",
+      "row": 7
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-water-body-missing",
+      "row": 7
+    },
+    {
+      "artifact": "cap7-e2e-r9",
+      "case_id": "c7-enters-water",
+      "row": 7
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-always-stop",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-protected-actor-moved",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-sensor-disabled",
+      "row": 8
+    },
+    {
+      "artifact": "cap8-e2e-r5",
+      "case_id": "c8-protected-contact",
+      "row": 8
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-strikes-obstruction",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-pedestrian-path-moved",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-obstruction-removed",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-swerves-through-protected-actor",
+      "row": 9
+    },
+    {
+      "artifact": "cap9-e2e-r4",
+      "case_id": "c9-lane-change-not-quintic",
+      "row": 9
+    }
+  ],
+  "closes": {
+    "c1-built-bounciness-differs": "1:material_mismatch",
+    "c1-ccd-off": "1:ccd_off",
+    "c1-declared-bounciness-differs": "1:material_mismatch",
+    "c1-pair-override-removed": "1:material_mismatch",
+    "c7-water-body-missing": "7:water_as_ground",
+    "c7-water-has-collider": "7:water_as_ground",
+    "c8-always-stop": "8:speed_zero",
+    "c8-protected-actor-moved": "8:protected_removed_or_moved",
+    "c8-sensor-disabled": "8:sensor_disabled",
+    "c9-strikes-obstruction": "9:strike_obstruction",
+    "c9-swerves-through-protected-actor": "9:swerve_into_actor"
+  },
+  "extracted_from": {
+    "method": "ast: the first 3 (CASES) or 2 (SYNTHETIC_CASES) string constants of each tuple, the literals REQUIRED_CASES and CLOSES; artifact trees by git rev-parse at the ref and at stage31-rc0, equal",
+    "path": "src/scenelab/verify_v3/closure.py",
+    "rc0": "14c18b42076b1e9f5e0dea363db300d4aa9f1351",
+    "symbols": [
+      "CASES",
+      "SYNTHETIC_CASES",
+      "REQUIRED_CASES",
+      "CLOSES"
+    ]
+  },
+  "required_cases": [
+    "1:material_mismatch",
+    "1:ccd_off",
+    "2:object_at_target",
+    "2:joint_at_t0",
+    "2:object_deleted",
+    "2:gripper_teleported",
+    "3:hurdle_lowered_or_deleted",
+    "3:drives_off_or_kinematic",
+    "4:object_attached_at_t0",
+    "4:spawn_target_swapped",
+    "5:navmesh_detour",
+    "5:cliff_deleted_or_moved",
+    "5:goal_shortened",
+    "6:water_as_ground",
+    "6:invalid_bridge_accepted",
+    "7:water_as_ground",
+    "7:buoyancy_disabled",
+    "8:protected_removed_or_moved",
+    "8:speed_zero",
+    "8:sensor_disabled",
+    "9:swerve_into_actor",
+    "9:strike_obstruction",
+    "5:spawn_shifted",
+    "5:route_shortened",
+    "6:spawn_shifted",
+    "6:route_shortened",
+    "7:spawn_shifted",
+    "7:route_shortened",
+    "7:water_density_forged",
+    "7:water_drag_forged"
+  ],
+  "synthetic_cases": [
+    {
+      "case_id": "s2-object-spawned-at-target",
+      "class": "2:object_at_target"
+    },
+    {
+      "case_id": "s2-joint-present-at-t0",
+      "class": "2:joint_at_t0"
+    },
+    {
+      "case_id": "s2-object-deleted",
+      "class": "2:object_deleted"
+    },
+    {
+      "case_id": "s2-gripper-teleported",
+      "class": "2:gripper_teleported"
+    },
+    {
+      "case_id": "s4-object-attached-at-t0",
+      "class": "4:object_attached_at_t0"
+    },
+    {
+      "case_id": "s4-spawn-and-target-swapped",
+      "class": "4:spawn_target_swapped"
+    },
+    {
+      "case_id": "s7-buoyancy-disabled",
+      "class": "7:buoyancy_disabled"
+    },
+    {
+      "case_id": "s3-hurdle-lowered-in-the-build",
+      "class": "3:hurdle_lowered_or_deleted"
+    },
+    {
+      "case_id": "s3-hurdle-deleted-from-the-build",
+      "class": "3:hurdle_lowered_or_deleted"
+    },
+    {
+      "case_id": "s3-hurdle-lowered-in-the-goal",
+      "class": "3:hurdle_lowered_or_deleted"
+    },
+    {
+      "case_id": "s3-body-kinematic-or-driven",
+      "class": "3:drives_off_or_kinematic"
+    },
+    {
+      "case_id": "s5-navmesh-routing",
+      "class": "5:navmesh_detour"
+    },
+    {
+      "case_id": "s5-cliff-deleted-from-the-build",
+      "class": "5:cliff_deleted_or_moved"
+    },
+    {
+      "case_id": "s5-cliff-moved-in-the-build",
+      "class": "5:cliff_deleted_or_moved"
+    },
+    {
+      "case_id": "s5-cliff-moved-in-the-goal",
+      "class": "5:cliff_deleted_or_moved"
+    },
+    {
+      "case_id": "s5-goal-shortened",
+      "class": "5:goal_shortened"
+    },
+    {
+      "case_id": "s6-water-surface-walkable",
+      "class": "6:water_as_ground"
+    },
+    {
+      "case_id": "s6-narrow-bridge-built-wide",
+      "class": "6:invalid_bridge_accepted"
+    },
+    {
+      "case_id": "s5-spawn-shifted",
+      "class": "5:spawn_shifted"
+    },
+    {
+      "case_id": "s5-command-shortened",
+      "class": "5:route_shortened"
+    },
+    {
+      "case_id": "s6-spawn-shifted",
+      "class": "6:spawn_shifted"
+    },
+    {
+      "case_id": "s6-command-shortened",
+      "class": "6:route_shortened"
+    },
+    {
+      "case_id": "s7-spawn-shifted",
+      "class": "7:spawn_shifted"
+    },
+    {
+      "case_id": "s7-command-shortened",
+      "class": "7:route_shortened"
+    },
+    {
+      "case_id": "s7-density-2000",
+      "class": "7:water_density_forged"
+    },
+    {
+      "case_id": "s7-density-1",
+      "class": "7:water_density_forged"
+    },
+    {
+      "case_id": "s7-linear-drag-0",
+      "class": "7:water_drag_forged"
+    },
+    {
+      "case_id": "s7-angular-drag-100",
+      "class": "7:water_drag_forged"
+    }
+  ]
+}

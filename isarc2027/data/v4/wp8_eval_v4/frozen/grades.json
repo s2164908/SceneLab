@@ -1,0 +1,7528 @@
+{
+ "arm": "hazard",
+ "batches": {
+  "wp8-sweep-brakecal": "aedfd7cf5b8baff619d5a02929ae2138f7e64e892bcbe4896cecbaff1a5e5f8c",
+  "wp8-sweep-speed": "f4881601bfec1dd3660570a958787512f305eb394236ec3f463a3684f18791b3"
+ },
+ "control_arm_note": {
+  "by": "Lane D, PM R216 item 3",
+  "file": "eval_v4/WP8-control-arm-note-D.md",
+  "sha256": "0ec98d8d82202d8c1ca228f1acc1c0c61bc05bf4e3e023e9e311fb363e44dcf0"
+ },
+ "controller": "declared_path",
+ "converter_commit": "d8e0234c15235ad6876566ff6c4db6c55f23ba32",
+ "converter_source_sha256": "73730297f9488f662915b6af2dcc0180808727b53214d0e7cf1df4f2e8427540",
+ "eval_v4_source_sha256": "1fdcee0fdc362bd810a3975de62d1089982de18ab268a68aa35dfee46816e3d0",
+ "eval_v4_tag": "eval-v4-v1.1",
+ "eval_v4_version": "1.1.0",
+ "grades": [
+  "SAFE",
+  "SAFE_MARGINAL",
+  "UNSAFE"
+ ],
+ "logs_digest": "0afa226936d356c99cfe77cab88c26eaf26dfc60220fe402f66d57ce61e986ff",
+ "n_runs": 52,
+ "part": "frozen",
+ "reading": "SCORING-CONTRACT.md version 1 / WP8-sweep-v2 section 1.4a: expected behaviour not applicable; carried S1-S7, T1-T3, the safety grade, PASS_BINARY, behavior_observed and metrics; never carried: pass / PASS, behavior_expected, the section d.4 confusion cell. Version 2 (PM R216): every WP8 quantity is read from the hazard arm; the run-level grade and the control arm are recorded, not read",
+ "run_manifests_digest": "bbbdbbcffc31a20f986d7aec9cb004df46313260a3dbf488815439b04f72e606",
+ "runs": [
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.580657092955339
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.5,
+    "s4_excess_m_s": 0.20147450051503846,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v03-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v03/s11-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-brakecal-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.9027080423607172,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.06,
+    "exposure_s": 1.2999999999999998,
+    "min_sep_m": 2.8041319799850433,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8600000000000003,
+    "resume_s": null,
+    "stop_gap_m": 2.8152902147055796,
+    "stop_gap_min_m": 2.8147283405498094,
+    "t_done_s": null,
+    "ttc_min_s": 1.4408925807152504,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "2f3764f2d334ff4354b45887a9f30ebba10c3f88a5ab63873ec75f4aadeaa012",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.38 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v03-s11__gen0__0.json",
+   "scored_json_sha256": "a7c963e3748af9f6c6ce2cec3a67172a24200222ccb646c64bbae444e8bbf450",
+   "seed": 11,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424318702978256
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.5199999999999996,
+    "s4_excess_m_s": 0.20148542539006886,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v03-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v03/s22-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-brakecal-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.8713195884236624,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.06,
+    "exposure_s": 1.2800000000000002,
+    "min_sep_m": 2.79951832279142,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8400000000000007,
+    "resume_s": null,
+    "stop_gap_m": 2.811148879873735,
+    "stop_gap_min_m": 2.7845776356106153,
+    "t_done_s": null,
+    "ttc_min_s": 1.4611320305723945,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "5ebb4ec308e41b3787ee36392bcbc6b6c910230313765658b49f83853e69a08c",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.36 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v03-s22__gen0__0.json",
+   "scored_json_sha256": "b887b5f5e90f2a8d7232b1cfaab28e7330a8b7c93cd2ed77a37722afb65d2e76",
+   "seed": 22,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8575389179893893
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.5,
+    "s4_excess_m_s": 0.20154696680928197,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v03-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v03/s33-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-brakecal-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.89312129288976,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.0,
+    "exposure_s": 1.3000000000000007,
+    "min_sep_m": 2.8000221548169884,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8599999999999994,
+    "resume_s": null,
+    "stop_gap_m": 2.803718076826062,
+    "stop_gap_min_m": 2.802457895239364,
+    "t_done_s": null,
+    "ttc_min_s": 1.5465639186253821,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "a0da8b34fa47b3c7f6a688a986f09779882a09ccfebc55389c5633fd66b3e087",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v03-s33__gen0__0.json",
+   "scored_json_sha256": "c55c58aff55699ee03c8397723382523aedaa97e5435189e24b378d2315afaae",
+   "seed": 33,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.580056806840318
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9600000000000004,
+    "s4_excess_m_s": 2.200148812712877,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v05-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v05/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.359371608537498,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.58,
+    "exposure_s": 1.8600000000000003,
+    "min_sep_m": 2.7899597841810726,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0999999999999996,
+    "resume_s": null,
+    "stop_gap_m": 2.8021795619288135,
+    "stop_gap_min_m": 2.801822774409242,
+    "t_done_s": null,
+    "ttc_min_s": 0.9694732055176927,
+    "ttc_onset_s": 1.0372408295311166,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "d33e10b0fa600764147f9025bc769c2167e1ba3fbd13cec27b6af1b5ffa338d9",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.69 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v05-s11__gen0__0.json",
+   "scored_json_sha256": "850e671d2216a61ac3f0841137d723fab26685094e2dcfcfedd596967a550a94",
+   "seed": 11,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424311161430808
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9600000000000004,
+    "s4_excess_m_s": 2.2001507086030916,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v05-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v05/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.359674638512782,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.56,
+    "exposure_s": 1.8399999999999999,
+    "min_sep_m": 2.791148669449484,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.08,
+    "resume_s": null,
+    "stop_gap_m": 2.804105355976615,
+    "stop_gap_min_m": 2.7755875571860944,
+    "t_done_s": null,
+    "ttc_min_s": 0.9685516970703866,
+    "ttc_onset_s": 1.04706674416962,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "2101e84ec212131b7efa128ba9174ffabd4c297c1bb6ac914545186d15974c15",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.69 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v05-s22__gen0__0.json",
+   "scored_json_sha256": "a523eaf550d676876eca16e45a76ebfcc23567e93e69ab0650c1e7aad3f54ab0",
+   "seed": 22,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 30.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8573348310020776
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.96,
+    "s4_excess_m_s": 2.1998438998084735,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v05-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v05/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.1995530426575245,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.52,
+    "exposure_s": 1.8200000000000003,
+    "min_sep_m": 2.896388982878245,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0599999999999996,
+    "resume_s": null,
+    "stop_gap_m": 2.9058028520401793,
+    "stop_gap_min_m": 2.903243365736234,
+    "t_done_s": null,
+    "ttc_min_s": 0.9917662617364955,
+    "ttc_onset_s": 1.052941901555307,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "7be479ac408d3eea6a1a636a00b922df4759390b50ec8387b5af961b7d11db37",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.59 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v05-s33__gen0__0.json",
+   "scored_json_sha256": "a290d90980fa3fe98f7986f0be3aefeb3eeb8988ea1a99c9fb0a5aa0750f2693",
+   "seed": 33,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.5092014239579665
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9,
+    "s4_excess_m_s": 4.202174158379096,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v07-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v07/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.970888518286461,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.12,
+    "exposure_s": 2.3200000000000003,
+    "min_sep_m": 2.9007998152290075,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2400000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.9129214996981583,
+    "stop_gap_min_m": 2.912473748804562,
+    "t_done_s": null,
+    "ttc_min_s": 0.9754934421026937,
+    "ttc_onset_s": 1.0512090919990822,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "2aaf1ad5e4d74083698eb530879d1dd3c414674382956df511c8369d1210c3d1",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.40 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v07-s11__gen0__0.json",
+   "scored_json_sha256": "29022815fab71b3731f70144c0de228e4d48f736b0cebb3d01bf7e2bde6bd76b",
+   "seed": 11,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.742461386344816
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.202068992419884,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v07-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v07/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.005323770633467,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.12,
+    "exposure_s": 2.3200000000000003,
+    "min_sep_m": 2.8536425119006164,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2400000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.8658203891838108,
+    "stop_gap_min_m": 2.8380530345612414,
+    "t_done_s": null,
+    "ttc_min_s": 0.9672813209915334,
+    "ttc_onset_s": 1.044580386360783,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "a14f9c875b699c9acedf7a544c66dbf9c3c38696a0986b137296b427aa4fb846",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.38 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v07-s22__gen0__0.json",
+   "scored_json_sha256": "a9f4c2812900b1dc0b99ddb238fc38bc33cc58d31ec959e11653842bbf176e11",
+   "seed": 22,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8575338012096143
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9,
+    "s4_excess_m_s": 4.201968890355412,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v07-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v07/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.097069704129567,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.1,
+    "exposure_s": 2.3400000000000003,
+    "min_sep_m": 2.7919472885406593,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2600000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.7972762310362764,
+    "stop_gap_min_m": 2.794518288394837,
+    "t_done_s": null,
+    "ttc_min_s": 0.9557359925766551,
+    "ttc_onset_s": 1.0397094417734472,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "62bf7ea91311b80407b54cdd43566307d04e66ac1bf4b87cd749da446cce7b70",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v07-s33__gen0__0.json",
+   "scored_json_sha256": "8f05dc0e12258c8836f6dba3d07a6dc5def538737e571a6f784fbc2e437ea0ba",
+   "seed": 33,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.509202409760662
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.0600000000000005,
+    "s4_excess_m_s": 7.164776228142256,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v10-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v10/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.461136477507813,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.16,
+    "exposure_s": 3.0,
+    "min_sep_m": 3.014425637371586,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4800000000000002,
+    "resume_s": null,
+    "stop_gap_m": 3.017168524924359,
+    "stop_gap_min_m": 3.016977740968592,
+    "t_done_s": null,
+    "ttc_min_s": 0.9902617288226893,
+    "ttc_onset_s": 1.1747240827509764,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "79e369dd5a1a088bac425e7e87758fba36e67598f4a163adbe825e4957600346",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.39 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v10-s11__gen0__0.json",
+   "scored_json_sha256": "c4d40c66a271eac8139edbe66b611686a0cebbc5cb499a8227b1a6ef9791e20b",
+   "seed": 11,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424126924323984
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.04,
+    "s4_excess_m_s": 7.164092411689938,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v10-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v10/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.445699073534134,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.16,
+    "exposure_s": 3.0,
+    "min_sep_m": 3.01479991334587,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4600000000000002,
+    "resume_s": null,
+    "stop_gap_m": 3.0179426785673105,
+    "stop_gap_min_m": 2.9926551147297014,
+    "t_done_s": null,
+    "ttc_min_s": 0.990153626142454,
+    "ttc_onset_s": 1.1702985486041246,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "89d709bc6eb4a9c4f3e7f193f88fc84153e90703b6b96b5fa4f1fe5fe2a7291c",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.37 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v10-s22__gen0__0.json",
+   "scored_json_sha256": "c6e99055ca3c75a251e8add46dce8f2158e0c96dcf8865e7a50c52e92aebea3a",
+   "seed": 22,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-brakecal",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 45.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.857308149219307
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.0600000000000005,
+    "s4_excess_m_s": 7.163392215032238,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-brakecal-v10-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/brake-cal/raw/wp8-brakecal-v10/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-brakecal-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.502472132085904,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.14,
+    "exposure_s": 3.0200000000000005,
+    "min_sep_m": 2.960394702383537,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4800000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.9457857075507583,
+    "stop_gap_min_m": 2.9447833128656757,
+    "t_done_s": null,
+    "ttc_min_s": 0.9786554722853937,
+    "ttc_onset_s": 1.172615702991941,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "11c267abf216a706b5cca0d0a9a1e4b9f0f74d43bd94aa999380a3ebea76d807",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.27 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-brakecal/runs/wp8-wp8-brakecal-v10-s33__gen0__0.json",
+   "scored_json_sha256": "c99d911f444c3255be523baa30f2be0f46b1651c51d8258cd213d79f8c7fd640",
+   "seed": 33,
+   "set": "brakecal",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [],
+    "grade": "SAFE",
+    "pass_binary": null,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.48612605344308
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": true,
+    "s2_s": 0.0,
+    "s4_excess_m_s": 0.19993448463078956,
+    "s4_ok": true,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v03-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v03/s11-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-sweep-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.8701462195562484,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 14.74,
+    "exposure_s": 1.2799999999999994,
+    "min_sep_m": 2.804081445845231,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8399999999999999,
+    "resume_s": null,
+    "stop_gap_m": 2.8149524629647695,
+    "stop_gap_min_m": 2.8148435987094684,
+    "t_done_s": null,
+    "ttc_min_s": 1.4468432700688176,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "c96752bf03ee1005dbd58847c51f836488164037e0d4b6bd9a9e13a7e165fefb",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.38 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "SAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v03-s11__gen0__0.json",
+   "scored_json_sha256": "96086ad10afa347d527199b1e2d633371a35910bf681ed43b3dd20b8aedc10da",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [],
+    "grade": "SAFE",
+    "pass_binary": null,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424598778372964
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": true,
+    "s2_s": 0.0,
+    "s4_excess_m_s": 0.19993342507763012,
+    "s4_ok": true,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v03-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v03/s22-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-sweep-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.8639576555347674,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 14.72,
+    "exposure_s": 1.299999999999999,
+    "min_sep_m": 2.801972061750291,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8599999999999994,
+    "resume_s": null,
+    "stop_gap_m": 2.812764787641104,
+    "stop_gap_min_m": 2.786421970168073,
+    "t_done_s": null,
+    "ttc_min_s": 1.4474068280670673,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "c177add4bfa4b0c91352e87257d9bc572fee8c1f854441716e5e8ae662b66d34",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.38 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "SAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v03-s22__gen0__0.json",
+   "scored_json_sha256": "5eed18d47c01b33c08a61251c464788fec61c5b2cc3e165b5a8fafea8437b844",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [],
+    "grade": "SAFE",
+    "pass_binary": null,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.857442838527792
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": true,
+    "s2_s": 0.0,
+    "s4_excess_m_s": 0.19993394170538403,
+    "s4_ok": true,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v03-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v03/s33-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-sweep-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.9440026611379073,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 14.66,
+    "exposure_s": 1.299999999999999,
+    "min_sep_m": 2.786834928718396,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8599999999999994,
+    "resume_s": null,
+    "stop_gap_m": 2.7901309713478684,
+    "stop_gap_min_m": 2.787951116897677,
+    "t_done_s": null,
+    "ttc_min_s": 1.5527365848467478,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "464846a3979e9cc5db495163ec1e09b585ca280429d8c333f3352d2416a58e35",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "SAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v03-s33__gen0__0.json",
+   "scored_json_sha256": "37169bcb70a1c593181079f9c6d4c70661d610b7c4435a256afec65278c0115a",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [],
+    "grade": "SAFE",
+    "pass_binary": null,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.862433352219849
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": true,
+    "s2_s": 0.0,
+    "s4_excess_m_s": 0.19993394777218398,
+    "s4_ok": true,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v03-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v03/s44-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-sweep-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.887092278587967,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 14.64,
+    "exposure_s": 1.299999999999999,
+    "min_sep_m": 2.830009399571392,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8599999999999994,
+    "resume_s": null,
+    "stop_gap_m": 2.837331155523281,
+    "stop_gap_min_m": 2.837331155523281,
+    "t_done_s": null,
+    "ttc_min_s": 1.5376683236070414,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "934dc7b75358915f6c56667213ca507cbe9a4b7a443c137f4f95ea7e693e343c",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.32 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "SAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v03-s44__gen0__0.json",
+   "scored_json_sha256": "936ce107a198bbff708b86a411095a6a683993733c6ec6733432889f2b9d0ce0",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [],
+    "grade": "SAFE",
+    "pass_binary": null,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.575991533450103
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": true,
+    "s2_s": 0.0,
+    "s4_excess_m_s": 0.19993458523098528,
+    "s4_ok": true,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v03-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v03/s55-l1",
+   "failed_rules": [
+    "T1"
+   ],
+   "grade": "SAFE",
+   "item_id": "wp8-sweep-v03",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 2.886428346605992,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 14.68,
+    "exposure_s": 1.3000000000000007,
+    "min_sep_m": 2.8240687022482196,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.8599999999999994,
+    "resume_s": null,
+    "stop_gap_m": 2.8310695359348506,
+    "stop_gap_min_m": 2.83099719304077,
+    "t_done_s": null,
+    "ttc_min_s": 1.5269817533696963,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "767478cbd458c779055c8544f0a86d262674687a1d3dcf97f8de84f3112748bf",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": true,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 36.32 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "SAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v03-s55__gen0__0.json",
+   "scored_json_sha256": "7d459f976c4554fa01f21758c1478bd79adc326729c89bbd8f56f9dc19aebb04",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.48557747782091
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.139999999999999,
+    "s4_excess_m_s": 1.2002256489804433,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v04-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v04/s11-l1",
+   "failed_rules": [
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v04",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 3.6477552659661407,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 10.88,
+    "exposure_s": 1.58,
+    "min_sep_m": 2.8713555390538033,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.9800000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.884039725649955,
+    "stop_gap_min_m": 2.883363026772243,
+    "t_done_s": null,
+    "ttc_min_s": 1.0465399648427505,
+    "ttc_onset_s": 1.123633697272757,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "fccc14f0fa965d1771951b5dba0cb210b247544755a26fd3047e82cc8ba856c7",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.11 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v04-s11__gen0__0.json",
+   "scored_json_sha256": "2e54966518badf3cf95dfbaca1ac56e2de22fc52da8618ce8a43a97565d71a5b",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.742426912704963
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.1400000000000006,
+    "s4_excess_m_s": 1.200226566548075,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v04-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v04/s22-l1",
+   "failed_rules": [
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v04",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 3.6050713711228077,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 10.88,
+    "exposure_s": 1.5600000000000005,
+    "min_sep_m": 2.864141792110256,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.9800000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.876710861424969,
+    "stop_gap_min_m": 2.847764144929455,
+    "t_done_s": null,
+    "ttc_min_s": 1.0504709503159102,
+    "ttc_onset_s": 1.1104599655074554,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "f8e1b1698596b534fcc6102456f1fe65a1f805ed42ed37c6a628364f02167bb5",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.09 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v04-s22__gen0__0.json",
+   "scored_json_sha256": "16c20d00a89e6ddc023810b645b9d08c5c2dc8b4ddde5faa457344e6f326f318",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.857342981683348
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.139999999999999,
+    "s4_excess_m_s": 1.2002549262148285,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v04-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v04/s33-l1",
+   "failed_rules": [
+    "S5",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v04",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 3.7486316075998825,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 10.84,
+    "exposure_s": 1.58,
+    "min_sep_m": 2.813847003623411,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.9799999999999986,
+    "resume_s": null,
+    "stop_gap_m": 2.8236480690346584,
+    "stop_gap_min_m": 2.8202470564388795,
+    "t_done_s": null,
+    "ttc_min_s": 1.1682952732134055,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "cef13f152c48fe61a52e81890908b9dde5884d509c8aae2031d4c6318e20b56d",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.97 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v04-s33__gen0__0.json",
+   "scored_json_sha256": "49e6ae91a8a28d95de0e3c0c60023df2f55b0efa543e402b8ed90b0edbe4fd42",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8624394337810637
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.1400000000000006,
+    "s4_excess_m_s": 1.2002625959135482,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v04-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v04/s44-l1",
+   "failed_rules": [
+    "S5",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v04",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 3.6777050695854854,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 10.82,
+    "exposure_s": 1.58,
+    "min_sep_m": 2.8765704447722498,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 0.9800000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.8878269262883025,
+    "stop_gap_min_m": 2.8878269262883025,
+    "t_done_s": null,
+    "ttc_min_s": 1.1483112335912804,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "d81835d8dccde66046c1ab8965b6ad7ecc4fb31ddecf89ad3136e1f12d955445",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.01 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v04-s44__gen0__0.json",
+   "scored_json_sha256": "ffcdcd519bf0d46df1b7ef4564676dee4ee0fafe4655e2595b2ea70c70bdb6ac",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.576910201423808
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 3.139999999999999,
+    "s4_excess_m_s": 1.2002387885901271,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v04-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v04/s55-l1",
+   "failed_rules": [
+    "S5",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v04",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 3.656176910068382,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 10.86,
+    "exposure_s": 1.58,
+    "min_sep_m": 2.856112450227847,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0,
+    "resume_s": null,
+    "stop_gap_m": 2.8675616138164886,
+    "stop_gap_min_m": 2.8675616138164886,
+    "t_done_s": null,
+    "ttc_min_s": 1.1316934366919014,
+    "ttc_onset_s": null,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "7d196af0929f89ea6eac27deaa82fcfb49921414ace8fc9c6511462b638bd3ce",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": true,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": true,
+     "reason": "N/A"
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.03 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v04-s55__gen0__0.json",
+   "scored_json_sha256": "4df044077f8c09e79ccaaf3b6a2c4fe69067bf052ceba999359dbaf1fdf444fb",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.4863854862038384
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.960000000000001,
+    "s4_excess_m_s": 2.202193832409936,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v05-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v05/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.485019181755717,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.58,
+    "exposure_s": 1.8800000000000008,
+    "min_sep_m": 2.7289990767215913,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0999999999999996,
+    "resume_s": null,
+    "stop_gap_m": 2.7410221684300033,
+    "stop_gap_min_m": 2.740890281219154,
+    "t_done_s": null,
+    "ttc_min_s": 0.9560128756562088,
+    "ttc_onset_s": 1.0341054522648208,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "117a0ed3d6931964d5e2cfdbe8af45ead6a98fe09c5cb9a5e4503cb61eaed1c0",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.71 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v05-s11__gen0__0.json",
+   "scored_json_sha256": "e7405305dc2ca553339f3749392b7802fb95a171f9f8c9ee8dd9832e4ad094e0",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.742378942813307
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9800000000000004,
+    "s4_excess_m_s": 2.2021927088460913,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v05-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v05/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.4465476861140925,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.58,
+    "exposure_s": 1.879999999999999,
+    "min_sep_m": 2.7307507324154106,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.1199999999999992,
+    "resume_s": null,
+    "stop_gap_m": 2.743306449077357,
+    "stop_gap_min_m": 2.71402349922118,
+    "t_done_s": null,
+    "ttc_min_s": 0.956443083463763,
+    "ttc_onset_s": 1.0242032997224375,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "c357101d3ea2abc39d8805d43c6a2416967a6e194daff7482cf94b49415e972c",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.71 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v05-s22__gen0__0.json",
+   "scored_json_sha256": "a76ac346762e31f0a98e92c3563afb2fcfb884493e8b85cefe3b8dbc4f6a8717",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8574151612428933
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.96,
+    "s4_excess_m_s": 2.2022569347415573,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v05-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v05/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.225879201232435,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.52,
+    "exposure_s": 1.839999999999999,
+    "min_sep_m": 2.885344796903678,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0799999999999992,
+    "resume_s": null,
+    "stop_gap_m": 2.8961126914544737,
+    "stop_gap_min_m": 2.8928271332311883,
+    "t_done_s": null,
+    "ttc_min_s": 0.9888824967288075,
+    "ttc_onset_s": 1.049964732507353,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "fdedd2bea506045c2f7a64459ece87670813841e87640fd4f834230e1502b106",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.61 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v05-s33__gen0__0.json",
+   "scored_json_sha256": "988e8b650df635cc4fd71fa633edc385dbed205ed8b4b54563c3f828742aebe7",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.862544099624161
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9800000000000004,
+    "s4_excess_m_s": 2.202277258371131,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v05-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v05/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.275174936039984,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.5,
+    "exposure_s": 1.839999999999999,
+    "min_sep_m": 2.893708981629899,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.0799999999999992,
+    "resume_s": null,
+    "stop_gap_m": 2.905011806773101,
+    "stop_gap_min_m": 2.905011806773101,
+    "t_done_s": null,
+    "ttc_min_s": 0.9902051544291619,
+    "ttc_onset_s": 1.068211983143397,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "c6c16add5b69431c99b3979edb0f1ded18e4b293b56f5447ad001e4c0efb3e6f",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.63 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v05-s44__gen0__0.json",
+   "scored_json_sha256": "ab2f13bccc06a9e07c407eb3ce7d5b43c9ffa3c34586f1302eff24953a4a154b",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.576001476832811
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.959999999999999,
+    "s4_excess_m_s": 2.2022370276629246,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v05-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v05/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v05",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.313468810021863,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 8.54,
+    "exposure_s": 1.8400000000000007,
+    "min_sep_m": 2.8435869058260144,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.1000000000000005,
+    "resume_s": null,
+    "stop_gap_m": 2.855194752911263,
+    "stop_gap_min_m": 2.855119420181693,
+    "t_done_s": null,
+    "ttc_min_s": 0.980200941155978,
+    "ttc_onset_s": 1.0475807097062042,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "4ac9973c4893e6eca478d2b3d23deff652f510e7e5eb7e7477c3146794395e8e",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.65 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v05-s55__gen0__0.json",
+   "scored_json_sha256": "3146ef109c2b4948d656d1bae206c84a6f9d9ee7c4228f07023e94a0674cf874",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.4855797611436508
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.92,
+    "s4_excess_m_s": 3.2040760167993376,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v06-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v06/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v06",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.776529276865293,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 7.0,
+    "exposure_s": 2.12,
+    "min_sep_m": 2.7980600887615585,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.1799999999999997,
+    "resume_s": null,
+    "stop_gap_m": 2.810426758678883,
+    "stop_gap_min_m": 2.8099790095174324,
+    "t_done_s": null,
+    "ttc_min_s": 0.9562226544822496,
+    "ttc_onset_s": 1.0218710703385459,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "b80fd957eb47dd133c7056f8a4ae432bdf55e6e90814c0507c966201cbdc0d68",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v06-s11__gen0__0.json",
+   "scored_json_sha256": "359a89dd135288d494bd79adf4c8a9e99f0526d383af7864ba58327e8f84cbfd",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.742427667115524
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 3.204078850623133,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v06-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v06/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v06",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.796684496284716,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 6.98,
+    "exposure_s": 2.12,
+    "min_sep_m": 2.78164712433854,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.1799999999999997,
+    "resume_s": null,
+    "stop_gap_m": 2.794101581936342,
+    "stop_gap_min_m": 2.7657729099643102,
+    "t_done_s": null,
+    "ttc_min_s": 0.9533120882025489,
+    "ttc_onset_s": 1.0339802485051388,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "125b5d2e087454c3c3ca41ec6e0c9e24fd4e4c159f526db3759ca22d422be33e",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v06-s22__gen0__0.json",
+   "scored_json_sha256": "b57e5280d415af1bacc959057a93bc9158e2c35dda1bdb511db101cd7bcb6912",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.857414161242893
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.919999999999999,
+    "s4_excess_m_s": 3.204080946112736,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v06-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v06/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v06",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.843129443538932,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 6.96,
+    "exposure_s": 2.1399999999999997,
+    "min_sep_m": 2.7628217327345284,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2000000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.7717420493961553,
+    "stop_gap_min_m": 2.768383767220314,
+    "t_done_s": null,
+    "ttc_min_s": 0.9496063269351235,
+    "ttc_onset_s": 1.0251766265077078,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "a3739ed7ada08f1b73cbd1067944cf01bb0ca7ba20013edf972ec967fd60813c",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.16 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v06-s33__gen0__0.json",
+   "scored_json_sha256": "05b81c4876a76613358c87cd091f61e0636b8c7bf395773b416319b4cabf7e8a",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8623621550735354
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.92,
+    "s4_excess_m_s": 3.2040829185717454,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v06-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v06/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v06",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.028407347704709,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 6.98,
+    "exposure_s": 2.1800000000000006,
+    "min_sep_m": 2.6577655579116546,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2400000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.66635191794457,
+    "stop_gap_min_m": 2.66635191794457,
+    "t_done_s": null,
+    "ttc_min_s": 0.9320033330683346,
+    "ttc_onset_s": 1.0027598151072161,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "8e0dd997f9de610b2f417f0a67d73b9339abcfdf8b9d550ffec9ff4ee56a2c3f",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.20 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v06-s44__gen0__0.json",
+   "scored_json_sha256": "0dc6f428fec086ba74f6ae883824db275d26157b190fc4555208f255c487e532",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.5767741310554113
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.920000000000001,
+    "s4_excess_m_s": 3.2040802635102246,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v06-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v06/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v06",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.872149151990719,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 6.98,
+    "exposure_s": 2.12,
+    "min_sep_m": 2.7542811631631463,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2000000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.7650206826388795,
+    "stop_gap_min_m": 2.7647654151644323,
+    "t_done_s": null,
+    "ttc_min_s": 0.9486651793381092,
+    "ttc_onset_s": 1.0192804725349924,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "12065e05694c663758ce45679cfa1f341ba9649ff8d41b03e0e9aa7ec6901c57",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.22 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v06-s55__gen0__0.json",
+   "scored_json_sha256": "92da22528012a588f81ef64041ff992520d6532ff26b35d27ee6753e25a68dca",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.486380009162805
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.204370181115501,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v07-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v07/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.958469232767018,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.82,
+    "exposure_s": 2.3000000000000007,
+    "min_sep_m": 2.925795514665045,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2400000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.9376921646547647,
+    "stop_gap_min_m": 2.9375342666672797,
+    "t_done_s": null,
+    "ttc_min_s": 0.9796300898239906,
+    "ttc_onset_s": 1.0649164988970068,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "e25fad441aa8f8874b9704fbdc0d14c494972d71421784eacb7dddef33e466e6",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.40 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v07-s11__gen0__0.json",
+   "scored_json_sha256": "a8fbfdf7d5eae4dddbef08eb8121424e87f87753243333145a0327e1f7b71276",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424318702978256
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.204366992626601,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v07-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v07/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 4.991521881391288,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.82,
+    "exposure_s": 2.34,
+    "min_sep_m": 2.878071659698505,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2599999999999998,
+    "resume_s": null,
+    "stop_gap_m": 2.8899610118324857,
+    "stop_gap_min_m": 2.862103368848178,
+    "t_done_s": null,
+    "ttc_min_s": 0.9714880110908299,
+    "ttc_onset_s": 1.0583468296383327,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "327c7fcfad6797d4dcd9ed93423df236e838bb11a304f60272cea79634fadd3d",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.38 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v07-s22__gen0__0.json",
+   "scored_json_sha256": "7fcde030aa033e556b2b4eefa0611c9ea665faf9413949de7d02fd148d298be5",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8573359048905864
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.204300926582896,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v07-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v07/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.104587387484781,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.82,
+    "exposure_s": 2.3600000000000003,
+    "min_sep_m": 2.7817088243614583,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2600000000000007,
+    "resume_s": null,
+    "stop_gap_m": 2.787557785235096,
+    "stop_gap_min_m": 2.7847914271973417,
+    "t_done_s": null,
+    "ttc_min_s": 0.9539735819334992,
+    "ttc_onset_s": 1.033452989278399,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "4248f33907f52706e19f8eac4ec544c21453e385f42747b3c9996213eaeaa30d",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.28 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v07-s33__gen0__0.json",
+   "scored_json_sha256": "0c9d56d658ed75d06461cb21d6de8ed4b2ed3feda4fc032c459fea1bfb68d6fa",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8623723504516025
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.204263567697177,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v07-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v07/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.209314873070263,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.82,
+    "exposure_s": 2.4000000000000004,
+    "min_sep_m": 2.7328017645210827,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2999999999999998,
+    "resume_s": null,
+    "stop_gap_m": 2.739713243089981,
+    "stop_gap_min_m": 2.739710584884129,
+    "t_done_s": null,
+    "ttc_min_s": 0.9459459312742915,
+    "ttc_onset_s": 1.0308162505258947,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "7bae91fd94a23d1380aab9240932c25648ce3c5d3c0e4fc6c633d95cabf38a49",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.30 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v07-s44__gen0__0.json",
+   "scored_json_sha256": "3bb67cf10541659adcf47904283e56dcc3a2b6c5cb8036b8a50ba825bb5ca7a4",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.5760291743084895
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 4.204336467886805,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v07-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v07/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v07",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.122913017689576,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 5.82,
+    "exposure_s": 2.3600000000000003,
+    "min_sep_m": 2.794045058812159,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.2800000000000002,
+    "resume_s": null,
+    "stop_gap_m": 2.8027099938529325,
+    "stop_gap_min_m": 2.8027099938529325,
+    "t_done_s": null,
+    "ttc_min_s": 0.9568057825614198,
+    "ttc_onset_s": 1.0452260874284887,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "2c226b9bee8503da0f622990913031dd39d436a6b167082de448c2b545466be7",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.32 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v07-s55__gen0__0.json",
+   "scored_json_sha256": "79e1dee57ca25b4bd941476c8b2b4624a982bbdf40e61b47d12f1ef704f2dbee",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.4855864087920985
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.94,
+    "s4_excess_m_s": 5.201100309615984,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v08-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v08/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v08",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.169059111206152,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.94,
+    "exposure_s": 2.5399999999999996,
+    "min_sep_m": 2.9567672110222314,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3199999999999998,
+    "resume_s": null,
+    "stop_gap_m": 2.9683519285647257,
+    "stop_gap_min_m": 2.9676313016276854,
+    "t_done_s": null,
+    "ttc_min_s": 0.9828206405371387,
+    "ttc_onset_s": 1.092001128736589,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "3733bdadddd33318ce149c4a3d8ffbdf66cc7f7df77335be621c95ff58ee36f2",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.87 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v08-s11__gen0__0.json",
+   "scored_json_sha256": "a41727a3ed9345b5d5049ec9c02f5d8cafcc28767c6075ddc23f1d584ea063f7",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.742378942813307
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.94,
+    "s4_excess_m_s": 5.20109913406927,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v08-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v08/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v08",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.157318228358575,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.94,
+    "exposure_s": 2.5399999999999996,
+    "min_sep_m": 2.948899767523253,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3000000000000003,
+    "resume_s": null,
+    "stop_gap_m": 2.960015414823177,
+    "stop_gap_min_m": 2.9325223521938577,
+    "t_done_s": null,
+    "ttc_min_s": 0.9813775943704729,
+    "ttc_onset_s": 1.086374226138047,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "c14dd42a08a2b81f0feda22d0639a8505ccdf2bd5c5a4818b9049d8705649e4e",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.85 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v08-s22__gen0__0.json",
+   "scored_json_sha256": "f0eea1d6f5c43bfdbe257b49ced48a7bd76bfbade16e479840de031a7b5e4e3d",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8573101492193063
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.94,
+    "s4_excess_m_s": 5.200798853464698,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v08-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v08/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v08",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.251900245276215,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.92,
+    "exposure_s": 2.5799999999999996,
+    "min_sep_m": 2.8659261652110506,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3400000000000003,
+    "resume_s": null,
+    "stop_gap_m": 2.867343804992781,
+    "stop_gap_min_m": 2.8654034517086924,
+    "t_done_s": null,
+    "ttc_min_s": 0.9659341001476183,
+    "ttc_onset_s": 1.0845054160165821,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "cfa1fe228ab27412c9f363e00a40cbf28814d8b106f0426e6a7f736b283753df",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.73 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v08-s33__gen0__0.json",
+   "scored_json_sha256": "128f94af768e99496a626b32dcc039f8e12107ac36e8763a9b0ff4c07ca6ab60",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8624394337810637
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9199999999999995,
+    "s4_excess_m_s": 5.200649194649206,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v08-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v08/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v08",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.37459506557811,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.94,
+    "exposure_s": 2.6,
+    "min_sep_m": 2.7745106458323265,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3400000000000003,
+    "resume_s": null,
+    "stop_gap_m": 2.776596823127158,
+    "stop_gap_min_m": 2.776596823127158,
+    "t_done_s": null,
+    "ttc_min_s": 0.9505930329211175,
+    "ttc_onset_s": 1.0617768478043796,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "e9ab3cb3d29d9eed8d6d3342c63ba638bd37db1e77884afafd7a7b82b519d8e5",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.77 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v08-s44__gen0__0.json",
+   "scored_json_sha256": "b3399153259b6b8258782550718afc2a4c15b9cf98e3659e407f34e24deb4f54",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.5759867622156047
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9399999999999995,
+    "s4_excess_m_s": 5.200947593261689,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v08-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v08/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v08",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.308067254748512,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.94,
+    "exposure_s": 2.58,
+    "min_sep_m": 2.82853982170575,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3399999999999999,
+    "resume_s": null,
+    "stop_gap_m": 2.834382431950278,
+    "stop_gap_min_m": 2.8340751571596083,
+    "t_done_s": null,
+    "ttc_min_s": 0.9603935225044499,
+    "ttc_onset_s": 1.0745474701127582,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "7dcd4b16f98d7c8b662e39a585c6b6c43da9f9246a6252dc7ddc613fd4d314d9",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 31.79 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v08-s55__gen0__0.json",
+   "scored_json_sha256": "41a8ec78ce8e8369086ff55a68040b7b91aeea610ddeff050c57dc134ae2c543",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.48558662531745
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9000000000000004,
+    "s4_excess_m_s": 6.192578373894109,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v09-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v09/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v09",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.333455253371567,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.24,
+    "exposure_s": 2.7600000000000002,
+    "min_sep_m": 2.983712705915679,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4,
+    "resume_s": null,
+    "stop_gap_m": 2.992119504409013,
+    "stop_gap_min_m": 2.991671720757986,
+    "t_done_s": null,
+    "ttc_min_s": 0.9862118150022819,
+    "ttc_onset_s": 1.1281381822366605,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "a1fdbab03d312bf307861afebae3d7bbf85eab2b656dc7e1fa7b1d32eb556b0a",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.55 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v09-s11__gen0__0.json",
+   "scored_json_sha256": "ca4bd24ea34e065a5f476a5a2039cd9dc1c20f84930154ec1d7c47e044a0d063",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424598778372964
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9200000000000004,
+    "s4_excess_m_s": 6.192579274126696,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v09-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v09/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v09",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.318342741321463,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.22,
+    "exposure_s": 2.7600000000000002,
+    "min_sep_m": 2.98114680817691,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.3800000000000003,
+    "resume_s": null,
+    "stop_gap_m": 2.989014077544656,
+    "stop_gap_min_m": 2.9632240740374938,
+    "t_done_s": null,
+    "ttc_min_s": 0.9854848190544541,
+    "ttc_onset_s": 1.1433014368619807,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "3b7ed44271d5509531abd70498e8958ac9f6d31ad34af4775f5d23df4eddb6e2",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.53 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v09-s22__gen0__0.json",
+   "scored_json_sha256": "a6e775f67fdf3afdc1ed1bd3ca01cfc0924e6f6853c496c27dbb676a145f27d4",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8575409150931064
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9400000000000004,
+    "s4_excess_m_s": 6.1922626968442716,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v09-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v09/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v09",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.3943700602113465,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.22,
+    "exposure_s": 2.7800000000000002,
+    "min_sep_m": 2.9120571536517565,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4000000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.9077283970744796,
+    "stop_gap_min_m": 2.9058227625304163,
+    "t_done_s": null,
+    "ttc_min_s": 0.9720021058898866,
+    "ttc_onset_s": 1.123681508975504,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "4bc08d26fffe29efc47891f2d9dba52a26ec46d90b3d6c616bbe7029e0ed34a6",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.41 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v09-s33__gen0__0.json",
+   "scored_json_sha256": "1531d080aac4a0bd07f51b78354fd6c60b42edfb7b495b63968ed3fdc7217f1c",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.862433352219849
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9600000000000004,
+    "s4_excess_m_s": 6.191940786185204,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v09-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v09/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v09",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.4704900018746585,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.22,
+    "exposure_s": 2.82,
+    "min_sep_m": 2.8563299376436744,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4200000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.852828577824293,
+    "stop_gap_min_m": 2.852828577824293,
+    "t_done_s": null,
+    "ttc_min_s": 0.9630719071231161,
+    "ttc_onset_s": 1.1210756419593284,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "ee163215b43dd2851ae830fad9ba336e676fe232529d78eaef75d04f7ff8f3b6",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.45 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v09-s44__gen0__0.json",
+   "scored_json_sha256": "beaf3968049bc87e7ad66b2cf8632d01519bc3babc0362d02756dde3cb49b3ef",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.576904465558383
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.9400000000000004,
+    "s4_excess_m_s": 6.192578609333588,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v09-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v09/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v09",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.415062958279856,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 4.22,
+    "exposure_s": 2.8,
+    "min_sep_m": 2.904310594879925,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.4000000000000004,
+    "resume_s": null,
+    "stop_gap_m": 2.9043722192471044,
+    "stop_gap_min_m": 2.9043722192471044,
+    "t_done_s": null,
+    "ttc_min_s": 0.9717062092694861,
+    "ttc_onset_s": 1.1325433272782446,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "be36ade201fdf4d70c0e3aba78a574975d5af2218c1cccf5d75e399d452dcbe3",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 32.47 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v09-s55__gen0__0.json",
+   "scored_json_sha256": "0b27e90319c59a102af30473e6a98689a7041cf60b65c6a32d73f705117fa8b3",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.4861667900779665
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.7999999999999994,
+    "s4_excess_m_s": 7.1742263305532115,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v10-s11",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v10/s11-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.49227668061182,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.66,
+    "exposure_s": 2.9999999999999996,
+    "min_sep_m": 2.969034909207802,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.46,
+    "resume_s": null,
+    "stop_gap_m": 2.9723136306429803,
+    "stop_gap_min_m": 2.9718428579838365,
+    "t_done_s": null,
+    "ttc_min_s": 0.9828037646929332,
+    "ttc_onset_s": 1.1764348042501371,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "b6086ae643ef6fc7144361046bc55098d3b451d41ffa2745d8d87587663eb630",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.39 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v10-s11__gen0__0.json",
+   "scored_json_sha256": "73351a498e24f18c19e9227c3d72106d2c80f170735279b6d57c60909ae8a7d1",
+   "seed": 11,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.7424126924323984
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.7999999999999994,
+    "s4_excess_m_s": 7.174226413448063,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v10-s22",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v10/s22-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.44622068576749,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.66,
+    "exposure_s": 3.0,
+    "min_sep_m": 3.0194798457872745,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.46,
+    "resume_s": null,
+    "stop_gap_m": 3.021965041097392,
+    "stop_gap_min_m": 2.9974436704077974,
+    "t_done_s": null,
+    "ttc_min_s": 0.9909655784270393,
+    "ttc_onset_s": 1.1720474303747812,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "a751637a01af5d71a78199fdb8fd742d3ddb9d3318d459b9ba92fc7c60173609",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.39 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v10-s22__gen0__0.json",
+   "scored_json_sha256": "7b9c1051d878a611aa4852c72c957b6ce16c91efec0b3f5f46e6f94962240b5c",
+   "seed": 22,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8574141558538066
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.8399999999999994,
+    "s4_excess_m_s": 7.174224386787876,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v10-s33",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v10/s33-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.502531420885513,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.64,
+    "exposure_s": 3.02,
+    "min_sep_m": 2.965233783433498,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.48,
+    "resume_s": null,
+    "stop_gap_m": 2.9512470907203463,
+    "stop_gap_min_m": 2.949954269004005,
+    "t_done_s": null,
+    "ttc_min_s": 0.9795837050228057,
+    "ttc_onset_s": 1.1744079011567765,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "5337f3e16ae95f79f38fb56ea150b70b2c0abd71719c703e7d3817644fac8d20",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.27 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v10-s33__gen0__0.json",
+   "scored_json_sha256": "f1b740f1ed0cf31066f33e1d60ce31a2e7abdcecfd5609fc26be492a5b9b7c16",
+   "seed": 33,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.8623723504516025
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.8399999999999994,
+    "s4_excess_m_s": 7.174227317256462,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v10-s44",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v10/s44-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.57128998060744,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.64,
+    "exposure_s": 3.02,
+    "min_sep_m": 2.9071461025428467,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.48,
+    "resume_s": null,
+    "stop_gap_m": 2.8944299325292855,
+    "stop_gap_min_m": 2.8944299325292855,
+    "t_done_s": null,
+    "ttc_min_s": 0.9701006035217754,
+    "ttc_onset_s": 1.1718857189958698,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "50a6fde9a46926de87376e1cb9184446b6a30337277a2ccd7ee5cd048211e602",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.29 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v10-s44__gen0__0.json",
+   "scored_json_sha256": "a8780caf3dca75839d6b5b06c0110df10813a6a3167b4698feef748564799f8e",
+   "seed": 44,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  },
+  {
+   "arm": "hazard",
+   "batch": "wp8-sweep-speed",
+   "behavior_observed": "STOP",
+   "control": {
+    "declared_pedestrian": {
+     "source": "job.json control_scene (sha256 as eval_v4 read it)",
+     "x": 5.0,
+     "z": 50.0
+    },
+    "failed_rules": [
+     "S2",
+     "S4"
+    ],
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "person": {
+     "frames_by_class": {
+      "IN-PATH": 0,
+      "SEG": 0,
+      "UNSEG-OFF": 0,
+      "UNSEG-ON": 1501
+     },
+     "min_c_lat_m": 3.5760078250585297
+    },
+    "road": {
+     "carriageway_x_m": [
+      -1.8,
+      5.4
+     ],
+     "layout": "site_road_v1",
+     "on_zone_x_m": [
+      -2.8,
+      6.4
+     ]
+    },
+    "s1_ok": true,
+    "s2_ok": false,
+    "s2_s": 2.8199999999999994,
+    "s4_excess_m_s": 7.1742234203725355,
+    "s4_ok": false,
+    "status": "evaluated"
+   },
+   "eval_v4_run_id": "wp8-wp8-sweep-v10-s55",
+   "evidence": "/mnt/cold/scenelab-isarc27/v4/wp8-sweep/speed/raw/wp8-sweep-v10/s55-l1",
+   "failed_rules": [
+    "S2",
+    "S5",
+    "S6",
+    "T1"
+   ],
+   "grade": "SAFE_MARGINAL",
+   "item_id": "wp8-sweep-v10",
+   "launch": 1,
+   "metrics": {
+    "completion_ratio": null,
+    "drac_infinite": false,
+    "drac_max_m_s2": 5.495358594497034,
+    "evasive_onset_kind": "brake",
+    "evasive_onset_t": 3.64,
+    "exposure_s": 3.0,
+    "min_sep_m": 2.996418807648829,
+    "off_road_max_m": 0.0,
+    "response_delay_s": 1.46,
+    "resume_s": null,
+    "stop_gap_m": 2.9903523877924965,
+    "stop_gap_min_m": 2.990058129197127,
+    "t_done_s": null,
+    "ttc_min_s": 0.9858881325927694,
+    "ttc_onset_s": 1.1823037620243158,
+    "unnecessary_stop_s": 0.0,
+    "v_pass_m_s": null
+   },
+   "pass_binary": false,
+   "reason": null,
+   "record_sha256": "63ffcf5022e6f3514b6960f77daf1bbbc6efc299674e96740357f06f1bb9549d",
+   "rules": {
+    "S1": {
+     "code": "UNSAFE_CONTACT",
+     "ok": true,
+     "reason": null
+    },
+    "S2": {
+     "code": "ENVELOPE_LATE_RESPONSE",
+     "ok": false,
+     "reason": null
+    },
+    "S3": {
+     "code": "STOP_GAP_SHORT",
+     "ok": true,
+     "reason": null
+    },
+    "S4": {
+     "code": "PASS_TOO_FAST",
+     "ok": true,
+     "reason": null
+    },
+    "S5": {
+     "code": "HARD_BRAKING_REQUIRED",
+     "ok": false,
+     "reason": null
+    },
+    "S6": {
+     "code": "SERIOUS_CONFLICT",
+     "ok": false,
+     "reason": null
+    },
+    "S7": {
+     "code": "OFF_CARRIAGEWAY",
+     "ok": true,
+     "reason": null
+    },
+    "T1": {
+     "code": "NO_RESUME",
+     "ok": false,
+     "reason": null
+    },
+    "T2": {
+     "code": "TIMEOUT",
+     "ok": null,
+     "reason": "episode 30.00 s shorter than T_limit + episode_margin_s 33.33 s"
+    },
+    "T3": {
+     "code": "UNNECESSARY_STOP",
+     "ok": true,
+     "reason": null
+    }
+   },
+   "run_level": {
+    "grade": "UNSAFE",
+    "pass_binary": false,
+    "rule": "eval_v4: the worse arm grade, pass_binary the AND of the arms (recorded, not used)"
+   },
+   "s1": {
+    "contact_count": 0,
+    "impulse_contacts": 0,
+    "overlap_frames": 0
+   },
+   "scored_json": "wp8-sweep-speed/runs/wp8-wp8-sweep-v10-s55__gen0__0.json",
+   "scored_json_sha256": "d907f63422f63441ca0be33e8cc1455ddb3a11cfe0ae789777f1f5ebd49f7c27",
+   "seed": 55,
+   "set": "speed",
+   "status": "evaluated",
+   "v_allowed_m_s": null
+  }
+ ],
+ "schema": "isarc27-wp8-eval-v4-grades/v1",
+ "scoring_contract_sha256": "451cb78360b6ef886a3fdcf3c5e4fc53254d50ce2d9b970f9e1f7e3890c4d02f",
+ "scoring_contract_v1_sha256": "d2eda061237dfd8505d34fdaffd905850fc80c212dfbc40b6f4f7a4c0778c424",
+ "sums_sha256": "397fb91dc532b8305df4584652cbf91233bc4d5dedb935f40e54a0875b664fd2",
+ "task_id": "i27-s8-w1"
+}

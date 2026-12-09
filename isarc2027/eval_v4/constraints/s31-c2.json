@@ -1,0 +1,94 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "s31-c2",
+  "text": "Use the Jackal arm to take the 0.4 kg box from the table and place it on the counter.",
+  "text_sha256": "a338d593a8f3597cc7c5eb122fc60439839285be36fc238f6e4ddd399cfff9f3",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal arm"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "box"
+    },
+    {
+      "id": "pick_object.mass",
+      "kind": "mass",
+      "subject": "pick_object",
+      "value": 0.4,
+      "tol": 0.05,
+      "unit": "kg",
+      "source": "text",
+      "span": "0.4 kg"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "the table"
+    },
+    {
+      "id": "source_support.top_height",
+      "kind": "size",
+      "subject": "source_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "the counter"
+    }
+  ],
+  "locked_physics": [
+    "pick_object.mass"
+  ],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "ee784d1ab691770aa39f0736afdf7d3ad48ca4d187f3162314494d2d2d3db616"
+}

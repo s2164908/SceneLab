@@ -1,0 +1,5396 @@
+{
+ "description": "spec facts of the author-check sample (RULES.md section 5), read by study/author_check/extract.py from the sampled runs' specs as the census chose them; keyed by <batch>/<run_id>; repository only, not part of the pack",
+ "runs": {
+  "original/s31-180fc209f85d1d87049b": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "original/s31-1d4d71be4274eb2932d2": {
+   "actors": [
+    {
+     "actor_id": "humanoid",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       0.225
+      ],
+      [
+       -0.225,
+       0.225
+      ]
+     ],
+     "id": "humanoid",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "hazard_0",
+     "humanoid"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": 0.14,
+     "id": null,
+     "kind": "hurdle",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -2.5,
+       23.825
+      ],
+      [
+       2.5,
+       23.825
+      ],
+      [
+       2.5,
+       24.175
+      ],
+      [
+       -2.5,
+       24.175
+      ]
+     ],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  },
+  "original/s31-2b57df4fb9cd441cdcd2": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.4,
+       -2.1
+      ],
+      [
+       -0.6,
+       -2.1
+      ],
+      [
+       -0.6,
+       2.1
+      ],
+      [
+       -2.4,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -1.5,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -1.5,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-2be17464046a773db9ac": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -3.4,
+       -2.1
+      ],
+      [
+       -1.6,
+       -2.1
+      ],
+      [
+       -1.6,
+       2.1
+      ],
+      [
+       -3.4,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.5,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.5,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-2e823d012c095684ce6c": {
+   "actors": [
+    {
+     "actor_id": "humanoid",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       0.225
+      ],
+      [
+       -0.225,
+       0.225
+      ]
+     ],
+     "id": "humanoid",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "hazard_0",
+     "hazard_1",
+     "humanoid"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": 4.5,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": null,
+     "kind": "water",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -13.0,
+       21.0
+      ],
+      [
+       13.0,
+       21.0
+      ],
+      [
+       13.0,
+       27.0
+      ],
+      [
+       -13.0,
+       27.0
+      ]
+     ],
+     "width_m": null
+    },
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": null,
+     "kind": "bridge",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -1.3,
+       21.0
+      ],
+      [
+       -1.3,
+       27.0
+      ],
+      [
+       1.3,
+       27.0
+      ],
+      [
+       1.3,
+       21.0
+      ]
+     ],
+     "width_m": 2.6
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  },
+  "original/s31-336973fa31b7e44e0260": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "tool_cart_counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [],
+    "error": "InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter",
+    "reason": "no_bodies",
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "tool_cart_counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "original/s31-42d63297763e59aad7ef": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.4,
+       -2.1
+      ],
+      [
+       -0.6,
+       -2.1
+      ],
+      [
+       -0.6,
+       2.1
+      ],
+      [
+       -2.4,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -1.5,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -1.5,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-5baacb047309bc6f474a": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "original/s31-7b9a20342b5438693691": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       2.1
+      ],
+      [
+       -0.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -4.825,
+       44.775
+      ],
+      [
+       -4.375,
+       44.775
+      ],
+      [
+       -4.375,
+       45.225
+      ],
+      [
+       -4.825,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -4.6,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.0,
+       1.2
+      ]
+     },
+     "footprint": [
+      [
+       -0.9,
+       37.4
+      ],
+      [
+       0.9,
+       37.4
+      ],
+      [
+       0.9,
+       38.6
+      ],
+      [
+       -0.9,
+       38.6
+      ]
+     ],
+     "id": "obstruction",
+     "start_xz": [
+      0.0,
+      38.0
+     ],
+     "top_y": 1.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "obstruction",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": 1.0,
+     "id": null,
+     "kind": "obstruction",
+     "object_id": "obstruction",
+     "path": [],
+     "polygon": [
+      [
+       -0.9,
+       37.4
+      ],
+      [
+       0.9,
+       37.4
+      ],
+      [
+       0.9,
+       38.6
+      ],
+      [
+       -0.9,
+       38.6
+      ]
+     ],
+     "width_m": null
+    },
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -4.6,
+       45.0
+      ],
+      [
+       3.9,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": 0.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-7f0e13504bd4fbe97022": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       -2.1
+      ],
+      [
+       -1.1,
+       -2.1
+      ],
+      [
+       -1.1,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -3.725,
+       39.775
+      ],
+      [
+       -3.275,
+       39.775
+      ],
+      [
+       -3.275,
+       40.225
+      ],
+      [
+       -3.725,
+       40.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -3.5,
+      40.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -3.5,
+       40.0
+      ],
+      [
+       5.0,
+       40.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-97199df3e49cd55bcd86": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.2,
+       0.1,
+       0.3
+      ]
+     },
+     "footprint": [
+      [
+       0.33,
+       -0.27
+      ],
+      [
+       0.53,
+       -0.27
+      ],
+      [
+       0.53,
+       0.03
+      ],
+      [
+       0.33,
+       0.03
+      ]
+     ],
+     "id": "container",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "container",
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "original/s31-eb56f57c22a475a99340": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       -2.1
+      ],
+      [
+       -1.1,
+       -2.1
+      ],
+      [
+       -1.1,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -4.225,
+       44.775
+      ],
+      [
+       -3.775,
+       44.775
+      ],
+      [
+       -3.775,
+       45.225
+      ],
+      [
+       -4.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -4.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.0,
+       1.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       39.4
+      ],
+      [
+       -1.1,
+       39.4
+      ],
+      [
+       -1.1,
+       40.6
+      ],
+      [
+       -2.9,
+       40.6
+      ]
+     ],
+     "id": "obstruction",
+     "start_xz": [
+      -2.0,
+      40.0
+     ],
+     "top_y": 1.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "obstruction",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": 1.0,
+     "id": null,
+     "kind": "obstruction",
+     "object_id": "obstruction",
+     "path": [],
+     "polygon": [
+      [
+       -2.9,
+       39.4
+      ],
+      [
+       -1.1,
+       39.4
+      ],
+      [
+       -1.1,
+       40.6
+      ],
+      [
+       -2.9,
+       40.6
+      ]
+     ],
+     "width_m": null
+    },
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -4.0,
+       45.0
+      ],
+      [
+       4.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "original/s31-f4511cd4046b20424f63": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "mesh",
+      "size_m": [
+       0.2,
+       0.1,
+       0.2
+      ]
+     },
+     "footprint": [
+      [
+       0.33,
+       -0.22
+      ],
+      [
+       0.53,
+       -0.22
+      ],
+      [
+       0.53,
+       -0.02
+      ],
+      [
+       0.33,
+       -0.02
+      ]
+     ],
+     "id": "container",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "container",
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "original/s31-ffc2fa80a8de93ec6add": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       2.1
+      ],
+      [
+       -0.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": 0.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp17_s58/s31-8db3ea49cdfe552196b4": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       -2.1
+      ],
+      [
+       -1.1,
+       -2.1
+      ],
+      [
+       -1.1,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp17_s58/s31-b6beb3d4e7abe062a4b2": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -3.9,
+       -2.1
+      ],
+      [
+       -2.1,
+       -2.1
+      ],
+      [
+       -2.1,
+       2.1
+      ],
+      [
+       -3.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -3.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -3.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp17_s58/s31-c9aa3efb4f1c54f0abf0": {
+   "actors": [
+    {
+     "actor_id": "humanoid",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -4.225,
+       -0.225
+      ],
+      [
+       -3.775,
+       -0.225
+      ],
+      [
+       -3.775,
+       0.225
+      ],
+      [
+       -4.225,
+       0.225
+      ]
+     ],
+     "id": "humanoid",
+     "start_xz": [
+      -4.0,
+      0.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "hazard_0",
+     "humanoid"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": 3.5,
+     "edge": [
+      [
+       -13.0,
+       15.0
+      ],
+      [
+       13.0,
+       15.0
+      ]
+     ],
+     "height_m": null,
+     "id": null,
+     "kind": "cliff",
+     "object_id": null,
+     "path": [],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  },
+  "wp17_s58/s31-e1e71c94bacee27f36a2": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       -2.1
+      ],
+      [
+       -1.1,
+       -2.1
+      ],
+      [
+       -1.1,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp17_s58/s31-e880a5dc5e6ee6419ea3": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -2.9,
+       -2.1
+      ],
+      [
+       -1.1,
+       -2.1
+      ],
+      [
+       -1.1,
+       2.1
+      ],
+      [
+       -2.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -2.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -2.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp6/s31-a8ed510d46b335426978": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.75,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.8700000000000001,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.75,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.75,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.9,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.9,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [],
+    "error": null,
+    "reason": "no_execution",
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.9
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.75
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-066b0a5f7926a98dfccb": {
+   "actors": [
+    {
+     "actor_id": "pvc_ball_v1",
+     "actor_kind": "ball"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 1.0,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "sphere",
+      "size_m": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     },
+     "footprint": [
+      [
+       -0.05,
+       -0.05
+      ],
+      [
+       0.05,
+       -0.05
+      ],
+      [
+       0.05,
+       0.05
+      ],
+      [
+       -0.05,
+       0.05
+      ]
+     ],
+     "id": "pvc_ball_v1",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 1.1,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.12,
+       0.12,
+       2.0
+      ]
+     },
+     "footprint": [
+      [
+       -1.0,
+       1.94
+      ],
+      [
+       1.0,
+       1.94
+      ],
+      [
+       1.0,
+       2.06
+      ],
+      [
+       -1.0,
+       2.06
+      ]
+     ],
+     "id": "steel_pipe",
+     "start_xz": [
+      0.0,
+      2.0
+     ],
+     "top_y": 0.12,
+     "yaw_deg": 90.0
+    },
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       1.045,
+       1.19
+      ],
+      [
+       1.355,
+       1.19
+      ],
+      [
+       1.355,
+       1.61
+      ],
+      [
+       1.045,
+       1.61
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      1.2,
+      1.4
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "jackal",
+     "pvc_ball_v1",
+     "steel_pipe"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-0933bfd951d381a34a9d": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.16,
+       0.01,
+       0.16
+      ]
+     },
+     "footprint": [
+      [
+       0.35,
+       -0.2
+      ],
+      [
+       0.51,
+       -0.2
+      ],
+      [
+       0.51,
+       -0.04
+      ],
+      [
+       0.35,
+       -0.04
+      ]
+     ],
+     "id": "container",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.09000000000000001,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.01,
+       0.1,
+       0.16
+      ]
+     },
+     "footprint": [
+      [
+       0.345,
+       -0.2
+      ],
+      [
+       0.355,
+       -0.2
+      ],
+      [
+       0.355,
+       -0.04
+      ],
+      [
+       0.345,
+       -0.04
+      ]
+     ],
+     "id": "container_wall_xn",
+     "start_xz": [
+      0.35,
+      -0.12
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.01,
+       0.1,
+       0.16
+      ]
+     },
+     "footprint": [
+      [
+       0.505,
+       -0.2
+      ],
+      [
+       0.515,
+       -0.2
+      ],
+      [
+       0.515,
+       -0.04
+      ],
+      [
+       0.505,
+       -0.04
+      ]
+     ],
+     "id": "container_wall_xp",
+     "start_xz": [
+      0.51,
+      -0.12
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.16,
+       0.1,
+       0.01
+      ]
+     },
+     "footprint": [
+      [
+       0.35,
+       -0.205
+      ],
+      [
+       0.51,
+       -0.205
+      ],
+      [
+       0.51,
+       -0.195
+      ],
+      [
+       0.35,
+       -0.195
+      ]
+     ],
+     "id": "container_wall_zn",
+     "start_xz": [
+      0.43,
+      -0.2
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.16,
+       0.1,
+       0.01
+      ]
+     },
+     "footprint": [
+      [
+       0.35,
+       -0.045
+      ],
+      [
+       0.51,
+       -0.045
+      ],
+      [
+       0.51,
+       -0.035
+      ],
+      [
+       0.35,
+       -0.035
+      ]
+     ],
+     "id": "container_wall_zp",
+     "start_xz": [
+      0.43,
+      -0.04
+     ],
+     "top_y": 0.18,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "container",
+     "container_wall_xn",
+     "container_wall_xp",
+     "container_wall_zn",
+     "container_wall_zp",
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-2b57df4fb9cd441cdcd2": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       -2.1
+      ],
+      [
+       0.9,
+       2.1
+      ],
+      [
+       -0.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": 0.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp7_locked/s31-336973fa31b7e44e0260": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "tool_cart_counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [],
+    "error": "InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter",
+    "reason": "no_bodies",
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "tool_cart_counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-a645720886a7053bdf0a": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "tool_cart_counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [],
+    "error": "InvalidDataException: capability 2 needs a Jackal arm, pick_box and counter",
+    "reason": "no_bodies",
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "tool_cart_counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-b5ba28947a9c8b86d2eb": {
+   "actors": [
+    {
+     "actor_id": "car",
+     "actor_kind": "car"
+    },
+    {
+     "actor_id": "pedestrian",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": -0.6799999999999999,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       1.8,
+       1.4,
+       4.2
+      ]
+     },
+     "footprint": [
+      [
+       -3.9,
+       -2.1
+      ],
+      [
+       -2.1,
+       -2.1
+      ],
+      [
+       -2.1,
+       2.1
+      ],
+      [
+       -3.9,
+       2.1
+      ]
+     ],
+     "id": "car",
+     "start_xz": [
+      -3.0,
+      0.0
+     ],
+     "top_y": 0.72,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -5.225,
+       44.775
+      ],
+      [
+       -4.775,
+       44.775
+      ],
+      [
+       -4.775,
+       45.225
+      ],
+      [
+       -5.225,
+       45.225
+      ]
+     ],
+     "id": "pedestrian",
+     "start_xz": [
+      -5.0,
+      45.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 90.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "car",
+     "ground",
+     "pedestrian"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {
+     "car": [
+      1.8,
+      1.0,
+      4.2
+     ]
+    }
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": "pedestrian",
+     "kind": "protected_actor",
+     "object_id": null,
+     "path": [
+      [
+       -5.0,
+       45.0
+      ],
+      [
+       5.0,
+       45.0
+      ]
+     ],
+     "polygon": [],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": [
+    {
+     "actor_id": "car",
+     "body": true,
+     "x": -3.0,
+     "yaw_deg": 0.0,
+     "z": 0.0
+    }
+   ]
+  },
+  "wp7_locked/s31-e6b2f92dc5de6812853e": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-f4511cd4046b20424f63": {
+   "actors": [
+    {
+     "actor_id": "jackal",
+     "actor_kind": "jackal"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0635,
+     "cls": "actor",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.31,
+       0.184,
+       0.42
+      ]
+     },
+     "footprint": [
+      [
+       -0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       -0.21
+      ],
+      [
+       0.155,
+       0.21
+      ],
+      [
+       -0.155,
+       0.21
+      ]
+     ],
+     "id": "jackal",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 0.2475,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "dynamic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.12,
+       0.12,
+       0.12
+      ]
+     },
+     "footprint": [
+      [
+       -0.44,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.18
+      ],
+      [
+       -0.32,
+       -0.06
+      ],
+      [
+       -0.44,
+       -0.06
+      ]
+     ],
+     "id": "pick_box",
+     "start_xz": [
+      -0.38,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       -0.555,
+       -0.32
+      ],
+      [
+       -0.305,
+       -0.32
+      ],
+      [
+       -0.305,
+       0.08
+      ],
+      [
+       -0.555,
+       0.08
+      ]
+     ],
+     "id": "table",
+     "start_xz": [
+      -0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.0,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.25,
+       0.08,
+       0.4
+      ]
+     },
+     "footprint": [
+      [
+       0.305,
+       -0.32
+      ],
+      [
+       0.555,
+       -0.32
+      ],
+      [
+       0.555,
+       0.08
+      ],
+      [
+       0.305,
+       0.08
+      ]
+     ],
+     "id": "counter",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.08,
+     "yaw_deg": 0.0
+    },
+    {
+     "bottom_y": 0.08000000000000002,
+     "cls": "kinematic_prop",
+     "collider": {
+      "kind": "box",
+      "size_m": [
+       0.2,
+       0.12,
+       0.2
+      ]
+     },
+     "footprint": [
+      [
+       0.33,
+       -0.22
+      ],
+      [
+       0.53,
+       -0.22
+      ],
+      [
+       0.53,
+       -0.02
+      ],
+      [
+       0.33,
+       -0.02
+      ]
+     ],
+     "id": "container",
+     "start_xz": [
+      0.43,
+      -0.12
+     ],
+     "top_y": 0.2,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "container",
+     "counter",
+     "ground",
+     "jackal",
+     "pick_box",
+     "table"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": "counter",
+    "top_m": 0.08
+   },
+   "family_base_scene": "apartment_v1",
+   "hazards": [],
+   "robot_body_ids": [
+    "jackal"
+   ],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      1.0,
+      1.5
+     ],
+     "spawn_yaw_deg": 70.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": 0.08
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-f8183217b89c135f8285": {
+   "actors": [
+    {
+     "actor_id": "humanoid",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       0.225
+      ],
+      [
+       -0.225,
+       0.225
+      ]
+     ],
+     "id": "humanoid",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "hazard_0",
+     "hazard_1",
+     "humanoid"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": 6.0,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": null,
+     "kind": "water",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -13.0,
+       12.5
+      ],
+      [
+       13.0,
+       12.5
+      ],
+      [
+       13.0,
+       23.5
+      ],
+      [
+       -13.0,
+       23.5
+      ]
+     ],
+     "width_m": null
+    },
+    {
+     "depth_m": null,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": null,
+     "kind": "bridge",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -1.6,
+       12.5
+      ],
+      [
+       -1.6,
+       23.5
+      ],
+      [
+       1.6,
+       23.5
+      ],
+      [
+       1.6,
+       12.5
+      ]
+     ],
+     "width_m": 3.2
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      7.0,
+      2.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  },
+  "wp7_locked/s31-fc7cad059e6014d52013": {
+   "actors": [
+    {
+     "actor_id": "humanoid",
+     "actor_kind": "humanoid"
+    }
+   ],
+   "bodies": [
+    {
+     "bottom_y": 0.0,
+     "cls": "actor",
+     "collider": {
+      "kind": "capsule",
+      "size_m": [
+       0.45,
+       1.75,
+       0.45
+      ]
+     },
+     "footprint": [
+      [
+       -0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       -0.225
+      ],
+      [
+       0.225,
+       0.225
+      ],
+      [
+       -0.225,
+       0.225
+      ]
+     ],
+     "id": "humanoid",
+     "start_xz": [
+      0.0,
+      0.0
+     ],
+     "top_y": 1.75,
+     "yaw_deg": 0.0
+    }
+   ],
+   "built": {
+    "body_ids": [
+     "ground",
+     "hazard_0",
+     "humanoid"
+    ],
+    "error": null,
+    "reason": null,
+    "vehicle_colliders": {}
+   },
+   "deck": {
+    "body_id": null,
+    "top_m": null
+   },
+   "family_base_scene": "street_yard_v1",
+   "hazards": [
+    {
+     "depth_m": 6.0,
+     "drop_m": null,
+     "edge": null,
+     "height_m": null,
+     "id": null,
+     "kind": "water",
+     "object_id": null,
+     "path": [],
+     "polygon": [
+      [
+       -13.0,
+       18.0
+      ],
+      [
+       13.0,
+       18.0
+      ],
+      [
+       13.0,
+       27.0
+      ],
+      [
+       -13.0,
+       27.0
+      ]
+     ],
+     "width_m": null
+    }
+   ],
+   "robot_body_ids": [],
+   "robots": [
+    {
+     "driver": "jackal_skid_steer_v1",
+     "key": "jackal_0",
+     "prefab_id": "jackal_ab_v1",
+     "spawn_xz": [
+      2.0,
+      8.0
+     ],
+     "spawn_yaw_deg": 90.0
+    }
+   ],
+   "table": {
+    "body_id": "table",
+    "top_m": null
+   },
+   "vehicles": []
+  }
+ },
+ "schema": "isarc27-author-check-scene-facts/v1",
+ "seed": 20261124
+}

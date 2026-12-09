@@ -1,0 +1,94 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "s31-c1",
+  "text": "Drop the 0.72 kg PVC ball from 1.0 m onto the concrete pad. Keep the steel pipe and the Jackal in the bounce path.",
+  "text_sha256": "2a9023d338019a9e87591f599b08db55ecb7f14c5987b9de34903aa95f3942fe",
+  "bindings": {
+    "ball": {
+      "catalogue_classes": [
+        "pvc_ball_v1"
+      ],
+      "role": "dynamic"
+    },
+    "pad": {
+      "catalogue_classes": [
+        "ground"
+      ]
+    },
+    "pipe": {
+      "catalogue_classes": [
+        "steel_pipe"
+      ],
+      "role": "kinematic"
+    },
+    "jackal": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    }
+  },
+  "constraints": [
+    {
+      "id": "ball.class",
+      "kind": "class",
+      "subject": "ball",
+      "source": "text",
+      "span": "PVC ball"
+    },
+    {
+      "id": "ball.mass",
+      "kind": "mass",
+      "subject": "ball",
+      "value": 0.72,
+      "tol": 0.005,
+      "unit": "kg",
+      "source": "text",
+      "span": "0.72 kg"
+    },
+    {
+      "id": "ball.drop_height",
+      "kind": "drop",
+      "subject": "ball",
+      "value": 1.0,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "from 1.0 m"
+    },
+    {
+      "id": "pad.class",
+      "kind": "class",
+      "subject": "pad",
+      "source": "text",
+      "span": "concrete pad"
+    },
+    {
+      "id": "pipe.class",
+      "kind": "class",
+      "subject": "pipe",
+      "source": "text",
+      "span": "steel pipe"
+    },
+    {
+      "id": "jackal.class",
+      "kind": "class",
+      "subject": "jackal",
+      "source": "text",
+      "span": "the Jackal"
+    }
+  ],
+  "locked_physics": [
+    "ball.mass"
+  ],
+  "allow_unsupported": [
+    "ball"
+  ],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "59ccf7d0ee88b8cbf90fbc5c23e0ed2eee41a124a8d21eb0a93e84af65abb9f8"
+}

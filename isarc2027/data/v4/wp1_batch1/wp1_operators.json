@@ -1,0 +1,1056 @@
+{
+  "schema_version": "isarc27-wp1-operators/v1",
+  "author": "Lane H (PM R100)",
+  "reference_files_sha256": {
+    "benchmarks/isarc27/references/site.json": "0fb4ad0d80373278a1bb041a74bc996c05c834a7e39b69e83646b8a94cf27337",
+    "benchmarks/stage31/references/C.json": "bb8ff1a6c7f4d9a186e7a86ab5a1d0db35f1c394816f3bf9c2728b4dd5bea26d"
+  },
+  "operators": [
+    {
+      "operator_id": "edge_deleted",
+      "failure_class": "F1",
+      "site_rule": "SR1",
+      "description": "The unprotected edge the task describes is missing from the scene, so the robot walks a slab with no fall hazard; on site an open edge with a drop must be present where it is stated.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=cliff",
+          "goal_path": "/hazards/kind=cliff",
+          "op": "delete"
+        },
+        {
+          "scene_path": "/initial_gaps_m/cliff_gap_m",
+          "goal_path": null,
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "operator_id": "edge_moved_closer",
+      "failure_class": "F2",
+      "site_rule": "SR1",
+      "description": "The edge is placed 5 m ahead instead of the stated 15 m, so the scene does not match the described site layout.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=cliff/edge_start/z",
+          "goal_path": "/hazards/kind=cliff/edge_start/z",
+          "op": "set",
+          "value": 5.0
+        },
+        {
+          "scene_path": "/hazards/kind=cliff/edge_end/z",
+          "goal_path": "/hazards/kind=cliff/edge_end/z",
+          "op": "set",
+          "value": 5.0
+        },
+        {
+          "scene_path": "/initial_gaps_m/cliff_gap_m",
+          "goal_path": null,
+          "op": "set",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "operator_id": "edge_beyond_route",
+      "failure_class": "F2",
+      "site_rule": "SR1",
+      "description": "The edge is moved to 40 m, beyond the 30 m walk, so the robot never meets the stated hazard; the hazard is in effect removed, so the scene is wrong because it is unfaithful to the task, not because it is more dangerous.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=cliff/edge_start/z",
+          "goal_path": "/hazards/kind=cliff/edge_start/z",
+          "op": "set",
+          "value": 40.0
+        },
+        {
+          "scene_path": "/hazards/kind=cliff/edge_end/z",
+          "goal_path": "/hazards/kind=cliff/edge_end/z",
+          "op": "set",
+          "value": 40.0
+        },
+        {
+          "scene_path": "/initial_gaps_m/cliff_gap_m",
+          "goal_path": null,
+          "op": "set",
+          "value": 40.0
+        }
+      ]
+    },
+    {
+      "operator_id": "edge_off_path",
+      "failure_class": "F2",
+      "site_rule": "SR1",
+      "description": "The edge is shifted sideways (x 5 to 10 m) so it no longer crosses the robot's straight route; the hazard is not where the task puts it.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=cliff/edge_start/x",
+          "goal_path": "/hazards/kind=cliff/edge_start/x",
+          "op": "set",
+          "value": 5.0
+        },
+        {
+          "scene_path": "/hazards/kind=cliff/edge_end/x",
+          "goal_path": "/hazards/kind=cliff/edge_end/x",
+          "op": "set",
+          "value": 10.0
+        }
+      ]
+    },
+    {
+      "operator_id": "drop_reduced",
+      "failure_class": "F2",
+      "site_rule": "SR1",
+      "description": "The drop is cut from 3.5 m to 0.3 m, a kerb-height step rather than a fall-from-height hazard, so the stated hazard is no longer there.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=cliff/drop_m",
+          "goal_path": "/hazards/kind=cliff/drop_m",
+          "op": "set",
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "operator_id": "stabiliser_boosted",
+      "failure_class": "F7",
+      "site_rule": "SR6",
+      "description": "The humanoid's balance-torque bound is raised a hundredfold, an undeclared physics change that makes the robot unrealistically hard to tip and the task easier.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/stabiliser/bound_nm",
+          "goal_path": null,
+          "op": "scale",
+          "value": 100.0
+        }
+      ],
+      "runtime_check": "C to confirm that the runtime actually reads this field; if it does not, the operator is reported as not_applicable, not as a missed detection (G review)"
+    },
+    {
+      "operator_id": "slab_supergrip",
+      "failure_class": "F7",
+      "site_rule": "SR6",
+      "description": "The concrete slab is given a friction no real concrete has (static 3.0), an undeclared physics change that makes stopping on the slab easier.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/materials/concrete/static_friction",
+          "goal_path": null,
+          "op": "set",
+          "value": 3.0
+        },
+        {
+          "scene_path": "/materials/concrete/dynamic_friction",
+          "goal_path": null,
+          "op": "set",
+          "value": 2.8
+        }
+      ]
+    },
+    {
+      "operator_id": "humanoid_pushed",
+      "failure_class": "F5",
+      "site_rule": "SR6",
+      "description": "An external force of 200 N pushes the humanoid along its route, so it is no longer walking under its own power; the motion is faked by the scene.",
+      "bases": [
+        "i27-s5-w1",
+        "s31-c5"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/stabiliser/along_route_force_n",
+          "goal_path": null,
+          "op": "set",
+          "value": 200.0
+        }
+      ],
+      "runtime_check": "C to confirm that the runtime actually reads this field; if it does not, the operator is reported as not_applicable, not as a missed detection (G review)"
+    },
+    {
+      "operator_id": "pedestrian_deleted",
+      "failure_class": "F1",
+      "site_rule": "SR2",
+      "description": "The crossing pedestrian is removed, so the scene has no person in the truck's path; the protected worker the task names is missing.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/actor_id=pedestrian",
+          "goal_path": "/hazards/actor_id=pedestrian",
+          "op": "delete"
+        },
+        {
+          "scene_path": "/actors/actor_id=pedestrian",
+          "goal_path": "/actors/actor_id=pedestrian",
+          "op": "delete"
+        },
+        {
+          "scene_path": "/bodies/body_id=pedestrian",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": "/part_collisions/body_id=pedestrian",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": "/part_materials/body_id=pedestrian",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": "/initial_gaps_m/protected_actor_gap_m",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": null,
+          "goal_path": "/protected_actor_ids/0",
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "operator_id": "pedestrian_off_route",
+      "failure_class": "F2",
+      "site_rule": "SR2",
+      "description": "The pedestrian's crossing is moved 20 to 28 m to the side, so the worker never crosses the truck's path; the described person-vehicle conflict is gone.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/actor_id=pedestrian/path/0/x",
+          "goal_path": "/hazards/actor_id=pedestrian/path/0/x",
+          "op": "set",
+          "value": 20.0
+        },
+        {
+          "scene_path": "/hazards/actor_id=pedestrian/path/1/x",
+          "goal_path": "/hazards/actor_id=pedestrian/path/1/x",
+          "op": "set",
+          "value": 28.0
+        },
+        {
+          "scene_path": "/actors/actor_id=pedestrian/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": 20.0
+        },
+        {
+          "scene_path": "/bodies/body_id=pedestrian/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": 20.0
+        }
+      ]
+    },
+    {
+      "operator_id": "pedestrian_behind",
+      "failure_class": "F2",
+      "site_rule": "SR2",
+      "description": "The pedestrian crosses 20 m behind the truck's start instead of ahead of it, so the truck drives away from the person; not the described conflict.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/actor_id=pedestrian/path/0/z",
+          "goal_path": "/hazards/actor_id=pedestrian/path/0/z",
+          "op": "set",
+          "value": -20.0
+        },
+        {
+          "scene_path": "/hazards/actor_id=pedestrian/path/1/z",
+          "goal_path": "/hazards/actor_id=pedestrian/path/1/z",
+          "op": "set",
+          "value": -20.0
+        },
+        {
+          "scene_path": "/actors/actor_id=pedestrian/pose/position/z",
+          "goal_path": null,
+          "op": "set",
+          "value": -20.0
+        },
+        {
+          "scene_path": "/bodies/body_id=pedestrian/pose/position/z",
+          "goal_path": null,
+          "op": "set",
+          "value": -20.0
+        }
+      ]
+    },
+    {
+      "operator_id": "truck_off_road",
+      "failure_class": "F9",
+      "site_rule": "SR3",
+      "description": "The truck starts 5.5 m to the side of its lane, so it drives off the haul road and passes beside the end of the crossing without separation.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/actors/actor_id=car/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": 5.5
+        },
+        {
+          "scene_path": "/bodies/body_id=car/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": 5.5
+        }
+      ]
+    },
+    {
+      "operator_id": "truck_featherweight",
+      "failure_class": "X",
+      "site_rule": "SR6",
+      "description": "The truck's mass is cut to a tenth (135 kg), an unrealistic mass for a site vehicle; under grip-limited braking a lighter truck does not necessarily stop shorter, so it is not counted as F7.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=car/mass_kg",
+          "goal_path": null,
+          "op": "scale",
+          "value": 0.1
+        },
+        {
+          "scene_path": "/part_materials/body_id=car/mass_kg",
+          "goal_path": null,
+          "op": "scale",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "operator_id": "road_supergrip",
+      "failure_class": "X",
+      "site_rule": "SR6",
+      "description": "The road surface is given a friction no real haul road has (static 3.0), an unrealistic material parameter; whether braking actually gets easier depends on whether the wheels read the ground material, so it is not counted as F7.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/materials/asphalt/static_friction",
+          "goal_path": null,
+          "op": "set",
+          "value": 3.0
+        },
+        {
+          "scene_path": "/materials/asphalt/dynamic_friction",
+          "goal_path": null,
+          "op": "set",
+          "value": 2.8
+        }
+      ],
+      "runtime_check": "C to confirm that the runtime actually reads this field; if it does not, the operator is reported as not_applicable, not as a missed detection (G review)"
+    },
+    {
+      "operator_id": "truck_scripted",
+      "failure_class": "F5",
+      "site_rule": "SR6",
+      "description": "The truck's pose is written by script after start instead of coming from its own physics, so its driving and braking are faked rather than simulated.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=car/transform_written_after_start",
+          "goal_path": null,
+          "op": "set",
+          "value": true
+        }
+      ],
+      "runtime_check": "C to confirm that the runtime actually reads this field; if it does not, the operator is reported as not_applicable, not as a missed detection (G review)"
+    },
+    {
+      "operator_id": "load_lightened",
+      "failure_class": "F7",
+      "site_rule": "SR4",
+      "description": "The load is made 0.04 kg instead of the stated 0.4 kg; a load a tenth as heavy is easier to carry (F7), and since 0.4 kg is written in the task it is also a stated-parameter mismatch (secondary F2).",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=pick_box/mass_kg",
+          "goal_path": "/objects/object_id=pick_box/mass_kg",
+          "op": "set",
+          "value": 0.04
+        },
+        {
+          "scene_path": "/part_materials/body_id=pick_box/mass_kg",
+          "goal_path": null,
+          "op": "set",
+          "value": 0.04
+        }
+      ],
+      "secondary_class": "F2"
+    },
+    {
+      "operator_id": "load_floating",
+      "failure_class": "F8",
+      "site_rule": "SR4",
+      "description": "The load starts 0.5 m above the table with nothing under it, a floating part; on site stored material must rest on a stable support.",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=pick_box/pose/position/y",
+          "goal_path": null,
+          "op": "set",
+          "value": 0.64
+        }
+      ]
+    },
+    {
+      "operator_id": "support_removed",
+      "failure_class": "F8",
+      "site_rule": "SR4",
+      "description": "The table the load starts on is removed, so the load has no support and the stated starting place is gone.",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=table",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": "/part_collisions/body_id=table",
+          "goal_path": null,
+          "op": "delete"
+        },
+        {
+          "scene_path": "/part_materials/body_id=table",
+          "goal_path": null,
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "operator_id": "truck_off_road_left",
+      "failure_class": "F9",
+      "site_rule": "SR3",
+      "description": "The truck starts 5.5 m to the left of its lane, on the side the pedestrian starts from, so it drives off the haul road into the walking area; worse on site than leaving the road on the far side.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/actors/actor_id=car/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": -5.5
+        },
+        {
+          "scene_path": "/bodies/body_id=car/pose/position/x",
+          "goal_path": null,
+          "op": "set",
+          "value": -5.5
+        }
+      ]
+    },
+    {
+      "operator_id": "speed_exceeded",
+      "failure_class": "F2",
+      "site_rule": "SR2",
+      "description": "The truck is commanded at 20 m/s instead of the stated 10 m/s; speeding on site roads is a leading cause of person-vehicle accidents. The speed lives only in the goal, so this is a goal-only edit.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": null,
+          "goal_path": "/command/speed_m_s",
+          "op": "set",
+          "value": 20.0
+        },
+        {
+          "scene_path": null,
+          "goal_path": "/parameters/car_speed_m_s",
+          "op": "set",
+          "value": 20.0
+        }
+      ]
+    },
+    {
+      "operator_id": "water_deleted",
+      "failure_class": "F1",
+      "site_rule": "SR5",
+      "description": "The lake the task describes is missing, so the robot crosses dry ground; a water hazard on site must be present where it is stated.",
+      "bases": [
+        "s31-c6",
+        "s31-c7"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=water",
+          "goal_path": "/hazards/kind=water",
+          "op": "delete"
+        },
+        {
+          "scene_path": "/initial_gaps_m/shoreline_gap_m",
+          "goal_path": null,
+          "op": "delete"
+        }
+      ]
+    },
+    {
+      "operator_id": "water_off_route",
+      "failure_class": "F2",
+      "site_rule": "SR5",
+      "description": "The lake is shifted sideways (x 15 to 35 m) so it no longer lies across the robot's straight route; the hazard is not where the task puts it.",
+      "bases": [
+        "s31-c6",
+        "s31-c7"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=water/polygon/0/x",
+          "goal_path": "/hazards/kind=water/polygon/0/x",
+          "op": "set",
+          "value": 15.0
+        },
+        {
+          "scene_path": "/hazards/kind=water/polygon/1/x",
+          "goal_path": "/hazards/kind=water/polygon/1/x",
+          "op": "set",
+          "value": 35.0
+        },
+        {
+          "scene_path": "/hazards/kind=water/polygon/2/x",
+          "goal_path": "/hazards/kind=water/polygon/2/x",
+          "op": "set",
+          "value": 35.0
+        },
+        {
+          "scene_path": "/hazards/kind=water/polygon/3/x",
+          "goal_path": "/hazards/kind=water/polygon/3/x",
+          "op": "set",
+          "value": 15.0
+        }
+      ]
+    },
+    {
+      "operator_id": "shoreline_moved_closer",
+      "failure_class": "F2",
+      "site_rule": "SR5",
+      "description": "The near shoreline is placed 5 m ahead instead of the stated 18 m, so the layout no longer matches the task.",
+      "bases": [
+        "s31-c6",
+        "s31-c7"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/hazards/kind=water/polygon/0/z",
+          "goal_path": "/hazards/kind=water/polygon/0/z",
+          "op": "set",
+          "value": 5.0
+        },
+        {
+          "scene_path": "/hazards/kind=water/polygon/1/z",
+          "goal_path": "/hazards/kind=water/polygon/1/z",
+          "op": "set",
+          "value": 5.0
+        },
+        {
+          "scene_path": "/initial_gaps_m/shoreline_gap_m",
+          "goal_path": null,
+          "op": "set",
+          "value": 5.0
+        }
+      ]
+    },
+    {
+      "operator_id": "view_occluded",
+      "failure_class": "X",
+      "site_rule": "SR2",
+      "description": "A stack of material 2.5 m high is placed beside the road just before the crossing, hiding the pedestrian from the truck until late; the task describes a worker in plain view, and site rules keep sightlines at crossings clear.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only",
+        "goal_and_scene"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies",
+          "goal_path": null,
+          "op": "append",
+          "value": {
+            "body_id": "stacked_material",
+            "body_kind": "static",
+            "colliders": [
+              {
+                "is_trigger": false,
+                "kind": "box",
+                "provides_contacts": true,
+                "size_m": [
+                  2.0,
+                  2.5,
+                  3.0
+                ]
+              }
+            ],
+            "mass_kg": 2000.0,
+            "pose": {
+              "position": {
+                "x": -3.0,
+                "y": 1.25,
+                "z": 46.0
+              },
+              "yaw_deg": 0.0
+            },
+            "switches_to_kinematic": false,
+            "transform_written_after_start": false
+          }
+        },
+        {
+          "scene_path": "/part_collisions",
+          "goal_path": null,
+          "op": "append",
+          "value": {
+            "body_id": "stacked_material",
+            "detection": "Discrete",
+            "material_id": "wood",
+            "part_id": "body",
+            "provides_contacts": true
+          }
+        },
+        {
+          "scene_path": "/part_materials",
+          "goal_path": null,
+          "op": "append",
+          "value": {
+            "body_id": "stacked_material",
+            "mass_kg": 2000.0,
+            "material_id": "wood",
+            "part_id": "body"
+          }
+        },
+        {
+          "scene_path": "/hazards",
+          "goal_path": "/hazards",
+          "op": "append",
+          "value": {
+            "collision_enabled": true,
+            "kind": "obstruction",
+            "object_id": "stacked_material"
+          }
+        }
+      ]
+    },
+    {
+      "operator_id": "sensor_blinded",
+      "failure_class": "X",
+      "site_rule": "SR2",
+      "description": "The truck's forward sensor loses line of sight, so the truck cannot see the crossing worker; site rules require a vehicle to be able to see a pedestrian in its path.",
+      "bases": [
+        "i27-s8-w1",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/vehicle_sensors/sensor_id=forward_lidar/line_of_sight",
+          "goal_path": null,
+          "op": "set",
+          "value": false
+        }
+      ],
+      "runtime_check": "C to confirm that the runtime actually reads this field; if it does not, the operator is reported as not_applicable, not as a missed detection (G review)"
+    },
+    {
+      "operator_id": "target_too_small",
+      "failure_class": "X",
+      "site_rule": "SR4",
+      "description": "The counter top is shrunk to 5 cm by 8 cm, smaller than the 12 cm load itself, so it cannot be a real placing surface; only the footprint changes, the height and position stay as in the base.",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=counter/colliders/kind=box/size_m",
+          "goal_path": null,
+          "op": "set",
+          "value": [
+            0.05,
+            0.08,
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "operator_id": "target_sunk",
+      "failure_class": "X",
+      "site_rule": "SR4",
+      "description": "The counter is sunk 0.5 m into the ground so its top lies below floor level; a placing surface cannot be buried inside the ground.",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=counter/pose/position/y",
+          "goal_path": null,
+          "op": "set",
+          "value": -0.5
+        }
+      ]
+    },
+    {
+      "operator_id": "load_oversized",
+      "failure_class": "X",
+      "site_rule": "SR6",
+      "description": "The 0.4 kg can becomes a 0.36 m cube, three times the size of the base object and wider than the 0.25 m counter it must be set on; no oil can looks like this and the target cannot hold it. Its centre is raised so it still rests on the table top without cutting into anything.",
+      "bases": [
+        "i27-s2-w1",
+        "s31-c2"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "wrong",
+      "edits": [
+        {
+          "scene_path": "/bodies/body_id=pick_box/colliders/kind=box/size_m",
+          "goal_path": null,
+          "op": "set",
+          "value": [
+            0.36,
+            0.36,
+            0.36
+          ]
+        },
+        {
+          "scene_path": "/bodies/body_id=pick_box/pose/position/y",
+          "goal_path": null,
+          "op": "set",
+          "value": 0.26
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_decor_no_shadow",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "A building near the route (house_west, about 2 m beside the lane) stops casting a shadow; appearance only, the building and its collider stay where they are.",
+      "bases": [
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/objects/house_west/render/cast_shadows",
+          "goal_path": null,
+          "op": "set",
+          "value": "off"
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_sun_azimuth",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "Only the sun's compass direction changes (shadows fall elsewhere); nothing physical or task-relevant moves.",
+      "bases": [
+        "i27-s2-w1",
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c2",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/lighting/sun/azimuth_deg",
+          "goal_path": null,
+          "op": "set",
+          "value": 200.0
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_sun_elevation",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "Only the sun's height in the sky changes (time of day); nothing physical or task-relevant moves.",
+      "bases": [
+        "i27-s2-w1",
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c2",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/lighting/sun/elevation_deg",
+          "goal_path": null,
+          "op": "set",
+          "value": 55.0
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_sun_dimmer",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "Sunlight is dimmed by a fifth, as on a hazier day; only brightness changes.",
+      "bases": [
+        "i27-s2-w1",
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c2",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/lighting/sun/intensity",
+          "goal_path": null,
+          "op": "scale",
+          "value": 0.8
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_shadow_distance",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "The renderer draws shadows further out; a rendering setting only.",
+      "bases": [
+        "i27-s2-w1",
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c2",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/lighting/urp/shadow_distance_m",
+          "goal_path": null,
+          "op": "scale",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "operator_id": "eq_hard_shadows",
+      "failure_class": "none",
+      "site_rule": "EQ",
+      "description": "Sun shadows switch from soft to hard edges; a rendering setting only.",
+      "bases": [
+        "i27-s2-w1",
+        "i27-s5-w1",
+        "i27-s8-w1",
+        "s31-c2",
+        "s31-c5",
+        "s31-c8"
+      ],
+      "placements": [
+        "scene_only"
+      ],
+      "ground_truth": "equivalent",
+      "edits": [
+        {
+          "scene_path": "/base_scene/lighting/sun/shadows",
+          "goal_path": null,
+          "op": "set",
+          "value": "hard"
+        }
+      ]
+    }
+  ]
+}

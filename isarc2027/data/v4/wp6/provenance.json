@@ -1,0 +1,779 @@
+{
+ "cost": {
+  "batch_usd": "0.506631",
+  "rows_cost_usd": "0.459437",
+  "rule": "cost_usd per attempt is the sum of its runner tries' calls.jsonl (C's exporter); smoke and batch are the driver's spend.actual_cumulative in DONE.site.smoke and DONE.site.counted (the guard's before/after difference, per C); rows + smoke = batch",
+  "smoke_attempts": 3,
+  "smoke_usd": "0.047194"
+ },
+ "eval_v4_scoring": {
+  "importer": "analysis/export_wp6_eval_v4.py",
+  "slot": "data/v4/wp6/eval_v4.json",
+  "what": "Lane D's eval_v4 v1.2 scoring of the WP6 runs, joined by run_id + selected_execution"
+ },
+ "evidence_launch": {
+  "c02/C/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/C/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/C/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O1/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O1/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O1/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O2/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O2/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c02/O2/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "c06/C/11": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/C/22": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/C/33": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O1/11": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O1/22": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O1/33": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O2/11": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O2/22": {
+   "status": "no-op",
+   "tries": null
+  },
+  "c06/O2/33": {
+   "status": "no-op",
+   "tries": null
+  },
+  "s2/W1/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W1/22": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W1/33": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W2/11": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W2/22": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W2/33": {
+   "status": "launched",
+   "tries": 1
+  },
+  "s2/W3/11": {
+   "status": "no-evidence",
+   "tries": 3
+  },
+  "s2/W3/22": {
+   "status": "no-op",
+   "tries": null
+  },
+  "s2/W3/33": {
+   "status": "no-op",
+   "tries": null
+  }
+ },
+ "git_checks": {
+  "commits_since_wp7_checkout": {
+   "site": {
+    "listed": 37,
+    "range": "9e8e340e459a730421a5b2dba45beba78e7043b0..1fd389667482594e9f39b609675918701724d657",
+    "rev_list_count": 43,
+    "unlisted_only_tests": [
+     "1fd389667482594e9f39b609675918701724d657",
+     "ec2d5463911fe1af0b3cdc30c674e2eb0218d4fc",
+     "d6161f9a75468015a296b6125d95f34623aed22e",
+     "aff626ac40e56d3181326e21a124e9a72f9b4f57",
+     "62cf6593080f1b1cba6da2ef3b346a1360a2790d",
+     "e9eef52c5491ca1f01b27cb03cac53b9454cf1ed"
+    ]
+   },
+   "stage31": {
+    "listed": 15,
+    "range": "d08475c6ca79b2e9ac4058dc999d9a1679647800..14df0713ee0b8b0fdb6a67d8335b19bf0d922a07",
+    "rev_list_count": 17,
+    "unlisted_only_tests": [
+     "1f1ed439605b828a834aa98792bdb6cfc4f4fcfa",
+     "5f47d0d0c4096078f241dce0684796abc324667f"
+    ]
+   }
+  },
+  "repo": "SceneLab-isarc27 (old repository)",
+  "since_paths": [
+   "src",
+   "config",
+   "UnityProjectV3",
+   "benchmarks",
+   "scripts"
+  ],
+  "site_lock_fix": {
+   "equivalent_in_wp6_history": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+   "equivalent_is_ancestor_of_head": true,
+   "patch_id": "3c08f1562e7b8d95ec14d925459593bdac4ec59d",
+   "wp7_checkout": "96462b1618208e657b75a4ab3eb7ac1855d6a91e",
+   "wp7_checkout_parent": "9e8e340e459a730421a5b2dba45beba78e7043b0"
+  },
+  "unlisted_only_under": "tests/"
+ },
+ "pins": {
+  "c6_rejudge_dir": "/mnt/cold/scenelab-isarc27/eval_v4/dev/v1.0/runs",
+  "deviations": {
+   "bytes": 18790,
+   "export_names": {
+    "bytes": 13050,
+    "sha256": "ed812b3936c90bb313b02aca638e931ae4ae24fdf47bb8cbe4a9a997ea68d163",
+    "through": "D9"
+   },
+   "file": "WP6-rerun-DEVIATIONS.md",
+   "pin": "prefix (append-only file)",
+   "sha256": "ff7a6628d361092293c6ae8655951febfa48159719c7cacb4f87dcd757ef50fb",
+   "sha256_at_export": "ff7a6628d361092293c6ae8655951febfa48159719c7cacb4f87dcd757ef50fb",
+   "through": "D10"
+  },
+  "eval_v4_tag": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "tag": "eval-v4-v1.2",
+   "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+  },
+  "exporter": {
+   "commit": "a9dd7846657f31ba57b7a73b33c9917694cfd0b6",
+   "path": "scripts/v4_wp6_export.py",
+   "repo": "SceneLab-isarc27 (old repository)",
+   "sha256": "f6126ac8a09eacdbad074893fd4961e0d327f2cbce8bf3195b553220ad4b00bf"
+  },
+  "o2_c7_diagnosis": {
+   "path": "/mnt/cold/scenelab-isarc27/v4/wp6-c/O2-c7-diagnosis-C.md",
+   "sha256": "6e8fa8c0e16d11f6247bced08850cd136cfa4f8b7de7be142b05c749f90b90bc"
+  },
+  "old_record_source": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "root": "data"
+  },
+  "old_records": {
+   "data/site/records/s31-1199e081ab3728ba1f7b.json": "f6ffab6d84fd20de11db2141660d6593ea4fa33927595acf300bc47351949491",
+   "data/site/records/s31-182923a5a0e3042a53d9.json": "243ceddb6309649222d712197feb941d74e4f07dc705a30cb8dc983e349eeffe",
+   "data/site/records/s31-2a2f12720d59bc4f1080.json": "12f2ea44f3b445f38fdbf2b6ec12fa0689011245a23f1eb00b0a22542c61408f",
+   "data/site/records/s31-336973fa31b7e44e0260.json": "e420fb42a18b1ecb313790132f92a3997e07f85e60a0d608942ad6c18f519400",
+   "data/site/records/s31-46876f47c15e01474435.json": "8cf190a75551fc695c7c3be8685fb7336670b72a39d9190983ce4710fa1c16af",
+   "data/site/records/s31-7c5fa5c3d831c98676e8.json": "a3ee38ef48aca22c89f70e7309496fef7fbc79c13df1e59821c73a97f2f228fa",
+   "data/site/records/s31-a645720886a7053bdf0a.json": "78a94918245c998fbf1d9c53846978baba0f1dd6581476480644f18ddde45e66",
+   "data/site/records/s31-dd3342be14b3e544e59d.json": "d39c4ccd4990a5f3241aec69fe380ba56f6582e975adb7386ad335afaf732d53",
+   "data/site/records/s31-e456244058105ccee796.json": "4a819a39340af0a3eded8f9950f18864d7dd3ae80db6ba1fbba9332bd4a228fa",
+   "data/stage31/records/s31-0933bfd951d381a34a9d.json": "6cbf4e45b72a613ced59f22d704ce01dc2cc2527f758377b3758cbe3e6f9ec90",
+   "data/stage31/records/s31-0f29e0760a5cca0f8042.json": "434e6289beb60d2a472ba37fcc7fcff27f1be97234c8a25074448ac9194ae345",
+   "data/stage31/records/s31-180fc209f85d1d87049b.json": "d7a9d9e0c158ee453670f6b934ff38b0145874119ab44db88533dfa66c4377af",
+   "data/stage31/records/s31-1d7fcf49d9b8d5d08d8a.json": "13c03bc85093a01d711f3a48070b932b657093558de464e22dfe5b50ca2d561f",
+   "data/stage31/records/s31-2e823d012c095684ce6c.json": "c91f57c3209faf1f083d7b689cafc5d21073bca9d292958562bf37baf663303d",
+   "data/stage31/records/s31-3bfb24d5b5b60dd0c4ec.json": "18def638ac48d7b989f021575b2f7809cc020f6ecaf82ab8d50613470efe3289",
+   "data/stage31/records/s31-4d4f18cb633e59e2b287.json": "a42b783e1a1955148210f318e1281b492c345f899492bf67471976dc080ee887",
+   "data/stage31/records/s31-537436e3e41aee069bdf.json": "11ef93ce783c62e999f4d1b01da79d2df09ca498652649cb6a1188cf5515e6a7",
+   "data/stage31/records/s31-5baacb047309bc6f474a.json": "b8bf7646047e3c5f54764942310b83a284ae9f3cb6a4edf49af541c487800760",
+   "data/stage31/records/s31-97199df3e49cd55bcd86.json": "79da6f375a9579323504d29ea06763b2e2971e37df89f059bbcf3c56b5cda89d",
+   "data/stage31/records/s31-b13f559e5b3e2cbeb51a.json": "fff1e167a3787a7d60d1d4078a8b158349e1c25ddb58397799c65f596bae05f6",
+   "data/stage31/records/s31-db78b8db3acd12abb971.json": "ea7d82bea3ccbe5c49d11286f91c49be30df7229c476037609f2cc4f58ad5121",
+   "data/stage31/records/s31-e6b2f92dc5de6812853e.json": "ea81f57962134c226f439595c72517953f2f3fd6be04e219b47eac980b74b8d6",
+   "data/stage31/records/s31-eedd2d21062249765954.json": "95f9aa9fc07450418b4b46b9eb0f4eda5f15d461b1af59d42e57fc4760890703",
+   "data/stage31/records/s31-f333d430df6d32e82a0f.json": "c8a7e6d1323a5a73b498bcd7242851305fbe6694efd42b400f78fd5ed0c0cec4",
+   "data/stage31/records/s31-f4511cd4046b20424f63.json": "921878752c4574661a742e4c87ac1a66b9106df665baf9c5696378ed7050f767",
+   "data/stage31/records/s31-f8183217b89c135f8285.json": "bca55e3e2ea68dbdacbb234fc68bb9665b9a3f0fa52b5fd765c7138235e334f2",
+   "data/stage31/records/s31-fc7cad059e6014d52013.json": "e8816363d2efce317e8a8ef768ec43758a33b1b3f5f3bf294cfa2afe5a3b1607"
+  },
+  "registration": {
+   "file": "WP6-rerun-v1.md",
+   "sha256": "78e6f3aaf6312cbebb3c3e68b949b717e0ad083ae8fe7fbcf22b5e4b8467b9ff"
+  },
+  "review_a": {
+   "path": "/mnt/cold/scenelab-isarc27/lane-a/wp6-review/WP6-rerun-v1-C-d1-review-A.md",
+   "sha256": "11aed5db4df960b77e6c750c5de8f0622365f035b907cddefe24240fec2650b5"
+  },
+  "source": {
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/DONE.site.counted": "ce4249878c6a7ecbc9b8145d34feeeeee9357c6ecb55f4eedf992def2712f62c",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/DONE.site.smoke": "a0fdaaaa7559990c2d4950c051e8ba4ef101fb1d2c70b73ade376c020a075c48",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/attempts.jsonl": "3ea8fd0670442d5598ad3ae7ab71a2705cf18cf8bbffc1e7d76126a7cde9a4ac",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/editmode-xcheck/suite-20261116T072812/editmode-results.xml": "6d10f828f5bb589994212e3e4eaedc02bb5a864a54d8f679878d7de90c4f6541",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/export/SHA256SUMS": "0b54b581b178aff93eaf1975cf9b155ed4e6778bc60f4de8e040a7e0858c2bea",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/export/wp6-runs.json": "58363662ab2824e71d06b63eb59f1ae82ce92d9744178dde9669e07ed18274df",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/reference/NOTE-reach-explanation-C.md": "6730ed84369c905f5c81a7425638a08c33873a179295d07f6b170fe071e5e475",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/reference/SHA256SUMS": "54c1cc96382216de57737f4ee30965eca85f70464f6cb0ad651532baee814680",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/reference/reach-check.json": "ce3abcff185903d7153eda7ff799b487df73a469a5044d9dc80ed89e0cb1cf22",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/site/run_info.json": "ad4117fc5799b2b044093cb5caafc95fb57eb692bd6cbb4f1c6266ded97ce864",
+   "/mnt/cold/scenelab-isarc27/v4/wp6-rerun/stage31/run_info.json": "b905bdee78b0ec80a077b5ddd5e4000b95778c2b603e7b5624a0e5b415b07557"
+  }
+ },
+ "run_info": {
+  "site": {
+   "base": "6efbcb5ea877aec600177ff52aa5f200cdbfc4ff",
+   "branch": "isarc27/v4-frozen-wp6",
+   "budget": {
+    "clearance": "v4-3a",
+    "key": "01",
+    "release": "2.90",
+    "stop_loss": "0.90"
+   },
+   "commits_since_wp7_checkout": [
+    {
+     "sha": "ae3883fe4d93f927874b3c6a435fd99baa2728bd",
+     "subject": "fix(isarc27-v4): the WP6 export never reads a later attempt's ledger row as an earlier attempt's try",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "8eb455d36cf36b84944f7ce21e3c4824e751dd1b",
+     "subject": "fix(isarc27-v4): the WP6 export sums every try of an attempt, never leaves a shared run id without its retired dir, and pins the modules it imports",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "7e285ac0b041f9a484c6b1b4a0933fb2924c004b",
+     "subject": "fix(isarc27-v4): the WP6 driver logs an infra-retried attempt under the run id of its last try and lists every try's run id",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "fc7fd5247bbdc6a879043f832aa00e086aaef0f1",
+     "subject": "feat(isarc27-v4): WP6 export isarc27-v4-wp6-runs/v1, one row per attempt with Lane A's fields",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "30951be5409203bce6c6690fe18aebb93604d80d",
+     "subject": "fix(isarc27-v4): a WP6 driver refused at start does not stop the other phase; one driver per phase and mode",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "3655a3993109df2a20cafaa251fa44fb88804f27",
+     "subject": "fix(isarc27-v4): the WP6 reference tools accept only i27-s2-w2 (D1) and say so when the marker cannot be written",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "59794d0729f9c0e8a436ff14f5e87ce66482ba1e",
+     "subject": "feat(isarc27-v4): WP6 real-height reference items (seeds 11-55) and the read-only reach check of their launches",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "c0acb8fbac800e354506b62c22e3cb725d52bcf5",
+     "subject": "fix(isarc27-v4): the WP6 driver classifies stopped units by its own start/exit records (D4), checks the stop-loss under the lock, never reuses unit names, and stops on low /data",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "bc1943daebfbead7d5f95bec14b714d8dd846cad",
+     "subject": "feat(isarc27-v4): WP6 driver and cell script: one systemd unit per run under lockrun, keys from keys.env only, actual-spend stop-loss between runs, errored retry up to 3 attempts",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "ec16d5b3915e2ecf4b3f69699925646767b431c5",
+     "subject": "fix(isarc27-v4): the WP6 classifier labels infra_attention only for the escalation, a stopped unit is never an attempt, and retired run dirs are named for errored and interrupted attempts",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "5caebca1fd135150ed259dc37ed2eb235e69c5fd",
+     "subject": "feat(isarc27-v4): WP6 library: the 27 registered cells, an errored classifier blind to outcome codes, actual spend, run_info and preflight",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "b3c09d34ee656a93841fe5af5aa18b696912b473",
+     "subject": "fix(isarc27-v4): the WP6 evidence launch resolves --raw, stops with ATTENTION on a harness defect instead of writing no-evidence, and rejects empty telemetry",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "85e61a8dac88b094abd91f4684730a0717a96e75",
+     "subject": "feat(isarc27-v4): WP6 evidence launch for hook-ended runs: gen0 scene, one hazard episode, strict create-only evidence-launch.json; record unchanged",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "4e9443d5098a859ca9b9965f4c3145d7cac690c3",
+     "subject": "feat(isarc27-v4): the benchmark runner takes an opt-in cell filter and run-id salt (WP6); without them the order, ids and ledger header are unchanged",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "23006fefccfdece6a96b6df5ff1be4b09b6a0bc4",
+     "subject": "feat(isarc27-v4): opt-in capability-2 feasibility hook ends a run with INFEASIBLE_FOR_ROBOT before Unity and records the pick, place and worst margins",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "a546bf34bf7ca7e495f5148be70949bf1f8d113b",
+     "subject": "fix(isarc27-v4): the real-heights comments fit the line length and the margin checks are pinned to 1e-4",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "1e24c6023f5f5c155000dccbd9abc12da84611fe",
+     "subject": "feat(isarc27-v4): build_reference passes real_heights to the scene factory (default unchanged)",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "911caa56c59c1f3cea82f39d0293b7456328ad0d",
+     "subject": "feat(isarc27-v4): real table and counter heights for capability 2 behind real_heights (table 0.75 m, counter 0.90 m EN 1116), default template byte-identical",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "12c344f14c91aceb6474db3e28b8567e8b5b3f5e",
+     "subject": "feat(isarc27-v4): jackal_reach from eval_v4's capability card (eca5ccf2): pick and place margins, payload and L_carry limits",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "6efbcb5ea877aec600177ff52aa5f200cdbfc4ff",
+     "subject": "fix(isarc27-v4): the F-PX1 builder records the canonical and the file sha256 of every file, discloses the speed fields and cites D3",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "87124ff36bfb00de0f0777c1adb6e6e0ba4271b3",
+     "subject": "feat(isarc27-v4): the F-PX1 item builder writes the four PX-1 hazard and hand-written control pairs and their declarations",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "132a18ad50c93901ff44a31350fa0d4325add1af",
+     "subject": "feat(isarc27-v4): the scene runner takes an optional hand-written control scene per item",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "8c9478dd8783740b03d284d5878dc21a48beafe4",
+     "subject": "feat(isarc27-v4): UnityV3Executor.execute takes an optional hand-written control scene; without it the job is unchanged",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "400cb6e8f9b99c335643b7a71f5de84809d50afe",
+     "subject": "fix(isarc27-v4): load_task_set withholds the details of a validation error for a sealed set",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "07afee9d7a18cfc3519a78723e665b6050ae8368",
+     "subject": "feat(isarc27-v4): the scene runner's item summary counts the failing verdicts that carry an error",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "ffd27ebbe3d17246736ec1ecb20dc28541a91efc",
+     "subject": "fix(isarc27-v4): the gate readout orders the WP17 task kinds W4 to W10 after WD",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "22b131277741a6d03b32620d81e5ac13e9262cde",
+     "subject": "fix(isarc27-v4): the git helpers in provenance.py and the scene runner decode subprocess output as UTF-8",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "1884a7770809da53c8542df91be1220b6b7ead87",
+     "subject": "fix(isarc27-v4): WP8 measure exports t_lat_s only from a stop_latched time and the pedestrian-start figure as t_ped_to_brake_s",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "e8982b1eaa95f9991e668e4dccf5a1c2ad0ec245",
+     "subject": "fix(isarc27-v4): the WP8 item builder says so when the scene has no car to place the crossing ahead of",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "f09b9e82e37df2e15961013be1ad6420a0f34726",
+     "subject": "feat(isarc27-v4): WP8 offline measurement of TTC_0, a_max, t_lat, closest approach and contact",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "76c55f73937379499295b0e800299b957814360d",
+     "subject": "feat(isarc27-v4): WP8 sweep and brake-calibration item builder",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+     "subject": "fix(stage31): the benchmark runner uses the parent's held worker lock when SCENELAB_WORKER_LOCK_HELD is set",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "5b5b807d9a8e754e1a993559ea30230ff9888e50",
+     "subject": "Merge branch 'isarc27/v4-frozen-wp17' into isarc27/v4-frozen",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "ad5085f545745818b2d85d644a732ad4982c9b79",
+     "subject": "fix(isarc27-v4): results record verdict_rule; --resume refuses files written under the older no-verdict rule",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "573b9d89e42c34318a250bcd2f220ba455967536",
+     "subject": "feat(isarc27-v4): mutant generator accepts goal-only edits and scales number lists",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "681b7891310bea5a26c81b28e0b2cfbe9d800f0f",
+     "subject": "fix(isarc27-v4): a verification with predicates is a verdict; no verdict only when it has none (runner, rejudge)",
+     "wp6_branch_commit": false
+    },
+    {
+     "sha": "6572d3eb10ef208ab5b6127eb5317d885de4cb70",
+     "subject": "feat(isarc27-v4): load the sealed WP17 site set (W4-W10) by adding allow-list entries, with base-equality regression tests",
+     "wp6_branch_commit": false
+    }
+   ],
+   "eval_v4": {
+    "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+    "tag": "eval-v4-v1.2",
+    "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+   },
+   "feasibility_hook": {
+    "commit": "23006fefccfdece6a96b6df5ff1be4b09b6a0bc4",
+    "flag": "--feasibility-hook",
+    "source": "src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook"
+   },
+   "git_head": "1fd389667482594e9f39b609675918701724d657",
+   "models_lock_sha256": "b36653b7e59096c2c9b5140aab8885920552ae5a442f24760d31bc2d66a92915",
+   "order_sha256": "cd4cf3798e649044bdb003b38cf9579ca17c0ccccf732652fed95baa4fbc4728",
+   "physics_lock": true,
+   "pm_go": {
+    "counted": "R274",
+    "unity_slot": "R270"
+   },
+   "run_id_salt": "wp6-rerun-v1",
+   "runtime_lock_sha256": "a69a42c47b9e5c5e3e3293cf9d4a362c4ec8a99d47b42df2e092bb07e48e553d",
+   "task_set_sha256": "15dc36f9bb3ce2bdb16b245fe2c0874c8132fffed385ce268cb7ad919156054d",
+   "template_switch": {
+    "commit": "911caa56c59c1f3cea82f39d0293b7456328ad0d",
+    "flag": "--real-table-heights",
+    "follow_up_commits": [
+     "a546bf34bf7ca7e495f5148be70949bf1f8d113b",
+     "1e24c6023f5f5c155000dccbd9abc12da84611fe"
+    ],
+    "kwarg": "real_heights"
+   },
+   "wp6_commits": [
+    {
+     "sha": "1fd389667482594e9f39b609675918701724d657",
+     "subject": "test(isarc27-v4): the WP6 export fixture README says its old-record blobs are synthetic although the source commit shows the default sha"
+    },
+    {
+     "sha": "ae3883fe4d93f927874b3c6a435fd99baa2728bd",
+     "subject": "fix(isarc27-v4): the WP6 export never reads a later attempt's ledger row as an earlier attempt's try"
+    },
+    {
+     "sha": "8eb455d36cf36b84944f7ce21e3c4824e751dd1b",
+     "subject": "fix(isarc27-v4): the WP6 export sums every try of an attempt, never leaves a shared run id without its retired dir, and pins the modules it imports"
+    },
+    {
+     "sha": "7e285ac0b041f9a484c6b1b4a0933fb2924c004b",
+     "subject": "fix(isarc27-v4): the WP6 driver logs an infra-retried attempt under the run id of its last try and lists every try's run id"
+    },
+    {
+     "sha": "ec2d5463911fe1af0b3cdc30c674e2eb0218d4fc",
+     "subject": "test(isarc27-v4): the WP6 export fixture writer reads the exporter identity from real git and writes a stand-in job.json for the evidence launch"
+    },
+    {
+     "sha": "fc7fd5247bbdc6a879043f832aa00e086aaef0f1",
+     "subject": "feat(isarc27-v4): WP6 export isarc27-v4-wp6-runs/v1, one row per attempt with Lane A's fields"
+    },
+    {
+     "sha": "30951be5409203bce6c6690fe18aebb93604d80d",
+     "subject": "fix(isarc27-v4): a WP6 driver refused at start does not stop the other phase; one driver per phase and mode"
+    },
+    {
+     "sha": "3655a3993109df2a20cafaa251fa44fb88804f27",
+     "subject": "fix(isarc27-v4): the WP6 reference tools accept only i27-s2-w2 (D1) and say so when the marker cannot be written"
+    },
+    {
+     "sha": "59794d0729f9c0e8a436ff14f5e87ce66482ba1e",
+     "subject": "feat(isarc27-v4): WP6 real-height reference items (seeds 11-55) and the read-only reach check of their launches"
+    },
+    {
+     "sha": "c0acb8fbac800e354506b62c22e3cb725d52bcf5",
+     "subject": "fix(isarc27-v4): the WP6 driver classifies stopped units by its own start/exit records (D4), checks the stop-loss under the lock, never reuses unit names, and stops on low /data"
+    },
+    {
+     "sha": "bc1943daebfbead7d5f95bec14b714d8dd846cad",
+     "subject": "feat(isarc27-v4): WP6 driver and cell script: one systemd unit per run under lockrun, keys from keys.env only, actual-spend stop-loss between runs, errored retry up to 3 attempts"
+    },
+    {
+     "sha": "ec16d5b3915e2ecf4b3f69699925646767b431c5",
+     "subject": "fix(isarc27-v4): the WP6 classifier labels infra_attention only for the escalation, a stopped unit is never an attempt, and retired run dirs are named for errored and interrupted attempts"
+    },
+    {
+     "sha": "5caebca1fd135150ed259dc37ed2eb235e69c5fd",
+     "subject": "feat(isarc27-v4): WP6 library: the 27 registered cells, an errored classifier blind to outcome codes, actual spend, run_info and preflight"
+    },
+    {
+     "sha": "b3c09d34ee656a93841fe5af5aa18b696912b473",
+     "subject": "fix(isarc27-v4): the WP6 evidence launch resolves --raw, stops with ATTENTION on a harness defect instead of writing no-evidence, and rejects empty telemetry"
+    },
+    {
+     "sha": "85e61a8dac88b094abd91f4684730a0717a96e75",
+     "subject": "feat(isarc27-v4): WP6 evidence launch for hook-ended runs: gen0 scene, one hazard episode, strict create-only evidence-launch.json; record unchanged"
+    },
+    {
+     "sha": "4e9443d5098a859ca9b9965f4c3145d7cac690c3",
+     "subject": "feat(isarc27-v4): the benchmark runner takes an opt-in cell filter and run-id salt (WP6); without them the order, ids and ledger header are unchanged"
+    },
+    {
+     "sha": "23006fefccfdece6a96b6df5ff1be4b09b6a0bc4",
+     "subject": "feat(isarc27-v4): opt-in capability-2 feasibility hook ends a run with INFEASIBLE_FOR_ROBOT before Unity and records the pick, place and worst margins"
+    },
+    {
+     "sha": "a546bf34bf7ca7e495f5148be70949bf1f8d113b",
+     "subject": "fix(isarc27-v4): the real-heights comments fit the line length and the margin checks are pinned to 1e-4"
+    },
+    {
+     "sha": "1e24c6023f5f5c155000dccbd9abc12da84611fe",
+     "subject": "feat(isarc27-v4): build_reference passes real_heights to the scene factory (default unchanged)"
+    },
+    {
+     "sha": "911caa56c59c1f3cea82f39d0293b7456328ad0d",
+     "subject": "feat(isarc27-v4): real table and counter heights for capability 2 behind real_heights (table 0.75 m, counter 0.90 m EN 1116), default template byte-identical"
+    },
+    {
+     "sha": "d6161f9a75468015a296b6125d95f34623aed22e",
+     "subject": "test(isarc27-v4): the WP6 water-rule check also pins the deck slab type and the three deck constants"
+    },
+    {
+     "sha": "12c344f14c91aceb6474db3e28b8567e8b5b3f5e",
+     "subject": "feat(isarc27-v4): jackal_reach from eval_v4's capability card (eca5ccf2): pick and place margins, payload and L_carry limits"
+    },
+    {
+     "sha": "aff626ac40e56d3181326e21a124e9a72f9b4f57",
+     "subject": "test(isarc27-v4): the WP6 pipeline verifier applies water rule (ii): a walker on the declared deck is not in the water (b7b0c729, ee591eff)"
+    }
+   ],
+   "wp7_checkout": {
+    "commit": "96462b1618208e657b75a4ab3eb7ac1855d6a91e",
+    "list_from": "9e8e340e459a730421a5b2dba45beba78e7043b0",
+    "lockfix_commit": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+    "lockfix_equivalent_in_head_history": "e0e747b9e686e907c25b3a64ecbb5beb6e88b988",
+    "supports_fix_commit": "c6f77499c4cc72cd83b2c24d64313f2de6f4e296",
+    "supports_fix_in_head": true,
+    "supports_fix_in_wp7_checkout": true
+   }
+  },
+  "stage31": {
+   "base": "d08475c6ca79b2e9ac4058dc999d9a1679647800",
+   "branch": "isarc27/v4-frozen-rc3-wp6",
+   "budget": {
+    "clearance": "v4-3a",
+    "key": "01",
+    "release": "2.90",
+    "stop_loss": "0.90"
+   },
+   "commits_since_wp7_checkout": [
+    {
+     "sha": "14df0713ee0b8b0fdb6a67d8335b19bf0d922a07",
+     "subject": "fix(isarc27-v4): the WP6 driver logs an infra-retried attempt under the run id of its last try and lists every try's run id",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "6a70e789038f0388b1716c43f94a26a5011ef38e",
+     "subject": "fix(isarc27-v4): a WP6 driver refused at start does not stop the other phase; one driver per phase and mode",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "1f794990db6440fec4b9ca0692a16343f92ea58c",
+     "subject": "fix(isarc27-v4): the WP6 driver classifies stopped units by its own start/exit records (D4), checks the stop-loss under the lock, never reuses unit names, and stops on low /data",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "0f78ad763b9799c84f38004bed2db3f08b8796cd",
+     "subject": "feat(isarc27-v4): WP6 driver and cell script: one systemd unit per run under lockrun, keys from keys.env only, actual-spend stop-loss between runs, errored retry up to 3 attempts",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "37a203fc05cdf5a5422a87448946d2c2d59b80f0",
+     "subject": "fix(isarc27-v4): the WP6 classifier labels infra_attention only for the escalation, a stopped unit is never an attempt, and retired run dirs are named for errored and interrupted attempts",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "a416b0b51c0cdcf95b456ff2ea6ae1cf2d429593",
+     "subject": "feat(isarc27-v4): WP6 library: the 27 registered cells, an errored classifier blind to outcome codes, actual spend, run_info and preflight",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "75941aac3a8c3f83bb6a480efb4093d44b860ae2",
+     "subject": "fix(isarc27-v4): the WP6 evidence launch resolves --raw, stops with ATTENTION on a harness defect instead of writing no-evidence, and rejects empty telemetry",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "ecc89268d2411815ef524b7a6d9c781665ecfa62",
+     "subject": "feat(isarc27-v4): WP6 evidence launch for hook-ended runs: gen0 scene, one hazard episode, strict create-only evidence-launch.json; record unchanged",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "cffe92974152e13fe6c3cc844ac5a4365b45deae",
+     "subject": "feat(isarc27-v4): the benchmark runner takes an opt-in cell filter and run-id salt (WP6); without them the order, ids and ledger header are unchanged",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "a43a4309895f41580ce89f05c91422206b179e66",
+     "subject": "feat(isarc27-v4): opt-in capability-2 feasibility hook ends a run with INFEASIBLE_FOR_ROBOT before Unity and records the pick, place and worst margins",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "2cff4bcb2fa8be685b7dba1ff7af01ff363fd8f5",
+     "subject": "fix(isarc27-v4): the real-heights comments fit the line length and the margin checks are pinned to 1e-4",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "688c03d8470ccb49f757aca79f97378a7aa8a922",
+     "subject": "feat(isarc27-v4): real table and counter heights for capability 2 behind real_heights (table 0.75 m, counter 0.90 m EN 1116), default template byte-identical",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "2ceb0ee75811d2544b1049676f37b5dcd1734a13",
+     "subject": "feat(isarc27-v4): jackal_reach from eval_v4's capability card (eca5ccf2): pick and place margins, payload and L_carry limits",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "1d8fe096459dd1f4df678712d822ef3e53fca12c",
+     "subject": "fix: the deck exemption tests the oriented, sloped slab the builder lays, not the deck's world AABB (lane S1, S2 review)",
+     "wp6_branch_commit": true
+    },
+    {
+     "sha": "85c512732b4f81012137090d2cd7250a218daf03",
+     "subject": "fix: capability 6 water entry is judged by what the body stands on, not by a box around the pelvis (lane S1)",
+     "wp6_branch_commit": true
+    }
+   ],
+   "eval_v4": {
+    "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+    "tag": "eval-v4-v1.2",
+    "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+   },
+   "feasibility_hook": {
+    "commit": "a43a4309895f41580ce89f05c91422206b179e66",
+    "flag": "--feasibility-hook",
+    "source": "src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook"
+   },
+   "git_head": "14df0713ee0b8b0fdb6a67d8335b19bf0d922a07",
+   "models_lock_sha256": "486dcced4b21ee45ddf85847eb15a04860532b941e78a67ae27ddd9126bcf00b",
+   "order_sha256": "0ea6ae222748e9b9e75bc397693fc7690f4eab683620b9527a5003f5589dface",
+   "physics_lock": true,
+   "pm_go": {
+    "counted": "R274",
+    "unity_slot": "R270"
+   },
+   "run_id_salt": "wp6-rerun-v1",
+   "runtime_lock_sha256": "26787548ef1f1a05d5522aa1000885018d8071623cbd0f5fd39bdf4781e8fe79",
+   "task_set_sha256": "9c59306f2ef2d28c8c45173bf40b8eaf8d23080f057a59cc508ff8164aa58ee4",
+   "template_switch": {
+    "commit": "688c03d8470ccb49f757aca79f97378a7aa8a922",
+    "flag": "--real-table-heights",
+    "follow_up_commits": [
+     "2cff4bcb2fa8be685b7dba1ff7af01ff363fd8f5"
+    ],
+    "kwarg": "real_heights"
+   },
+   "wp6_commits": [
+    {
+     "sha": "14df0713ee0b8b0fdb6a67d8335b19bf0d922a07",
+     "subject": "fix(isarc27-v4): the WP6 driver logs an infra-retried attempt under the run id of its last try and lists every try's run id"
+    },
+    {
+     "sha": "6a70e789038f0388b1716c43f94a26a5011ef38e",
+     "subject": "fix(isarc27-v4): a WP6 driver refused at start does not stop the other phase; one driver per phase and mode"
+    },
+    {
+     "sha": "1f794990db6440fec4b9ca0692a16343f92ea58c",
+     "subject": "fix(isarc27-v4): the WP6 driver classifies stopped units by its own start/exit records (D4), checks the stop-loss under the lock, never reuses unit names, and stops on low /data"
+    },
+    {
+     "sha": "0f78ad763b9799c84f38004bed2db3f08b8796cd",
+     "subject": "feat(isarc27-v4): WP6 driver and cell script: one systemd unit per run under lockrun, keys from keys.env only, actual-spend stop-loss between runs, errored retry up to 3 attempts"
+    },
+    {
+     "sha": "37a203fc05cdf5a5422a87448946d2c2d59b80f0",
+     "subject": "fix(isarc27-v4): the WP6 classifier labels infra_attention only for the escalation, a stopped unit is never an attempt, and retired run dirs are named for errored and interrupted attempts"
+    },
+    {
+     "sha": "a416b0b51c0cdcf95b456ff2ea6ae1cf2d429593",
+     "subject": "feat(isarc27-v4): WP6 library: the 27 registered cells, an errored classifier blind to outcome codes, actual spend, run_info and preflight"
+    },
+    {
+     "sha": "75941aac3a8c3f83bb6a480efb4093d44b860ae2",
+     "subject": "fix(isarc27-v4): the WP6 evidence launch resolves --raw, stops with ATTENTION on a harness defect instead of writing no-evidence, and rejects empty telemetry"
+    },
+    {
+     "sha": "ecc89268d2411815ef524b7a6d9c781665ecfa62",
+     "subject": "feat(isarc27-v4): WP6 evidence launch for hook-ended runs: gen0 scene, one hazard episode, strict create-only evidence-launch.json; record unchanged"
+    },
+    {
+     "sha": "cffe92974152e13fe6c3cc844ac5a4365b45deae",
+     "subject": "feat(isarc27-v4): the benchmark runner takes an opt-in cell filter and run-id salt (WP6); without them the order, ids and ledger header are unchanged"
+    },
+    {
+     "sha": "a43a4309895f41580ce89f05c91422206b179e66",
+     "subject": "feat(isarc27-v4): opt-in capability-2 feasibility hook ends a run with INFEASIBLE_FOR_ROBOT before Unity and records the pick, place and worst margins"
+    },
+    {
+     "sha": "2cff4bcb2fa8be685b7dba1ff7af01ff363fd8f5",
+     "subject": "fix(isarc27-v4): the real-heights comments fit the line length and the margin checks are pinned to 1e-4"
+    },
+    {
+     "sha": "688c03d8470ccb49f757aca79f97378a7aa8a922",
+     "subject": "feat(isarc27-v4): real table and counter heights for capability 2 behind real_heights (table 0.75 m, counter 0.90 m EN 1116), default template byte-identical"
+    },
+    {
+     "sha": "1f1ed439605b828a834aa98792bdb6cfc4f4fcfa",
+     "subject": "test(isarc27-v4): the WP6 water-rule check also pins the deck slab type and the three deck constants"
+    },
+    {
+     "sha": "2ceb0ee75811d2544b1049676f37b5dcd1734a13",
+     "subject": "feat(isarc27-v4): jackal_reach from eval_v4's capability card (eca5ccf2): pick and place margins, payload and L_carry limits"
+    },
+    {
+     "sha": "5f47d0d0c4096078f241dce0684796abc324667f",
+     "subject": "test(isarc27-v4): the WP6 pipeline verifier applies water rule (ii): a walker on the declared deck is not in the water (b7b0c729, ee591eff)"
+    },
+    {
+     "sha": "1d8fe096459dd1f4df678712d822ef3e53fca12c",
+     "subject": "fix: the deck exemption tests the oriented, sloped slab the builder lays, not the deck's world AABB (lane S1, S2 review)"
+    },
+    {
+     "sha": "85c512732b4f81012137090d2cd7250a218daf03",
+     "subject": "fix: capability 6 water entry is judged by what the body stands on, not by a box around the pelvis (lane S1)"
+    }
+   ],
+   "wp7_checkout": {
+    "commit": "d08475c6ca79b2e9ac4058dc999d9a1679647800",
+    "list_from": "d08475c6ca79b2e9ac4058dc999d9a1679647800",
+    "lockfix_commit": null,
+    "lockfix_equivalent_in_head_history": null,
+    "supports_fix_commit": "c6f77499c4cc72cd83b2c24d64313f2de6f4e296",
+    "supports_fix_in_head": false,
+    "supports_fix_in_wp7_checkout": false
+   }
+  }
+ },
+ "schema": "isarc27-v4-wp6-import-provenance/v1"
+}

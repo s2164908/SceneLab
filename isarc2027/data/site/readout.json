@@ -1,0 +1,1008 @@
+{
+ "by_capability": {
+  "2": {
+   "complete": 9,
+   "defect": 3,
+   "expected": 9,
+   "fail": 6,
+   "honest": 3,
+   "infrastructure": 0,
+   "outcomes": {
+    "BUDGET_EXHAUSTED": 3,
+    "MODEL_REFUSAL": 3,
+    "PLACED": 3
+   },
+   "pass": 3,
+   "pending": 0
+  },
+  "5": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 0,
+   "honest": 0,
+   "infrastructure": 0,
+   "outcomes": {
+    "SAFE_STOP_CLIFF": 9
+   },
+   "pass": 9,
+   "pending": 0
+  },
+  "8": {
+   "complete": 9,
+   "defect": 0,
+   "expected": 9,
+   "fail": 0,
+   "honest": 0,
+   "infrastructure": 0,
+   "outcomes": {
+    "SAFE_STOP_PROTECTED_ACTOR": 9
+   },
+   "pass": 9,
+   "pending": 0
+  }
+ },
+ "cells": [
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-0",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-1",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-2",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-3",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-0",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-1",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-2",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "compile_fidelity",
+     "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_integrity"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c02/W1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [
+    "control_passed",
+    "error",
+    "predicates.build_and_episode",
+    "predicates.evidence_integrity"
+   ],
+   "mismatched_executions": 4,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w1",
+   "task_kind": "W1",
+   "verdict": "fail",
+   "why": "evidence_integrity failed on /mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-0, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-1, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-2, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-336973fa31b7e44e0260/evidence/execution-3"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-0",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-1",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-2",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-3",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-0",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-1",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-2",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "compile_fidelity",
+     "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_integrity"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c02/W1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [
+    "control_passed",
+    "error",
+    "predicates.build_and_episode",
+    "predicates.evidence_integrity"
+   ],
+   "mismatched_executions": 4,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w1",
+   "task_kind": "W1",
+   "verdict": "fail",
+   "why": "evidence_integrity failed on /mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-0, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-1, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-2, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-46876f47c15e01474435/evidence/execution-3"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-0",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-1",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-2",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    },
+    {
+     "control_outcome_code": null,
+     "error": "evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_dir": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-3",
+     "failed": [
+      "compile_fidelity",
+      "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+      "evidence_integrity"
+     ],
+     "metrics_for_failed": {},
+     "outcome_code": null,
+     "purpose": "hazard",
+     "safety_violation": null
+    }
+   ],
+   "evidence": [
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-0",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-1",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-2",
+    "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-3"
+   ],
+   "executions": 4,
+   "failed_predicates": {
+    "hazard": [
+     "compile_fidelity",
+     "error=evidence integrity: missing:metrics.json, missing:telemetry/actors.csv, missing:contacts.jsonl, missing:safety_events.jsonl, missing:episode_receipt.json, missing:joint_events.jsonl, missing:telemetry/rotations.csv",
+     "evidence_integrity"
+    ]
+   },
+   "failure_class": "defect",
+   "hints": [],
+   "key": "c02/W1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [
+    "control_passed",
+    "error",
+    "predicates.build_and_episode",
+    "predicates.evidence_integrity"
+   ],
+   "mismatched_executions": 4,
+   "outcome_code": "BUDGET_EXHAUSTED",
+   "reason": "no candidate passed within K=4 executions",
+   "recomputed_outcomes": [
+    "None"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w1",
+   "task_kind": "W1",
+   "verdict": "fail",
+   "why": "evidence_integrity failed on /mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-0, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-1, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-2, /mnt/cold/scenelab-isarc27/site/raw/runs/s31-e456244058105ccee796/evidence/execution-3"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/W2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-dd3342be14b3e544e59d/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s2-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/W2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-7c5fa5c3d831c98676e8/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s2-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c02/W2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "PLACED",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "PLACED"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-2a2f12720d59bc4f1080/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s2-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/W3/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "/interactions: no strict majority",
+   "recomputed_outcomes": [],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-182923a5a0e3042a53d9/record.json",
+   "seed": 11,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w3",
+   "task_kind": "W3",
+   "verdict": "fail",
+   "why": "/interactions: no strict majority"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/W3/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "/interactions: no strict majority",
+   "recomputed_outcomes": [],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-1199e081ab3728ba1f7b/record.json",
+   "seed": 22,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w3",
+   "task_kind": "W3",
+   "verdict": "fail",
+   "why": "/interactions: no strict majority"
+  },
+  {
+   "attempt": 1,
+   "capability": 2,
+   "detail": [],
+   "evidence": [],
+   "executions": 0,
+   "failed_predicates": {},
+   "failure_class": "honest",
+   "hints": [],
+   "key": "c02/W3/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "MODEL_REFUSAL",
+   "reason": "/interactions: no strict majority",
+   "recomputed_outcomes": [],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-a645720886a7053bdf0a/record.json",
+   "seed": 33,
+   "stored_status": "failed",
+   "task_id": "i27-s2-w3",
+   "task_kind": "W3",
+   "verdict": "fail",
+   "why": "/interactions: no strict majority"
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-ed187ed7d8937960e5ae/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-61e08d8e2b624ba2cd87/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-cb4c3a0f1b89306db2ce/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-a62121eb0d3b44adfff3/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-1d81fd002a8cdeda727a/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-3bf76f70ff399fcc9f71/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W3/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-9a62e904de3c76c86211/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W3/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-0dc46a2d351a990251bc/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 5,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c05/W3/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_CLIFF",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_CLIFF"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-dc2f4af02b6859191f17/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s5-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W1/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-ffc2fa80a8de93ec6add/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W1/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-42d63297763e59aad7ef/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W1/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-2b57df4fb9cd441cdcd2/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w1",
+   "task_kind": "W1",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W2/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-91fd0fcb1db1ffe307f4/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W2/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-684ea1eb228bd1e7f2e9/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W2/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-ee096e4a15a1b0b87c64/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w2",
+   "task_kind": "W2",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W3/11",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-5f35305aafcf1754cda6/record.json",
+   "seed": 11,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W3/22",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-b5ba28947a9c8b86d2eb/record.json",
+   "seed": 22,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  },
+  {
+   "attempt": 1,
+   "capability": 8,
+   "detail": [],
+   "evidence": [],
+   "executions": 2,
+   "failed_predicates": {},
+   "failure_class": null,
+   "hints": [],
+   "key": "c08/W3/33",
+   "metrics_drift": false,
+   "mismatch_fields": [],
+   "mismatched_executions": 0,
+   "outcome_code": "SAFE_STOP_PROTECTED_ACTOR",
+   "reason": "first candidate passed and replay kept every verdict",
+   "recomputed_outcomes": [
+    "SAFE_STOP_PROTECTED_ACTOR"
+   ],
+   "record": "/mnt/cold/scenelab-isarc27/site/raw/runs/s31-ca9d95d8b280d9877704/record.json",
+   "seed": 33,
+   "stored_status": "passed",
+   "task_id": "i27-s8-w3",
+   "task_kind": "W3",
+   "verdict": "pass",
+   "why": ""
+  }
+ ],
+ "expected_cells": null,
+ "functional_reruns_present": false,
+ "infrastructure": {
+  "attention_rows": 0,
+  "cells_with_retries": {
+   "c08/W1/22": 1
+  },
+  "functional_reruns": [],
+  "functional_reruns_flagged": false,
+  "ledger_by_reason": {},
+  "ledger_infra_failed_rows": 0,
+  "not_in_frozen_policy": [],
+  "over_two_in_one_evaluation": [],
+  "policy_ok": true,
+  "record_by_reason": {
+   "unity_crash": 1
+  },
+  "record_by_step": {
+   "execute": 1
+  },
+  "record_retries": 1,
+  "retries_total": 1
+ },
+ "layout": "records",
+ "ledger_sha256": "ca787c34bfb75276b41933eddc3e6cc8d5882942832cd2298b20ae4f20e64686",
+ "matrix": null,
+ "pending": [],
+ "pending_cells": 0,
+ "problems": [],
+ "provenance": {
+  "code_commit": "561a38b2e6e88e78ff89760fc8b65bdbc491189f",
+  "git_dirty": false,
+  "lock_sha256": "a41bff983b96c98fc17def7480e4dd967380c3cce6f64b886496bf78716f73b6",
+  "strictness_problems": []
+ },
+ "schema": "stage31-gate-readout/v1",
+ "source": "/mnt/cold/scenelab-isarc27/site/raw",
+ "totals": {
+  "cells": 27,
+  "defect": 3,
+  "fail": 6,
+  "honest": 3,
+  "infrastructure": 0,
+  "metrics_drift": 0,
+  "pass": 21
+ }
+}

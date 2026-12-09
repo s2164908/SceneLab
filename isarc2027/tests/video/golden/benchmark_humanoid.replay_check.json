@@ -1,0 +1,81 @@
+{
+  "attempt": "a1",
+  "parts_following_parent": [
+    "jackal/wheel_l",
+    "jackal/wheel_r"
+  ],
+  "parts_not_drawn": [
+    {
+      "actor_id": "jackal",
+      "part_id": "antenna"
+    }
+  ],
+  "pose_check": {
+    "capture_times": 750,
+    "duplicate_rows": {
+      "archive": 0,
+      "replay": 0
+    },
+    "files": {
+      "telemetry/actors.csv": {
+        "archived_sha256": "90423c5a6f463e220857ff691a7f4501f5f4d4795e47ea90f49b6b1ea2dea554",
+        "replayed_sha256": "90423c5a6f463e220857ff691a7f4501f5f4d4795e47ea90f49b6b1ea2dea554"
+      },
+      "telemetry/rotations.csv": {
+        "archived_sha256": "5252c90990e99e93fbb12bdf06583fcf67302898e823c87186f2c6efea02ea51",
+        "replayed_sha256": "5252c90990e99e93fbb12bdf06583fcf67302898e823c87186f2c6efea02ea51"
+      }
+    },
+    "first_violation": null,
+    "ok": true,
+    "parts": {
+      "archived": 4,
+      "only_in_replay": 0
+    },
+    "position": {
+      "file": "telemetry/actors.csv",
+      "limit": 1e-05,
+      "max_abs_diff": 0.0,
+      "max_abs_diff_at": null,
+      "missing_in_archive": 0,
+      "missing_in_replay": 0,
+      "not_numbers": 0,
+      "samples_compared": 3000,
+      "violations": 0
+    },
+    "quaternion": {
+      "file": "telemetry/rotations.csv",
+      "limit": 1e-05,
+      "max_abs_diff": 4.634021447246695e-06,
+      "max_abs_diff_at": {
+        "actor_id": "jackal",
+        "capture_index": 0,
+        "component": "qw",
+        "kind": "quaternion",
+        "part_id": "jackal_chassis",
+        "t": 0.04
+      },
+      "missing_in_archive": 0,
+      "missing_in_replay": 0,
+      "not_numbers": 0,
+      "samples_compared": 3000,
+      "samples_sign_flipped": 0,
+      "violations": 0
+    },
+    "reason": null,
+    "replayed_unreadable": {},
+    "rules": {
+      "capture_times": "t_k = (k + 1) x 0.04 s, k = 0..749; a row is the one whose t equals t_k as a decimal number (the files write t as text, e.g. 0.04, 30), for every (actor_id, part_id) of the archived telemetry",
+      "duplicate_rows": "a (t, actor_id, part_id) listed twice in either telemetry file is a defect, never resolved",
+      "position": "each of pose_x, pose_y, pose_z of the replayed row differs from the archived row by at most 0.00001 m",
+      "quaternion": "archived quaternion normalised, sign-unified, component-wise at most 0.00001: the archived (qx, qy, qz, qw) is scaled to unit length, the replayed row is taken with the sign nearer to it (q and -q are one rotation), and each of the four component differences is compared (Lane D addendum 3, section 3b)"
+    },
+    "tolerances": {
+      "position_m": 1e-05,
+      "quaternion_component": 1e-05
+    }
+  },
+  "rendering": "kinematic playback of the archived telemetry (actors.csv, rotations.csv); no physics",
+  "run_id": "s31-golden",
+  "schema_version": "video-wp10-replay-check/v2"
+}

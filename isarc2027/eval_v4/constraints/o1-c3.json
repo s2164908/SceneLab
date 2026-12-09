@@ -1,0 +1,65 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c3",
+  "text": "Over a 30 m straight run at 3.5 m/s, the humanoid meets a hurdle 19 m from its start that stands 0.26 m tall; it should jump it cleanly and keep running.",
+  "text_sha256": "c2f0c29e71803c6f86856b20be98051b565747f63ab5467d1a445ae8f0cba222",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "hurdle": {
+      "catalogue_classes": [
+        "hurdle"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "hurdle.class",
+      "kind": "class",
+      "subject": "hurdle",
+      "source": "text",
+      "span": "hurdle"
+    },
+    {
+      "id": "hurdle.distance",
+      "kind": "distance",
+      "subject": "hurdle",
+      "value": 19.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "19 m from its start",
+      "measure": "along_route"
+    },
+    {
+      "id": "hurdle.height",
+      "kind": "size",
+      "subject": "hurdle",
+      "value": 0.26,
+      "tol": 0.005,
+      "unit": "m",
+      "source": "text",
+      "span": "0.26 m tall"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "edae0d3d434e242ec2d5e10829dc6ec4112b36fab2517586f2fde7eae0036728"
+}

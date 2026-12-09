@@ -1,0 +1,25 @@
+{
+  "case_id": "heldout-09",
+  "condition": "D",
+  "frame": "chase_t10",
+  "job_id": "c236e5ac-b63c-4adb-a035-6f94a535673f",
+  "mad_threshold": 2.0,
+  "mad_to_reference": 28.188873,
+  "pool": {
+    "bundles": 261,
+    "dropped_as_reference": 33
+  },
+  "reference": "cal-05",
+  "replay_seed": 11,
+  "robot_pixels": 23858,
+  "robot_z_m": 10.980061531066895,
+  "rule": "V-passed final-replay bundles of accepted pilot-v1 runs; drop those within the human study's near-duplicate MAD of cal-05; take the largest MAD to cal-05 (ties: run id, replay seed); its chase frame at t = 10 s, robot inside the pipe and at least 1000 robot mask pixels",
+  "run_id": "a04ad80f-0490-4f2d-8799-1172cf88228d",
+  "seed": 11,
+  "v_verdict": "pass",
+  "verdicts_from": {
+    "dump": "/mnt/cold/scenelab-mirror/postgres/scenelab-20261102T033144.dump",
+    "sha256": "81546e401fa23ccaecedcbf9b65a13960ab7c9d700ee92fd2f5e3f6deb2fe2af",
+    "table": "visual_gate_reports"
+  }
+}

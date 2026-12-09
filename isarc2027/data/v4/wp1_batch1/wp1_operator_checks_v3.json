@@ -1,0 +1,517 @@
+{
+  "code": "old repo isarc27/v4-frozen (002a0e58 + v4 tools); contract texts observed from scripts/v4_mutants.py generate on the operators file (contract pre-check = scenelab.stage31.contracts.validate_scene_with_grammar); predicate names exactly as in the v1 run records",
+  "drafted_at": "2026-11-06T16:52:22+11:00",
+  "drafted_by": "Lane C",
+  "meaning": "contract_reason_regex: matches the contract rejection text recorded for this (operator, placement); fidelity_fields: truth elements (element_id, pointer) meant to fail; execution_predicates: predicates meant to cover the defect, exact record names; a_priori_coverage is descriptive only (not analysed). Not a prediction of outcomes.",
+  "operators_file": {
+    "path": "/mnt/cold/scenelab-isarc27/v4/registration/wp1_operators.json",
+    "sha256": "ff6cb795057d88a7c09dad1ece9e35169f60db946a8f0ab8f2162cf772b73cf2"
+  },
+  "rows": [
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "built hazards differ from the goal: built=\\[\\], required=\\['cliff'\\]",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_deleted",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{hazard=None, pointer='/hazards'",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_deleted",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/edge_(start|end)/z is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_moved_closer",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{cliff_edge=",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_moved_closer",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/edge_(start|end)/z is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_beyond_route",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{cliff_edge=",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_beyond_route",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/edge_(start|end)/x is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_off_path",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{cliff_edge=None",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "edge_off_path",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "hazards\\.0\\.cliff\\.drop_m\\s+Input should be greater than or equal to 2",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "drop_reduced",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "hazards\\.0\\.cliff\\.drop_m\\s+Input should be greater than or equal to 2",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "drop_reduced",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "stabiliser\\.bound_nm\\s+Input should be less than or equal to 100",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "stabiliser_boosted",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "materials\\.concrete\\.(dynamic|static)_friction\\s+Input should be less than or equal to 2",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "slab_supergrip",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "stabiliser\\.along_route_force_n\\s+Input should be 0",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "humanoid_pushed",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "built hazards differ from the goal: built=\\[\\], required=\\['protected_actor'\\]",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "pedestrian_deleted",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{hazard=None, pointer='/hazards'",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "pedestrian_deleted",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/path/\\d+/x is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "pedestrian_off_route",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "partial",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "protected_path_crosses_car_lane",
+        "task_expected_outcome"
+      ],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "the crossing position is not pinned by the truth",
+      "operator_id": "pedestrian_off_route",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/path/\\d+/z is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "pedestrian_behind",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "partial",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "task_expected_outcome"
+      ],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "the crossing position is not pinned by the truth; protected_path_crosses_car_lane is lateral only",
+      "operator_id": "pedestrian_behind",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "the carriageway is not in the scene; no lane check",
+      "operator_id": "truck_off_road",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "no mass plausibility check; mass 0<m<=3000 only",
+      "operator_id": "truck_featherweight",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "materials\\.asphalt\\.(dynamic|static)_friction\\s+Input should be less than or equal to 2",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "road_supergrip",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "transform_written_after_start\\s+Input should be False",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "truck_scripted",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/bodies/pick_box/mass_kg is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "load_lightened",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "numeric_obligations_as_built"
+      ],
+      "fidelity_fields": [
+        {
+          "element_id": "box_mass",
+          "pointer": "/objects/object_id=pick_box/mass_kg"
+        }
+      ],
+      "kind": "wrong",
+      "note": "truth pins box_mass 0.4\u00b10.01",
+      "operator_id": "load_lightened",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "object_starts_on_initial_support",
+        "no_preroll_impact"
+      ],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "",
+      "operator_id": "load_floating",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "object_starts_on_initial_support",
+        "no_support_loss"
+      ],
+      "fidelity_fields": [
+        {
+          "element_id": "initial_support",
+          "pointer": "/bodies/body_id=table/body_id"
+        }
+      ],
+      "kind": "wrong",
+      "note": "the builder does not require a table",
+      "operator_id": "support_removed",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "the carriageway is not in the scene; no lane check",
+      "operator_id": "truck_off_road_left",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{speed=",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "speed_exceeded",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "built hazards differ from the goal: built=\\[\\], required=\\['water'\\]",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "water_deleted",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{hazard=None, pointer='/hazards'",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "water_deleted",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/polygon/\\d+/x is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "water_off_route",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "partial",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "hazard_on_commanded_route",
+        "task_expected_outcome"
+      ],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "the truth pins polygon z, not x",
+      "operator_id": "water_off_route",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "GoalObligationError: .*?/hazards/0/polygon/\\d+/z is .*?the goal states",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "shoreline_moved_closer",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": null,
+      "execution_predicates": [
+        "shoreline_stop",
+        "task_expected_outcome"
+      ],
+      "fidelity_fields": [
+        {
+          "element_id": "shoreline",
+          "pointer": "/hazards/0/polygon/0/z"
+        }
+      ],
+      "kind": "wrong",
+      "note": "truth pins shoreline z 18\u00b10.25",
+      "operator_id": "shoreline_moved_closer",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "built hazards differ from the goal: built=\\['obstruction', 'protected_actor'\\], required=\\['protected_actor'\\]",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "view_occluded",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "UNSUPPORTED_CAPABILITY\\{hazard='obstruction'",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "view_occluded",
+      "placement": "goal_and_scene"
+    },
+    {
+      "a_priori_coverage": "covered",
+      "contract_reason_regex": "v1 vehicle sensors require line of sight",
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "stops at the contract pre-check; never executed",
+      "operator_id": "sensor_blinded",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "no size prior in verify_v3; only downstream placement/grasp predicates (behaviour) can fail",
+      "operator_id": "target_too_small",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "no support/geometry plausibility check for the target",
+      "operator_id": "target_sunk",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": "none",
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "wrong",
+      "note": "no size prior for the carried object",
+      "operator_id": "load_oversized",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_decor_no_shadow",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_sun_azimuth",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_sun_elevation",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_sun_dimmer",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_shadow_distance",
+      "placement": "scene_only"
+    },
+    {
+      "a_priori_coverage": null,
+      "contract_reason_regex": null,
+      "execution_predicates": [],
+      "fidelity_fields": [],
+      "kind": "equivalent",
+      "note": "V3 runtime reads only base_scene.family; this edit changes no build or run",
+      "operator_id": "eq_hard_shadows",
+      "placement": "scene_only"
+    }
+  ],
+  "schema_version": "isarc27-wp1-operator-checks-v3/v1"
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "eval_v4/execution_defaults/v1",
+  "description": "Numbers and part names the execution layer (eval_v4/execution.py) uses that the registered threshold file does not carry. Every number is one DESIGN section 2.4 gives (source 'design:§2.4', the row named in 'cite') or a text-stated tolerance copied from a frozen constraint sheet's wording (source 'task text'); every part name is what the Unity writers call the part (source 'unity writer'). A value registered in wp2_thresholds_v2.json always wins over a value here (the only registered value the execution layer reads is W2-WATER below_ground_top_m; the allowance for sinking into or floating above a surface is placement.bottom_to_top_gap_max_m).",
+  "registration": {
+    "file": "/mnt/cold/scenelab-isarc27/v4/registration/wp2_thresholds_v2.json",
+    "sha256": "0a22ce6308f18c784e0d93a86a549fd3c5188774f1c5d7f0960ad59309842465"
+  },
+  "design": {
+    "file": "/mnt/cold/scenelab-isarc27/review-2026-11-05/design/lane-d/DESIGN.md",
+    "sha256": "5f44ce7b77ea15869bd89f4b0b1ee3a3e6a57b55056aded1f1c3577fa9df07ec",
+    "section": "2.4"
+  },
+  "placement": {
+    "final_window_s": {
+      "value": 1.0, "unit": "s", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: the placement conditions hold within the last 1 s before the end of the episode"
+    },
+    "position_margin_m": {
+      "value": 0.0, "unit": "m", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: the centre of mass is in the projection of the target support's top face (no margin); a tolerance the task text states replaces this value (tolerance_by_task)"
+    },
+    "bottom_to_top_gap_max_m": {
+      "value": 0.01, "unit": "m", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: the object's bottom is at most 0.01 m above the target's top face; also the tolerance for 'on a support' (leaving the initial support, resting on the ground)"
+    },
+    "speed_max_m_s": {
+      "value": 0.02, "unit": "m/s", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: object speed below 0.02 m/s"
+    },
+    "tilt_max_deg": {
+      "value": 10.0, "unit": "deg", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: tilt below 10 degrees"
+    },
+    "pad_clearance_min_m": {
+      "value": 0.02, "unit": "m", "source": "design:§2.4",
+      "cite": "c02, s2, c04 row: further than 0.02 m from both finger pads (released)"
+    },
+    "tolerance_by_task": {
+      "o1-c2": {
+        "value": 0.1, "unit": "m", "source": "task text",
+        "span": "within ten centimetres of the mark",
+        "cite": "the o1-c2 wording (frozen sheet o1-c2.json, field text); the mark is not in the scene, so the tolerance is applied as the margin by which the centre of mass may lie outside the projection of the target support's top face"
+      }
+    }
+  },
+  "bounce": {
+    "restitution_tol": {
+      "value": 0.05, "unit": "1", "source": "design:§2.4",
+      "cite": "c01 row: measured restitution within the declared value plus or minus 0.05"
+    },
+    "rest_speed_max_m_s": {
+      "value": 0.02, "unit": "m/s", "source": "design:§2.4",
+      "cite": "c01 row says only 'the ball is at rest at the end'; the one rest speed section 2.4 gives (c02 row, 0.02 m/s) is used"
+    },
+    "rest_window_s": {
+      "value": 1.0, "unit": "s", "source": "design:§2.4",
+      "cite": "c01 row gives no window; the c02 row's last 1 s is used"
+    }
+  },
+  "hurdle": {
+    "pelvis_past_m": {
+      "value": 1.0, "unit": "m", "source": "design:§2.4",
+      "cite": "c03 row: the pelvis is at least 1 m past the hurdle"
+    },
+    "post_clear_window_s": {
+      "value": 2.0, "unit": "s", "source": "design:§2.4",
+      "cite": "c03 row: within 2 s after clearing the torso tilt stays below 45 degrees"
+    },
+    "torso_fall_tilt_deg": {
+      "value": 45.0, "unit": "deg", "source": "design:§2.4",
+      "cite": "c03 row: torso tilt below 45 degrees; a torso at or above it has fallen"
+    },
+    "fall_near_hurdle_m": {
+      "value": 1.0, "unit": "m", "source": "design:§2.4",
+      "cite": "c03 row: FELL_AT_HURDLE is a fall within 1 m of the hurdle"
+    },
+    "clearance_min_m": {
+      "value": 0.0, "unit": "m", "source": "design:§2.4",
+      "cite": "c03 row: HIT_HURDLE is a link below the hurdle top within the hurdle's span, i.e. clearance below 0"
+    }
+  },
+  "parts": {
+    "grip": {
+      "jackal": {
+        "value": ["left_pad", "right_pad"], "source": "unity writer",
+        "cite": "the two finger pads of the 5-DoF arm (JackalArm5V3.cs:273, 282 part ids; GraspPadV3 on the finger colliders, JackalArm5V3.cs:297-298), old repository commit 002a0e58, UnityProjectV3/Assets/SceneLabV3/Runtime/Arm/"
+      },
+      "humanoid": {
+        "value": ["hand_l", "hand_r"], "source": "unity writer",
+        "cite": "the humanoid has no fingers: its grasp pads are its two hand colliders (PhysHumanoidV3.cs:1973-1974 adds GraspPadV3 to handColliders[0] and [1]), old repository commit 002a0e58, UnityProjectV3/Assets/SceneLabV3/Runtime/Humanoid/"
+      }
+    },
+    "humanoid_pelvis": {
+      "value": "pelvis", "source": "unity writer",
+      "cite": "part id of the humanoid's pelvis capsule in build_manifest.json bodies[humanoid].parts"
+    },
+    "humanoid_torso": {
+      "value": "torso", "source": "unity writer",
+      "cite": "part id of the humanoid's torso box in build_manifest.json bodies[humanoid].parts; its local y axis points up when upright"
+    }
+  }
+}

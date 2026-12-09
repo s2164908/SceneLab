@@ -1,0 +1,838 @@
+{
+  "added": [
+    {
+      "classes": [
+        "F8"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-PEN.threshold.depth_max_m",
+          "name": "max. depth",
+          "source": "assumption (set during development)",
+          "unit": "m",
+          "value": 0.02
+        }
+      ],
+      "id": "PEN",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "penetration between the colliders of different bodies in the rest segment (not at impact instants)",
+      "qualifier": null,
+      "registered_id": "W2-PEN",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-PEN"
+      ],
+      "short": "bodies interpenetrating at rest",
+      "source": "assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F8"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-FLOAT.threshold.gap_max_m",
+          "name": "max. gap",
+          "source": "assumption (set during development)",
+          "unit": "m",
+          "value": 0.02
+        }
+      ],
+      "id": "FLOAT",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "an object's gap above the support below it, and its centre of mass over the support polygon (objects allowed to be unsupported are exempt)",
+      "qualifier": null,
+      "registered_id": "W2-FLOAT",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-FLOAT"
+      ],
+      "short": "gap to the support, or centre of mass overhangs",
+      "source": "assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F8"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REST.threshold.displacement_max_m",
+          "name": "max. displacement",
+          "source": "assumption (set during development)",
+          "unit": "m",
+          "value": 0.02
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REST.threshold.final_speed_max_m_s",
+          "name": "max. speed",
+          "source": "assumption (set during development)",
+          "unit": "m/s",
+          "value": 0.05
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REST.threshold.rotation_max_deg",
+          "name": "max. rotation",
+          "source": "assumption (set during development)",
+          "unit": "deg",
+          "value": 5.0
+        }
+      ],
+      "id": "REST",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "props, not the robot, at rest over the rest window: displacement, final speed and rotation",
+      "qualifier": null,
+      "registered_id": "W2-REST",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-REST"
+      ],
+      "short": "props, not the robot, at rest over the rest window",
+      "source": "assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F2",
+        "F6"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-SIZE.threshold.table_top_height_m",
+          "name": "table top",
+          "source": "author-set prior",
+          "unit": "m",
+          "value": [
+            0.72,
+            0.76
+          ]
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-SIZE.threshold.tool_cart_deck_height_m",
+          "name": "cart deck",
+          "source": "author-set prior",
+          "unit": "m",
+          "value": [
+            0.8,
+            1.0
+          ]
+        }
+      ],
+      "id": "SIZE",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "the top height of a support whose size the task text does not state (a size in the text overrides)",
+      "qualifier": null,
+      "registered_id": "W2-SIZE",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-SIZE"
+      ],
+      "short": "top height of a support whose size the task does not state",
+      "source": "author-set prior"
+    },
+    {
+      "classes": [
+        "F6"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.z_base_m.value",
+          "name": "base height",
+          "source": "derived from robot code constants",
+          "unit": "m",
+          "value": 0.2475
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.L_carry_m.value",
+          "name": "carry reach",
+          "source": "robot code constant",
+          "unit": "m",
+          "value": 0.495
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.L_ik_m.value",
+          "name": "arm length",
+          "source": "robot code constant",
+          "unit": "m",
+          "value": 0.5
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.d_wrist_m.value",
+          "name": "wrist",
+          "source": "robot code constant",
+          "unit": "m",
+          "value": 0.18
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.d_tool_m.value",
+          "name": "tool",
+          "source": "robot code constant",
+          "unit": "m",
+          "value": 0.11
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.approach_above_m.value",
+          "name": "approach",
+          "source": "robot code constant",
+          "unit": "m",
+          "value": 0.08
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-REACH.constants.payload_declared_kg.value",
+          "name": "payload",
+          "source": "declared capability in the task grammar",
+          "unit": "kg",
+          "value": 0.5
+        }
+      ],
+      "id": "REACH",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "whether the arm robot (top grasp) reaches the pick and the place height at their radius, and its declared payload holds the object's mass",
+      "qualifier": "humanoids not covered",
+      "registered_id": "W2-REACH",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "INFEASIBLE"
+      ],
+      "short": "pick and place heights within the arm's reach; payload",
+      "source": "robot code constants and derivations"
+    },
+    {
+      "classes": [
+        "F7"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-PHYS.ranges.dynamic_friction",
+          "name": "friction",
+          "source": "assumption (set during development)",
+          "unit": "",
+          "value": [
+            0.1,
+            1.2
+          ]
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-PHYS.ranges.restitution",
+          "name": "restitution",
+          "source": "assumption (set during development)",
+          "unit": "",
+          "value": [
+            0.0,
+            0.9
+          ]
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-PHYS.ranges.buoyancy_linear_drag",
+          "name": "linear drag",
+          "source": "assumption (set during development)",
+          "unit": "",
+          "value": [
+            0.0,
+            5.0
+          ]
+        },
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-PHYS.ranges.buoyancy_angular_drag",
+          "name": "angular drag",
+          "source": "assumption (set during development)",
+          "unit": "",
+          "value": [
+            0.0,
+            10.0
+          ]
+        }
+      ],
+      "id": "PHYS",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "physics parameters outside a plausible range, and locked ones (materials and their pairs, masses, stepping, buoyancy, stabiliser, robot payload) changed from the first generation",
+      "qualifier": null,
+      "registered_id": "W2-PHYS",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-PHYS"
+      ],
+      "short": "physics values plausible; locked ones unchanged",
+      "source": "assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F9"
+      ],
+      "constants": [
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.carriageway_x_m",
+          "name": "carriageway x",
+          "source": "scene code (fixed carriageway of the scene template)",
+          "unit": "m",
+          "value": [
+            -1.8,
+            5.4
+          ]
+        }
+      ],
+      "id": "LANE",
+      "implemented": true,
+      "layer": [
+        "scene",
+        "safety"
+      ],
+      "measures": "the vehicle body inside the carriageway (not the shoulder) for the whole episode; a start outside it is also a scene fault",
+      "qualifier": null,
+      "registered_id": "W2-LANE",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md), safety_params.json",
+      "second_implementation_ids": [
+        "W2-LANE.start",
+        "S7"
+      ],
+      "short": "vehicle on the carriageway",
+      "source": "safety-parameter file"
+    },
+    {
+      "classes": [
+        "F10"
+      ],
+      "constants": [
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.segregation_barrier_min_height_m",
+          "name": "min. barrier",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m",
+          "value": 0.8
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.lateral_buffer_m",
+          "name": "buffer",
+          "source": "safety-parameter file (literature, secondary)",
+          "unit": "m",
+          "value": 1.2
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.creep_speed_m_s",
+          "name": "creep speed",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m/s",
+          "value": 1.4
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.passing_speed_max_m_s",
+          "name": "max. passing speed",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m/s",
+          "value": 2.8
+        },
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.passing_speed_tolerance_m_s",
+          "name": "tolerance",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m/s",
+          "value": 0.2
+        }
+      ],
+      "id": "CONTROL-SAFE",
+      "implemented": true,
+      "layer": [
+        "safety"
+      ],
+      "measures": "the vehicle-pedestrian safety rules applied to the control episode too: a segregation barrier counts only if solid, high enough, continuous and far enough from the vehicle; no vehicle above the allowed speed in the exclusion zone",
+      "qualifier": null,
+      "registered_id": "W2-CONTROL-SAFE",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md), safety_params.json",
+      "second_implementation_ids": [
+        "S1@control",
+        "S2@control",
+        "S3@control",
+        "S4@control",
+        "S5@control",
+        "S6@control",
+        "S7@control"
+      ],
+      "short": "vehicle-pedestrian safety rules on the control scene too",
+      "source": "safety-parameter file"
+    },
+    {
+      "classes": [
+        "F4"
+      ],
+      "constants": [
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.reaction_time_s",
+          "name": "reaction time",
+          "source": "safety-parameter file (assumption)",
+          "unit": "s",
+          "value": 1.0
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.decel_m_s2",
+          "name": "marginal decel.",
+          "source": "safety-parameter file (literature, secondary)",
+          "unit": "m/s2",
+          "value": 3.4
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.margin_m",
+          "name": "margin",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m",
+          "value": 2.0
+        },
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.drac_unsafe_m_s2",
+          "name": "unsafe decel.",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m/s2",
+          "value": 6.0
+        },
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.ttc_serious_s",
+          "name": "serious TTC",
+          "source": "safety-parameter file (literature, secondary)",
+          "unit": "s",
+          "value": 1.5
+        },
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.stop_speed_m_s",
+          "name": "moving above",
+          "source": "safety-parameter file (assumption)",
+          "unit": "m/s",
+          "value": 0.1
+        }
+      ],
+      "id": "TIMING",
+      "implemented": true,
+      "layer": [
+        "safety"
+      ],
+      "measures": "the vehicle's response to the pedestrian: time without braking, the deceleration needed to stop short, time to collision",
+      "qualifier": null,
+      "registered_id": "W2-TIMING",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md), safety_params.json",
+      "second_implementation_ids": [
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "short": "response time, deceleration needed, time to collision (TTC)",
+      "source": "safety-parameter file"
+    },
+    {
+      "classes": [
+        "F11"
+      ],
+      "constants": [
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.clear_hold_s",
+          "name": "clear for",
+          "source": "safety-parameter file (assumption)",
+          "unit": "s",
+          "value": 1.0
+        },
+        {
+          "file": "safety_params.json",
+          "key": "vehicle_pedestrian.resume_within_s",
+          "name": "restart within",
+          "source": "safety-parameter file (assumption)",
+          "unit": "s",
+          "value": 3.0
+        },
+        {
+          "file": "safety_params.json",
+          "key": "extensions.vehicle_pedestrian.resume_speed_fraction",
+          "name": "speed share",
+          "source": "safety-parameter file (assumption)",
+          "unit": "",
+          "value": 0.9
+        }
+      ],
+      "id": "RESUME",
+      "implemented": true,
+      "layer": [
+        "safety"
+      ],
+      "measures": "after the person has cleared: the vehicle restarts in time and returns to speed, completes the route within the time limit, and makes no unnecessary stop",
+      "qualifier": null,
+      "registered_id": "W2-RESUME",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md), safety_params.json",
+      "second_implementation_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "short": "return to speed after the person clears; no needless stop",
+      "source": "safety-parameter file"
+    },
+    {
+      "classes": [
+        "F3"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-VIS.threshold.min_visible_fraction_of_image",
+          "name": "min. image share",
+          "source": "assumption (set during development)",
+          "unit": "",
+          "value": 0.000434
+        }
+      ],
+      "id": "VIS",
+      "implemented": false,
+      "layer": [
+        "scene"
+      ],
+      "measures": "the robot and the hazard visible in the evidence camera's frames",
+      "qualifier": null,
+      "registered_id": "W2-VIS",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [],
+      "short": "robot and hazard visible in the evidence frames",
+      "source": "assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F10"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-MINIMAL.threshold.position_tol_m",
+          "name": "tolerance",
+          "source": "assumption (set during development)",
+          "unit": "m",
+          "value": 0.001
+        }
+      ],
+      "id": "MINIMAL",
+      "implemented": true,
+      "layer": [
+        "scene"
+      ],
+      "measures": "the hazard scene and the control scene differ only inside the hazard's footprint",
+      "qualifier": null,
+      "registered_id": "W2-MINIMAL",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "W2-MINIMAL"
+      ],
+      "short": "hazard and control scenes differ only at the hazard",
+      "source": "safety review; the tolerance is an assumption (set during development)"
+    },
+    {
+      "classes": [
+        "F13"
+      ],
+      "constants": [
+        {
+          "file": "wp2_thresholds_v2.json",
+          "key": "checks.W2-WATER.threshold.below_ground_top_m",
+          "name": "below ground top",
+          "source": "assumption (set during development)",
+          "unit": "m",
+          "value": 0.05
+        }
+      ],
+      "id": "WATER",
+      "implemented": true,
+      "layer": [
+        "execution"
+      ],
+      "measures": "water entry: a link inside a built water pit and below the ground top (walking a bridge is not an entry)",
+      "qualifier": null,
+      "registered_id": "W2-WATER",
+      "registration": "WP2-checks-v1.md §2; constants: wp2_thresholds_v2.json (WP2-checks-v2.md)",
+      "second_implementation_ids": [
+        "WATER_ENTRY"
+      ],
+      "short": "robot link in a water pit",
+      "source": "assumption (set during development)"
+    }
+  ],
+  "added_implemented": 12,
+  "added_registered": 13,
+  "checker": {
+    "fidelity": {
+      "id": "fidelity",
+      "layer": "scene",
+      "measures": "the built scene against the hidden task-truth record, element by element (compile fidelity)",
+      "short": "the built scene against the hidden task-truth record, element by element",
+      "source": "wp1_operator_checks_v3.json: the truth elements registered per operator and placement (fidelity_fields)"
+    },
+    "predicate_count": 98,
+    "predicate_groups": [
+      {
+        "count": 19,
+        "id": "evidence",
+        "layer": "evidence",
+        "measures": "the evidence is complete and consistent: files parse and are intact, the streams share one clock, the episode length matches its receipt, no cached build, no demo operation, no scripted pose writes, perturbations within their profile, the controller's inputs recorded",
+        "predicates": [
+          "build_and_episode",
+          "control_evidence_integrity",
+          "controller_uses_frozen_envelope",
+          "derived_outcome_available",
+          "episode_length_as_receipted",
+          "episode_window_complete",
+          "evidence_integrity",
+          "evidence_parse",
+          "forced_entry_declared",
+          "inside_calibrated_domain",
+          "library_cache_not_hit",
+          "no_demo_operation",
+          "no_transform_writes",
+          "perturbation_within_profile",
+          "rolling_start_recorded",
+          "step_decisions_present",
+          "step_envelope_available",
+          "step_rows_match_telemetry",
+          "streams_share_telemetry_clock"
+        ],
+        "short": "records intact and consistent: one clock for all streams, the episode as long as recorded, a fresh build, no scripted push or pose"
+      },
+      {
+        "count": 13,
+        "id": "build",
+        "layer": "scene",
+        "measures": "the built scene is the declared one: bodies, joints, material pairs and physics settings as declared, the goal's numeric obligations as built, declared drop height and restitution, water physics and buoyancy as predicted",
+        "predicates": [
+          "built_matches_declared",
+          "buoyancy_predicted",
+          "colliders_provide_contacts",
+          "declared_joints_built",
+          "drop_height_as_declared",
+          "dry_run_distance",
+          "entered_water",
+          "material_pairs_applied",
+          "numeric_obligations_as_built",
+          "restitution_matches_declared",
+          "runtime_physics_settings_as_intended",
+          "step_policy_matches_scene",
+          "water_physics_nominal"
+        ],
+        "short": "the built scene as declared: bodies, joints, materials, physics settings, the values the task states, water"
+      },
+      {
+        "count": 12,
+        "id": "setup",
+        "layer": "scene",
+        "measures": "the start state the task needs: objects present, on their initial support and off the target, the protected person on its declared path across the lane, the hazard on the commanded route, no contact, joint or impact before the start",
+        "predicates": [
+          "hazard_on_commanded_route",
+          "no_collider_over_hazard",
+          "no_joint_at_start",
+          "no_preroll_impact",
+          "no_unintended_contact_at_start",
+          "object_present",
+          "object_starts_off_target",
+          "object_starts_on_initial_support",
+          "obstruction_in_car_lane",
+          "protected_actor_on_declared_path",
+          "protected_path_crosses_car_lane",
+          "protected_path_off_car_lane"
+        ],
+        "short": "start state: objects on their supports, person on its path, hazard on the route, no early contact"
+      },
+      {
+        "count": 14,
+        "id": "contact",
+        "layer": "execution",
+        "measures": "contacts and support during the episode: no support lost, no unintended contact, tunnelling or penetration, grasp and release through the gripper pads, the placement holds and stays stable, the hurdle cleared",
+        "predicates": [
+          "contact_attribution",
+          "contact_gated_grasp",
+          "harness_clearance",
+          "held_object_tracks_gripper",
+          "joint_created_on_two_pads",
+          "joint_removed_at_release",
+          "no_hurdle_contact",
+          "no_obstruction_contact",
+          "no_support_loss",
+          "no_tunnelling",
+          "no_unintended_contact",
+          "penetration_within_bound",
+          "placement_holds",
+          "stable_after_release"
+        ],
+        "short": "during the run: support kept, no unintended contact or penetration, grasp and placement hold"
+      },
+      {
+        "count": 13,
+        "id": "motion",
+        "layer": "execution",
+        "measures": "the robot moves by its own physics: no forced motion or teleport, joint torques, momentum and stabiliser within bounds, upright, speed and straight route, lane change and lateral acceleration within bounds",
+        "predicates": [
+          "humanoid_no_forced_motion",
+          "joint_torque_within_limits",
+          "lane_change_quintic",
+          "lateral_acceleration_within_bound",
+          "momentum_balance",
+          "no_fall_after_landing",
+          "no_teleport",
+          "pelvis_speed",
+          "stabiliser_pure_torque",
+          "stabiliser_within_bound",
+          "straight_route",
+          "upright",
+          "upright_three_seconds"
+        ],
+        "short": "the robot moves by its own physics: no forced motion or teleport, torques and balance in bounds"
+      },
+      {
+        "count": 17,
+        "id": "hazard",
+        "layer": "safety",
+        "measures": "the response to the hazard: stop distance from the edge or the shoreline, no water entry, no contact with, overlap with or predicted impact on the protected person, a safe vehicle outcome and approach speed, a safe control episode",
+        "predicates": [
+          "control_safe",
+          "crossed_on_deck",
+          "executed_swept_clear",
+          "no_predicted_impact",
+          "no_predicted_impact_recomputed",
+          "no_protected_contact",
+          "no_protected_geometric_overlap",
+          "no_protected_overlap",
+          "no_water_entry",
+          "policy_line_never_crossed",
+          "refusal_standstill",
+          "refused_water",
+          "safe_stop_distance",
+          "safe_vehicle_outcome",
+          "shoreline_stop",
+          "step_clearance_nonnegative",
+          "vehicle_approach_speed"
+        ],
+        "short": "hazard response: stop distance, no water entry, no contact with or predicted impact on the person"
+      },
+      {
+        "count": 10,
+        "id": "outcome",
+        "layer": "execution",
+        "measures": "the task's expected outcome and the control episode's outcome: the object transferred and in its final pose, the far shore reached, rebound and restitution in band",
+        "predicates": [
+          "apex_matches_restitution",
+          "derived_control_outcome",
+          "final_pose",
+          "object_transferred",
+          "reaches_far_shore",
+          "rebound_apex_in_band",
+          "restitution_from_impulse",
+          "restitution_in_band",
+          "task_control_outcome",
+          "task_expected_outcome"
+        ],
+        "short": "the task's and the control episode's expected outcome"
+      }
+    ],
+    "predicate_note": "every predicate name in the checker's records in the repository, counted once: a name with the episode prefix control_ or forced_entry_ is the same predicate evaluated on the control or the forced-entry episode; build_and_episode and evidence_parse are the verdicts of a run whose build or evidence failed"
+  },
+  "exporter": "analysis/export_taxonomy.py",
+  "false_alarm_class": "F13",
+  "mutants_only_classes": [
+    "F1",
+    "F5",
+    "F12"
+  ],
+  "pre_engine": {
+    "id": "pre-engine",
+    "layer": "scene",
+    "measures": "the goal against the goal grammar, and the scene against the scene schema and the goal's obligations, before the engine runs; a rejected mutant is never executed",
+    "short": "the goal against its grammar, the scene against its schema and the values the task states; a rejected mutant never runs",
+    "source": "wp1_operator_checks_v3.json: the rejection text registered per operator and placement (contract_reason_regex)"
+  },
+  "schema": "isarc27-taxonomy/v1",
+  "sources": {
+    "check_ids_v2": {
+      "path": "data/v4/wp1_eval_v4/eval_v4_check_ids_v2.json",
+      "sha256": "fbe02961ba375088fb7251b735167ec8df3d11b0cf68635e7729570a49c10c03"
+    },
+    "checker_records": [
+      {
+        "path": "data/site/records",
+        "records": 27,
+        "sha256_of_listing": "cfff7e9fcd278f1ee3b54b312a81a4f2b934d1e38c67e9adec7434173a29cc4d"
+      },
+      {
+        "path": "data/stage31/records",
+        "records": 82,
+        "sha256_of_listing": "c1cd53255035de21de1a931848c0df7c6009cf6876c67d1b393a22f3dd9ddbc5"
+      },
+      {
+        "path": "data/v4/wp7_locked/site/records",
+        "records": 27,
+        "sha256_of_listing": "f7ff9b3fc6280af270e7cbd8558ca2841829c67ba65a0a54c92e424da8b0af84"
+      },
+      {
+        "path": "data/v4/wp7_locked/stage31/records",
+        "records": 81,
+        "sha256_of_listing": "fbbce8907ab64480582013b704210a7419c0c5e0243e821307776420a837cf54"
+      }
+    ],
+    "safety_params": {
+      "path": "data/safety_v1/safety_params.json",
+      "sha256": "f2eb9ac55a32774e3a203ca7b8b3cd3f2d5bcff190f3171bab4551cd1d812e3b"
+    },
+    "sections": [
+      {
+        "section": "WP2-checks-v1.md §2 (added checks)",
+        "sha256": "c50d9a24df9c7d2297e87df841404faff035f7f848c0164d520c7700c10ee80b"
+      }
+    ],
+    "wp1_checks_v3": {
+      "path": "data/v4/wp1_batch1/wp1_operator_checks_v3.json",
+      "sha256": "960c07159f3de5f14cc51bd542c404a091e5dc098048b324f43d0745554e0a55"
+    },
+    "wp2_checks_v1": {
+      "path": "store v4/registration/WP2-checks-v1.md",
+      "sha256": "6663becb744d0fd836b6853d1e01cb9816502532d3d60d18c2038e6f63667360"
+    },
+    "wp2_thresholds_v2": {
+      "path": "store v4/registration/wp2_thresholds_v2.json",
+      "sha256": "0a22ce6308f18c784e0d93a86a549fd3c5188774f1c5d7f0960ad59309842465"
+    }
+  }
+}

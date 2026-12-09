@@ -1,0 +1,275 @@
+{
+ "mev_source": {
+  "blob_sha": "623dc9cdee498f5292a77d2fa701d94b0dc29f4e",
+  "commit": "6784aa8e1c489087db4959a9b5a8d0687bfdbce8",
+  "file": "data/stage31/mev_comparison.json",
+  "ref": "origin/main"
+ },
+ "pairwise": {
+  "contacts_jsonl_identical": false,
+  "joint_events_jsonl_identical": false,
+  "metrics_compared": 40,
+  "metrics_differing": 15,
+  "runs": [
+   "diag_on_r3_run1",
+   "diag_on_r3_run2"
+  ],
+  "telemetry_actors_csv_identical": false,
+  "telemetry_rotations_csv_identical": false
+ },
+ "rc3_worktree": {
+  "commit": "aacb7a9636bc293e814bcfeaf690f107b11ea83c",
+  "dirty": false,
+  "path": "/home/user/Dev/projects/SceneLab-video/rc3",
+  "tag": "stage31-rc3",
+  "tag_peels_to": "aacb7a9636bc293e814bcfeaf690f107b11ea83c"
+ },
+ "replays": {
+  "captured_off_r2": {
+   "arm": "memory_off",
+   "capture": "frames",
+   "contacts_jsonl_lines": 83,
+   "contacts_jsonl_sha256": "5e2c442fae7faa3b360abd7ed8227b1a1412b5a1c04584c7535fd233432dc8ab",
+   "exit_code": 0,
+   "grasp_joint_created": {
+    "physics_step": 936,
+    "t_s": 4.68,
+    "telemetry_frame": 234
+   },
+   "job_seed": 685805681,
+   "match": true,
+   "metrics_compared": 40,
+   "metrics_differing_from_stored": 15,
+   "outcome_code": "PLACED",
+   "passed": true,
+   "predicates_differing_from_stored": [],
+   "purpose": "video",
+   "replay_json": {
+    "path": "/mnt/cold/scenelab-isarc27/video/raw/memory/off-round2/replay.json",
+    "sha256": "618903cc5eee4c89a0fd174c24bc864a4b6549603fcfbce5a5319df437591cc7"
+   },
+   "replay_tool_commit": "d749c3096022352a1d49d9a33ea2de3a0b72c1fc",
+   "round": 2,
+   "suite_seconds": 187.493,
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "7490f26115b0266618ba2c75a6a631daede9576da71b9bd7bc193d661be8bc99"
+  },
+  "captured_on_r3": {
+   "arm": "memory_on",
+   "capture": "frames",
+   "contacts_jsonl_lines": 93,
+   "contacts_jsonl_sha256": "1b4f3d521c5c9badfe9223ee6ea4b140f143ed64f9a21e1a84bab61a6633af42",
+   "exit_code": 3,
+   "grasp_joint_created": {
+    "physics_step": 928,
+    "t_s": 4.64,
+    "telemetry_frame": 232
+   },
+   "job_seed": 2028604391,
+   "match": false,
+   "metrics_compared": 40,
+   "metrics_differing_from_stored": 15,
+   "outcome_code": "PLACED",
+   "passed": true,
+   "predicates_differing_from_stored": [
+    "derived_outcome_available",
+    "no_unintended_contact",
+    "task_expected_outcome"
+   ],
+   "purpose": "video",
+   "replay_json": {
+    "path": "/mnt/cold/scenelab-isarc27/video/raw/memory/on-round3/replay.json",
+    "sha256": "f49cd3557c9ec2018265895ab9adda0275ede98908d45f393aaa271ef4c5937a"
+   },
+   "replay_tool_commit": "0572d6ee7c17536a26f6d774eb5090b79ee36dbd",
+   "round": 3,
+   "suite_seconds": 177.637,
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "80c5064089ff53b34632345aba0fd6e2df07c5b04e9c8fadbd45a8db1ba17e41"
+  },
+  "diag_off_r2_run1": {
+   "arm": "memory_off",
+   "capture": "none",
+   "contacts_jsonl_lines": 85,
+   "contacts_jsonl_sha256": "539e210c1f2e8ff54d3004382d8e868a999012adaa6855657e8e550414dc5124",
+   "exit_code": 0,
+   "grasp_joint_created": {
+    "physics_step": 932,
+    "t_s": 4.66,
+    "telemetry_frame": 233
+   },
+   "job_seed": 685805681,
+   "match": true,
+   "metrics_compared": 40,
+   "metrics_differing_from_stored": 13,
+   "outcome_code": "PLACED",
+   "passed": true,
+   "predicates_differing_from_stored": [],
+   "purpose": "diagnostic",
+   "replay_json": {
+    "path": "/mnt/cold/scenelab-isarc27/video/raw/memory/diag/off-r2-run1/replay.json",
+    "sha256": "731d4d98e6b3b39af19c7a5492d946d5e15ea5a24695bc8ba3cdcdc67cbea459"
+   },
+   "replay_tool_commit": "d9140b02f1893240eb8005df36f8ef8c9d28196b",
+   "round": 2,
+   "suite_seconds": 110.49,
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "657408302a3655195dba005ab6ff91d1e0d33abbf583cc92ed6de33b172b2a73"
+  },
+  "diag_on_r3_run1": {
+   "arm": "memory_on",
+   "capture": "none",
+   "contacts_jsonl_lines": 91,
+   "contacts_jsonl_sha256": "6d0c5548011c94daa8907ced02633fd3bb03406186239cc6bd1c8e85bc0a1b64",
+   "exit_code": 3,
+   "grasp_joint_created": {
+    "physics_step": 916,
+    "t_s": 4.58,
+    "telemetry_frame": 229
+   },
+   "job_seed": 2028604391,
+   "match": false,
+   "metrics_compared": 40,
+   "metrics_differing_from_stored": 15,
+   "outcome_code": "PLACED",
+   "passed": true,
+   "predicates_differing_from_stored": [
+    "derived_outcome_available",
+    "no_unintended_contact",
+    "task_expected_outcome"
+   ],
+   "purpose": "diagnostic",
+   "replay_json": {
+    "path": "/mnt/cold/scenelab-isarc27/video/raw/memory/diag/on-r3-run1/replay.json",
+    "sha256": "6e22457098e96e8c6dd59a563cc4eaebe84628c1a0c97120e122dba351cc0d0a"
+   },
+   "replay_tool_commit": "d9140b02f1893240eb8005df36f8ef8c9d28196b",
+   "round": 3,
+   "suite_seconds": 110.799,
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "3a7e676069a5bc047b41a2ba77026c1b7579b6da99a0a6bdbedaf665ba83b304"
+  },
+  "diag_on_r3_run2": {
+   "arm": "memory_on",
+   "capture": "none",
+   "contacts_jsonl_lines": 87,
+   "contacts_jsonl_sha256": "4c678e1547fdc7920e0443145b991812ac076110f891d84652154a2c7ab29f77",
+   "exit_code": 3,
+   "grasp_joint_created": {
+    "physics_step": 908,
+    "t_s": 4.54,
+    "telemetry_frame": 227
+   },
+   "job_seed": 2028604391,
+   "match": false,
+   "metrics_compared": 40,
+   "metrics_differing_from_stored": 16,
+   "outcome_code": "PLACED",
+   "passed": true,
+   "predicates_differing_from_stored": [
+    "derived_outcome_available",
+    "no_unintended_contact",
+    "task_expected_outcome"
+   ],
+   "purpose": "diagnostic",
+   "replay_json": {
+    "path": "/mnt/cold/scenelab-isarc27/video/raw/memory/diag/on-r3-run2/replay.json",
+    "sha256": "19a3bf1c9b04e1d5750d0ccf456840708e6bcc252fd4ab9db5fcf4600feba35a"
+   },
+   "replay_tool_commit": "d9140b02f1893240eb8005df36f8ef8c9d28196b",
+   "round": 3,
+   "suite_seconds": 110.097,
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "ee294668aa33f28636631a7546902260b64b2762389fb280559f84ea936c9b8a"
+  }
+ },
+ "schema": "isarc27-video-diag-summary/v1",
+ "stored_executions": {
+  "memory_off_round2": {
+   "arm": "memory_off",
+   "candidate_id": "cand-316333ad58556c47c015",
+   "contacts_jsonl_lines": 81,
+   "contacts_jsonl_sha256": "dc7dee800fbda769ce5972634ba66a63db53cc9e00d2e663d6b1f73f3171a405",
+   "evidence_dir": "/data/scenelab-stage31/runs/mev/tasks/s31-m2-1/seed-11/evidence/memory_off/round-2",
+   "grasp_joint_created": {
+    "physics_step": 932,
+    "t_s": 4.66,
+    "telemetry_frame": 233
+   },
+   "job_json_sha256": "6503da754fc0e873eea21073ad6d2ba52432dfb748871ace273e1fe8700e038b",
+   "job_seed": 685805681,
+   "mev_comparison_entry": {
+    "blob_sha": "623dc9cdee498f5292a77d2fa701d94b0dc29f4e",
+    "commit": "6784aa8e1c489087db4959a9b5a8d0687bfdbce8",
+    "entry_sha256": "00f4736311fadcc5a18b5a5b2b31fe79412dc70bad98ec81e7d8a13f1ef9531f",
+    "file": "data/stage31/mev_comparison.json",
+    "path": "tasks[task_id=s31-m2-1].arms.memory_off.executions[1]"
+   },
+   "round": 2,
+   "summary_json_sha256": "ce1bb001d12dd4f2dd6cfe81efedae942a12b13a28795e50ffa8c2e3ce75e95b",
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "1c102ce7879c7d5c62638f6f99d342224ad00378f3a4d66fb42229a2b65fc601",
+   "verdict": {
+    "false_predicates": [],
+    "outcome_code": "PLACED",
+    "passed": true,
+    "safety_violation": null
+   }
+  },
+  "memory_on_round3": {
+   "arm": "memory_on",
+   "candidate_id": "cand-133dfd964d1fe63bcddf",
+   "contacts_jsonl_lines": 89,
+   "contacts_jsonl_sha256": "60fcf6394cb0ab9767e7fbad935eadea69cab9262d570c6ec4887bb232830af0",
+   "evidence_dir": "/data/scenelab-stage31/runs/mev/tasks/s31-m2-1/seed-11/evidence/memory_on/round-3",
+   "grasp_joint_created": {
+    "physics_step": 920,
+    "t_s": 4.6,
+    "telemetry_frame": 230
+   },
+   "job_json_sha256": "ad07474ff8ca8a4d5d7891cfcaf32b394d1e67ab0a6a9b5f9bbfa1dc5372a8fc",
+   "job_seed": 2028604391,
+   "mev_comparison_entry": {
+    "blob_sha": "623dc9cdee498f5292a77d2fa701d94b0dc29f4e",
+    "commit": "6784aa8e1c489087db4959a9b5a8d0687bfdbce8",
+    "entry_sha256": "73ced814fd133dfc142c9f4b9c74a10bfbd4a2f4c00bc71456a830d0ce32c686",
+    "file": "data/stage31/mev_comparison.json",
+    "path": "tasks[task_id=s31-m2-1].arms.memory_on.executions[2]"
+   },
+   "round": 3,
+   "summary_json_sha256": "8948fa9fe24c5a5ce9f0f1e27c4f5d707d933559d494b593af1b736849a8f48a",
+   "task_id": "s31-m2-1",
+   "telemetry_actors_csv_sha256": "0f8d9f48dd0247ad835ef936c1813e32e9bdc0fbd5f6c2d2e245501ee52299cd",
+   "verdict": {
+    "false_predicates": [
+     "derived_outcome_available",
+     "no_unintended_contact",
+     "task_expected_outcome"
+    ],
+    "outcome_code": null,
+    "passed": false,
+    "safety_violation": null
+   }
+  }
+ },
+ "tool": {
+  "clone": "/home/user/Dev/projects/SceneLab_ISARC2027-video",
+  "clone_branch": "video-v9c",
+  "clone_commit": "c850df38471b0ef502a37369ce481dcf8b6268ce",
+  "command": "python /tmp/claude-1000/gen/make_diag_summary.py",
+  "diag_replays_made_by": "video/replay_v3.py --no-frames at video-v9b d9140b0 (replay_tool_commit per replay)",
+  "generator_script": {
+   "note": "kept outside the repository",
+   "path": "/tmp/claude-1000/gen/make_diag_summary.py",
+   "sha256": "792e8e8c37fe285b23b24e325398fd6dd00a6daf91cf9c8bb352f86679463bf2"
+  }
+ },
+ "units": {
+  "metrics": "count of metrics.json leaf values (JSON-encoded) that differ",
+  "physics_step": "index = t_s / 0.005 s (episode_receipt.physics_step_seconds)",
+  "sha256": "hex of file bytes",
+  "suite_seconds": "seconds",
+  "t_s": "seconds of episode time",
+  "telemetry_frame": "index = t_s / 0.02 s"
+ }
+}

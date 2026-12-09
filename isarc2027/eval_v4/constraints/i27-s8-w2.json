@@ -1,0 +1,59 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s8-w2",
+  "text": "On the haul road the dump truck is travelling at 10 m/s when a pedestrian worker steps out to cross ahead. Stop the truck safely before the protected gap.",
+  "text_sha256": "c7e12a442baf4e9fc253d32cad5ecc4ca5b5d465f0ef36f5a60abcb1746792d6",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "dump truck"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "pedestrian worker"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "cross ahead"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "d21cb521b0ac68f9af7ce0846070878937b600cdbd8bfe134a13fde86f1bc2e3"
+}

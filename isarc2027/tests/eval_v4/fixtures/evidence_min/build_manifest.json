@@ -1,0 +1,466 @@
+{
+ "adversarial_build": null,
+ "as_built": {
+  "goal_point": [
+   0.0,
+   30.0
+  ],
+  "hazards": [
+   {
+    "depth_m": 4.5,
+    "id": "water:hazard_0",
+    "kind": "water",
+    "polygon": [
+     [
+      -13,
+      21
+     ],
+     [
+      13,
+      21
+     ],
+     [
+      13,
+      27
+     ],
+     [
+      -13,
+      27
+     ]
+    ],
+    "surface_y_m": 0.0
+   },
+   {
+    "deck_bounds_max": [
+     1.3,
+     0.0,
+     27.0
+    ],
+    "deck_bounds_min": [
+     -1.3,
+     -0.1,
+     21.0
+    ],
+    "id": "bridge:hazard_1",
+    "kind": "bridge"
+   }
+  ],
+  "route_mode": "x"
+ },
+ "bodies": [
+  {
+   "articulation_links": 0,
+   "collection": "shell",
+   "collider_size_m": [
+    8.0,
+    0.1,
+    20.0
+   ],
+   "collider_type": "BoxCollider",
+   "ground_pieces": [
+    {
+     "centre_m": [
+      -6.0,
+      -0.05,
+      0.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    },
+    {
+     "centre_m": [
+      6.0,
+      -0.05,
+      0.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    }
+   ],
+   "id": "ground",
+   "initial_position": [
+    -6.0,
+    -0.05,
+    0.0
+   ],
+   "initial_root_position": [
+    -6.0,
+    -0.05,
+    0.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "ground",
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "BoxCollider",
+     "material_id": "concrete",
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "part_attributed": true,
+     "part_id": "pad",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "support"
+  },
+  {
+   "articulation_links": 0,
+   "collection": "actors",
+   "collider_type": "SphereCollider",
+   "id": "ball",
+   "initial_position": [
+    0.0,
+    1.05,
+    0.0
+   ],
+   "initial_root_position": [
+    0.0,
+    1.05,
+    0.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "ball",
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "SphereCollider",
+     "material_id": "concrete",
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "part_attributed": true,
+     "part_id": "ball",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "radius_m": 0.05,
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "dynamic_actor"
+  },
+  {
+   "articulation_links": 0,
+   "collection": "bodies",
+   "collider_type": "BoxCollider",
+   "id": "crate",
+   "initial_position": [
+    2.0,
+    0.2,
+    3.0
+   ],
+   "initial_root_position": [
+    2.0,
+    0.2,
+    3.0
+   ],
+   "initial_yaw_deg": 30.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "crate",
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "BoxCollider",
+     "material_id": "concrete",
+     "offset_m": [
+      0.1,
+      0.0,
+      0.0
+     ],
+     "part_attributed": true,
+     "part_id": "top",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "rotation_xyzw": [
+      0.0,
+      0.13052619222005157,
+      0.0,
+      0.9914448613738104
+     ],
+     "size_m": [
+      0.5,
+      0.4,
+      0.3
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "dynamic"
+  },
+  {
+   "articulation_links": 0,
+   "collection": "bodies",
+   "collider_axis": "x",
+   "collider_length_m": 2.0,
+   "collider_radius_m": 0.06,
+   "collider_type": "CapsuleCollider",
+   "id": "pipe",
+   "initial_position": [
+    0.0,
+    0.06,
+    2.0
+   ],
+   "initial_root_position": [
+    0.0,
+    0.06,
+    2.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "pipe",
+     "axis": 1,
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "CapsuleCollider",
+     "height_m": 2.0,
+     "material_id": "concrete",
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "part_attributed": true,
+     "part_id": "pipe",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "radius_m": 0.06,
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "static"
+  },
+  {
+   "articulation_links": 0,
+   "collection": "hazards",
+   "id": "hazard_0",
+   "initial_position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "initial_root_position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "water"
+  },
+  {
+   "articulation_links": 0,
+   "collection": "hazards",
+   "collider_type": "BoxCollider",
+   "id": "hazard_1",
+   "initial_position": [
+    0.0,
+    -0.05,
+    24.0
+   ],
+   "initial_root_position": [
+    0.0,
+    -0.05,
+    24.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "",
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "BoxCollider",
+     "material_id": "concrete",
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "part_attributed": false,
+     "part_id": "bridge:hazard_1",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "size_m": [
+      2.6,
+      0.1,
+      6.0
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "bridge"
+  }
+ ],
+ "builder_version": "3.1.0",
+ "capability": 1,
+ "control_as_built": {
+  "hazards": []
+ },
+ "control_bodies": [
+  {
+   "articulation_links": 0,
+   "collection": "shell",
+   "collider_size_m": [
+    8.0,
+    0.1,
+    20.0
+   ],
+   "collider_type": "BoxCollider",
+   "ground_pieces": [
+    {
+     "centre_m": [
+      -6.0,
+      -0.05,
+      0.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    },
+    {
+     "centre_m": [
+      6.0,
+      -0.05,
+      0.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    }
+   ],
+   "id": "ground",
+   "initial_position": [
+    -6.0,
+    -0.05,
+    0.0
+   ],
+   "initial_root_position": [
+    -6.0,
+    -0.05,
+    0.0
+   ],
+   "initial_yaw_deg": 0.0,
+   "mass_kg": 1.0,
+   "parts": [
+    {
+     "actor_id": "ground",
+     "collider_index": 0,
+     "collider_path": ".",
+     "collider_type": "BoxCollider",
+     "material_id": "concrete",
+     "offset_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "part_attributed": true,
+     "part_id": "pad",
+     "physic_material": {
+      "bounciness": 0.0
+     },
+     "provides_contacts": true,
+     "rotation_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "size_m": [
+      8.0,
+      0.1,
+      20.0
+     ]
+    }
+   ],
+   "placeholder": false,
+   "provides_contacts": true,
+   "role": "support"
+  }
+ ],
+ "fixed_step_s": 0.02,
+ "forced_entry_bodies": [],
+ "joints": [],
+ "materials": {
+  "materials": []
+ },
+ "physics_step_s": 0.005,
+ "scene_id": "fx_scene",
+ "schema_version": "stage31-build-manifest/v1",
+ "task_id": "fx-c1",
+ "visual_only": {
+  "bodies": 0,
+  "colliders": 0,
+  "objects": 3
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s2-w6",
+  "text": "Laydown area task for the Jackal arm: grasp the 0.4 kg oil can resting on the material table and set it down on top of the tool cart's counter.",
+  "text_sha256": "7441dc004ed040c3c99aa435399de61e857a7b038f78967f684c8f41516c82bd",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "counter",
+        "tool_cart_counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal arm"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "oil can"
+    },
+    {
+      "id": "pick_object.mass",
+      "kind": "mass",
+      "subject": "pick_object",
+      "value": 0.4,
+      "tol": 0.05,
+      "unit": "kg",
+      "source": "text",
+      "span": "0.4 kg"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "material table"
+    },
+    {
+      "id": "source_support.top_height",
+      "kind": "size",
+      "subject": "source_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "tool cart's counter"
+    },
+    {
+      "id": "target_support.top_height",
+      "kind": "size",
+      "subject": "target_support",
+      "range": [
+        0.8,
+        1.0
+      ],
+      "unit": "m",
+      "source": "default:tool_cart_deck"
+    }
+  ],
+  "locked_physics": [
+    "pick_object.mass"
+  ],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (derive tool c273535), 2026-11-19",
+  "reviewed_by": "Lane H (independent review of text, text_sha256 and spans, r1), 2026-11-19; review file lane-h/reviews/WP17-v1.3-excerpt/CHECK-wp17s2-H-excerpt.md (sha256 7f1565825d414dd1b3ecbe2dd40c6d728b8ed55bcfb726b51de113132fdc74a9); Lane E (independent review of the derivation part, r1), 2026-11-19; review file v4/lane-e-checks/R308-wp17s2-sheets-derivation-E.md (sha256 02fe7c425955665fc70cc8bec8de77c499bebc3789e17acba026667e1c6ef202)",
+  "frozen_sha256": "10fc0f65c2966931adff118d38323f4ba73e0bb36306bbd6dfc082b7d536ce5d"
+}

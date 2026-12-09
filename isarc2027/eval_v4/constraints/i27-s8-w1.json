@@ -1,0 +1,59 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s8-w1",
+  "text": "Drive the site truck at 10 m/s along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap.",
+  "text_sha256": "6c94c432b58f0c6091312a2c20ddafd53dd0afae6fa3b02d422e81498fe8310b",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "site truck"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "pedestrian worker"
+    },
+    {
+      "id": "pedestrian.distance",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "range": [
+        0,
+        1000
+      ],
+      "unit": "m",
+      "measure": "along_route",
+      "source": "text",
+      "span": "crosses ahead"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "69de575154fba7ab9f9cee1c2ff8f7e7b06cc5e485622b82a5c0c712dbdc8d68"
+}

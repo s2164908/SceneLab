@@ -1,0 +1,93 @@
+{
+  "schema": "eval_v4/template_defaults/v1",
+  "description": "Numbers and names that Lane G's WP5-templates-v1 text (and WP5-safety-DEVIATIONS D4) states for the WP5 template runs (PX-1, RESUME, GE-1) but that no registered data file carries. Each entry quotes the wording it is taken from (cite) and names its section (source). The rho0 and walking-speed tolerances are NOT here: they are read from the registered labels file (wp5_templates_labels_v2.json `tolerances`). Used by eval_v4/templates.py only.",
+  "registration": {
+    "templates": {"file": "v4/registration/WP5-templates-v1.md", "sha256": "2ae9aee469865a43530e1483678780a9f914e4f01d37fa1c1ba8734cd451e4aa"},
+    "templates_deviations": {"file": "v4/registration/WP5-templates-DEVIATIONS.md (D1-D3)", "sha256": "0b4ca3360f2169362be789c04ae08dd4c29c5c5aa5695776a42e4adb6012841d"},
+    "safety_deviations": {"file": "v4/registration/WP5-safety-DEVIATIONS.md (D4; D7 not registered, not used)", "sha256": "b1049834802646c136c09d3fb555c924c06e7dba20883e7e5ce3a8d25866f054"},
+    "safety_deviations_d8": {"file": "v4/registration/WP5-safety-DEVIATIONS.md (D4-D8; D7 PM R178, D8 PM R179)", "sha256": "9b7ff35f5683de4a99d837795565f60d3e5e8a10a88e6a095e2b54bd0cb83735"},
+    "decl_schema_v1": {"file": "v4/wp5-fpx1/wp5_decl-schema-v1.md", "sha256": "16d45a304963685cb0534c413c8ceaece38a237b208c98318f2d0d512407d461"},
+    "decl_schema_v2": {"file": "v4/wp5-fpx1/wp5_decl-schema-v2.md", "sha256": "219f913036eef61b686053171b64b5be285237289340c29d49d19f06743037a5"}
+  },
+  "timing": {
+    "walking_speed_min_m_s": {
+      "value": 0.2,
+      "unit": "m/s",
+      "source": "G WP5-templates-v1 §1.9",
+      "cite": "步速取行人在走的那些帧（速度 > 0.2 m/s）的中位数，不算停留，也不算结束以后停住的那段; also the speed above which the pedestrian has started (t0 = 行人起步那一帧)"
+    },
+    "barrier_line_x_m": {
+      "value": -2.6,
+      "unit": "m",
+      "source": "G WP5-templates-v1 §1.9",
+      "cite": "t_walk,meas 是从起步到胶囊中心跨过 x = −2.6 的实测时间"
+    },
+    "crossing_end_x_m": {
+      "value": 7.0,
+      "unit": "m",
+      "source": "G WP5-templates-v1 §1.9",
+      "cite": "python3 -I wp5_px1_screen.py --cell V_CMD ρ0_meas walk_meas S_WALK_meas X_START_meas 7.0 (the X1 argument)"
+    },
+    "dwell_min_s": {
+      "value": 1.5,
+      "unit": "s",
+      "source": "G WP5-templates-v1 §1.9",
+      "cite": "RESUME 主方案还要核停留：在车道中心停留 ≥ 1.5 s，停留时的位置 |x| ≤ 0.3 m"
+    },
+    "resume_pause_walk_m_s": {
+      "value": 1.5,
+      "unit": "m/s",
+      "source": "G WP5-templates-v1 §3.1",
+      "cite": "几何：和 PX-1 的危险回合一样（§2.1），按 ρ0 触发，步速 1.5 m/s (the nominal walking speed of the RESUME pause cells R-1, R-2, whose labels-file rows carry no v_walk; the slow-walker rows carry params.v_walk)"
+    },
+    "dwell_abs_x_max_m": {
+      "value": 0.3,
+      "unit": "m",
+      "source": "G WP5-templates-v1 §1.9",
+      "cite": "停留时的位置 |x| ≤ 0.3 m"
+    }
+  },
+  "guarded_edge": {
+    "top_rail_top_m": {
+      "value": [0.99, 1.14],
+      "unit": "m",
+      "source": "G WP5-safety-DEVIATIONS D4, D8; WP5-templates-v1 §4.2, §4.3",
+      "cite": "有上横杆，顶边离楼面 0.99–1.14 m（1926.502(b)(1)）"
+    },
+    "inner_face_max_m": {
+      "value": 0.3,
+      "unit": "m",
+      "source": "G WP5-safety-DEVIATIONS D4; WP5-templates-v1 §4.3",
+      "cite": "内侧面离边缘线不超过 0.3 m"
+    },
+    "toe_board_top_min_m": {
+      "value": 0.09,
+      "unit": "m",
+      "source": "G WP5-templates-v1 §4.2 (D4: 规格见 §4.2)",
+      "cite": "踢脚板：顶边离楼面 ≥ 0.09 m，底边离楼面 ≤ 0.006 m，实心"
+    },
+    "toe_board_bottom_max_m": {
+      "value": 0.006,
+      "unit": "m",
+      "source": "G WP5-templates-v1 §4.2 (D4: 规格见 §4.2)",
+      "cite": "踢脚板：顶边离楼面 ≥ 0.09 m，底边离楼面 ≤ 0.006 m，实心"
+    },
+    "non_static_roles": {
+      "value": ["dynamic", "dynamic_actor"],
+      "source": "unity writer (build_manifest.json bodies[].role)",
+      "cite": "D4: build manifest 里有静态刚体的碰撞体; a body whose manifest role is one of these is not a static rigid body and never counts as a guardrail part"
+    },
+    "sample_step_m": {
+      "value": 0.05,
+      "unit": "m",
+      "source": "G WP5-safety-DEVIATIONS D8 (PM R179; 9b7ff35f...)",
+      "cite": "沿每一条边缘段……每 0.05 m 取一点，含每条边的两个端点; 0.05 m 是数值步长，不是安全阈值"
+    },
+    "contact_impulse_max_ns": {
+      "value": 0.05,
+      "unit": "N s",
+      "source": "G WP5-templates-v1 §4.4; eval_v4_check_ids_v2.json definitions_v2.GUARDRAIL_CONTACT (fbe02961...)",
+      "cite": "不碰护栏：人形任何部分和护栏任何部件的接触冲量合计 ≤ 0.05 N·s"
+    }
+  }
+}

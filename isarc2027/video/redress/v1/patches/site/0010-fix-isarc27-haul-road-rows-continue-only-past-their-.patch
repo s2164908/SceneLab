@@ -1,0 +1,60 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 15:30:02 +1100
+Subject: [PATCH] fix(isarc27): haul-road rows continue only past their far end
+ and stay 12 m clear of the demo camera (PM R44) (Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../SceneLabV3/Editor/Build/RedressSiteV3.cs      | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+index 4cc5ce3e8a49266f84ec57df7a12c2768007dcaf..023876fbde53098193343cdd308d5eb14d4bbb24 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+@@ -363,9 +363,10 @@ namespace SceneLab.V3.Editor.Build
+             keepOut.Add(new Bounds(new Vector3(start.x, 1f, zMid),
+                 new Vector3(CarControllerV3.HalfWidthM * 2f + 2f * PropClearanceM, 4f, length)));
+             int added = 0;
++            FollowCamera camera = FollowCameraOf(car, route);
+             foreach (string kind in new[] { "barrier", "fence" })
+             {
+-                added += ContinueRow(dressing, road.transform, kind, layout, ground, keepOut);
++                added += ContinueRow(dressing, road.transform, kind, layout, ground, keepOut, camera);
+             }
+             Note(group, string.Format(
+                 CultureInfo.InvariantCulture,
+@@ -386,8 +387,12 @@ namespace SceneLab.V3.Editor.Build
+             slab.GetComponent<Renderer>().sharedMaterial = SiteDressingV3.Tiled(texture, SiteDressingV3.Floor(slab.transform.lossyScale));
+         }
+ 
+-        // Copies of a row's own panels (deco:<kind>:*) at the row's spacing beyond its ends, out to the road's ends.
+-        private static int ContinueRow(Transform dressing, Transform parent, string kind, StreetLayout layout, Rect ground, List<Bounds> keepOut)
++        // Copies of a row's own panels (deco:<kind>:*) at the row's spacing beyond its far end, out to the road's end, clear
++        // of the corridors and at least CameraMinDistanceM from the following camera (PM R44). Only beyond the far end:
++        // the near end is where the camera starts, and every actor is nearer the camera than the far end, so a copy
++        // there cannot stand between the camera and an actor.
++        private static int ContinueRow(Transform dressing, Transform parent, string kind, StreetLayout layout, Rect ground, List<Bounds> keepOut,
++            FollowCamera camera)
+         {
+             var row = new List<Transform>();
+             foreach (Transform child in dressing)
+@@ -408,7 +413,7 @@ namespace SceneLab.V3.Editor.Build
+                 return 0;
+             }
+             int added = 0;
+-            foreach ((Transform template, float sign) in new[] { (row[0], -1f), (row[row.Count - 1], 1f) })
++            foreach ((Transform template, float sign) in new[] { (row[row.Count - 1], 1f) })
+             {
+                 for (int step = 1; step < 100; step++)
+                 {
+@@ -428,7 +433,7 @@ namespace SceneLab.V3.Editor.Build
+                     }
+                     Strip(copy, null);
+                     Bounds bounds = RendererBounds(copy);
+-                    if (keepOut.Exists(other => other.Intersects(bounds)))
++                    if (keepOut.Exists(other => other.Intersects(bounds)) || camera.Distance(bounds) < CameraMinDistanceM)
+                     {
+                         Object.DestroyImmediate(copy);
+                         continue;

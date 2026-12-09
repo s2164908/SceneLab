@@ -1,0 +1,118 @@
+{
+ "header": {
+  "branch": {
+   "site": "isarc27/v4-frozen-wp17s2"
+  },
+  "counts": {
+   "counted_runs": 21,
+   "errored_attempts": 0,
+   "hook_ended_runs": 19,
+   "hook_not_judged": 0,
+   "hook_not_run": 2,
+   "per_family": {
+    "s2": {
+     "counted": 21,
+     "errored": 0,
+     "hook": {
+      "judged": 19,
+      "not_judged": 0,
+      "not_run": 2
+     },
+     "hook_ended": 19
+    }
+   }
+  },
+  "eval_v4": {
+   "commit": "3e05b01e97a7b90e585081414df4a25e1db26d6b",
+   "tag": "eval-v4-v1.2",
+   "tag_object": "136503f53295547d96eaf15e9e5fe1b1fd16f2a6"
+  },
+  "exporter": {
+   "checkout_head": "9945ec4e9e6b1095854aab61ab4908ea3c2368dd",
+   "commit": "f47918e252e42bd16c8b04b9a50c4fa56fb4f6c8",
+   "sha256": "34150c7288b819394353c751e9b025c9cf962e4ad18e4b85af81aa4b202853b0"
+  },
+  "head": {
+   "site": "9208dc00bc832e1847b050c18a6958d16ca2dd89"
+  },
+  "models_lock_sha256": {
+   "site": "b36653b7e59096c2c9b5140aab8885920552ae5a442f24760d31bc2d66a92915"
+  },
+  "notes": [
+   "selected_execution: exec_index is the position in the record's executions list, from 0 (the evidence directory execution-<i>; the replay is last and has the purpose replay). role selected: the record has a selection and exec_index is selection.execution_index. Without a selection, the last execution with the purpose hazard is read: role final, or role gen0 when that is execution 0 (D9). A run the feasibility hook ended has no execution: when its evidence-launch marker exists it reads as role gen0, exec_index 0 (the evidence launch is generation 0); without a marker (evidence-launch.missing.json) or with no execution at all (for example MODEL_REFUSAL at compile) it is null. Errored rows are read the same way from their own record, when there is one.",
+   "cost_usd is the sum of usd over the evidence/pipeline/calls.jsonl of every run directory of the attempt: one per id in the driver's run_ids (the tries that failed on the infrastructure and were retried included), a renamed directory where the attempt's was renamed; 0.0 when there is no calls file. The run record's cost.usd is not used (the WP6 rule). The rows' cost_usd, the smoke runs and the renamed interrupted directories add up to the WP17 s2 actual spend over its raw directories, site/raw, smoke/site/raw (the exporter refuses otherwise).",
+   "infra_retries = in-run InfraPolicy retries (record.retries) plus ledger-level retries (normally 0). The in-run retries are the infrastructure failures the run's loop retried inside the run: the record lists them, and a third failure ends the run with the record status attention, so an escalation after 3 failed tries is 2. The ledger-level retries are the infra_failed ledger rows that a later try's row followed (a new run id per try, listed in run_ids); they exist only when the evaluator itself raised. It is a count of retries performed, not of failed tries. The exporter recomputes it from the record, the ledger and the run_ids and refuses on a mismatch with the driver's log. infra_retries counts only retries of failures that InfraPolicy classifies as infrastructure failures (in-run record.retries plus ledger infra_failed retries); the evidence launch's own tries (scripts/v4_wp6_evidence_launch.py, up to 3; a scene that fails to build is a returned functional failure, which InfraPolicy is not asked about) are not in it — see evidence-launch.missing.json.",
+   "INFEASIBLE_FOR_ROBOT is a run-level result, not an eval_v4 verdict (it is the feasibility hook's verdict on the Jackal arm's reach).",
+   "Template switch --real-table-heights (kwarg real_heights), commits: site 911caa56c59c1f3cea82f39d0293b7456328ad0d; follow-up fixes: site a546bf34bf7ca7e495f5148be70949bf1f8d113b, 1e24c6023f5f5c155000dccbd9abc12da84611fe. Feasibility hook src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook, commits: site 23006fefccfdece6a96b6df5ff1be4b09b6a0bc4; an evidence-launch marker's hook.source is that source followed by @ and the first 12 hex characters of the head of the same experiment.",
+   "hook_judged (D2), from the hook's sidecar only: true when it judged, false when it could not read the scene (the run went on and counted normally), null when there is no sidecar (a run that ended before the hook, an attempt that did not reach it). beyond_l_carry is the sidecar's {pick, place} when hook_judged is true, else null. The three margins come from the sidecar and are null when hook_judged is not true and on a side beyond L_carry; worst_margin_m is null iff a side is beyond L_carry.",
+   "old_run_id, old_record_sha256 and old_supersedes are null in every row and old_record_source is null: the WP17 s2 cells have no v1 run, so no old record is read.",
+   "attempt is the driver's number 1 to 3. Smoke attempts and interrupted units are not exported (D3, D4). Every attempt row of the driver's log lists run_ids, every runner try of the unit oldest first, and its run_id is the last try's. An errored attempt that left no ledger attempt row shares its run_id with the next attempt (D4): its run directory was renamed <run_id>.errored-<n>-<time> and kept, and evidence_dir points there. Of rows that share a run_id every row but the last has a renamed directory (the export is refused otherwise). evidence_dir is null only when the last try's directory never existed. Rows that share a run_id have different evidence_dir values, and at most one is not errored: the counted row.",
+   "counts: counted_runs and errored_attempts count rows; hook_ended_runs counts counted rows whose result is INFEASIBLE_FOR_ROBOT; per_family has the one family s2, with counted, errored and hook_ended. per_family.s2.hook {judged, not_judged, not_run} counts ALL its rows, counted and errored (an errored attempt carries hook_judged too): the rows whose hook_judged is true, false and null, which add up to the family's row count. hook_not_judged and hook_not_run equal s2's not_judged and not_run. The batch has 21 cells: 7 wording units s2/W4 to s2/W10, seeds 11, 22, 33. A cell with 3 errored attempts and no counted run has no valid run and is in none of the counted counts.",
+   "WP17 s2: the runs ran on the WP6 site runtime: registration.reference_checkout is the WP6 site counted checkout 1fd389667482594e9f39b609675918701724d657, and run_info lists every commit since it (commits_since_wp6_checkout); the driver writes no run_info when one of them touches the runtime. registration.files are the pinned registration files (each equal to its pin at export time; the task set is hashed, never read), registration.deviations the deviations file at export time. The deviation ids in parentheses in these notes (D2, D3, D4, D9) are entries of WP6-rerun-DEVIATIONS.md, whose rules for errored attempts, retries and stops this batch follows (PM R306); registration.deviation_entries (D3, D4) are entries of WP17-wordings-DEVIATIONS.md.",
+   "s2/W4/11 s31-cd57da99b2bfcd3ae7c1：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W5/11 s31-4544762aa430b5e61852：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W5/22 s31-bfbd017fece6f50afd18：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W5/33 s31-6a0abedaecb35b555d2d：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W6/22 s31-c03aee4056db7bfbf6c7：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W6/33 s31-90eca6d1ac541f2d56a1：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W8/22 s31-953de37b43ea99db928f：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W8/33 s31-84eca75b39a09442dbed：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W9/11 s31-d5632027d7c011cb7cb8：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W9/22 s31-bd0f5ebae399ff75d253：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W10/11 s31-474908dd76f0a6469a17：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W10/22 s31-2a9c20b308558b0bc5a5：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "s2/W10/33 s31-6343ec90db2bec80bb72：证据 launch 试了 3 次，都在场景构建时失败（构建器只认 counter，候选把台面改了名），没有证据。",
+   "花费：21 行 cost_usd 合计 US$0.376916；冒烟 1 格（c02/W4/11，s31-4e60411d174606cbc838，不导出）US$0.012892；DONE.site.counted 的 spend 是 driver 记的累计值，含冒烟：0.376916 + 0.012892 = 0.389808，和 calls.jsonl 合计、守卫 settle 合计一致。",
+   "13 格没有证据的原因说明：wp17-s2/no-evidence-13-note-C.md（sha256 09618706bff768f2e0988b60d87e65548d716f85c5b0acec84a464117fb4ee13）；按 WP17 D4 已登记的做法写，不另补偏离（PM R315）。"
+  ],
+  "old_record_source": null,
+  "physics_lock": true,
+  "registration": {
+   "deviation_entries": [
+    "D3",
+    "D4"
+   ],
+   "deviations": {
+    "file": "WP17-wordings-DEVIATIONS.md",
+    "sha256": "61359169c5486b8303f66c57d2b04c1e403fc2837d2a4fc9d5057b4ba456d62f"
+   },
+   "feasibility_hook": {
+    "commit": "23006fefccfdece6a96b6df5ff1be4b09b6a0bc4",
+    "flag": "--feasibility-hook",
+    "source": "src/scenelab/stage31/feasibility_v4.py:capability2_reach_hook"
+   },
+   "files": [
+    {
+     "file": "WP17-wordings-v2/site-wp17-v2.json",
+     "sha256": "0e3c83dd69579a4f8ceaedc0c5978805d168d54a4251513a40882085d8810560"
+    },
+    {
+     "file": "WP17-wordings-v2/WP17-wordings-v2.md",
+     "sha256": "6f1599e153459bb37011684702c3bba918ac5e5817d8004c6d4528a526606078"
+    },
+    {
+     "file": "WP17-wordings-v1/WP17-wordings-v1.md",
+     "sha256": "d9949d4b55c9967a0b3dc17fb018a7a9b765c0469a05af5309ef52f4d80e3f84"
+    }
+   ],
+   "reference_checkout": "1fd389667482594e9f39b609675918701724d657",
+   "template_switch": {
+    "commit": "911caa56c59c1f3cea82f39d0293b7456328ad0d",
+    "flag": "--real-table-heights",
+    "follow_up_commits": [
+     "a546bf34bf7ca7e495f5148be70949bf1f8d113b",
+     "1e24c6023f5f5c155000dccbd9abc12da84611fe"
+    ],
+    "kwarg": "real_heights"
+   }
+  },
+  "runtime_lock_sha256": {
+   "site": "a69a42c47b9e5c5e3e3293cf9d4a362c4ec8a99d47b42df2e092bb07e48e553d"
+  },
+  "schema_version": "isarc27-v4-wp17s2-runs/v1",
+  "unity_project_clean": {
+   "site": true
+  }
+ },
+ "schema": "isarc27-v4-wp17s2-import-header/v1"
+}

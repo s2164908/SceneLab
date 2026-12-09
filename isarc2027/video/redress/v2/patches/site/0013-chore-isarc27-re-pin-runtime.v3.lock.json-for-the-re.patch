@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 18:45:38 +1100
+Subject: [PATCH] chore(isarc27): re-pin runtime.v3.lock.json for the redress
+ site template (8ef0cfa3, shader cache cbb9cf47)
+
+Written by scripts/write_runtime_v3_lock.py --write --gate RC0 after EditMode 306/306 on this tree; --check passes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ config/runtime.v3.lock.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/config/runtime.v3.lock.json b/config/runtime.v3.lock.json
+index b93cac56a7c2e676f52b6074baa96936af80981a..64f008a86a970e8f62555b553de0347411890805 100644
+--- a/config/runtime.v3.lock.json
++++ b/config/runtime.v3.lock.json
+@@ -14,18 +14,18 @@
+   "schema_version": "1.0",
+   "shader_caches": [
+     {
+-      "cache_sha256": "8572c52ef08af42148200562fb15735b625b59685251ed41ab7f5763b064dcc0",
++      "cache_sha256": "cbb9cf47622e3d5803cce87cd1712a56798e019cb1bbb0f708f3cc74081401c8",
+       "key": {
+         "catalogue_sha256": "03d92eb3025abbbf6177ca49cc08ca1f800278ad67258bdd8017370bab79da5f",
+         "graphics_api": "Vulkan",
+-        "template_sha256": "ebbb482e66459ed1412f76106280fdb0524188527ee09568dd84ca0c4c4eb86b",
++        "template_sha256": "8ef0cfa333d691ce41f8c5f401f288c0619e9ed5bb9959ea20e8be59de72d45d",
+         "unity_version": "6000.3.25f1"
+       },
+-      "key_id": "1855fbe1ce05c29a5147dedddf86499a"
++      "key_id": "cf551957bfdfe7014dcfaf0c1233a0a0"
+     }
+   ],
+   "template_dir": "UnityProjectV3",
+-  "template_sha256": "ebbb482e66459ed1412f76106280fdb0524188527ee09568dd84ca0c4c4eb86b",
++  "template_sha256": "8ef0cfa333d691ce41f8c5f401f288c0619e9ed5bb9959ea20e8be59de72d45d",
+   "test_framework_version": "1.6.0",
+   "urp_version": "17.3.0",
+   "warm_library_snapshots": []

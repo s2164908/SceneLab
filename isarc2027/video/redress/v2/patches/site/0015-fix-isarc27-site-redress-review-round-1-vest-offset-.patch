@@ -1,0 +1,309 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 19:31:56 +1100
+Subject: [PATCH] fix(isarc27): site redress review round 1: vest offset in
+ world units with a per-vertex test, hat centre on the avatar's axes,
+ shoulders on the ground, haul-road refusals and follow-subject rule (Task
+ 19a)
+
+- I3: each vest vertex is pushed VestOffsetM out in world units (the normal through its dominant bone's skinning
+  matrix, not / lossyScale.y); Gear_IsWornByEveryProtectedWorker_OutsideTheBody skins body and vest and asserts every
+  vest vertex 12 +- 4 mm out along the body normal at the build pose and at four phases of the crossing worker's walk.
+- M6: the hard hat's centre is the head's midpoint along the avatar's own right and forward axes.
+- M7: the haul-road shoulders are clamped to the ground (as the street's sidewalks), and the test checks it.
+- M8 / I4: the haul road's refusals carry the L4 refusal tag; the barrier and fence rows are continued only when the
+  demo camera follows the truck (FindSubject's rule), else a refusal note.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../SceneLabV3/Editor/Build/RedressSiteV3.cs  | 67 ++++++++++----
+ .../Tests/EditMode/RedressSiteV3Tests.cs      | 90 ++++++++++++++++++-
+ 2 files changed, 139 insertions(+), 18 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+index 023876fbde53098193343cdd308d5eb14d4bbb24..104a435103ac14c3cb236c9e05d56d334d34b1b6 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSiteV3.cs
+@@ -1,7 +1,8 @@
+ // Display-only redress layer v1 (Task 19a), the site-shell items (site branch only; RedressV3.ApplySite):
+ //   L3  the protected worker's hard hat and hi-vis vest re-made for the A02 avatar: the hat on the head bone,
+-//       sized from the avatar's head; the vest a skinned shell of the avatar's own torso pushed 12 mm out, with
+-//       two reflective bands, so it moves with the body and is never swallowed by it. The old primitive gear
++//       sized from the avatar's head; the vest a skinned shell of the avatar's own torso pushed 12 mm out (in world
++//       units: each vertex's offset is converted through its dominant bone's skinning matrix), with two reflective
++//       bands, so it moves with the body and is never swallowed by it. The old primitive gear
+ //       (sized for the link boxes, hidden inside the capsule) is switched off.
+ //   L4  the haul road (site_road_v1): the gravel road laid along the truck's own lane (one lane where there is a
+ //       pedestrian, as for the street), 10 m beyond both ends of the route, gravel shoulders that hold
+@@ -129,7 +130,9 @@ namespace SceneLab.V3.Editor.Build
+             float top = Max(headRegion, Vector3.up);
+             float width = Max(headRegion, right) - Min(headRegion, right);
+             float depth = Max(headRegion, forward) - Min(headRegion, forward);
+-            var centre = new Vector3(Mid(headRegion, Vector3.right), 0f, Mid(headRegion, Vector3.forward));
++            // The head's centre along the avatar's own right and forward axes (the axes the width and depth are measured
++            // on; both horizontal for an upright avatar), back in world x and z.
++            Vector3 centre = right * Mid(headRegion, right) + forward * Mid(headRegion, forward);
+             var hat = new GameObject(Prefix + "gear:hard-hat");
+             hat.transform.SetParent(group, false);
+             hat.transform.SetPositionAndRotation(new Vector3(centre.x, top, centre.z), avatar.transform.rotation);
+@@ -186,13 +189,18 @@ namespace SceneLab.V3.Editor.Build
+ 
+         private static readonly string[] TorsoBones = { "Spine", "Chest", "UpperChest", "Left_Shoulder", "Right_Shoulder" };
+ 
+-        public static Mesh VestMesh(GameObject avatar, SkinnedMeshRenderer body)
++        public static Mesh VestMesh(GameObject avatar, SkinnedMeshRenderer body) => VestMesh(avatar, body, out _);
++
++        /// <summary>The vest shell; `sourceVertex[k]` is the body vertex vest vertex k was pushed out from.</summary>
++        public static Mesh VestMesh(GameObject avatar, SkinnedMeshRenderer body, out int[] sourceVertex)
+         {
++            sourceVertex = new int[0];
+             Mesh source = body.sharedMesh;
+             Vector3[] positions = source.vertices;
+             Vector3[] normals = source.normals;
+             BoneWeight[] weights = source.boneWeights;
+             int[] triangles = source.triangles;
++            Matrix4x4[] bindposes = source.bindposes;
+             var torso = new HashSet<int>();
+             for (int index = 0; index < body.bones.Length; index++)
+             {
+@@ -201,7 +209,7 @@ namespace SceneLab.V3.Editor.Build
+                     torso.Add(index);
+                 }
+             }
+-            bool InTorso(int vertex)
++            int Dominant(int vertex)
+             {
+                 BoneWeight w = weights[vertex];
+                 int dominant = w.boneIndex0;
+@@ -209,7 +217,21 @@ namespace SceneLab.V3.Editor.Build
+                 if (w.weight1 > best) { best = w.weight1; dominant = w.boneIndex1; }
+                 if (w.weight2 > best) { best = w.weight2; dominant = w.boneIndex2; }
+                 if (w.weight3 > best) { dominant = w.boneIndex3; }
+-                return torso.Contains(dominant);
++                return dominant;
++            }
++            bool InTorso(int vertex) => torso.Contains(Dominant(vertex));
++            // Mesh units per world metre along the vertex normal: the normal through its dominant bone's skinning matrix
++            // (bone.localToWorld * bindpose: the body renderer's own scale, the avatar's and any in the bind poses).
++            float MeshPerMetre(int vertex)
++            {
++                int bone = Dominant(vertex);
++                Transform t = body.bones[bone];
++                if (t == null)
++                {
++                    return 1f;
++                }
++                float metres = (t.localToWorldMatrix * bindposes[bone]).MultiplyVector(normals[vertex]).magnitude;
++                return metres > 1e-6f ? 1f / metres : 1f;
+             }
+             var kept = new List<int>();
+             float yMin = float.MaxValue, yMax = float.MinValue;
+@@ -229,8 +251,8 @@ namespace SceneLab.V3.Editor.Build
+             {
+                 return null;
+             }
+-            float scale = Mathf.Max(1e-4f, avatar.transform.lossyScale.y);
+             var map = new Dictionary<int, int>();
++            var sources = new List<int>();
+             var outPositions = new List<Vector3>();
+             var outNormals = new List<Vector3>();
+             var outWeights = new List<BoneWeight>();
+@@ -249,9 +271,10 @@ namespace SceneLab.V3.Editor.Build
+                     {
+                         remapped = outPositions.Count;
+                         map[vertex] = remapped;
+-                        outPositions.Add(positions[vertex] + normals[vertex] * (VestOffsetM / scale));
++                        outPositions.Add(positions[vertex] + normals[vertex] * (VestOffsetM * MeshPerMetre(vertex)));
+                         outNormals.Add(normals[vertex]);
+                         outWeights.Add(weights[vertex]);
++                        sources.Add(vertex);
+                     }
+                     target.Add(remapped);
+                 }
+@@ -266,6 +289,7 @@ namespace SceneLab.V3.Editor.Build
+             mesh.SetTriangles(orange, 0);
+             mesh.SetTriangles(bands, 1);
+             mesh.RecalculateBounds();
++            sourceVertex = sources.ToArray();
+             return mesh;
+         }
+ 
+@@ -276,7 +300,7 @@ namespace SceneLab.V3.Editor.Build
+             CarControllerV3 car = root.GetComponentInChildren<CarControllerV3>(true);
+             if (car == null || Mathf.Abs(Mathf.DeltaAngle(car.transform.eulerAngles.y, 0f)) > 1f)
+             {
+-                Note(group, "L4 haul road: no truck heading +z; the road is left as built");
++                Refuse(group, "haul road: no truck heading +z; the road is left as built");
+                 return null;
+             }
+             Vector3 start = car.transform.position;
+@@ -323,8 +347,9 @@ namespace SceneLab.V3.Editor.Build
+                     rightOut = Mathf.Max(rightOut, point.x - layout.RoadMaxX + 0.6f);
+                 }
+             }
+-            layout.LeftWalkMinX = layout.RoadMinX - leftOut;
+-            layout.RightWalkMaxX = layout.RoadMaxX + rightOut;
++            // Within the ground, as the street's sidewalks.
++            layout.LeftWalkMinX = Mathf.Max(ground.xMin, layout.RoadMinX - leftOut);
++            layout.RightWalkMaxX = Mathf.Min(ground.xMax, layout.RoadMaxX + rightOut);
+             int off = 0;
+             foreach (Transform child in dressing)
+             {
+@@ -344,9 +369,9 @@ namespace SceneLab.V3.Editor.Build
+             GravelSlab(road.transform, "haul-road", "gravel_road",
+                 new Vector3((layout.RoadMinX + layout.RoadMaxX) * 0.5f, 0.005f, zMid), new Vector2(layout.RoadMaxX - layout.RoadMinX, length));
+             GravelSlab(road.transform, "shoulder-left", "gravel_floor",
+-                new Vector3((layout.LeftWalkMinX + layout.RoadMinX) * 0.5f, 0.004f, zMid), new Vector2(leftOut, length));
++                new Vector3((layout.LeftWalkMinX + layout.RoadMinX) * 0.5f, 0.004f, zMid), new Vector2(layout.RoadMinX - layout.LeftWalkMinX, length));
+             GravelSlab(road.transform, "shoulder-right", "gravel_floor",
+-                new Vector3((layout.RoadMaxX + layout.RightWalkMaxX) * 0.5f, 0.004f, zMid), new Vector2(rightOut, length));
++                new Vector3((layout.RoadMaxX + layout.RightWalkMaxX) * 0.5f, 0.004f, zMid), new Vector2(layout.RightWalkMaxX - layout.RoadMaxX, length));
+             // The barrier row and the fence continue along the lengthened road, clear of every corridor.
+             var keepOut = new List<Bounds>();
+             foreach (Vector2[] path in paths)
+@@ -363,10 +388,20 @@ namespace SceneLab.V3.Editor.Build
+             keepOut.Add(new Bounds(new Vector3(start.x, 1f, zMid),
+                 new Vector3(CarControllerV3.HalfWidthM * 2f + 2f * PropClearanceM, 4f, length)));
+             int added = 0;
+-            FollowCamera camera = FollowCameraOf(car, route);
+-            foreach (string kind in new[] { "barrier", "fence" })
++            // The rows' 12 m rule is for the truck's camera: when the capture follows another subject (FindSubject's
++            // rule), the rows are not continued.
++            if (FollowsCar(root, car, out Transform subject))
++            {
++                FollowCamera camera = FollowCameraOf(car, route);
++                foreach (string kind in new[] { "barrier", "fence" })
++                {
++                    added += ContinueRow(dressing, road.transform, kind, layout, ground, keepOut, camera);
++                }
++            }
++            else
+             {
+-                added += ContinueRow(dressing, road.transform, kind, layout, ground, keepOut, camera);
++                Refuse(group, "haul road: the demo camera follows " + (subject != null ? subject.name : "no subject") +
++                              ", not the truck; the barrier and fence rows are not continued");
+             }
+             Note(group, string.Format(
+                 CultureInfo.InvariantCulture,
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
+index cca2e944c22911b6d723df43bcbd214c79c0cb4f..139f6eccbf4dfc3a6aa5588f57774913117261a3 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSiteV3Tests.cs
+@@ -1,8 +1,10 @@
+ // Task 19a, site branch: the redress layer on the three site shells (fixtures: the raw-t17b reference jobs).
+ //   - the shared checks (identical physics dump, nothing physical under the layer, unchanged demo framing, avatar
+ //     feet on the physics feet) on s2, s5 and s8;
+-//   - L3 gear on every protected worker's avatar, outside the body; L4 the haul road on the truck's lane with every
+-//     pedestrian point on a shoulder; L7 the 8 cm platforms; L8 the cleaner tin inside the box, following it.
++//   - L3 gear on every protected worker's avatar, outside the body (every vest vertex 12 +- 4 mm out along the skinned
++//     body normal, at the build pose and through the crossing worker's walk); L4 the haul road on the truck's lane with
++//     every pedestrian point on a shoulder within the ground; L7 the 8 cm platforms; L8 the cleaner tin inside the box,
++//     following it.
+ 
+ using System.Collections.Generic;
+ using System.Globalization;
+@@ -94,6 +96,26 @@ namespace SceneLab.V3.Tests.EditMode
+                         }
+                         Bounds dome = hat.Find(RedressV3.Prefix + "dome").GetComponent<Renderer>().bounds;
+                         Assert.That(dome.max.y, Is.GreaterThan(headTop + 0.02f), "the dome stands above the head");
++                        // The vest: 12 +- 4 mm out from the body along its normal, at the build pose and, for the crossing
++                        // worker, at four phases of the walk cycle its follower plays along the archived crossing.
++                        SkinnedMeshRenderer body = BodyOf(avatar);
++                        RedressV3.VestMesh(avatar, body, out int[] sourceVertex);
++                        Assert.AreEqual(vest.sharedMesh.vertexCount, sourceVertex.Length, "the rebuilt vest matches the built one");
++                        AssertVestOffsets(body, vest, sourceVertex, key + " " + marker.actor_id + " build pose");
++                        RedressPedestrianFollowerV3 walker = avatar.GetComponent<RedressPedestrianFollowerV3>();
++                        if (walker != null)
++                        {
++                            Vector3 along = marker.declared_path.Length > 1
++                                ? new Vector3(marker.declared_path[1].x - marker.declared_path[0].x, 0f, marker.declared_path[1].y - marker.declared_path[0].y).normalized
++                                : Vector3.right;
++                            for (int step = 1; step <= 4; step++)
++                            {
++                                walker.source.position += along * (walker.cycleDistanceM * 0.25f);
++                                walker.SyncWithVelocity(along * ScriptedCrossingV3.WalkSpeedMps);
++                                AssertVestOffsets(body, vest, sourceVertex,
++                                    key + " " + marker.actor_id + " walking, phase " + walker.phase.ToString("0.00", CultureInfo.InvariantCulture));
++                            }
++                        }
+                         Debug.Log(string.Format(CultureInfo.InvariantCulture,
+                             "REDRESS-GEAR {0} {1}: head top {2:0.000}, dome top {3:0.000}, vest {4} vertices",
+                             key, marker.actor_id, headTop, dome.max.y, vest.sharedMesh.vertexCount));
+@@ -108,6 +130,65 @@ namespace SceneLab.V3.Tests.EditMode
+             Assert.That(worn, Is.EqualTo(2), "the crossing worker (hazard) and the standing worker (control)");
+         }
+ 
++        private static SkinnedMeshRenderer BodyOf(GameObject avatar)
++        {
++            foreach (SkinnedMeshRenderer skin in avatar.GetComponentsInChildren<SkinnedMeshRenderer>(true))
++            {
++                if (!skin.name.StartsWith(RedressV3.Prefix, System.StringComparison.Ordinal))
++                {
++                    return skin;
++                }
++            }
++            return null;
++        }
++
++        // Linear blend skinning of a renderer's mesh with its current bones: world positions and unit normals.
++        private static void Skin(SkinnedMeshRenderer renderer, out Vector3[] positions, out Vector3[] normals)
++        {
++            Mesh mesh = renderer.sharedMesh;
++            Vector3[] vertices = mesh.vertices;
++            Vector3[] meshNormals = mesh.normals;
++            BoneWeight[] weights = mesh.boneWeights;
++            Matrix4x4[] bind = mesh.bindposes;
++            Transform[] bones = renderer.bones;
++            var skin = new Matrix4x4[bones.Length];
++            for (int index = 0; index < bones.Length; index++)
++            {
++                skin[index] = bones[index] != null ? bones[index].localToWorldMatrix * bind[index] : Matrix4x4.zero;
++            }
++            positions = new Vector3[vertices.Length];
++            normals = new Vector3[vertices.Length];
++            for (int index = 0; index < vertices.Length; index++)
++            {
++                BoneWeight w = weights[index];
++                Vector3 v = vertices[index];
++                Vector3 n = meshNormals[index];
++                positions[index] = skin[w.boneIndex0].MultiplyPoint3x4(v) * w.weight0 + skin[w.boneIndex1].MultiplyPoint3x4(v) * w.weight1 +
++                                   skin[w.boneIndex2].MultiplyPoint3x4(v) * w.weight2 + skin[w.boneIndex3].MultiplyPoint3x4(v) * w.weight3;
++                normals[index] = (skin[w.boneIndex0].MultiplyVector(n) * w.weight0 + skin[w.boneIndex1].MultiplyVector(n) * w.weight1 +
++                                  skin[w.boneIndex2].MultiplyVector(n) * w.weight2 + skin[w.boneIndex3].MultiplyVector(n) * w.weight3).normalized;
++            }
++        }
++
++        private static void AssertVestOffsets(SkinnedMeshRenderer body, SkinnedMeshRenderer vest, int[] sourceVertex, string what)
++        {
++            Skin(body, out Vector3[] bodyPositions, out Vector3[] bodyNormals);
++            Skin(vest, out Vector3[] vestPositions, out _);
++            float least = float.MaxValue;
++            float most = float.MinValue;
++            for (int k = 0; k < vestPositions.Length; k++)
++            {
++                int j = sourceVertex[k];
++                float offset = Vector3.Dot(vestPositions[k] - bodyPositions[j], bodyNormals[j]);
++                least = Mathf.Min(least, offset);
++                most = Mathf.Max(most, offset);
++            }
++            Debug.Log(string.Format(CultureInfo.InvariantCulture,
++                "REDRESS-VEST {0}: {1} vertices, offset along the body normal {2:0.0000}..{3:0.0000} m", what, vestPositions.Length, least, most));
++            Assert.That(least, Is.GreaterThanOrEqualTo(RedressV3.VestOffsetM - 0.004f), what + ": no vest vertex nearer the body than 8 mm");
++            Assert.That(most, Is.LessThanOrEqualTo(RedressV3.VestOffsetM + 0.004f), what + ": no vest vertex further out than 16 mm");
++        }
++
+         [Test]
+         public void HaulRoad_FollowsTheTrucksLane_WithEveryPedestrianPointOnAShoulder()
+         {
+@@ -142,6 +223,11 @@ namespace SceneLab.V3.Tests.EditMode
+                             Assert.IsTrue(point.x > layout.LeftWalkMinX && point.x < layout.RightWalkMaxX, key + " on a shoulder: " + point);
+                         }
+                     }
++                    // The shoulders stay on the ground (review M7), and the demo camera follows the truck (its rows' rule).
++                    Rect ground = RedressV3.GroundRect(root);
++                    Assert.That(layout.LeftWalkMinX, Is.GreaterThanOrEqualTo(ground.xMin - 1e-4f), key + " left shoulder on the ground");
++                    Assert.That(layout.RightWalkMaxX, Is.LessThanOrEqualTo(ground.xMax + 1e-4f), key + " right shoulder on the ground");
++                    Assert.IsTrue(RedressV3.FollowsCar(root, car, out _), key + ": the demo camera follows the truck");
+                     Transform dressing = root.transform.Find(SiteDressingV3.DressingName);
+                     Assert.IsFalse(dressing.Find("surface:haul-road").GetComponent<Renderer>().enabled);
+                     Debug.Log(string.Format(CultureInfo.InvariantCulture,

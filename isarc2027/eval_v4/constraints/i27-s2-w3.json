@@ -1,0 +1,106 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "i27-s2-w3",
+  "text": "Jackal arm, laydown area: lift the 0.4 kg oil can off the staging table and put it down on the tool cart's counter top.",
+  "text_sha256": "eae53065ac50dfee6cfdce25f62c5f92a983833071eba02a2143472666fb2e33",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "jackal"
+      ],
+      "role": "actor"
+    },
+    "pick_object": {
+      "catalogue_classes": [
+        "pick_box"
+      ],
+      "role": "dynamic"
+    },
+    "source_support": {
+      "catalogue_classes": [
+        "table"
+      ],
+      "role": "kinematic"
+    },
+    "target_support": {
+      "catalogue_classes": [
+        "counter",
+        "tool_cart_counter"
+      ],
+      "role": "kinematic"
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "Jackal arm"
+    },
+    {
+      "id": "pick_object.class",
+      "kind": "class",
+      "subject": "pick_object",
+      "source": "text",
+      "span": "oil can"
+    },
+    {
+      "id": "pick_object.mass",
+      "kind": "mass",
+      "subject": "pick_object",
+      "value": 0.4,
+      "tol": 0.05,
+      "unit": "kg",
+      "source": "text",
+      "span": "0.4 kg"
+    },
+    {
+      "id": "source_support.class",
+      "kind": "class",
+      "subject": "source_support",
+      "source": "text",
+      "span": "staging table"
+    },
+    {
+      "id": "source_support.top_height",
+      "kind": "size",
+      "subject": "source_support",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "source": "default:table_top"
+    },
+    {
+      "id": "target_support.class",
+      "kind": "class",
+      "subject": "target_support",
+      "source": "text",
+      "span": "tool cart's counter top"
+    },
+    {
+      "id": "target_support.top_height",
+      "kind": "size",
+      "subject": "target_support",
+      "range": [
+        0.8,
+        1.0
+      ],
+      "unit": "m",
+      "source": "default:tool_cart_deck"
+    }
+  ],
+  "locked_physics": [
+    "pick_object.mass"
+  ],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "N/A",
+    "control": "N/A"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "0bdedd1eb53787719df5d00055b8df3dcfaba6b1abcbfb4cbd933e38ed16750e"
+}

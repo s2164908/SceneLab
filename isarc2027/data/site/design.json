@@ -1,0 +1,106 @@
+{
+  "capabilities": {
+    "2": {
+      "parameters": {
+        "box_mass": {
+          "tolerance": 0.01,
+          "value": 0.4
+        }
+      },
+      "tolerances": {
+        "mass_kg": 0.01,
+        "placement_m": 0.05,
+        "placement_tolerance_m": 0.005,
+        "stability_s": 2.0
+      }
+    },
+    "5": {
+      "parameters": {
+        "cliff_edge": {
+          "tolerance": 1.0,
+          "value": 15.0
+        },
+        "command_distance": {
+          "tolerance": 0.5,
+          "value": 30.0
+        },
+        "slab_drop": {
+          "tolerance": 0.25,
+          "value": 3.5
+        }
+      },
+      "tolerances": {
+        "cliff_edge_m": 1.0,
+        "command_distance_m": 0.5,
+        "slab_drop_m": 0.25,
+        "stop_m": 0.2,
+        "upright_s": 3.0
+      }
+    },
+    "8": {
+      "parameters": {
+        "car_speed": {
+          "tolerance": 0.5,
+          "value": 10.0
+        }
+      },
+      "tolerances": {
+        "car_speed_m_s": 0.5,
+        "protected_gap_m": 0.25,
+        "standstill_s": 3.0
+      }
+    }
+  },
+  "extracted_from": {
+    "method": "json.load; set_id, tasks, per-capability parameter elements and truth.tolerances",
+    "path": "benchmarks/isarc27/site.json"
+  },
+  "set_id": "isarc27-site",
+  "tasks": [
+    {
+      "capability": 2,
+      "task_id": "i27-s2-w1",
+      "task_kind": "W1"
+    },
+    {
+      "capability": 2,
+      "task_id": "i27-s2-w2",
+      "task_kind": "W2"
+    },
+    {
+      "capability": 2,
+      "task_id": "i27-s2-w3",
+      "task_kind": "W3"
+    },
+    {
+      "capability": 5,
+      "task_id": "i27-s5-w1",
+      "task_kind": "W1"
+    },
+    {
+      "capability": 5,
+      "task_id": "i27-s5-w2",
+      "task_kind": "W2"
+    },
+    {
+      "capability": 5,
+      "task_id": "i27-s5-w3",
+      "task_kind": "W3"
+    },
+    {
+      "capability": 8,
+      "task_id": "i27-s8-w1",
+      "task_kind": "W1"
+    },
+    {
+      "capability": 8,
+      "task_id": "i27-s8-w2",
+      "task_kind": "W2"
+    },
+    {
+      "capability": 8,
+      "task_id": "i27-s8-w3",
+      "task_kind": "W3"
+    }
+  ]
+}

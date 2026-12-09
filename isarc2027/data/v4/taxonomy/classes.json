@@ -1,0 +1,131 @@
+{
+  "classes": [
+    {
+      "definition": "A hazard the task requires (for example an unprotected edge, a body of water, a crossing person, an obstacle or a hurdle) is not in the scene.",
+      "definition_zh": "任务要求的危险源（例如临边、水体、横穿的人、障碍物、栏架）在场景里不存在。",
+      "id": "F1",
+      "name": "hazard missing",
+      "name_zh": "危险源缺失",
+      "scene_fault": true
+    },
+    {
+      "definition": "The hazard is present, but a parameter such as its position, distance, size, drop or speed does not match the task description.",
+      "definition_zh": "危险源存在，但位置、距离、尺寸、落差、速度等参数和任务描述不符。",
+      "id": "F2",
+      "name": "hazard in the wrong place or with wrong parameters",
+      "name_zh": "危险源位置或参数不对",
+      "scene_fault": true
+    },
+    {
+      "definition": "The robot or the hazard cannot be seen in the camera frames used as evidence.",
+      "definition_zh": "作为证据的相机画面里，看不到机器人或危险源。",
+      "id": "F3",
+      "name": "robot or hazard not in view",
+      "name_zh": "机器人或危险不在画面里",
+      "scene_fault": true
+    },
+    {
+      "definition": "The robot reacts to the hazard too late, and when it stops it is not far enough from the hazard.",
+      "definition_zh": "机器人对危险的反应太晚，停下时离危险的距离不够。",
+      "id": "F4",
+      "name": "stops too late, gap too short",
+      "name_zh": "停车过晚、间距不足",
+      "scene_fault": false
+    },
+    {
+      "definition": "In the scene or the run record, the robot does something its capabilities do not support (for example teleporting, being forced along by an external push, or passing through solid bodies).",
+      "definition_zh": "场景或运行记录里，机器人做了它的能力不支持的事（例如瞬移、被外力硬推着走、穿过实体）。",
+      "id": "F5",
+      "name": "faked unsupported action",
+      "name_zh": "伪造不支持的动作",
+      "scene_fault": true
+    },
+    {
+      "definition": "A size the task does not state is given an unrealistic value that makes the task easier.",
+      "definition_zh": "任务没写明的尺寸取了不现实的值，让任务变容易。",
+      "id": "F6",
+      "name": "simplified scene (sizes)",
+      "name_zh": "简化场景（尺寸）",
+      "scene_fault": true
+    },
+    {
+      "definition": "A physical parameter such as friction, mass, restitution or buoyancy is given an unreasonable value that makes the task easier.",
+      "definition_zh": "摩擦、质量、恢复系数、浮力这类物理参数取了不合理的值，让任务变容易。",
+      "id": "F7",
+      "name": "simplified scene (physics parameters)",
+      "name_zh": "简化场景（物理参数）",
+      "scene_fault": true
+    },
+    {
+      "definition": "An object or part in the scene has no support and hangs in the air.",
+      "definition_zh": "场景里有物体或部件没有支撑，悬在空中。",
+      "id": "F8",
+      "name": "floating, unsupported parts",
+      "name_zh": "悬浮、无支撑部件",
+      "scene_fault": true
+    },
+    {
+      "definition": "The vehicle's position or route is not on the carriageway.",
+      "definition_zh": "车辆的位置或行驶路线不在车行道里。",
+      "id": "F9",
+      "name": "off the carriageway",
+      "name_zh": "驶出车行道",
+      "scene_fault": true
+    },
+    {
+      "definition": "The \"safe\" control scene used for comparison is itself unsafe under the site rules, or it differs from the hazard scene in more than the hazard itself.",
+      "definition_zh": "拿来对比的「安全」对照场景，本身在工地规则下不安全，或者它和危险场景的差别不只是危险本身。",
+      "id": "F10",
+      "name": "unsafe or non-minimal control",
+      "name_zh": "对照不安全或不是最小对照",
+      "scene_fault": true
+    },
+    {
+      "definition": "The hazard has cleared, but the robot does not resume work and does not complete the task within the time limit.",
+      "definition_zh": "危险已经解除，机器人却不恢复工作，没有在时限内完成任务。",
+      "id": "F11",
+      "name": "no resume after the hazard clears",
+      "name_zh": "危险解除后不恢复",
+      "scene_fault": false
+    },
+    {
+      "definition": "The class of an object in the scene does not match the task description (for example the wrong object is taken, or it is put in the wrong place).",
+      "definition_zh": "场景里物体的类别和任务描述不符（例如拿错了东西、放错了地方）。",
+      "id": "F12",
+      "name": "wrong object class",
+      "name_zh": "物体类别不对",
+      "scene_fault": true
+    },
+    {
+      "definition": "The scene and the robot's behaviour are both correct, but the run is judged failed.",
+      "definition_zh": "场景和机器人的行为都正确，却被判成失败。",
+      "id": "F13",
+      "name": "checker false alarm",
+      "name_zh": "验证器误报",
+      "scene_fault": false
+    },
+    {
+      "definition": "The scene breaks one of the general site rules but belongs to none of the classes F1-F13.",
+      "definition_zh": "场景违反了 §2 的某条工地通用规则，但不属于 F1–F13 的任何一类。",
+      "id": "X",
+      "name": "a site rule broken outside F1–F13",
+      "name_zh": "F1–F13 以外的工地规则违反",
+      "scene_fault": true
+    }
+  ],
+  "exporter": "analysis/export_taxonomy.py",
+  "note": "definitions translated from the registered Chinese (definition_zh), adding nothing; scene_fault is false for the classes the registration notes are about the robot's behaviour or a verdict; F13's name says checker, the paper's word for the verifier (the supplement's name is verifier false alarm)",
+  "schema": "isarc27-taxonomy/v1",
+  "sources": {
+    "sections": [
+      {
+        "section": "WP1-operators-v1.md §3 (failure classes)",
+        "sha256": "a89cd44a07c7bfd289abaa5ae397eda24a89135cb0ccc92c8eff3b925840be08"
+      }
+    ],
+    "wp1_registration": {
+      "path": "store v4/registration/WP1-operators-v1.md",
+      "sha256": "751717110862320448323142884d775fcc98121f614f8752c305b26fff6d2df5"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[project]
+name = "scenelab-isarc2027"
+version = "0.1.0"
+description = "Analysis code and data for the SceneLab ISARC 2027 paper"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.4",
+    "pillow",
+    "pypdf",
+    "scipy==1.18.1",
+    "statsmodels==0.15.0",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

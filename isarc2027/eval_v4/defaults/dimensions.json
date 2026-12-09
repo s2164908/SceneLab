@@ -1,0 +1,34 @@
+{
+  "schema": "eval_v4/defaults/v1",
+  "description": "Default dimensions (DESIGN 2.3.2), used by a constraint sheet as source 'default:<name>' only when the task text gives no size for that object. v1 holds only the two user-given priors of W2-SIZE; a prior for any other class needs a standard or a user value and a -v2 of the registration.",
+  "registration": {
+    "file": "/mnt/cold/scenelab-isarc27/v4/registration/wp2_thresholds_v2.json",
+    "sha256": "0a22ce6308f18c784e0d93a86a549fd3c5188774f1c5d7f0960ad59309842465",
+    "check": "W2-SIZE",
+    "applies_when": "the task text gives no size for that object; a size in the text always overrides"
+  },
+  "defaults": {
+    "table_top": {
+      "quantity": "top-surface height above the ground top of a bound support the text calls a table",
+      "range": [
+        0.72,
+        0.76
+      ],
+      "unit": "m",
+      "kind": "user value",
+      "source": "user U51, as registered in wp2_thresholds_v2.json checks.W2-SIZE.threshold.table_top_height_m",
+      "threshold_path": "checks.W2-SIZE.threshold.table_top_height_m"
+    },
+    "tool_cart_deck": {
+      "quantity": "top-surface height above the ground top of the deck (counter top) of a tool cart",
+      "range": [
+        0.8,
+        1.0
+      ],
+      "unit": "m",
+      "kind": "user value",
+      "source": "user U51, as registered in wp2_thresholds_v2.json checks.W2-SIZE.threshold.tool_cart_deck_height_m",
+      "threshold_path": "checks.W2-SIZE.threshold.tool_cart_deck_height_m"
+    }
+  }
+}

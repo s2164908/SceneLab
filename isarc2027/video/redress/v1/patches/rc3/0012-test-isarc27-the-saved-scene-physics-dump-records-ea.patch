@@ -1,0 +1,115 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 19:53:51 +1100
+Subject: [PATCH] test(isarc27): the saved-scene physics dump records each
+ articulation's hierarchy order instead of its load-time index (PM R49, Task
+ 19a)
+
+ArticulationBody.index is assigned when the loaded scene registers its articulations, in an order that depends on the
+saved file: without any layer a save and reload renumbered 144 of 217 articulations across the 19 gated scenes. The
+saved-scene dump now writes hierarchy_order (depth-first, sibling order) in its place; the in-memory dump keeps index.
+Both stay strict: saved dumps line-identical without index, in-memory dumps line-identical with it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Tests/EditMode/RedressPhysicsDumpV3.cs    | 37 ++++++++++++++++---
+ .../Tests/EditMode/RedressV3Tests.cs          |  2 +-
+ 2 files changed, 32 insertions(+), 7 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
+index 67826d7d5e469ba60af409fa197d7861096745d5..b1cb9729f5fd45e41daa4caff83cd0a34c243014 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
+@@ -13,7 +13,11 @@
+ //     ids), so a write by the layer into an original controller (a route, a path, a polygon, a setting) shows;
+ //   - initial velocities (Rigidbody linear / angular; ArticulationBody index, jointPosition, jointVelocity).
+ // Floats are written round-trip ("R"). RedressV3Tests dumps each build in memory and again after a saved-scene round
+-// trip (SaveScene, OpenScene), which is what the player loads.
++// trip (SaveScene, OpenScene), which is what the player loads. PM R49: the saved-scene dump does not record
++// ArticulationBody.index, which the engine assigns when the loaded scene registers its articulations, in an order
++// that depends on the saved file (without any layer, a save and reload renumbers most of them; see
++// work-v1/articulation-index-load-order.json); it records each articulation's position in hierarchy order instead
++// (deterministic). The in-memory dump keeps index.
+ 
+ using System;
+ using System.Collections.Generic;
+@@ -88,6 +92,9 @@ namespace SceneLab.V3.Tests.EditMode
+             "includeLayers", "excludeLayers", "isRoot", "index", "jointPosition", "jointVelocity",
+         };
+ 
++        // The saved-scene dump's articulation properties: all of the above except the load-time index (PM R49).
++        private static readonly string[] SavedArticulationProps = Array.FindAll(ArticulationProps, name => name != "index");
++
+         private static readonly string[] JointProps =
+         {
+             "connectedBody", "connectedArticulationBody", "anchor", "connectedAnchor",
+@@ -113,13 +120,17 @@ namespace SceneLab.V3.Tests.EditMode
+             "OnAnimatorMove", "OnAnimatorIK",
+         };
+ 
+-        public static List<string> Dump(GameObject root)
++        /// <summary>
++        /// The dump of the built scene under `root`. `savedScene`: the root was loaded from a saved scene, so each
++        /// articulation's load-time index is replaced by its hierarchy order (PM R49).
++        /// </summary>
++        public static List<string> Dump(GameObject root, bool savedScene = false)
+         {
+             bool ignoring = LogAssert.ignoreFailingMessages;
+             LogAssert.ignoreFailingMessages = true;
+             try
+             {
+-                return DumpInner(root);
++                return DumpInner(root, savedScene);
+             }
+             finally
+             {
+@@ -177,9 +188,15 @@ namespace SceneLab.V3.Tests.EditMode
+             return false;
+         }
+ 
+-        private static List<string> DumpInner(GameObject root)
++        private static List<string> DumpInner(GameObject root, bool savedScene)
+         {
+             var lines = new List<string>();
++            // Hierarchy order (depth-first, sibling order) of every articulation under the root.
++            var articulationOrder = new Dictionary<ArticulationBody, int>();
++            foreach (ArticulationBody body in root.GetComponentsInChildren<ArticulationBody>(true))
++            {
++                articulationOrder[body] = articulationOrder.Count;
++            }
+             foreach (string name in PhysicsStatics)
+             {
+                 lines.Add("physics." + name + "=" + Static(typeof(Physics), name));
+@@ -242,9 +259,17 @@ namespace SceneLab.V3.Tests.EditMode
+                     {
+                         Props(lines, root.transform, component, RigidbodyProps);
+                     }
+-                    else if (component is ArticulationBody)
++                    else if (component is ArticulationBody articulation)
+                     {
+-                        Props(lines, root.transform, component, ArticulationProps);
++                        if (savedScene)
++                        {
++                            Props(lines, root.transform, component, SavedArticulationProps);
++                            lines.Add("    hierarchy_order=" + articulationOrder[articulation]);
++                        }
++                        else
++                        {
++                            Props(lines, root.transform, component, ArticulationProps);
++                        }
+                     }
+                     else if (component is Joint)
+                     {
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+index 179db9ce501a6e4d08f2b6f1cba5809a58a6eb69..5b6d26e1bd62450d07337948e806402e980f49e7 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+@@ -167,7 +167,7 @@ namespace SceneLab.V3.Tests.EditMode
+                 {
+                     throw new InvalidOperationException("the saved scene has no root " + rootName + ": " + path);
+                 }
+-                return new[] { memory, RedressPhysicsDumpV3.Dump(loadedRoot) };
++                return new[] { memory, RedressPhysicsDumpV3.Dump(loadedRoot, savedScene: true) };
+             }
+             finally
+             {

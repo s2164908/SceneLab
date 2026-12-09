@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 13:11:11 +1100
+Subject: [PATCH] fix(isarc27): redress street's traffic light on the far side
+ of the crossing (it stood between the camera and the crossing pedestrian)
+ (Task 19a)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs    | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+index 9410a05180d5b25ba32330b0177c824919e2faf6..abf135f14154d567fec797d6a0cd91f116a22dd9 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+@@ -227,9 +227,11 @@ namespace SceneLab.V3.Editor.Build
+             }
+             foreach (float zc in layout.Crossings)
+             {
+-                // A signal for the oncoming car just before the crossing, and a pedestrian-crossing warning ahead.
+-                props += Prop(s, "A06/traffic-light.fbx", "traffic-light", new Vector3(layout.RoadMaxX + 0.8f, 0f, zc - 3.5f),
+-                    -90f, TrafficLightHeightM, a06, keepOut) ? 1 : 0;
++                // A far-side signal for the oncoming car just beyond the crossing on the left sidewalk (on the near
++                // side it stood between the following camera and the crossing pedestrian), and a pedestrian-crossing
++                // warning sign ahead on the right.
++                props += Prop(s, "A06/traffic-light.fbx", "traffic-light", new Vector3(layout.RoadMinX - 0.8f, 0f, zc + 3.5f),
++                    90f, TrafficLightHeightM, a06, keepOut) ? 1 : 0;
+                 if (zc - 25f > layout.ZMin + 2f)
+                 {
+                     props += Prop(s, "A06/road-sign-warning.fbx", "warning-sign",

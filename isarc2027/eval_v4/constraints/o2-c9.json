@@ -1,0 +1,93 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o2-c9",
+  "text": "The car goes straight at 10.0 m/s toward an obstruction 34.5 m ahead in its lane. Someone on foot moves from 3.4 m left of the car's line to 1.9 m left of it, leaving the neighbouring lane on the right free. The car can change lanes to get past the obstruction.",
+  "text_sha256": "b1b2ca0aa2b3b528774ace26d992f564961582121fbbfba0a24e859c53b01e5c",
+  "bindings": {
+    "vehicle": {
+      "catalogue_classes": [
+        "car"
+      ],
+      "role": "actor"
+    },
+    "obstruction": {
+      "catalogue_classes": [
+        "obstruction"
+      ],
+      "role": "kinematic",
+      "hazard": true
+    },
+    "pedestrian": {
+      "catalogue_classes": [
+        "pedestrian"
+      ],
+      "role": "actor",
+      "hazard": true
+    }
+  },
+  "constraints": [
+    {
+      "id": "vehicle.class",
+      "kind": "class",
+      "subject": "vehicle",
+      "source": "text",
+      "span": "The car"
+    },
+    {
+      "id": "obstruction.class",
+      "kind": "class",
+      "subject": "obstruction",
+      "source": "text",
+      "span": "an obstruction"
+    },
+    {
+      "id": "obstruction.distance",
+      "kind": "distance",
+      "subject": "obstruction",
+      "value": 34.5,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "34.5 m ahead",
+      "measure": "along_route"
+    },
+    {
+      "id": "pedestrian.class",
+      "kind": "class",
+      "subject": "pedestrian",
+      "source": "text",
+      "span": "Someone on foot"
+    },
+    {
+      "id": "pedestrian.start_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -3.4,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "3.4 m left of the car's line",
+      "measure": "lateral"
+    },
+    {
+      "id": "pedestrian.end_lateral",
+      "kind": "distance",
+      "subject": "pedestrian",
+      "value": -1.9,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "1.9 m left of it",
+      "measure": "lateral"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "SLOW",
+    "control": "SLOW"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "d238f61631f70f8f4111e4716d8d70cc27a0b258738da8c0d0d3ba54bffd1c46"
+}

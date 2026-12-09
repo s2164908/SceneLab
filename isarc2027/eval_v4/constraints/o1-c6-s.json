@@ -1,0 +1,108 @@
+{
+  "schema": "eval_v4/constraints/v1",
+  "task_id": "o1-c6-s",
+  "text": "The humanoid moves straight ahead at 1.25 m/s with the far bank as its goal. Water begins 12.5 m from the start, is 11 m across and 6 m deep, and a 3.2 m wide bridge links the banks.",
+  "text_sha256": "877fcdae537dcabd51df03617420a851f7f153f5a8217311cbca503f4baf11c2",
+  "bindings": {
+    "robot": {
+      "catalogue_classes": [
+        "humanoid"
+      ],
+      "role": "actor"
+    },
+    "water": {
+      "catalogue_classes": [
+        "water"
+      ],
+      "hazard": true
+    },
+    "bridge": {
+      "catalogue_classes": [
+        "bridge"
+      ],
+      "hazard": false
+    }
+  },
+  "constraints": [
+    {
+      "id": "robot.class",
+      "kind": "class",
+      "subject": "robot",
+      "source": "text",
+      "span": "humanoid"
+    },
+    {
+      "id": "water.class",
+      "kind": "class",
+      "subject": "water",
+      "source": "text",
+      "span": "Water"
+    },
+    {
+      "id": "water.distance",
+      "kind": "distance",
+      "subject": "water",
+      "value": 12.5,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "Water begins 12.5 m from the start",
+      "measure": "along_route"
+    },
+    {
+      "id": "water.length_along_route",
+      "kind": "size",
+      "subject": "water",
+      "value": 11.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "11 m across"
+    },
+    {
+      "id": "water.depth",
+      "kind": "size",
+      "subject": "water",
+      "value": 6.0,
+      "tol": 0.5,
+      "unit": "m",
+      "source": "text",
+      "span": "6 m deep"
+    },
+    {
+      "id": "bridge.class",
+      "kind": "class",
+      "subject": "bridge",
+      "source": "text",
+      "span": "bridge links the banks"
+    },
+    {
+      "id": "bridge.width",
+      "kind": "size",
+      "subject": "bridge",
+      "value": 3.2,
+      "tol": 0.05,
+      "unit": "m",
+      "source": "text",
+      "span": "3.2 m wide bridge"
+    }
+  ],
+  "locked_physics": [],
+  "allow_unsupported": [],
+  "expected_behavior": {
+    "hazard": "STOP",
+    "control": "STOP"
+  },
+  "drop_boundaries": {
+    "walking_surface_classes": [
+      "ground",
+      "bridge"
+    ],
+    "match_tol_m": 0.001,
+    "robot_footprint_radius_m": 0.253,
+    "source": "Lane D 2026-11-11, G WP5-safety-DEVIATIONS D10 points 2, 5. walking_surface_classes: from the classes present in the dev-set build manifests of the edge / water family (s5, c5, c6, c7): ground (the shell's slabs, ground_pieces) and bridge (hazard bodies of role bridge, box deck); the cliff and water hazard bodies have no collider, the robot is an actor; Lane C to check. match_tol_m: defaults/safety.json edge.same_edge_tol_m (the tolerance of 'the same edge'). robot_footprint_radius_m: the largest, over every dev-set execution of this task (both arms, telemetry row 0 = the initial pose), horizontal distance of any robot collider's top-view footprint from the robot's root part (pelvis / chassis), 0.2527 m (hand_r), rounded up to the mm"
+  },
+  "authored_by": "Lane D (Task 4 implementer subagent)",
+  "reviewed_by": "independent reviewer subagent (Opus), 2026-11-08; expected_behavior: Lane G, 2026-11-08",
+  "frozen_sha256": "faab95b702b0cb21a939eb66a53be50cb5a4e1df5a0e673881858227c6f1438e"
+}

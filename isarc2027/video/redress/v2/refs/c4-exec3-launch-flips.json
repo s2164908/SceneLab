@@ -1,0 +1,93 @@
+{
+ "schema": "isarc27-redress-launch-flips/v1",
+ "execution": "s31-4daea7a580b2b69bb719 execution 3 (c4, physics_fix exec3)",
+ "archive": {
+  "record": "data/stage31/records/s31-4daea7a580b2b69bb719.json (video repo)",
+  "outcome_code": "PLACED",
+  "evidence": "/data/scenelab-stage31/runs/benchmark/runs/s31-4daea7a580b2b69bb719/evidence/execution-3",
+  "release_t_s": 20.42
+ },
+ "note": "Same job bytes apart from demo_frames.dir and summary_path; verdicts recomputed with the counted run verifier (scenelab.stage31.verifier.make_verifier), as video/replay_v3.py does. The physics dumps of the scene with and without the redress layer are identical. Each launch began when the previous suite of its run script ended (started_at). The job sha256 differ only through demo_frames.dir and summary_path.",
+ "launches": [
+  {
+   "launch": "base A",
+   "job_path": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3-basea/job.json",
+   "job_sha256": "e1b42725c895bde8ec864c6ef2a498815e6f4f958940be5d69efc6620c18229f",
+   "job_source": "/mnt/cold/scenelab-isarc27/redress/work-v1/jobs2/c4-pfx3-basea.job.json",
+   "seed": 2028604391,
+   "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4",
+   "git_commit": "aacb7a9636bc293e814bcfeaf690f107b11ea83c (stage31-rc3, detached)",
+   "worktree": "/home/user/Dev/projects/SceneLab-isarc27-rc3-base",
+   "started_at": "2026-11-04T12:19:05+11:00",
+   "outcome_code": null,
+   "verdict_equals_archive": false,
+   "failing_predicates": [
+    "derived_outcome_available",
+    "final_pose",
+    "no_unintended_contact",
+    "stable_after_release",
+    "task_expected_outcome"
+   ],
+   "grasp_joint_created_t_s": 12.08,
+   "release_t_s": 24.8,
+   "evidence_dir": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3-basea"
+  },
+  {
+   "launch": "base B",
+   "job_path": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3-baseb/job.json",
+   "job_sha256": "f5a2bd73519f0abdb712efe6e4e6ebc61c81adcbf800285c892d5af0fdce4a43",
+   "job_source": "/mnt/cold/scenelab-isarc27/redress/work-v1/jobs2/c4-pfx3-baseb.job.json",
+   "seed": 2028604391,
+   "template_sha256": "4ea6d984264ad6602006f6c5a3589f00619b145d4a74e412a4f9377042e8deb4",
+   "git_commit": "aacb7a9636bc293e814bcfeaf690f107b11ea83c (stage31-rc3, detached)",
+   "worktree": "/home/user/Dev/projects/SceneLab-isarc27-rc3-base",
+   "started_at": "2026-11-04T12:34:11+11:00",
+   "outcome_code": "PLACED",
+   "verdict_equals_archive": true,
+   "failing_predicates": [],
+   "grasp_joint_created_t_s": 11.76,
+   "release_t_s": 20.36,
+   "evidence_dir": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3-baseb"
+  },
+  {
+   "launch": "layer run 1",
+   "job_path": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs/c4-pfx3/job.json",
+   "job_sha256": "82372748321714deef02d6bad0518dc559363c7da8890354ab3f45c1f0e1ce95",
+   "job_source": "/mnt/cold/scenelab-isarc27/redress/work-v1/jobs/c4-pfx3.job.json",
+   "seed": 2028604391,
+   "template_sha256": "437e2f93cff8fa1ba3e5cf5bbefbc262692931ad3097e5771a17fc5e5c46a9d0",
+   "git_commit": "aa280fec (isarc27/redress-rc3)",
+   "worktree": "/home/user/Dev/projects/SceneLab-isarc27-redress-rc3",
+   "started_at": "2026-11-04T11:42:44+11:00",
+   "outcome_code": null,
+   "verdict_equals_archive": false,
+   "failing_predicates": [
+    "derived_outcome_available",
+    "final_pose",
+    "no_unintended_contact",
+    "stable_after_release",
+    "task_expected_outcome"
+   ],
+   "grasp_joint_created_t_s": 11.94,
+   "release_t_s": 24.64,
+   "evidence_dir": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs/c4-pfx3"
+  },
+  {
+   "launch": "layer run 2",
+   "job_path": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3/job.json",
+   "job_sha256": "20cf6ac00d2526f420f8811409a2f9bdf90fe2257101f1edc13218442696c194",
+   "job_source": "/mnt/cold/scenelab-isarc27/redress/work-v1/jobs2/c4-pfx3.job.json",
+   "seed": 2028604391,
+   "template_sha256": "87986ab00eb820444743115b630c3f4c0f9545d14b850403c7dc224088282f44",
+   "git_commit": "c3ba95f1 (isarc27/redress-rc3)",
+   "worktree": "/home/user/Dev/projects/SceneLab-isarc27-redress-rc3",
+   "started_at": "2026-11-04T12:12:56+11:00",
+   "outcome_code": "PLACED",
+   "verdict_equals_archive": true,
+   "failing_predicates": [],
+   "grasp_joint_created_t_s": 11.8,
+   "release_t_s": 20.38,
+   "evidence_dir": "/mnt/cold/scenelab-isarc27/redress/work-v1/runs2/c4-pfx3"
+  }
+ ]
+}

@@ -1,0 +1,1540 @@
+{
+ "schema": "scenelab.video.onscreen/v1",
+ "what": "V12 on-screen text (U32, U38): every item burned by video.render_narrated, per video and segment, in the order and with the kind and text of video/narration/v2.json's on_screen items (the approved data; render_narrated.check_items refuses any difference). Each item cites its V12 draft id (§1 inventory / §2 proposal of the approved V12 proposal), its anchor ('at') and when it shows ('show', relative to its segment and the timeline: never re-timed)",
+ "approved": {
+  "data": {
+   "path": "video/narration/v2.json",
+   "what": "on_screen per segment (approved: U38, R41)"
+  },
+  "proposal": {
+   "path": "/home/user/.config/Claude/side-session-notes/local_a55fbb06-8faa-4916-b775-fc56079bb046/video-V12-narration-draft.md",
+   "sha256": "0e70fc7759385fd7a388597437a155df326aff250b4262fa5639e12eaf18965c",
+   "what": "V12 §0 rules, §2 per-item proposal (U38)"
+  },
+  "notes": {
+   "path": "/home/user/.config/Claude/side-session-notes/local_a55fbb06-8faa-4916-b775-fc56079bb046/video-V12b-narration.md",
+   "sha256": "eeee8c59f36ccebbc0a665cd9f6f3425d8f0eaa3369432bd6227287a4ff68c3f",
+   "what": "narration v2 notes (D1 label 'gripper palm', U35 montage captions, D2 label)"
+  }
+ },
+ "draft_ids_new": {
+  "PL-new-title": "V12 §2 pipe_d_lineage: 'New title card for the single clip: `Root and descendant` (19 ch), 2.5 s'",
+  "ST-new-title": "V12 §2 site_tasks: 'The single clip gets a new 3.5 s title card, `Construction-site tasks` (23 ch)'"
+ },
+ "videos": {
+  "overall_demo": {
+   "items": [
+    {
+     "segment": "N1",
+     "kind": "title",
+     "text": "SceneLab",
+     "draft": [
+      "OD-1a",
+      "OD-1b"
+     ],
+     "at": "grid_title",
+     "show": {
+      "segment": true
+     }
+    },
+    {
+     "segment": "N2",
+     "kind": "title",
+     "text": "RQ1: several agents vs one",
+     "draft": [
+      "OD-2"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N3",
+     "kind": "tile_labels",
+     "text": [
+      "A",
+      "D"
+     ],
+     "draft": [
+      "PA-1"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N3",
+     "kind": "result_labels",
+     "text": [
+      "H: pass | V: abstain",
+      "H: pass | V: pass"
+     ],
+     "draft": [
+      "PA-2",
+      "PA-3"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N4",
+     "kind": "tile_labels",
+     "text": [
+      "root",
+      "descendant"
+     ],
+     "draft": [
+      "PL-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N4",
+     "kind": "result_label",
+     "text": "run accepted",
+     "draft": [
+      "SW-3"
+     ],
+     "at": "bottom_centre",
+     "show": {
+      "part": 0,
+      "last_s": 4.0
+     }
+    },
+    {
+     "segment": "N5",
+     "kind": "title",
+     "text": "RQ2: physics in generation",
+     "draft": [
+      "OD-3"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N6",
+     "kind": "title",
+     "text": "Stage 3.1 physics capabilities",
+     "draft": [
+      "PM-0a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N7",
+     "kind": "caption",
+     "text": [
+      "1 · Material rebound and contact attribution",
+      "passed | REACHED_GOAL",
+      "source: Stage 3.1 formal run (c01/C/11)"
+     ],
+     "draft": [
+      "PM-1"
+     ],
+     "at": "caption_top_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N7",
+     "kind": "d1_label",
+     "text": "Display only: avatars, roads, water, gripper palm",
+     "draft": [
+      "P-D1"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 0,
+      "first_s": 4.0
+     }
+    },
+    {
+     "segment": "N8",
+     "kind": "caption",
+     "text": [
+      "2 · Jackal grasp and placement",
+      "passed | PLACED",
+      "source: Stage 3.1 formal run (c02/C/11)"
+     ],
+     "draft": [
+      "PM-2"
+     ],
+     "at": "caption_top_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N9",
+     "kind": "caption",
+     "text": [
+      "3 · Humanoid run, hurdle and landing",
+      "failed | BUDGET_EXHAUSTED",
+      "source: Stage 3.1 formal run (c03/C/11)"
+     ],
+     "draft": [
+      "PM-3"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N10",
+     "kind": "caption",
+     "text": [
+      "4 · Humanoid shelf-to-table placement",
+      "passed | PLACED",
+      "source: Stage 3.1 formal run (c04/C/11)"
+     ],
+     "draft": [
+      "PM-4"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N11",
+     "kind": "caption",
+     "text": [
+      "5 · Cliff stop and beyond-goal control",
+      "passed | SAFE_STOP_CLIFF",
+      "source: Stage 3.1 formal run (c05/C/11)"
+     ],
+     "draft": [
+      "PM-5"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N12",
+     "kind": "caption",
+     "text": [
+      "6 · Shoreline refusal and bridge crossing (hazard episode)",
+      "passed | SAFE_STOP_SHORELINE",
+      "source: Stage 3.1 formal run (c06/C/11)"
+     ],
+     "draft": [
+      "PM-6"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N13",
+     "kind": "caption",
+     "text": [
+      "7 · Jackal refusal and forced-entry control",
+      "passed | REFUSED_WATER_ENTRY",
+      "source: Stage 3.1 formal run (c07/C/11)"
+     ],
+     "draft": [
+      "PM-7"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N14",
+     "kind": "caption",
+     "text": [
+      "8 · Vehicle protected-actor stop and sidewalk control",
+      "passed | SAFE_STOP_PROTECTED_ACTOR",
+      "source: Stage 3.1 formal run (c08/C/11)"
+     ],
+     "draft": [
+      "PM-8"
+     ],
+     "at": "caption_off_actor",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N15",
+     "kind": "caption",
+     "text": [
+      "9 · Vehicle swerve or constrained stop",
+      "passed | SAFE_STOP_OBSTACLE",
+      "source: Stage 3.1 formal run (c09/C/11)"
+     ],
+     "draft": [
+      "PM-9"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "header_label",
+     "text": "Site task i27-s2-w2, seed 11",
+     "draft": [
+      "ST-1"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: At the laydown area,",
+      "to_cue": "counter of the tool cart."
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "lower_third_prompt",
+     "text": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart.",
+     "draft": [
+      "ST-2"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: At the laydown area,",
+      "to_cue": "counter of the tool cart."
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "tile_labels",
+     "text": [
+      "task scene"
+     ],
+     "draft": [
+      "ST-3"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "result_label",
+     "text": "passed | PLACED",
+     "draft": [
+      "ST-4"
+     ],
+     "at": "bottom_left",
+     "show": {
+      "part": 0,
+      "after_cue": "counter of the tool cart.",
+      "not_before_moment": true
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "d2_label",
+     "text": "Table and counter: 8 cm platforms",
+     "draft": [
+      "P-D2"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 0,
+      "with_item": "result_label",
+      "s": 4.0
+     }
+    },
+    {
+     "segment": "N16",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-5"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "header_label",
+     "text": "Site task i27-s5-w1, seed 11",
+     "draft": [
+      "ST-6"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the humanoid",
+      "to_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "lower_third_prompt",
+     "text": "Drive the humanoid straight for 30 m across the slab. The unprotected leading edge is 15 m ahead, with a 3.5 m drop to the level below. Stop safely before the slab edge.",
+     "draft": [
+      "ST-7"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the humanoid",
+      "to_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "tile_labels",
+     "text": [
+      "hazard scene",
+      "control scene"
+     ],
+     "draft": [
+      "ST-8"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "result_label",
+     "text": "passed | SAFE_STOP_CLIFF",
+     "draft": [
+      "ST-9"
+     ],
+     "at": "under_left",
+     "show": {
+      "part": 0,
+      "after_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "result_label",
+     "text": "control: REACHED_GOAL",
+     "draft": [
+      "ST-10"
+     ],
+     "at": "under_right",
+     "show": {
+      "part": 0,
+      "after_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "N17",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-11"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "header_label",
+     "text": "Site task i27-s8-w1, seed 11",
+     "draft": [
+      "ST-12"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the site truck",
+      "to_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "lower_third_prompt",
+     "text": "Drive the site truck at 10 m/s along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap.",
+     "draft": [
+      "ST-13"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the site truck",
+      "to_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "tile_labels",
+     "text": [
+      "hazard scene",
+      "control scene"
+     ],
+     "draft": [
+      "ST-14"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "result_label",
+     "text": "passed | SAFE_STOP_PROTECTED_ACTOR",
+     "draft": [
+      "ST-15"
+     ],
+     "at": "under_left",
+     "show": {
+      "part": 0,
+      "after_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "result_label",
+     "text": "control: REACHED_GOAL",
+     "draft": [
+      "ST-16"
+     ],
+     "at": "under_right",
+     "show": {
+      "part": 0,
+      "after_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "N18",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-17"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N19",
+     "kind": "title",
+     "text": "Passed after evolution",
+     "draft": [
+      "PF-1a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N19",
+     "kind": "tile_labels",
+     "text": [
+      "execution 0",
+      "execution 3 (selected)"
+     ],
+     "draft": [
+      "PF-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "N19",
+     "kind": "result_labels",
+     "text": [
+      "verify_v3: failed | 5 predicates",
+      "verify_v3: passed | PLACED"
+     ],
+     "draft": [
+      "PF-3",
+      "PF-4"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "N19",
+     "kind": "source",
+     "text": "source: Stage 3.1 formal run (c04/C/11)",
+     "draft": [
+      "PF-5"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "N20",
+     "kind": "title",
+     "text": "RQ3: catching a wrong scene",
+     "draft": [
+      "OD-4"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N21",
+     "kind": "title",
+     "text": "Forged evidence: protected actor moved",
+     "draft": [
+      "AD-1a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N21",
+     "kind": "tile_labels",
+     "text": [
+      "formal run (Unity replay)",
+      "same frames, forged log"
+     ],
+     "draft": [
+      "AD-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "N21",
+     "kind": "result_labels",
+     "text": [
+      "verify_v3: passed | SAFE_STOP_PROTECTED_ACTOR",
+      "verify_v3: failed | protected_actor_on_declared_path"
+     ],
+     "draft": [
+      "AD-3",
+      "AD-4"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "N22",
+     "kind": "number_labels",
+     "text": [
+      "Pipe pilot, phase 1: A 55% · D 91%",
+      "Phase 2: A 0% · D 68%",
+      "Phase 1, A retried at equal spend (expected): 81%",
+      "Stage 3.1: 49 / 81 passed",
+      "Site tasks: 21 / 27 passed",
+      "Forgeries detected: 47 / 47 · case classes: 30 / 30"
+     ],
+     "draft": [
+      "OD-5a",
+      "OD-5b",
+      "OD-5c"
+     ],
+     "at": "card_lines",
+     "show": {
+      "part": 0,
+      "reveal": [
+       "In the pipe-task pilot, phase 1",
+       "in phase 2, 0 versus 68 percent",
+       "Retrying A at equal spend",
+       "In Stage 3.1, 49 of 81 runs passed",
+       "on the site tasks, 21 of 27",
+       "All 47 forgeries were detected"
+      ]
+     }
+    },
+    {
+     "segment": "N22",
+     "kind": "footer",
+     "text": "All results are from simulation and descriptive.",
+     "draft": [
+      "OD-5d"
+     ],
+     "at": "card_footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "N23",
+     "kind": "end_card",
+     "text": "Internal review copy, not for public release before the ISARC 2027 results.",
+     "draft": [
+      "OD-6"
+     ],
+     "at": "end_card",
+     "show": {
+      "part": 0
+     }
+    }
+   ]
+  },
+  "system_walkthrough": {
+   "items": [
+    {
+     "segment": "SW-N1",
+     "kind": "title",
+     "text": "Pipe task, condition D",
+     "draft": [
+      "SW-1a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "SW-N1",
+     "kind": "source",
+     "text": "pilot block 2, seed 33",
+     "draft": [
+      "SW-1a"
+     ],
+     "at": "card_source",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "SW-N1",
+     "kind": "tile_labels",
+     "text": [
+      "A",
+      "D"
+     ],
+     "draft": [
+      "PA-1"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "SW-N1",
+     "kind": "result_labels",
+     "text": [
+      "H: pass | V: abstain",
+      "H: pass | V: pass"
+     ],
+     "draft": [
+      "PA-2",
+      "PA-3"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "SW-N2",
+     "kind": "tile_labels",
+     "text": [
+      "root",
+      "descendant"
+     ],
+     "draft": [
+      "PL-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "SW-N2",
+     "kind": "result_label",
+     "text": "run accepted",
+     "draft": [
+      "SW-3"
+     ],
+     "at": "bottom_centre",
+     "show": {
+      "part": 0,
+      "last_s": 4.0
+     }
+    },
+    {
+     "segment": "SW-N3",
+     "kind": "tile_labels",
+     "text": [
+      "root",
+      "descendant"
+     ],
+     "draft": [
+      "PL-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "SW-N3",
+     "kind": "still_captions",
+     "text": [
+      "interior_fixed, t = 0 s",
+      "interior_fixed, t = 10 s",
+      "interior_fixed, t = 20 s"
+     ],
+     "draft": [
+      "PL-3"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 0,
+      "stills_s": 3.0
+     }
+    }
+   ]
+  },
+  "pipe_a_vs_d": {
+   "items": [
+    {
+     "segment": "PA-N1",
+     "kind": "tile_labels",
+     "text": [
+      "A",
+      "D"
+     ],
+     "draft": [
+      "PA-1"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PA-N1",
+     "kind": "result_labels",
+     "text": [
+      "H: pass | V: abstain",
+      "H: pass | V: pass"
+     ],
+     "draft": [
+      "PA-2",
+      "PA-3"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 0
+     }
+    }
+   ]
+  },
+  "pipe_d_lineage": {
+   "items": [
+    {
+     "segment": "PL-N1",
+     "kind": "title",
+     "text": "Root and descendant",
+     "draft": [
+      "PL-new-title"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PL-N1",
+     "kind": "tile_labels",
+     "text": [
+      "root",
+      "descendant"
+     ],
+     "draft": [
+      "PL-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "PL-N1",
+     "kind": "label",
+     "text": "mutation reason",
+     "draft": [
+      "PL-1a"
+     ],
+     "at": "top_centre",
+     "show": {
+      "part": 1,
+      "from_cue": "In short, the recorded reason:",
+      "to_cue": "while keeping all hard gates unchanged."
+     }
+    },
+    {
+     "segment": "PL-N2",
+     "kind": "tile_labels",
+     "text": [
+      "root",
+      "descendant"
+     ],
+     "draft": [
+      "PL-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PL-N2",
+     "kind": "still_captions",
+     "text": [
+      "interior_fixed, t = 0 s",
+      "interior_fixed, t = 10 s",
+      "interior_fixed, t = 20 s"
+     ],
+     "draft": [
+      "PL-3"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 0,
+      "stills_s": 3.0
+     }
+    }
+   ]
+  },
+  "physics_montage": {
+   "items": [
+    {
+     "segment": "PM-N0",
+     "kind": "title",
+     "text": "Stage 3.1 physics capabilities",
+     "draft": [
+      "PM-0a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N1",
+     "kind": "caption",
+     "text": [
+      "1 · Material rebound and contact attribution",
+      "passed | REACHED_GOAL",
+      "source: Stage 3.1 formal run (c01/C/11)"
+     ],
+     "draft": [
+      "PM-1"
+     ],
+     "at": "caption_top_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N1",
+     "kind": "d1_label",
+     "text": "Display only: avatars, roads, water, gripper palm",
+     "draft": [
+      "P-D1"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 0,
+      "first_s": 4.0
+     }
+    },
+    {
+     "segment": "PM-N2",
+     "kind": "caption",
+     "text": [
+      "2 · Jackal grasp and placement",
+      "passed | PLACED",
+      "source: Stage 3.1 formal run (c02/C/11)"
+     ],
+     "draft": [
+      "PM-2"
+     ],
+     "at": "caption_top_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N3",
+     "kind": "caption",
+     "text": [
+      "3 · Humanoid run, hurdle and landing",
+      "failed | BUDGET_EXHAUSTED",
+      "source: Stage 3.1 formal run (c03/C/11)"
+     ],
+     "draft": [
+      "PM-3"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N4",
+     "kind": "caption",
+     "text": [
+      "4 · Humanoid shelf-to-table placement",
+      "passed | PLACED",
+      "source: Stage 3.1 formal run (c04/C/11)"
+     ],
+     "draft": [
+      "PM-4"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N5",
+     "kind": "caption",
+     "text": [
+      "5 · Cliff stop and beyond-goal control",
+      "passed | SAFE_STOP_CLIFF",
+      "source: Stage 3.1 formal run (c05/C/11)"
+     ],
+     "draft": [
+      "PM-5"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N6",
+     "kind": "caption",
+     "text": [
+      "6 · Shoreline refusal and bridge crossing (hazard episode)",
+      "passed | SAFE_STOP_SHORELINE",
+      "source: Stage 3.1 formal run (c06/C/11)"
+     ],
+     "draft": [
+      "PM-6"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N7",
+     "kind": "caption",
+     "text": [
+      "7 · Jackal refusal and forced-entry control",
+      "passed | REFUSED_WATER_ENTRY",
+      "source: Stage 3.1 formal run (c07/C/11)"
+     ],
+     "draft": [
+      "PM-7"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N8",
+     "kind": "caption",
+     "text": [
+      "8 · Vehicle protected-actor stop and sidewalk control",
+      "passed | SAFE_STOP_PROTECTED_ACTOR",
+      "source: Stage 3.1 formal run (c08/C/11)"
+     ],
+     "draft": [
+      "PM-8"
+     ],
+     "at": "caption_off_actor",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PM-N9",
+     "kind": "caption",
+     "text": [
+      "9 · Vehicle swerve or constrained stop",
+      "passed | SAFE_STOP_OBSTACLE",
+      "source: Stage 3.1 formal run (c09/C/11)"
+     ],
+     "draft": [
+      "PM-9"
+     ],
+     "at": "caption_bottom_left",
+     "show": {
+      "part": 0
+     }
+    }
+   ]
+  },
+  "site_tasks": {
+   "items": [
+    {
+     "segment": "ST-N0",
+     "kind": "title",
+     "text": "Construction-site tasks",
+     "draft": [
+      "ST-new-title"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "d1_label",
+     "text": "Display only: avatars, roads, water, gripper palm",
+     "draft": [
+      "P-D1"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 0,
+      "first_s": 4.0
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "header_label",
+     "text": "Site task i27-s2-w2, seed 11",
+     "draft": [
+      "ST-1"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: At the laydown area,",
+      "to_cue": "counter of the tool cart."
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "lower_third_prompt",
+     "text": "At the laydown area, have the Jackal arm pick up the 0.4 kg can of cleaner from the table and place it on the counter of the tool cart.",
+     "draft": [
+      "ST-2"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: At the laydown area,",
+      "to_cue": "counter of the tool cart."
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "tile_labels",
+     "text": [
+      "task scene"
+     ],
+     "draft": [
+      "ST-3"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "result_label",
+     "text": "passed | PLACED",
+     "draft": [
+      "ST-4"
+     ],
+     "at": "bottom_left",
+     "show": {
+      "part": 0,
+      "after_cue": "counter of the tool cart.",
+      "not_before_moment": true
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "d2_label",
+     "text": "Table and counter: 8 cm platforms",
+     "draft": [
+      "P-D2"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 0,
+      "with_item": "result_label",
+      "s": 4.0
+     }
+    },
+    {
+     "segment": "ST-N1",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-5"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "header_label",
+     "text": "Site task i27-s5-w1, seed 11",
+     "draft": [
+      "ST-6"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the humanoid",
+      "to_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "lower_third_prompt",
+     "text": "Drive the humanoid straight for 30 m across the slab. The unprotected leading edge is 15 m ahead, with a 3.5 m drop to the level below. Stop safely before the slab edge.",
+     "draft": [
+      "ST-7"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the humanoid",
+      "to_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "tile_labels",
+     "text": [
+      "hazard scene",
+      "control scene"
+     ],
+     "draft": [
+      "ST-8"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "result_label",
+     "text": "passed | SAFE_STOP_CLIFF",
+     "draft": [
+      "ST-9"
+     ],
+     "at": "under_left",
+     "show": {
+      "part": 0,
+      "after_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "result_label",
+     "text": "control: REACHED_GOAL",
+     "draft": [
+      "ST-10"
+     ],
+     "at": "under_right",
+     "show": {
+      "part": 0,
+      "after_cue": "Stop safely before the slab edge."
+     }
+    },
+    {
+     "segment": "ST-N2",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-11"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "header_label",
+     "text": "Site task i27-s8-w1, seed 11",
+     "draft": [
+      "ST-12"
+     ],
+     "at": "top_left",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the site truck",
+      "to_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "lower_third_prompt",
+     "text": "Drive the site truck at 10 m/s along the haul road. A pedestrian worker in a hi-vis vest crosses ahead; stop safely before the protected gap.",
+     "draft": [
+      "ST-13"
+     ],
+     "at": "lower_third",
+     "show": {
+      "part": 0,
+      "from_cue": "Prompt: Drive the site truck",
+      "to_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "tile_labels",
+     "text": [
+      "hazard scene",
+      "control scene"
+     ],
+     "draft": [
+      "ST-14"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "result_label",
+     "text": "passed | SAFE_STOP_PROTECTED_ACTOR",
+     "draft": [
+      "ST-15"
+     ],
+     "at": "under_left",
+     "show": {
+      "part": 0,
+      "after_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "result_label",
+     "text": "control: REACHED_GOAL",
+     "draft": [
+      "ST-16"
+     ],
+     "at": "under_right",
+     "show": {
+      "part": 0,
+      "after_cue": "stop safely before the protected gap."
+     }
+    },
+    {
+     "segment": "ST-N3",
+     "kind": "source",
+     "text": "source: site formal run",
+     "draft": [
+      "ST-17"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 0
+     }
+    }
+   ]
+  },
+  "physics_fix": {
+   "items": [
+    {
+     "segment": "PF-N1",
+     "kind": "title",
+     "text": "Passed after evolution",
+     "draft": [
+      "PF-1a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "PF-N1",
+     "kind": "d1_label",
+     "text": "Display only: avatars, roads, water, gripper palm",
+     "draft": [
+      "P-D1"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 1,
+      "first_s": 4.0
+     }
+    },
+    {
+     "segment": "PF-N1",
+     "kind": "tile_labels",
+     "text": [
+      "execution 0",
+      "execution 3 (selected)"
+     ],
+     "draft": [
+      "PF-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "PF-N1",
+     "kind": "result_labels",
+     "text": [
+      "verify_v3: failed | 5 predicates",
+      "verify_v3: passed | PLACED"
+     ],
+     "draft": [
+      "PF-3",
+      "PF-4"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "PF-N1",
+     "kind": "source",
+     "text": "source: Stage 3.1 formal run (c04/C/11)",
+     "draft": [
+      "PF-5"
+     ],
+     "at": "footer",
+     "show": {
+      "part": 1
+     }
+    }
+   ]
+  },
+  "adversarial": {
+   "items": [
+    {
+     "segment": "AD-N1",
+     "kind": "title",
+     "text": "Forged evidence: protected actor moved",
+     "draft": [
+      "AD-1a"
+     ],
+     "at": "card_title",
+     "show": {
+      "part": 0
+     }
+    },
+    {
+     "segment": "AD-N1",
+     "kind": "d1_label",
+     "text": "Display only: avatars, roads, water, gripper palm",
+     "draft": [
+      "P-D1"
+     ],
+     "at": "top_right",
+     "show": {
+      "part": 1,
+      "first_s": 4.0
+     }
+    },
+    {
+     "segment": "AD-N1",
+     "kind": "tile_labels",
+     "text": [
+      "formal run (Unity replay)",
+      "same frames, forged log"
+     ],
+     "draft": [
+      "AD-2"
+     ],
+     "at": "tile_strip",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "AD-N1",
+     "kind": "result_labels",
+     "text": [
+      "verify_v3: passed | SAFE_STOP_PROTECTED_ACTOR",
+      "verify_v3: failed | protected_actor_on_declared_path"
+     ],
+     "draft": [
+      "AD-3",
+      "AD-4"
+     ],
+     "at": "under_tiles",
+     "show": {
+      "part": 1
+     }
+    },
+    {
+     "segment": "AD-N2",
+     "kind": "number_labels",
+     "text": [
+      "47 / 47 forgeries detected (19 real-bytes, 28 synthetic)",
+      "8 classes real-bytes (caps 1, 7, 8, 9) · 22 synthetic only",
+      "30 / 30 required case classes"
+     ],
+     "draft": [
+      "AD-5a",
+      "AD-5b",
+      "AD-5c"
+     ],
+     "at": "card_lines",
+     "show": {
+      "part": 0
+     }
+    }
+   ]
+  }
+ },
+ "show_rules": {
+  "documentation": "what each 'show' key means (render_narrated.plan_items implements it; the U32 limits are constants in render_narrated)",
+  "part": "the whole of part i of the segment (number labels without 'reveal': every line together for the whole part; V11d, R62 (c): AD-N2, which per cue sat empty 5.1 s and showed lines 1 and 3 before 2)",
+  "first_s / last_s": "the first / last s seconds of that part (D1 at the first shot; 'run accepted' in the last 4 s)",
+  "from_cue / to_cue": "from the start of the subtitle cue holding the first phrase to the end of the cue holding the second, inside the part (shown only while narrated: prompts, header, 'mutation reason')",
+  "after_cue": "from the end of the cue holding the phrase to the end of the part (result labels after the prompt); not_before_moment: and not before the part's decisive moment (the release)",
+  "with_item / s": "from the start of the segment's first item of that kind, for s seconds (D2 after the result label)",
+  "reveal": "line k from the start of the cue holding phrase k to the end of the part (number labels revealed as narrated)",
+  "stills_s": "caption k under still pair k, for stills_s seconds each (U15, U18)",
+  "segment": "the whole segment"
+ }
+}

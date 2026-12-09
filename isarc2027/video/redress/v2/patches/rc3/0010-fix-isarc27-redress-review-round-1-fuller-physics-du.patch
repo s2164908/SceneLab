@@ -1,0 +1,1697 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: s2164908 <s2164908@users.noreply.github.com>
+Date: Wed, 4 Nov 2026 19:29:34 +1100
+Subject: [PATCH] fix(isarc27): redress review round 1: fuller physics dump
+ with a saved-scene round trip, build-manifest equality (R48), view check
+ reads the built props, follow-subject rule (Task 19a)
+
+- I1: the dump adds every MonoBehaviour's serialized state outside the redress group (SerializedObject, sorted,
+  references as paths), Rigidbody linear/angular velocity and ArticulationBody index/jointPosition/jointVelocity;
+  each build is dumped in memory and after SaveScene/OpenScene (key and key/saved pairs).
+- I2 / PM R48: BuildManifest_IsIdentical_ExceptOneMoreVisualOnlyObject (every measured manifest field identical,
+  visual_only.objects +1, colliders and bodies 0); pytest: the counted-run verifier gives the identical verification
+  for archived evidence with visual_only.objects +1 (and a different one with a visual-only collider).
+- I4: the gated build writes per scene the follow subject, each kept street prop (post and head) and haul-road panel;
+  scripts/isarc27_redress_view_check.py reads those instead of re-deriving the layout (pytest added); RedressStreet
+  picks the subject by DemoFrameCaptureV3.FindSubject's rule (RedressV3.DemoSubject, checked against it) and lays no
+  props when it is not the car; the camera is DemoFramingV3.Follow on the subject's bounds.
+- M1 source scan of the followers; M2 a job without scenes fails; M3 standing height asserted; M4 props' posts off
+  the road; M5 PadTopZ from PadSizeM; M8 L4 refusals tagged and listed in the gated results.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../Editor/Build/RedressSceneryV3.cs          |  75 +++-
+ .../SceneLabV3/Editor/Build/RedressV3.cs      |  60 +++
+ .../Tests/EditMode/RedressPhysicsDumpV3.cs    | 126 +++++-
+ .../Tests/EditMode/RedressSceneryV3Tests.cs   | 126 +++++-
+ .../Tests/EditMode/RedressV3Tests.cs          | 242 +++++++++-
+ scripts/isarc27_redress_view_check.py         | 418 +++++-------------
+ .../test_isarc27_redress_view_check.py        | 109 +++++
+ .../test_isarc27_redress_visual_only.py       | 119 +++++
+ 8 files changed, 901 insertions(+), 374 deletions(-)
+ create mode 100644 tests/stage31/test_isarc27_redress_view_check.py
+ create mode 100644 tests/stage31/test_isarc27_redress_visual_only.py
+
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+index 88b31f45665dd86590194d3d77c45edd43220574..50d3cb8d8b2422e4eaa4fc8c4671d40c579e52a4 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressSceneryV3.cs
+@@ -65,7 +65,7 @@ namespace SceneLab.V3.Editor.Build
+             Vector3 start = car.transform.position;
+             if (Mathf.Abs(Mathf.DeltaAngle(car.transform.eulerAngles.y, 0f)) > 1f)
+             {
+-                Note(group, "L4 street: the car does not head along +z; the street is left as built");
++                Refuse(group, "street: the car does not head along +z; the street is left as built");
+                 return null;
+             }
+             float route = CarRoute(car);
+@@ -116,7 +116,7 @@ namespace SceneLab.V3.Editor.Build
+             Vector2 chosen = ChooseLanes(points, options, layout);
+             if (!OffRoad(points, chosen, layout))
+             {
+-                Note(group, "L4 street: a pedestrian point lies on the car's own lane");
++                Refuse(group, "street: a pedestrian point lies on the car's own lane");
+             }
+             layout.RoadMinX = chosen.x;
+             layout.RoadMaxX = chosen.y;
+@@ -218,16 +218,28 @@ namespace SceneLab.V3.Editor.Build
+             Material a06 = Textured("a06-colormap", StreetDressingV3.CatalogueRoot + "A06/textures/colormap.png");
+             // PM R44: no prop within 12 m of the demo camera, which follows the car from its right (DemoFramingV3), and
+             // none between the camera and an actor: every prop stands on the left sidewalk, the far side from the camera.
+-            FollowCamera camera = FollowCameraOf(car, route);
+-            AddTargets(camera, points, paths);
++            // The rules hold for the car's camera only: when the capture follows another subject (DemoFrameCaptureV3's
++            // FindSubject rule, RedressV3.DemoSubject), no props.
+             int props = 0;
+-            for (float z = layout.ZMin + 6f; z < layout.ZMax - 3f; z += StreetLightSpacingM)
++            FollowCamera camera = null;
++            if (FollowsCar(root, car, out Transform subject))
++            {
++                camera = FollowCameraOf(car, route);
++                AddTargets(camera, points, paths);
++            }
++            else
++            {
++                // The road, sidewalks and crossings stay; the props go.
++                Refuse(group, "street: the demo camera follows " + (subject != null ? subject.name : "no subject") +
++                              ", not the car; no street props");
++            }
++            for (float z = layout.ZMin + 6f; camera != null && z < layout.ZMax - 3f; z += StreetLightSpacingM)
+             {
+                 // Arm over the road (the model's arm runs along its -z).
+                 props += Prop(s, "A06/light-curved.fbx", "street-light", new Vector3(layout.RoadMinX - 0.7f, 0f, z), -90f,
+                     StreetLightHeightM, a06, keepOut, camera) ? 1 : 0;
+             }
+-            foreach (float zc in layout.Crossings)
++            foreach (float zc in camera != null ? layout.Crossings : new List<float>())
+             {
+                 // A far-side signal for the oncoming car just beyond the crossing, and a pedestrian-crossing warning sign
+                 // ahead, both on the left sidewalk.
+@@ -371,14 +383,23 @@ namespace SceneLab.V3.Editor.Build
+             }
+         }
+ 
++        /// <summary>
++        /// The camera over the car's route: DemoFramingV3.Follow on the subject's bounds as the capture measures them
++        /// (DemoSubjectBounds; the anchor height is the bounds' centre at the start), moved along the car's heading.
++        /// </summary>
++        public static FollowCamera FollowCameraOf(Transform subject, Vector3 heading, float route)
++        {
++            Bounds bounds = DemoSubjectBounds(subject);
++            Pose pose = SceneLab.V3.Episode.DemoFramingV3.Follow(bounds, bounds.center.y);
++            Vector3 along = Vector3.ProjectOnPlane(heading, Vector3.up).normalized;
++            return new FollowCamera { From = pose.position, To = pose.position + along * route };
++        }
++
++        /// <summary>The camera that follows `car` (its own entity as the subject).</summary>
+         public static FollowCamera FollowCameraOf(CarControllerV3 car, float route)
+         {
+-            Bounds subject = RendererBounds(car.gameObject);
+-            float extent = Mathf.Max(subject.size.x, Mathf.Max(subject.size.y, subject.size.z));
+-            float d = SceneLab.V3.Episode.DemoFramingV3.FollowDistance(extent);
+-            Vector3 c = subject.center;
+-            var from = new Vector3(c.x + 0.55f * d, c.y + 0.45f * d, c.z - 0.8f * d);
+-            return new FollowCamera { From = from, To = from + car.transform.forward * route };
++            SceneEntity entity = car.GetComponentInParent<SceneEntity>(true);
++            return FollowCameraOf(entity != null ? entity.transform : car.transform, car.transform.forward, route);
+         }
+ 
+         /// <summary>The pedestrian points (every 1 m along each declared path, and each standing point) at 0.2 and 1.7 m.</summary>
+@@ -428,12 +449,10 @@ namespace SceneLab.V3.Editor.Build
+             // The corridors (0-3 m high) are checked against the prop's foot (its post, 0.6 m across, 3 m high), so a
+             // street light's arm high over the road is allowed; the camera distance against its whole bounds.
+             var foot = new Bounds(position + Vector3.up * 1.5f, new Vector3(0.6f, 3f, 0.6f));
+-            // Neither the post (full height) nor the head (the top 15 % of the bounds: a street light's arm, a signal or
+-            // sign head) may stand between the camera path and a pedestrian point.
+-            var post = new Bounds(position + Vector3.up * (bounds.size.y * 0.5f), new Vector3(0.5f, bounds.size.y, 0.5f));
+-            var head = new Bounds(
+-                new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * 0.075f, bounds.center.z),
+-                new Vector3(bounds.size.x, bounds.size.y * 0.15f, bounds.size.z));
++            // Neither the post nor the head may stand between the camera path and a pedestrian point.
++            List<Bounds> parts = PropParts(prop.transform);
++            Bounds post = parts[0];
++            Bounds head = parts[1];
+             bool clear = !keepOut.Exists(other => foot.Intersects(other)) &&
+                          (camera == null || (camera.Distance(bounds) >= CameraMinDistanceM &&
+                                              !camera.Blocks(post) && !camera.Blocks(head)));
+@@ -444,6 +463,24 @@ namespace SceneLab.V3.Editor.Build
+             return clear;
+         }
+ 
++        /// <summary>
++        /// A street prop as it is checked for sight lines (PM R44), here, in the tests and in the offline view check:
++        /// its post (0.5 m square, the prop's full height, at its root) and its head (the top 15 % of its bounds: a
++        /// street light's arm out over the road, a signal or a sign plate).
++        /// </summary>
++        public static List<Bounds> PropParts(Transform prop)
++        {
++            Bounds bounds = RendererBounds(prop.gameObject);
++            Vector3 root = prop.position;
++            return new List<Bounds>
++            {
++                new Bounds(new Vector3(root.x, bounds.min.y + bounds.size.y * 0.5f, root.z), new Vector3(0.5f, bounds.size.y, 0.5f)),
++                new Bounds(
++                    new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * 0.075f, bounds.center.z),
++                    new Vector3(bounds.size.x, bounds.size.y * 0.15f, bounds.size.z)),
++            };
++        }
++
+         private static void Strip(GameObject target, Material material)
+         {
+             foreach (Collider collider in target.GetComponentsInChildren<Collider>(true))
+@@ -577,7 +614,7 @@ namespace SceneLab.V3.Editor.Build
+         // the same grey from the wrist block's end to it (the physical gap between the wrist block and the plates is
+         // 4.75 cm, more than the block's thickness).
+         public const float PalmThicknessM = 0.025f;
+-        public const float PadTopZ = JackalArm5V3.ToolCenterOffsetM - 0.04f;
++        public static readonly float PadTopZ = JackalArm5V3.ToolCenterOffsetM - JackalArm5V3.PadSizeM.z * 0.5f;
+         public const float WristEndZ = 0.0225f;
+ 
+         public static int RedressGripper(GameObject root, Transform group)
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
+index 3de047d66438a7b45155e058ecb43e62c234580c..183a1e158368a3566ec9ab3954006f1286bef7a9 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Editor/Build/RedressV3.cs
+@@ -108,6 +108,66 @@ namespace SceneLab.V3.Editor.Build
+             Debug.Log("REDRESS " + Version + " " + note);
+         }
+ 
++        // An L4 item the layer leaves as built because the brief's rules cannot be met (the car does not head +z, a
++        // pedestrian point lies in the car's lane, the demo camera does not follow the car). The note starts with this
++        // tag; the gated EditMode build (RedressSceneryV3Tests) lists every such note in its results file, for the PM.
++        public const string L4RefusedTag = "L4 refused: ";
++
++        public static void Refuse(Transform group, string what) => Note(group, L4RefusedTag + what);
++
++        /// <summary>
++        /// The demo capture's follow subject by DemoFrameCaptureV3.FindSubject's rule: of the entities in the "actors"
++        /// and "robots" collections, the one with the lowest entityId (ordinal). Null when there is none.
++        /// </summary>
++        public static Transform DemoSubject(GameObject root)
++        {
++            Transform best = null;
++            string bestId = null;
++            foreach (SceneEntity entity in root.GetComponentsInChildren<SceneEntity>(true))
++            {
++                if (entity.collection != "actors" && entity.collection != "robots")
++                {
++                    continue;
++                }
++                if (bestId == null || string.CompareOrdinal(entity.entityId, bestId) < 0)
++                {
++                    best = entity.transform;
++                    bestId = entity.entityId;
++                }
++            }
++            return best;
++        }
++
++        /// <summary>The subject's bounds as DemoFrameCaptureV3.BoundsOfTransform measures them (what the camera follows).</summary>
++        public static Bounds DemoSubjectBounds(Transform subject)
++        {
++            bool any = false;
++            var total = new Bounds(subject.position, Vector3.zero);
++            foreach (Renderer renderer in subject.GetComponentsInChildren<Renderer>(false))
++            {
++                if (!any) { total = renderer.bounds; any = true; } else { total.Encapsulate(renderer.bounds); }
++            }
++            if (!any)
++            {
++                foreach (Collider collider in subject.GetComponentsInChildren<Collider>(false))
++                {
++                    if (!any) { total = collider.bounds; any = true; } else { total.Encapsulate(collider.bounds); }
++                }
++            }
++            if (total.size.sqrMagnitude < 0.01f)
++            {
++                total.size = Vector3.one * 0.5f;
++            }
++            return total;
++        }
++
++        /// <summary>True when the demo camera follows the car: the follow subject is the car's own entity.</summary>
++        public static bool FollowsCar(GameObject root, CarControllerV3 car, out Transform subject)
++        {
++            subject = DemoSubject(root);
++            return subject != null && car != null && (subject == car.transform || car.transform.IsChildOf(subject));
++        }
++
+         public sealed class A02
+         {
+             public GameObject Model;
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
+index 04b45e92cd7c4da31c0222dd778d166c1549969b..67826d7d5e469ba60af409fa197d7861096745d5 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressPhysicsDumpV3.cs
+@@ -7,8 +7,13 @@
+ //     Rigidbody, ArticulationBody (every parameter and drive), Joint, CharacterController and physics material;
+ //   - the collider pairs whose collision is ignored (Physics.IgnoreCollision);
+ //   - every MonoBehaviour anywhere under the root (the redress group included) whose type has FixedUpdate or a
+-//     collision / trigger / joint callback.
+-// Floats are written round-trip ("R").
++//     collision / trigger / joint callback;
++//   - every MonoBehaviour outside the redress group: its whole serialized state (SerializedObject, every property in
++//     property-path order; object references as paths under the root, or an asset's type and name; never instance
++//     ids), so a write by the layer into an original controller (a route, a path, a polygon, a setting) shows;
++//   - initial velocities (Rigidbody linear / angular; ArticulationBody index, jointPosition, jointVelocity).
++// Floats are written round-trip ("R"). RedressV3Tests dumps each build in memory and again after a saved-scene round
++// trip (SaveScene, OpenScene), which is what the player loads.
+ 
+ using System;
+ using System.Collections.Generic;
+@@ -17,6 +22,7 @@ using System.Reflection;
+ using System.Security.Cryptography;
+ using System.Text;
+ using SceneLab.V3.Editor.Build;
++using UnityEditor;
+ using UnityEngine;
+ using UnityEngine.TestTools;
+ 
+@@ -67,7 +73,7 @@ namespace SceneLab.V3.Tests.EditMode
+             "collisionDetectionMode", "constraints", "centerOfMass", "inertiaTensor", "inertiaTensorRotation",
+             "automaticCenterOfMass", "automaticInertiaTensor", "maxAngularVelocity", "maxLinearVelocity",
+             "maxDepenetrationVelocity", "sleepThreshold", "solverIterations", "solverVelocityIterations",
+-            "detectCollisions", "includeLayers", "excludeLayers", "freezeRotation",
++            "detectCollisions", "includeLayers", "excludeLayers", "freezeRotation", "linearVelocity", "angularVelocity",
+         };
+ 
+         private static readonly string[] ArticulationProps =
+@@ -79,7 +85,7 @@ namespace SceneLab.V3.Tests.EditMode
+             "solverVelocityIterations", "sleepThreshold", "collisionDetectionMode", "centerOfMass",
+             "inertiaTensor", "inertiaTensorRotation", "automaticCenterOfMass", "automaticInertiaTensor",
+             "maxAngularVelocity", "maxLinearVelocity", "maxJointVelocity", "maxDepenetrationVelocity",
+-            "includeLayers", "excludeLayers", "isRoot",
++            "includeLayers", "excludeLayers", "isRoot", "index", "jointPosition", "jointVelocity",
+         };
+ 
+         private static readonly string[] JointProps =
+@@ -252,6 +258,10 @@ namespace SceneLab.V3.Tests.EditMode
+                     else if (component is Behaviour behaviour && !(component is Renderer))
+                     {
+                         lines.Add("    enabled=" + behaviour.enabled);
++                        if (component is MonoBehaviour monoBehaviour)
++                        {
++                            Serialized(lines, root.transform, monoBehaviour);
++                        }
+                     }
+                 }
+             }
+@@ -277,6 +287,105 @@ namespace SceneLab.V3.Tests.EditMode
+             return lines;
+         }
+ 
++        // The whole serialized state of a MonoBehaviour, one line per leaf property, sorted by property path.
++        private static void Serialized(List<string> lines, Transform root, MonoBehaviour behaviour)
++        {
++            var entries = new List<string>();
++            using (var serialized = new SerializedObject(behaviour))
++            {
++                SerializedProperty property = serialized.GetIterator();
++                bool enter = true;
++                while (property.Next(enter))
++                {
++                    enter = property.propertyType == SerializedPropertyType.Generic ||
++                            property.propertyType == SerializedPropertyType.ManagedReference;
++                    string value = SerializedValue(property, root);
++                    if (value != null)
++                    {
++                        entries.Add(property.propertyPath + "=" + value);
++                    }
++                }
++            }
++            entries.Sort(StringComparer.Ordinal);
++            foreach (string entry in entries)
++            {
++                lines.Add("    serialized " + entry);
++            }
++        }
++
++        // Null for a container (its children are written instead).
++        private static string SerializedValue(SerializedProperty property, Transform root)
++        {
++            switch (property.propertyType)
++            {
++                case SerializedPropertyType.Generic:
++                    return null;
++                case SerializedPropertyType.ManagedReference:
++                    return "managed:" + property.managedReferenceFullTypename;
++                case SerializedPropertyType.Integer:
++                case SerializedPropertyType.ArraySize:
++                case SerializedPropertyType.FixedBufferSize:
++                case SerializedPropertyType.Character:
++                    return property.longValue.ToString(CultureInfo.InvariantCulture);
++                case SerializedPropertyType.LayerMask:
++                case SerializedPropertyType.Enum:
++                    return property.intValue.ToString(CultureInfo.InvariantCulture);
++                case SerializedPropertyType.Boolean:
++                    return property.boolValue ? "true" : "false";
++                case SerializedPropertyType.Float:
++                    return property.doubleValue.ToString("R", CultureInfo.InvariantCulture);
++                case SerializedPropertyType.String:
++                    return "\"" + property.stringValue + "\"";
++                case SerializedPropertyType.Color:
++                    return Format(property.colorValue, null);
++                case SerializedPropertyType.ObjectReference:
++                    if (property.objectReferenceValue == null)
++                    {
++                        return property.objectReferenceInstanceIDValue != 0 ? "missing" : "null";
++                    }
++                    return Format(property.objectReferenceValue, root);
++                case SerializedPropertyType.Vector2:
++                    return Format(property.vector2Value, null);
++                case SerializedPropertyType.Vector3:
++                    return Format(property.vector3Value, null);
++                case SerializedPropertyType.Vector4:
++                    return Format(property.vector4Value, null);
++                case SerializedPropertyType.Quaternion:
++                    return Format(property.quaternionValue, null);
++                case SerializedPropertyType.Rect:
++                    return Format(property.rectValue, null);
++                case SerializedPropertyType.Bounds:
++                    return Format(property.boundsValue.center, null) + Format(property.boundsValue.size, null);
++                case SerializedPropertyType.Vector2Int:
++                    return property.vector2IntValue.ToString();
++                case SerializedPropertyType.Vector3Int:
++                    return property.vector3IntValue.ToString();
++                case SerializedPropertyType.RectInt:
++                    return property.rectIntValue.ToString();
++                case SerializedPropertyType.BoundsInt:
++                    return property.boundsIntValue.ToString();
++                case SerializedPropertyType.Hash128:
++                    return property.hash128Value.ToString();
++                case SerializedPropertyType.AnimationCurve:
++                {
++                    AnimationCurve curve = property.animationCurveValue;
++                    if (curve == null)
++                    {
++                        return "curve:null";
++                    }
++                    var keys = new List<string>();
++                    foreach (Keyframe key in curve.keys)
++                    {
++                        keys.Add(Format(key.time, null) + ":" + Format(key.value, null) + ":" + Format(key.inTangent, null) + ":" +
++                                 Format(key.outTangent, null));
++                    }
++                    return "curve[" + string.Join(";", keys) + "]";
++                }
++                default:
++                    return "<" + property.propertyType + ">";
++            }
++        }
++
+         private static string Static(Type type, string name)
+         {
+             PropertyInfo property = type.GetProperty(name, BindingFlags.Public | BindingFlags.Static);
+@@ -366,6 +475,15 @@ namespace SceneLab.V3.Tests.EditMode
+                     return "mask:" + mask.value;
+                 case Enum e:
+                     return e.ToString();
++                case ArticulationReducedSpace space:
++                {
++                    var values = new List<string>();
++                    for (int index = 0; index < space.dofCount; index++)
++                    {
++                        values.Add(Format(space[index], null));
++                    }
++                    return "reduced[" + space.dofCount + "](" + string.Join(",", values) + ")";
++                }
+                 case Mesh mesh:
+                     return "mesh:" + mesh.name + ":" + mesh.vertexCount + ":" + Format(mesh.bounds.center) +
+                            Format(mesh.bounds.size);
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+index af38b08bd00ded442650bb9d9a5d63d9a40800de..064ac367b9c42c911ee8fb43069efb1c553963e0 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressSceneryV3Tests.cs
+@@ -1,6 +1,8 @@
+ // Task 19a phase 2: the scenery items of the redress layer (L4 street, L5 water, L6 gripper palm, L9 furniture)
+ // and, env-gated, that no redress object meets any actor's archived trajectory (PM brief L4: computed from the
+-// archived telemetry).
++// archived telemetry). The env-gated build also writes, per scene, the demo camera's follow subject, every kept
++// street prop and haul-road panel as the builder checks it (post and head; a panel's bounds), which the offline view
++// check (scripts/isarc27_redress_view_check.py) reads, and every L4 refusal note, for the PM.
+ 
+ using System;
+ using System.Collections.Generic;
+@@ -102,15 +104,27 @@ namespace SceneLab.V3.Tests.EditMode
+                         }
+                     }
+                     Assert.That(lights, Is.GreaterThan(1));
+-                    // PM R44: every prop at least 12 m from the following camera's path, and on the far (left) sidewalk.
++                    // PM R44: every prop at least 12 m from the following camera's path, and on the far (left) sidewalk:
++                    // its post off the road; a signal or sign wholly off it; a street light's arm reaches over the road
++                    // only above 5 m (its head).
++                    Assert.IsTrue(RedressV3.FollowsCar(root, car, out _), fixture + " " + key + ": the demo camera follows the car");
+                     RedressV3.FollowCamera camera = RedressV3.FollowCameraOf(car, route);
+                     foreach (Transform child in street)
+                     {
+                         if (child.name.Contains("light") || child.name.Contains("sign"))
+                         {
+                             Bounds bounds = RedressV3.RendererBounds(child.gameObject);
++                            List<Bounds> parts = PropParts(child);
+                             Assert.That(camera.Distance(bounds), Is.GreaterThanOrEqualTo(RedressV3.CameraMinDistanceM), child.name);
+-                            Assert.That(bounds.max.x, Is.LessThan(layout.LaneMaxX), child.name + " on the far side");
++                            Assert.That(parts[0].max.x, Is.LessThan(layout.RoadMinX), child.name + ": its post on the far sidewalk");
++                            if (child.name.EndsWith("street-light", StringComparison.Ordinal))
++                            {
++                                Assert.That(parts[1].min.y, Is.GreaterThan(5f), child.name + ": only its head reaches over the road");
++                            }
++                            else
++                            {
++                                Assert.That(bounds.max.x, Is.LessThan(layout.RoadMinX), child.name + " wholly on the far sidewalk");
++                            }
+                         }
+                     }
+                     Debug.Log(string.Format(
+@@ -209,20 +223,8 @@ namespace SceneLab.V3.Tests.EditMode
+             }
+         }
+ 
+-        // A street prop as the builder checks it: its post (0.5 m square, full height, at its root) and its head (the top
+-        // 15 % of its bounds: a street light's arm out over the road, a signal or a sign plate).
+-        public static List<Bounds> PropParts(Transform prop)
+-        {
+-            Bounds bounds = RedressV3.RendererBounds(prop.gameObject);
+-            Vector3 root = prop.position;
+-            return new List<Bounds>
+-            {
+-                new Bounds(new Vector3(root.x, bounds.min.y + bounds.size.y * 0.5f, root.z), new Vector3(0.5f, bounds.size.y, 0.5f)),
+-                new Bounds(
+-                    new Vector3(bounds.center.x, bounds.max.y - bounds.size.y * 0.075f, bounds.center.z),
+-                    new Vector3(bounds.size.x, bounds.size.y * 0.15f, bounds.size.z)),
+-            };
+-        }
++        // A street prop as the builder checks it (RedressV3.PropParts: its post and its head).
++        public static List<Bounds> PropParts(Transform prop) => RedressV3.PropParts(prop);
+ 
+         private static Bounds LocalBounds(Transform space, Transform target)
+         {
+@@ -282,6 +284,7 @@ namespace SceneLab.V3.Tests.EditMode
+             }
+             var rows = JsonValue.NewArray();
+             var failures = new List<string>();
++            var refusals = JsonValue.NewArray();
+             int checkedScenes = 0;
+             foreach (string raw in File.ReadAllLines(list))
+             {
+@@ -312,6 +315,14 @@ namespace SceneLab.V3.Tests.EditMode
+                     {
+                         JsonValue row = Clearance(result.Root, telemetry, out List<string> hits);
+                         row.Set("job", path).Set("key", key);
++                        Layout(result.Root, row);
++                        if (row.TryGet("l4_refusals", out JsonValue refused))
++                        {
++                            foreach (JsonValue note in refused.Items)
++                            {
++                                refusals.Add(JsonValue.NewObject().Set("job", path).Set("key", key).Set("note", note));
++                            }
++                        }
+                         rows.Add(row);
+                         foreach (string hit in hits)
+                         {
+@@ -329,17 +340,94 @@ namespace SceneLab.V3.Tests.EditMode
+             File.WriteAllText(
+                 resultsPath,
+                 JsonValue.NewObject()
+-                    .Set("schema_version", "isarc27-redress-clearance/v1")
++                    .Set("schema_version", "isarc27-redress-clearance/v2")
+                     .Set("scenes", (long)checkedScenes)
+                     .Set("all_clear", failures.Count == 0)
++                    .Set("l4_refusals", refusals)
+                     .Set("rows", rows)
+                     .ToPrettyString(),
+                 new UTF8Encoding(false));
+-            Debug.Log("REDRESS-CLEARANCE " + checkedScenes + " scenes, " + failures.Count + " hits; results " + resultsPath);
++            Debug.Log("REDRESS-CLEARANCE " + checkedScenes + " scenes, " + failures.Count + " hits, " + refusals.Count +
++                      " L4 refusals; results " + resultsPath);
+             Assert.That(checkedScenes, Is.GreaterThan(0));
+             Assert.IsEmpty(failures, string.Join("\n", failures));
+         }
+ 
++        // What the offline view check reads, from the built scene: the demo camera's follow subject (DemoFrameCaptureV3's
++        // rule) with its bounds and, when it is the car, the car's root position at the build; every kept street prop as
++        // its bounds and the builder's checked parts (post, head); every haul-road panel the layer added as its bounds;
++        // every L4 note, and the L4 refusals among them.
++        private static void Layout(GameObject root, JsonValue row)
++        {
++            Transform subject = RedressV3.DemoSubject(root);
++            CarControllerV3 car = root.GetComponentInChildren<CarControllerV3>(true);
++            var follow = JsonValue.NewObject();
++            if (subject != null)
++            {
++                Bounds bounds = RedressV3.DemoSubjectBounds(subject);
++                follow.Set("name", subject.name)
++                    .Set("is_car", car != null && RedressV3.FollowsCar(root, car, out _))
++                    .Set("bounds_min", V(bounds.min))
++                    .Set("bounds_max", V(bounds.max));
++                if (car != null)
++                {
++                    follow.Set("car_position", V(car.transform.position)).Set("car_route_m", (double)RedressV3.CarRoute(car));
++                }
++            }
++            row.Set("follow_subject", subject != null ? follow : JsonValue.Null);
++            var props = JsonValue.NewArray();
++            Transform group = root.transform.Find(RedressV3.GroupName);
++            foreach (Transform scenery in group)
++            {
++                bool street = scenery.name == RedressV3.Prefix + "street";
++                bool haul = scenery.name == RedressV3.Prefix + "haul-road";
++                if (!street && !haul)
++                {
++                    continue;
++                }
++                foreach (Transform prop in scenery)
++                {
++                    bool streetProp = street && (prop.name.Contains("light") || prop.name.Contains("sign"));
++                    bool panel = haul && prop.name.StartsWith(RedressV3.Prefix + "row:", StringComparison.Ordinal);
++                    if (!streetProp && !panel)
++                    {
++                        continue;
++                    }
++                    Bounds bounds = RedressV3.RendererBounds(prop.gameObject);
++                    var parts = JsonValue.NewArray();
++                    foreach (Bounds part in streetProp ? PropParts(prop) : new List<Bounds> { bounds })
++                    {
++                        parts.Add(JsonValue.NewArray().Add(V(part.min)).Add(V(part.max)));
++                    }
++                    props.Add(JsonValue.NewObject()
++                        .Set("name", prop.name + "@" + prop.position.z.ToString("0.0", CultureInfo.InvariantCulture))
++                        .Set("kind", streetProp ? "street_prop" : "row_panel")
++                        .Set("bounds_min", V(bounds.min))
++                        .Set("bounds_max", V(bounds.max))
++                        .Set("parts", parts));
++                }
++            }
++            row.Set("props", props);
++            var notes = JsonValue.NewArray();
++            var refused = JsonValue.NewArray();
++            RedressRecordV3 record = group.GetComponent<RedressRecordV3>();
++            foreach (string note in record.notes)
++            {
++                if (note.StartsWith("L4", StringComparison.Ordinal))
++                {
++                    notes.Add(JsonValue.From(note));
++                }
++                if (note.StartsWith(RedressV3.L4RefusedTag, StringComparison.Ordinal))
++                {
++                    refused.Add(JsonValue.From(note));
++                }
++            }
++            row.Set("l4_notes", notes).Set("l4_refusals", refused);
++        }
++
++        private static JsonValue V(Vector3 v) =>
++            JsonValue.NewArray().Add(JsonValue.From((double)v.x)).Add(JsonValue.From((double)v.y)).Add(JsonValue.From((double)v.z));
++
+         // Every standalone redress object that stands up (not a ground-level slab) against every telemetry row: humanoid and robot parts as 0.25 m
+         // spheres, the car as its 1.8 x 1.56 x 4.2 m body turned by its yaw.
+         private static JsonValue Clearance(GameObject root, string telemetry, out List<string> hits)
+diff --git a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+index e834a1a272cd22efe8aa3c795755e17acc8c18f6..179db9ce501a6e4d08f2b6f1cba5809a58a6eb69 100644
+--- a/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
++++ b/UnityProjectV3/Assets/SceneLabV3/Tests/EditMode/RedressV3Tests.cs
+@@ -1,6 +1,9 @@
+ // Task 19a: the display-only redress layer changes how a scene is drawn and nothing physical.
+ //   - the physics dump of a build is identical with and without the layer (committed fixtures: every redressed
+-//     object type at least once), and, env-gated, for every job listed in SCENELAB_REDRESS_DUMP_JOBS;
++//     object type at least once), and, env-gated, for every job listed in SCENELAB_REDRESS_DUMP_JOBS; each build is
++//     dumped in memory and again after a saved-scene round trip (SaveScene, OpenScene: what the player loads);
++//   - the build manifest is identical except visual_only.objects, which is one more (PM R48);
++//   - the runtime followers never write through a physics source or link (source scan);
+ //   - nothing under the layer is physical (leak test), and the originals keep every object and component;
+ //   - the demo camera frames the same bounds;
+ //   - the L1 avatar stands on the physics feet and follows the links; the L2 avatar walks with the capsule;
+@@ -13,6 +16,7 @@ using System.Globalization;
+ using System.IO;
+ using System.Reflection;
+ using System.Text;
++using System.Text.RegularExpressions;
+ using NUnit.Framework;
+ using SceneLab.V2.Json;
+ using SceneLab.V2.Scene;
+@@ -23,7 +27,10 @@ using SceneLab.V3.Humanoid;
+ using SceneLab.V3.Redress;
+ using SceneLab.V3.Spec;
+ using SceneLab.V3.Vehicle;
++using UnityEditor;
++using UnityEditor.SceneManagement;
+ using UnityEngine;
++using UnityEngine.SceneManagement;
+ 
+ namespace SceneLab.V3.Tests.EditMode
+ {
+@@ -93,52 +100,233 @@ namespace SceneLab.V3.Tests.EditMode
+             public string Difference;
+         }
+ 
+-        /// <summary>Builds every scene of the job without and then with the layer, one root at a time, and compares the dumps.</summary>
++        /// <summary>
++        /// Builds every scene of the job without and then with the layer, one root at a time, and compares the dumps:
++        /// for each scene key one pair in memory ("scene") and one after the saved-scene round trip ("scene/saved").
++        /// </summary>
+         public static List<DumpPair> CompareJob(JsonValue job, string dumpPrefix = null)
+         {
+             var pairs = new List<DumpPair>();
+             foreach (string key in SceneKeys)
+             {
+-                List<string> without = DumpOf(job, key, false);
++                List<string>[] without = DumpOf(job, key, false);
+                 if (without == null)
+                 {
+                     continue;
+                 }
+-                List<string> with = DumpOf(job, key, true);
+-                if (dumpPrefix != null)
++                List<string>[] with = DumpOf(job, key, true);
++                for (int stage = 0; stage < 2; stage++)
+                 {
+-                    File.WriteAllLines(dumpPrefix + "." + key + ".without.txt", without);
+-                    File.WriteAllLines(dumpPrefix + "." + key + ".with.txt", with);
++                    string name = stage == 0 ? key : key + "/saved";
++                    if (dumpPrefix != null)
++                    {
++                        string stem = dumpPrefix + "." + key + (stage == 0 ? "" : ".saved");
++                        File.WriteAllLines(stem + ".without.txt", without[stage]);
++                        File.WriteAllLines(stem + ".with.txt", with[stage]);
++                    }
++                    pairs.Add(new DumpPair
++                    {
++                        Key = name,
++                        WithoutSha = RedressPhysicsDumpV3.Sha256(without[stage]),
++                        WithSha = RedressPhysicsDumpV3.Sha256(with[stage]),
++                        Lines = without[stage].Count,
++                        Difference = RedressPhysicsDumpV3.Difference(without[stage], with[stage]),
++                    });
+                 }
+-                pairs.Add(new DumpPair
+-                {
+-                    Key = key,
+-                    WithoutSha = RedressPhysicsDumpV3.Sha256(without),
+-                    WithSha = RedressPhysicsDumpV3.Sha256(with),
+-                    Lines = without.Count,
+-                    Difference = RedressPhysicsDumpV3.Difference(without, with),
+-                });
+             }
+             return pairs;
+         }
+ 
+-        private static List<string> DumpOf(JsonValue job, string key, bool redress)
++        // Where the round trip saves its scenes (inside the project, which the suite runs from its workspace copy),
++        // deleted again after each dump.
++        public const string RoundTripFolder = "Assets/SceneLabV3/Tests/RedressRoundTrip";
++
++        // As BuildEntryV3: a new empty scene, the build, SaveScene; then OpenScene and the loaded root. Returns the
++        // in-memory dump and the loaded one; null when the job has no such scene.
++        private static List<string>[] DumpOf(JsonValue job, string key, bool redress)
+         {
+-            SceneBuildResultV3 result = Build(job, key, redress);
+-            if (result == null)
++            if (!job.TryGet(key, out JsonValue scene) || scene == null || scene.Kind != JsonKind.Object)
+             {
+                 return null;
+             }
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            string path = RoundTripFolder + "/" + key + (redress ? ".with" : ".without") + ".unity";
+             try
+             {
+-                return RedressPhysicsDumpV3.Dump(result.Root);
++                SceneBuildResultV3 result = Build(job, key, redress);
++                List<string> memory = RedressPhysicsDumpV3.Dump(result.Root);
++                string rootName = result.Root.name;
++                Directory.CreateDirectory(RoundTripFolder);
++                if (!EditorSceneManager.SaveScene(result.Root.scene, path))
++                {
++                    throw new InvalidOperationException("SaveScene failed: " + path);
++                }
++                Scene loaded = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
++                GameObject loadedRoot = Array.Find(loaded.GetRootGameObjects(), node => node.name == rootName);
++                if (loadedRoot == null)
++                {
++                    throw new InvalidOperationException("the saved scene has no root " + rootName + ": " + path);
++                }
++                return new[] { memory, RedressPhysicsDumpV3.Dump(loadedRoot) };
+             }
+             finally
+             {
+-                UnityEngine.Object.DestroyImmediate(result.Root);
++                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++                AssetDatabase.DeleteAsset(path);
++                AssetDatabase.DeleteAsset(RoundTripFolder);
+             }
+         }
+ 
++        // ------------------------------------------------------------------ build manifest (PM R48)
++
++        // The build_manifest.json fields BuildEntryV3 measures from the built roots, without or with the layer: as_built,
++        // visual_only, materials, joints and bodies of the scene; control_as_built, control_bodies; forced_entry_as_built,
++        // forced_entry_bodies. The other fields are copied from the job (ids, spec and goal hashes, adversarial_build) or
++        // are constants (steps, versions), the same either way; scene_sha256, control_scene_sha256 and
++        // forced_entry_scene_sha256 hash the saved .unity files, which hold the layer, so they differ by construction (the
++        // verifier only checks them against build_receipt.json, written by the same build).
++        public static JsonValue ManifestOf(JsonValue job, bool redress)
++        {
++            var manifest = JsonValue.NewObject();
++            var controlBodies = JsonValue.NewArray();
++            var forcedBodies = JsonValue.NewArray();
++            bool control = false;
++            foreach (string key in SceneKeys)
++            {
++                SceneBuildResultV3 result = Build(job, key, redress);
++                if (result == null)
++                {
++                    continue;
++                }
++                try
++                {
++                    if (key == "scene")
++                    {
++                        var joints = JsonValue.NewArray();
++                        foreach (JsonValue joint in result.Joints)
++                        {
++                            joints.Add(joint);
++                        }
++                        var bodies = JsonValue.NewArray();
++                        foreach (JsonValue body in result.Bodies)
++                        {
++                            bodies.Add(body);
++                        }
++                        manifest.Set("as_built", HazardManifestV3.Measure(result.Root) ?? JsonValue.Null)
++                            .Set("visual_only", HazardManifestV3.MeasureVisualOnly(result.Root) ?? JsonValue.Null)
++                            .Set("materials", result.MaterialManifest ?? JsonValue.Null)
++                            .Set("joints", joints)
++                            .Set("bodies", bodies);
++                    }
++                    else if (key == "control_scene")
++                    {
++                        control = true;
++                        manifest.Set("control_as_built", HazardManifestV3.Measure(result.Root) ?? JsonValue.Null);
++                        foreach (JsonValue body in result.Bodies)
++                        {
++                            controlBodies.Add(body);
++                        }
++                    }
++                    else
++                    {
++                        manifest.Set("forced_entry_as_built", HazardManifestV3.Measure(result.Root) ?? JsonValue.Null);
++                        foreach (JsonValue body in result.Bodies)
++                        {
++                            forcedBodies.Add(body);
++                        }
++                    }
++                }
++                finally
++                {
++                    UnityEngine.Object.DestroyImmediate(result.Root);
++                }
++            }
++            if (!manifest.TryGet("control_as_built", out _))
++            {
++                manifest.Set("control_as_built", JsonValue.Null);
++            }
++            if (!manifest.TryGet("forced_entry_as_built", out _))
++            {
++                manifest.Set("forced_entry_as_built", JsonValue.Null);
++            }
++            return manifest.Set("control_bodies", control ? controlBodies : JsonValue.Null).Set("forced_entry_bodies", forcedBodies);
++        }
++
++        [TestCaseSource(nameof(Fixtures))]
++        public void BuildManifest_IsIdentical_ExceptOneMoreVisualOnlyObject(string fixture)
++        {
++            JsonValue job = LoadFixture(fixture);
++            JsonValue without = ManifestOf(job, false);
++            JsonValue with = ManifestOf(job, true);
++            Assert.That(with.Members.Count, Is.EqualTo(without.Members.Count));
++            foreach (KeyValuePair<string, JsonValue> member in without.Members)
++            {
++                Assert.IsTrue(with.TryGet(member.Key, out JsonValue other), member.Key);
++                if (member.Key == "visual_only")
++                {
++                    continue;
++                }
++                Assert.IsNull(JsonValue.FirstDifference(member.Value, other), fixture + " manifest field " + member.Key);
++            }
++            without.TryGet("visual_only", out JsonValue before);
++            with.TryGet("visual_only", out JsonValue after);
++            before.TryGet("objects", out JsonValue objectsBefore);
++            after.TryGet("objects", out JsonValue objectsAfter);
++            Assert.AreEqual(objectsBefore.AsInteger + 1, objectsAfter.AsInteger, "visual_only.objects: the layer's own marker");
++            foreach (string field in new[] { "colliders", "bodies" })
++            {
++                before.TryGet(field, out JsonValue a);
++                after.TryGet(field, out JsonValue b);
++                Assert.AreEqual(a.AsInteger, b.AsInteger, "visual_only." + field);
++                Assert.AreEqual(0L, b.AsInteger, "visual_only." + field + " is 0 (the verifier's guard)");
++            }
++            Debug.Log("REDRESS-MANIFEST " + fixture + " visual_only.objects " + objectsBefore.AsInteger + " -> " + objectsAfter.AsInteger +
++                      "; every other measured field identical");
++        }
++
++        // ------------------------------------------------------------------ followers: source scan (review M1)
++
++        // The followers read their physics sources (source, sourceBody, pelvis, link*) and write only their own avatar
++        // or holder transforms. No line may assign to or call a mutator on a source or link (any member path).
++        private static readonly Regex SourceWrite = new Regex(
++            @"\b(source\w*|pelvis|link\w*)\s*(\[[^\]]*\])?\s*\.[\w.\[\]]*?\b(position|rotation|localPosition|localRotation|localScale|eulerAngles|localEulerAngles|velocity|linearVelocity|angularVelocity|parent|enabled|isKinematic|useGravity|mass)\s*([+\-*/]?=)(?!=)");
++
++        private static readonly Regex SourceCall = new Regex(
++            @"\b(source\w*|pelvis|link\w*)\s*(\[[^\]]*\])?\s*\.[\w.\[\]]*?\b(Set\w*|Translate|Rotate|RotateAround|LookAt|AddForce\w*|AddTorque|AddRelative\w*|MovePosition|MoveRotation|DetachChildren|Sleep|WakeUp|ResetCenterOfMass|ResetInertiaTensor)\s*\(");
++
++        [Test]
++        public void Followers_NeverWriteThroughAPhysicsSource()
++        {
++            string folder = Path.Combine(Application.dataPath, "SceneLabV3/Runtime/Redress");
++            string[] files = Directory.GetFiles(folder, "*.cs");
++            Assert.That(files.Length, Is.GreaterThanOrEqualTo(5));
++            var hits = new List<string>();
++            foreach (string file in files)
++            {
++                string[] lines = File.ReadAllLines(file);
++                for (int index = 0; index < lines.Length; index++)
++                {
++                    string code = lines[index];
++                    int comment = code.IndexOf("//", StringComparison.Ordinal);
++                    if (comment >= 0)
++                    {
++                        code = code.Substring(0, comment);
++                    }
++                    if (SourceWrite.IsMatch(code) || SourceCall.IsMatch(code))
++                    {
++                        hits.Add(Path.GetFileName(file) + ":" + (index + 1) + ": " + lines[index].Trim());
++                    }
++                }
++            }
++            Assert.IsEmpty(hits, string.Join("\n", hits));
++            // The scan sees a write when there is one.
++            Assert.IsTrue(SourceWrite.IsMatch("source.position = Vector3.zero;"));
++            Assert.IsTrue(SourceWrite.IsMatch("linkEnd[limb].localRotation *= q;"));
++            Assert.IsTrue(SourceCall.IsMatch("pelvis.SetPositionAndRotation(p, q);"));
++            Assert.IsTrue(SourceCall.IsMatch("sourceBody.AddForce(f);"));
++            Assert.IsFalse(SourceWrite.IsMatch("hips.position = pelvis.position + offset;"));
++        }
++
+         [TestCaseSource(nameof(Fixtures))]
+         public void PhysicsDump_IsIdenticalWithAndWithoutTheLayer(string fixture)
+         {
+@@ -329,6 +517,8 @@ namespace SceneLab.V3.Tests.EditMode
+             var scene = (Bounds)boundsOf.Invoke(null, new object[] { root, notShell });
+             values.Add("scene=" + B(scene));
+             var subject = (Transform)findSubject.Invoke(null, new object[] { root });
++            // The layer picks the follow subject by the same rule (L4 props are laid out for that camera).
++            Assert.AreEqual(subject, RedressV3.DemoSubject(root), "RedressV3.DemoSubject follows FindSubject");
+             if (subject != null)
+             {
+                 values.Add("subject=" + subject.name + ":" + B((Bounds)boundsOfTransform.Invoke(null, new object[] { subject })));
+@@ -414,6 +604,8 @@ namespace SceneLab.V3.Tests.EditMode
+                                 physicsTop = Mathf.Max(physicsTop, RedressV3.Max(RedressV3.BoxCorners(box), Vector3.up));
+                             }
+                         }
++                        Assert.That(Mathf.Abs(top - physicsTop), Is.LessThanOrEqualTo(FootLimitM),
++                            "standing height: the avatar's head top on the physics head top");
+                         foreach (FootMeasure foot in MeasureFeet(follower))
+                         {
+                             Debug.Log(string.Format(
+@@ -587,7 +779,12 @@ namespace SceneLab.V3.Tests.EditMode
+                     {
+                         Directory.CreateDirectory(dumpDir);
+                     }
+-                    foreach (DumpPair pair in CompareJob(JsonValue.ParseUtf8(bytes), prefix))
++                    List<DumpPair> pairs = CompareJob(JsonValue.ParseUtf8(bytes), prefix);
++                    if (pairs.Count == 0)
++                    {
++                        failures.Add(path + ": no scene to compare");
++                    }
++                    foreach (DumpPair pair in pairs)
+                     {
+                         scenes.Add(JsonValue.NewObject()
+                             .Set("key", pair.Key)
+@@ -611,7 +808,8 @@ namespace SceneLab.V3.Tests.EditMode
+                 rows.Add(row);
+             }
+             JsonValue report = JsonValue.NewObject()
+-                .Set("schema_version", "isarc27-redress-dump/v1")
++                .Set("schema_version", "isarc27-redress-dump/v2")
++                .Set("compared", "each scene in memory and after a saved-scene round trip (key/saved)")
+                 .Set("redress_version", RedressV3.Version)
+                 .Set("job_list", list)
+                 .Set("jobs", (long)jobs)
+diff --git a/scripts/isarc27_redress_view_check.py b/scripts/isarc27_redress_view_check.py
+index a6a523e66fe2ef3cba2109be801781bcbd64fab3..46944ca306ecf08100325c7302bdd8bab244f854 100644
+--- a/scripts/isarc27_redress_view_check.py
++++ b/scripts/isarc27_redress_view_check.py
+@@ -1,20 +1,21 @@
+ #!/usr/bin/env python3
+ """Offline check of the redress street / haul-road props against the archived demo camera (Task 19a, PM R44).
+ 
+-For every listed scene (an archived job with a car, and its archived telemetry) it lays out the redress props the way
+-RedressSceneryV3 / RedressSiteV3 do (street: lights every 25 m on the far sidewalk with their arms over the road, a
+-far-side traffic light and a warning sign at each crossing; haul road: the barrier row and fence continued past their
+-far end), drops those the builder drops (declared corridors, 12 m from the camera path), and then, for every captured
+-frame (25 fps, t = 0.04 (k + 1)), places the capture camera by DemoFramingV3's follow rule on the car's archived pose and
+-checks:
+-  - the distance from the camera to every prop (axis-aligned bounds) is at least 12 m;
+-  - no prop lies between the camera and any visible actor point (car body corners and centre, every humanoid link,
+-    the crossing pedestrian's feet / pelvis / head, the held box), i.e. no occlusion.
+-Model bounds come from the A06 FBX files themselves (binary FBX vertex arrays); the haul-road panels are generous
+-boxes around the rows' known lines. No Unity, no model call.
+-
+-    python3 scripts/isarc27_redress_view_check.py --scenes SCENES.json --out RESULTS.json
+-SCENES.json: [{"label", "job", "telemetry", "scene_key": "scene"|"control_scene", "kind": "street"|"haul_road"}]
++It reads the props the layer actually kept from the env-gated EditMode build
++(RedressSceneryV3Tests.NoRedressObject_MeetsAnArchivedTrajectory_ForEveryListedJob writes
++<job list>.clearance.json: per scene the demo camera's follow subject and its bounds, every kept street prop as its
++bounds and the builder's checked parts, post and head, and every haul-road panel the layer added). It does not
++re-derive the layout. Then, for every captured frame (25 fps, t = 0.04 (k + 1)), it places the capture camera by
++DemoFramingV3.Follow on the subject's archived pose and checks:
++  - the distance from the camera to every kept prop (its bounds) is at least 12 m;
++  - no prop part lies between the camera and any visible actor point (car body corners and centre, every humanoid
++    link, the crossing pedestrian's feet / pelvis / head, the held box), i.e. no occlusion.
++A scene whose follow subject is not the car has no props by the builder's rule (an L4 refusal); the check then only
++confirms that none were kept. No Unity, no model call.
++
++    python3 scripts/isarc27_redress_view_check.py --layout CLEARANCE.json [--layout ...] --scenes SCENES.json --out RESULTS.json
++SCENES.json: [{"label", "job", "telemetry", "scene_key": "scene"|"control_scene", "kind": "street"|"haul_road",
++               "layout_from": {"job", "scene_key"} (optional: a built scene with the identical scene spec)}]
+ """
+ 
+ from __future__ import annotations
+@@ -23,116 +24,18 @@ import argparse
+ import csv
+ import json
+ import math
+-import struct
+ import sys
+-import zlib
+ from pathlib import Path
+ 
+-REPO = Path(__file__).resolve().parent.parent
+-A06 = REPO / "UnityProjectV3/Assets/SceneLabV2/Catalogue/A06"
+-LANE = 3.6
+-FRONT = 2.1
+-BEYOND = 10.0
+-CLEAR = 1.0
+ CAMERA_MIN = 12.0
+-FOV_V = math.radians(40.0)
++FOV_V = math.radians(40.0)  # DemoFramingV3.VerticalFovDeg
+ ASPECT = 16.0 / 9.0
+-CAR_HALF = (0.9, 0.78, 2.1)
+-LIGHT_H, SIGNAL_H, SIGN_H = 6.5, 3.6, 2.4
++FRAMES = 750
+ 
+ 
+-# ---------------------------------------------------------------------------- FBX vertex bounds
+-
+-
+-def fbx_bounds(path: Path):
+-    data = path.read_bytes()
+-    version = struct.unpack("<I", data[23:27])[0]
+-    big = version >= 7500
+-    lo = [math.inf] * 3
+-    hi = [-math.inf] * 3
+-
+-    def node(off):
+-        if big:
+-            end, count, _ = struct.unpack("<QQQ", data[off : off + 24])
+-            off += 24
+-        else:
+-            end, count, _ = struct.unpack("<III", data[off : off + 12])
+-            off += 12
+-        if end == 0:
+-            return None, off + 1
+-        length = data[off]
+-        name = data[off + 1 : off + 1 + length].decode("latin1")
+-        off += 1 + length
+-        props = []
+-        for _ in range(count):
+-            kind = chr(data[off])
+-            off += 1
+-            if kind in "YCIFDL":
+-                size = {"Y": 2, "C": 1, "I": 4, "F": 4, "D": 8, "L": 8}[kind]
+-                props.append(None)
+-                off += size
+-            elif kind in "fdlib":
+-                n, enc, clen = struct.unpack("<III", data[off : off + 12])
+-                off += 12
+-                raw = data[off : off + clen]
+-                off += clen
+-                if name == "Vertices" and kind in "fd":
+-                    raw = zlib.decompress(raw) if enc else raw
+-                    props.append(struct.unpack(f"<{n}{kind}", raw))
+-                else:
+-                    props.append(None)
+-            elif kind in "SR":
+-                n = struct.unpack("<I", data[off : off + 4])[0]
+-                off += 4 + n
+-                props.append(None)
+-        if name == "Vertices" and props and props[0]:
+-            values = props[0]
+-            for axis in range(3):
+-                lo[axis] = min(lo[axis], min(values[axis::3]))
+-                hi[axis] = max(hi[axis], max(values[axis::3]))
+-        while off < end:
+-            child, off = node(off)
+-            if child is None:
+-                break
+-        return name, end
+-
+-    off = 27
+-    while off < len(data) - 200:
+-        name, end = node(off)
+-        if name is None:
+-            break
+-        off = end
+-    return lo, hi
+-
+-
+-def prop_box(model: str, x: float, z: float, yaw_deg: float, height: float):
+-    lo, hi = fbx_bounds(A06 / model)
+-    s = height / (hi[1] - lo[1])
+-    corners = []
+-    for cx in (lo[0], hi[0]):
+-        for cz in (lo[2], hi[2]):
+-            a = math.radians(yaw_deg)
+-            # Unity's yaw about +y: x' = x cos a + z sin a, z' = -x sin a + z cos a
+-            corners.append(
+-                (
+-                    cx * s * math.cos(a) + cz * s * math.sin(a),
+-                    -cx * s * math.sin(a) + cz * s * math.cos(a),
+-                )
+-            )
+-    xs = [c[0] for c in corners]
+-    zs = [c[1] for c in corners]
+-    return (x + min(xs), 0.0, z + min(zs)), (x + max(xs), height, z + max(zs))
+-
+-
+-def parts(name, lo, hi, at):
+-    """The boxes a prop's mesh is checked as: a street light is its post (0.5 m square, full height) and its arm (the
+-    top 15 % of its bounds, out over the road); every other prop is its bounds."""
+-    if name.startswith("street-light"):
+-        return [
+-            ((at[0] - 0.25, 0.0, at[1] - 0.25), (at[0] + 0.25, hi[1], at[1] + 0.25)),
+-            ((lo[0], 0.85 * hi[1], lo[2]), hi),
+-        ]
+-    return [(lo, hi)]
++def follow_distance(extent: float) -> float:
++    """DemoFramingV3.FollowDistance."""
++    return max(6.0, 5.0 * extent)
+ 
+ 
+ # ---------------------------------------------------------------------------- geometry
+@@ -160,166 +63,30 @@ def segment_hits_box(a, b, lo, hi):
+     return t1 > 0.0 and t0 < 0.999
+ 
+ 
+-def boxes_meet(lo, hi, lo2, hi2):
+-    return all(lo[i] <= hi2[i] and lo2[i] <= hi[i] for i in range(3))
+-
+-
+-def camera_path(start, route, step_m):
+-    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
+-    cam = (start[0] + 0.55 * d, start[1] + 0.45 * d, start[2] - 0.8 * d)
+-    steps = max(1, math.ceil(route / step_m))
+-    return [(cam[0], cam[1], cam[2] + route * k / steps) for k in range(steps + 1)]
+-
+-
+-def blocks(start, route, targets, lo, hi):
+-    return any(
+-        segment_hits_box(eye, t, lo, hi) for eye in camera_path(start, route, 2.0) for t in targets
+-    )
+-
+-
+-def camera_path_distance(start, route, lo, hi):
+-    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
+-    cam = (start[0] + 0.55 * d, start[1] + 0.45 * d, start[2] - 0.8 * d)
+-    steps = max(1, math.ceil(route / 0.25))
+-    return min(
+-        box_distance(lo, hi, (cam[0], cam[1], cam[2] + route * k / steps)) for k in range(steps + 1)
+-    )
+-
+-
+-# ---------------------------------------------------------------------------- layout (mirrors RedressSceneryV3 / RedressSiteV3)
+-
+-
+-def layout(job, key, kind):
+-    scene = job[key]
+-    goal = job.get("goal") or {}
+-    route = float((goal.get("command") or {}).get("distance_m", 55.0))
+-    car = next(
+-        a
+-        for a in scene["actors"]
+-        if "car" in (a.get("prefab_id") or a.get("actor_kind") or a.get("actor_id"))
+-    )
+-    cx, cz = car["pose"]["position"]["x"], car["pose"]["position"]["z"]
+-    size = scene["ground"][0]["size_m"]
+-    gz = size[2] / 2
+-    points, paths = [], []
+-    for h in scene.get("hazards", []):
+-        if h.get("kind") == "protected_actor" and h.get("path"):
+-            path = [(p["x"], p["z"]) for p in h["path"]]
+-            paths.append(path)
+-            points.extend(path)
+-    for a in scene["actors"]:
+-        if a is not car and any(
+-            h.get("actor_id") == a.get("actor_id") for h in scene.get("hazards", [])
+-        ):
+-            points.append((a["pose"]["position"]["x"], a["pose"]["position"]["z"]))
+-    z_min = max(-gz, cz - FRONT - BEYOND)
+-    z_max = min(gz, cz + route + FRONT + BEYOND)
+-    road = (cx - LANE / 2, cx + LANE / 2)  # one lane wherever there is a pedestrian
+-    keep = []
+-    for path in paths:
+-        for i in range(len(path)):
+-            a, b = path[i], path[min(i + 1, len(path) - 1)]
+-            half = 0.3 + CLEAR
+-            keep.append(
+-                (
+-                    (min(a[0], b[0]) - half, -1.0, min(a[1], b[1]) - half),
+-                    (max(a[0], b[0]) + half, 3.0, max(a[1], b[1]) + half),
+-                )
+-            )
+-    for p in points:
+-        keep.append(((p[0] - 1.3, -1.0, p[1] - 1.3), (p[0] + 1.3, 3.0, p[1] + 1.3)))
+-    zc_mid = (z_min + z_max) / 2
+-    keep.append(
+-        (
+-            (cx - 0.9 - CLEAR, -1.0, zc_mid - (z_max - z_min) / 2),
+-            (cx + 0.9 + CLEAR, 3.0, zc_mid + (z_max - z_min) / 2),
+-        )
+-    )
+-    start = (cx, 0.02 + CAR_HALF[1], cz)
+-    candidates = []
+-    if kind == "street":
+-        z = z_min + 6.0
+-        while z < z_max - 3.0:
+-            candidates.append(
+-                (
+-                    f"street-light@{z:.1f}",
+-                    prop_box("light-curved.fbx", road[0] - 0.7, z, -90.0, LIGHT_H),
+-                    (road[0] - 0.7, z),
+-                )
+-            )
+-            z += 25.0
+-        crossings = []
+-        for path in paths:
+-            for i in range(len(path) - 1):
+-                a, b = path[i], path[i + 1]
+-                if min(a[0], b[0]) < road[0] and max(a[0], b[0]) > road[1] and abs(a[1] - b[1]) < 1:
+-                    zc = (a[1] + b[1]) / 2
+-                    if all(abs(zc - c) >= 3 for c in crossings):
+-                        crossings.append(zc)
+-        for zc in crossings:
+-            candidates.append(
+-                (
+-                    f"traffic-light@{zc + 3.5:.1f}",
+-                    prop_box("traffic-light.fbx", road[0] - 0.8, zc + 3.5, 90.0, SIGNAL_H),
+-                    (road[0] - 0.8, zc + 3.5),
+-                )
+-            )
+-            if zc - 25 > z_min + 2:
+-                candidates.append(
+-                    (
+-                        f"warning-sign@{zc - 25:.1f}",
+-                        prop_box("road-sign-warning.fbx", road[0] - 0.8, zc - 25, 90.0, SIGN_H),
+-                        (road[0] - 0.8, zc - 25),
+-                    )
+-                )
+-    else:
+-        # Haul-road rows (SiteDressingV3 DressRoad: barriers at x 7.4 every 6 m from z -2, fence at x -6.3 every 2.6 m
+-        # from z -3.5), continued past their far end; generous boxes around each panel.
+-        rows = (
+-            ("barrier", -2.0, 6.0, (6.6, 8.6), 1.4, 2.0),
+-            ("fence", -3.5, 2.6, (-7.0, -5.6), 2.6, 1.6),
+-        )
+-        for name, first, step, xs, height, half in rows:
+-            last = first
+-            while last + step < 55.0 - 1.0:
+-                last += step
+-            z = last + step
+-            while z <= z_max + 0.5 and z <= gz - 1.0:
+-                box = ((xs[0], 0.0, z - half), (xs[1], height, z + half))
+-                candidates.append((f"row-{name}@{z:.1f}", box, ((xs[0] + xs[1]) / 2, z)))
+-                z += step
+-    targets = []
+-    flat = list(points)
++# ---------------------------------------------------------------------------- built layout
++
++
++def load_layouts(paths):
++    """(job path, scene key) -> the built scene's row of the gated EditMode build's clearance results."""
++    index = {}
+     for path in paths:
+-        for i in range(len(path) - 1):
+-            a, b = path[i], path[i + 1]
+-            steps = max(1, math.ceil(math.dist(a, b)))
+-            flat.extend(
+-                (a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps)
+-                for k in range(steps + 1)
+-            )
+-    for p in flat:
+-        targets.extend([(p[0], 0.2, p[1]), (p[0], 1.7, p[1])])
+-    kept, dropped = [], []
+-    for name, (lo, hi), at in candidates:
+-        why = []
+-        # The builder checks the corridors against the prop's foot (0.6 m across, 3 m high) and the camera path
+-        # against the whole bounds.
+-        foot_lo, foot_hi = (at[0] - 0.3, 0.0, at[1] - 0.3), (at[0] + 0.3, 3.0, at[1] + 0.3)
+-        if name.startswith("row-"):  # RedressSiteV3.ContinueRow checks a panel's whole bounds
+-            foot_lo, foot_hi = lo, hi
+-        if any(boxes_meet(foot_lo, foot_hi, k_lo, k_hi) for k_lo, k_hi in keep):
+-            why.append("corridor")
+-        if camera_path_distance(start, route, lo, hi) < CAMERA_MIN:
+-            why.append("camera path < 12 m")
+-        post = ((at[0] - 0.25, 0.0, at[1] - 0.25), (at[0] + 0.25, hi[1], at[1] + 0.25))
+-        head = ((lo[0], 0.85 * hi[1], lo[2]), hi)
+-        if not name.startswith("row-") and (
+-            blocks(start, route, targets, *post) or blocks(start, route, targets, *head)
+-        ):
+-            why.append("stands between the camera path and a pedestrian point")
+-        (dropped if why else kept).append((name, lo, hi, why, parts(name, lo, hi, at)))
+-    return kept, dropped, route
++        document = json.loads(Path(path).read_text())
++        for row in document["rows"]:
++            index[(row["job"], row["key"])] = row
++    return index
++
++
++def built_layout(scene, layouts):
++    source = scene.get("layout_from") or {"job": scene["job"], "scene_key": scene["scene_key"]}
++    key = (source["job"], source["scene_key"])
++    if key not in layouts:
++        raise SystemExit(f"{scene['label']}: no built layout for {key} in the --layout files")
++    if key != (scene["job"], scene["scene_key"]):
++        own = json.loads(Path(scene["job"]).read_text())[scene["scene_key"]]
++        other = json.loads(Path(source["job"]).read_text())[source["scene_key"]]
++        if own != other:
++            raise SystemExit(f"{scene['label']}: layout_from {key} has a different scene spec")
++    return layouts[key]
+ 
+ 
+ # ---------------------------------------------------------------------------- telemetry
+@@ -345,7 +112,8 @@ def frames(telemetry: Path):
+     return by_t, rotations
+ 
+ 
+-def actor_points(rows, rotations):
++def actor_points(rows, rotations, half):
++    """The car's chassis position (its root), and every actor point the camera should see."""
+     points = []
+     car = None
+     for row in rows:
+@@ -355,18 +123,18 @@ def actor_points(rows, rotations):
+         if row["actor_id"] == "car" and row["part_id"] == "chassis":
+             q = rotations.get((row["t"], "car", "chassis"))
+             yaw = quat_yaw(*(float(q[k]) for k in ("qx", "qy", "qz", "qw"))) if q else 0.0
+-            c = (p[0], p[1] + CAR_HALF[1], p[2])
+-            car = c
++            car = p
++            c = (p[0], p[1] + half[1], p[2])
+             for sx in (-1, 1):
+                 for sy in (-1, 1):
+                     for sz in (-1, 1):
+-                        lx, lz = sx * CAR_HALF[0], sz * CAR_HALF[2]
++                        lx, lz = sx * half[0], sz * half[2]
+                         points.append(
+                             (
+                                 "car",
+                                 (
+                                     c[0] + lx * math.cos(yaw) + lz * math.sin(yaw),
+-                                    c[1] + sy * CAR_HALF[1] * 0.95,
++                                    c[1] + sy * half[1] * 0.95,
+                                     c[2] - lx * math.sin(yaw) + lz * math.cos(yaw),
+                                 ),
+                             )
+@@ -385,28 +153,61 @@ def actor_points(rows, rotations):
+     return car, points
+ 
+ 
+-def check(scene):
+-    job = json.loads(Path(scene["job"]).read_text())
+-    kept, dropped, route = layout(job, scene["scene_key"], scene["kind"])
++# ---------------------------------------------------------------------------- check
++
++
++def check(scene, layouts):
++    built = built_layout(scene, layouts)
++    props = built.get("props") or []
++    subject = built.get("follow_subject")
++    base = {
++        "label": scene["label"],
++        "job": scene["job"],
++        "telemetry": scene["telemetry"],
++        "scene_key": scene["scene_key"],
++        "kind": scene.get("kind"),
++        "layout": {"job": built["job"], "key": built["key"]},
++        "l4_refusals": built.get("l4_refusals") or [],
++        "props_kept": [p["name"] for p in props],
++        "props": [
++            {"prop": p["name"], "bounds": [p["bounds_min"], p["bounds_max"]], "checked_as": p["parts"]}
++            for p in props
++        ],
++    }
++    if not subject or not subject.get("is_car"):
++        return {
++            **base,
++            "follow_subject": subject and subject.get("name"),
++            "frames_checked": 0,
++            "min_prop_camera_distance_m": None,
++            "occluded_frames": 0,
++            "occlusions": [],
++            "ok": not props,
++            "note": "the demo camera does not follow the car; the builder keeps no props",
++        }
++    lo, hi = subject["bounds_min"], subject["bounds_max"]
++    size = [hi[i] - lo[i] for i in range(3)]
++    centre = [(hi[i] + lo[i]) / 2 for i in range(3)]
++    offset = [centre[i] - subject["car_position"][i] for i in range(3)]
++    half = (size[0] / 2, size[1] / 2, size[2] / 2)
++    d = follow_distance(max(size))
+     by_t, rotations = frames(Path(scene["telemetry"]))
+-    times = sorted(t for t in by_t if t > 0)
+-    anchor = None
+-    d = max(6.0, 5.0 * 2 * CAR_HALF[2])
+     tan_v = math.tan(FOV_V / 2)
+     tan_h = tan_v * ASPECT
++    anchor = None
+     checked, occluded_frames, min_distance, occlusions = 0, 0, math.inf, []
+-    for k in range(750):
++    for k in range(FRAMES):
+         t = round(0.04 * (k + 1), 2)
+         if t not in by_t:
+             break
+-        car, points = actor_points(by_t[t], rotations)
++        car, points = actor_points(by_t[t], rotations, half)
+         if car is None:
+             continue
++        c = (car[0] + offset[0], car[1] + offset[1], car[2] + offset[2])
+         if anchor is None:
+-            first = actor_points(by_t[times[0]], rotations)[0]
+-            anchor = first[1]
+-        cam = (car[0] + 0.55 * d, anchor + 0.45 * d, car[2] - 0.8 * d)
+-        target = (car[0], anchor, car[2] + 0.25 * d)
++            anchor = c[1]  # DemoFrameCaptureV3 fixes the anchor height at the start
++        cam = (c[0] + 0.55 * d, anchor + 0.45 * d, c[2] - 0.8 * d)
++        target = (c[0], anchor, c[2] + 0.25 * d)
+         f = [target[i] - cam[i] for i in range(3)]
+         n = math.sqrt(sum(v * v for v in f))
+         f = [v / n for v in f]
+@@ -416,8 +217,8 @@ def check(scene):
+         u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
+         checked += 1
+         hit = False
+-        for name, lo, hi, _, boxes in kept:
+-            min_distance = min(min_distance, box_distance(lo, hi, cam))
++        for prop in props:
++            min_distance = min(min_distance, box_distance(prop["bounds_min"], prop["bounds_max"], cam))
+             for actor, p in points:
+                 v = [p[i] - cam[i] for i in range(3)]
+                 zc = sum(v[i] * f[i] for i in range(3))
+@@ -428,38 +229,35 @@ def check(scene):
+                     or abs(sum(v[i] * u[i] for i in range(3)) / zc) > tan_v
+                 ):
+                     continue
+-                if any(segment_hits_box(cam, p, b_lo, b_hi) for b_lo, b_hi in boxes):
++                if any(segment_hits_box(cam, p, part[0], part[1]) for part in prop["parts"]):
+                     hit = True
+                     if len(occlusions) < 20:
+-                        occlusions.append({"t": t, "prop": name, "actor": actor})
++                        occlusions.append({"t": t, "prop": prop["name"], "actor": actor})
+         occluded_frames += int(hit)
+     return {
+-        "label": scene["label"],
+-        "job": scene["job"],
+-        "telemetry": scene["telemetry"],
+-        "scene_key": scene["scene_key"],
+-        "kind": scene["kind"],
+-        "route_m": route,
+-        "props_kept": [p[0] for p in kept],
+-        "props_dropped": [{"prop": p[0], "why": p[3]} for p in dropped],
++        **base,
++        "follow_subject": subject["name"],
++        "follow_distance_m": round(d, 3),
+         "frames_checked": checked,
+-        "props": [{"prop": p[0], "bounds": [p[1], p[2]], "checked_as": p[4]} for p in kept],
+-        "min_prop_camera_distance_m": round(min_distance, 3) if kept else None,
++        "min_prop_camera_distance_m": round(min_distance, 3) if props else None,
+         "occluded_frames": occluded_frames,
+         "occlusions": occlusions,
+-        "ok": occluded_frames == 0 and (not kept or min_distance >= CAMERA_MIN),
++        "ok": checked > 0 and occluded_frames == 0 and (not props or min_distance >= CAMERA_MIN),
+     }
+ 
+ 
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
++    parser.add_argument("--layout", type=Path, action="append", required=True)
+     parser.add_argument("--scenes", type=Path, required=True)
+     parser.add_argument("--out", type=Path, required=True)
+     args = parser.parse_args(argv)
+-    rows = [check(scene) for scene in json.loads(args.scenes.read_text())]
++    layouts = load_layouts(args.layout)
++    rows = [check(scene, layouts) for scene in json.loads(args.scenes.read_text())]
+     report = {
+-        "schema": "isarc27-redress-view-check/v1",
++        "schema": "isarc27-redress-view-check/v2",
+         "camera_min_m": CAMERA_MIN,
++        "layouts": [str(p) for p in args.layout],
+         "all_ok": all(r["ok"] for r in rows),
+         "scenes": rows,
+     }
+diff --git a/tests/stage31/test_isarc27_redress_view_check.py b/tests/stage31/test_isarc27_redress_view_check.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..12ffea1eaa787610c715a22e97a908e52715ab35
+--- /dev/null
++++ b/tests/stage31/test_isarc27_redress_view_check.py
+@@ -0,0 +1,109 @@
++"""Task 19a (review I4): the offline view check reads the props the EditMode build kept and checks them against the
++demo camera placed on the archived car poses: 12 m from the camera, never between the camera and an actor."""
++
++from __future__ import annotations
++
++import importlib.util
++import json
++from pathlib import Path
++
++import pytest
++
++SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "isarc27_redress_view_check.py"
++spec = importlib.util.spec_from_file_location("isarc27_redress_view_check", SCRIPT)
++view = importlib.util.module_from_spec(spec)
++assert spec.loader is not None
++spec.loader.exec_module(view)
++
++CAR = {"bounds_min": [-0.9, 0.02, -2.1], "bounds_max": [0.9, 1.58, 2.1], "car_position": [0.0, 0.02, 0.0]}
++
++
++def _box(lo, hi, name):
++    return {"name": name, "kind": "street_prop", "bounds_min": lo, "bounds_max": hi, "parts": [[lo, hi]]}
++
++
++# The car drives +z at 1 m/s for 2 s; a pedestrian stands at (-6, 0.9, 20).
++def _scene(tmp_path: Path, props, is_car=True, scene_spec=None):
++    job = tmp_path / "job.json"
++    job.write_text(json.dumps({"scene": scene_spec or {"scene_id": "s"}}))
++    telemetry = tmp_path / "telemetry"
++    telemetry.mkdir()
++    actors = ["t,actor_id,part_id,role,pose_x,pose_y,pose_z"]
++    rotations = ["t,actor_id,part_id,qx,qy,qz,qw"]
++    for k in range(50):
++        t = f"{0.04 * (k + 1):.2f}"
++        actors.append(f"{t},car,chassis,actor,0,0.02,{0.04 * (k + 1):.4f}")
++        actors.append(f"{t},walker,pelvis,actor,-6,0.9,20")
++        rotations.append(f"{t},car,chassis,0,0,0,1")
++    (telemetry / "actors.csv").write_text("\n".join(actors) + "\n")
++    (telemetry / "rotations.csv").write_text("\n".join(rotations) + "\n")
++    layout = tmp_path / "clearance.json"
++    subject = {"name": "car" if is_car else "walker", "is_car": is_car, **CAR}
++    layout.write_text(
++        json.dumps(
++            {
++                "rows": [
++                    {"job": str(job), "key": "scene", "follow_subject": subject, "props": props, "l4_refusals": []}
++                ]
++            }
++        )
++    )
++    scenes = tmp_path / "scenes.json"
++    scenes.write_text(
++        json.dumps(
++            [{"label": "synthetic", "job": str(job), "telemetry": str(telemetry), "scene_key": "scene", "kind": "street"}]
++        )
++    )
++    return layout, scenes
++
++
++def _run(tmp_path: Path, layout: Path, scenes: Path) -> dict:
++    out = tmp_path / "out.json"
++    view.main(["--layout", str(layout), "--scenes", str(scenes), "--out", str(out)])
++    return json.loads(out.read_text())["scenes"][0]
++
++
++FAR = _box([-20.25, 0.0, 59.75], [-19.75, 6.5, 60.25], "far-light")
++BETWEEN = _box([2.3, 0.0, 1.1], [3.3, 7.0, 2.1], "occluder")  # on the sight line camera -> pedestrian, ~20 m away
++NEAR = _box([11.3, 0.0, -10.25], [11.8, 3.0, -9.75], "near-post")  # under the camera's start
++
++
++def test_a_far_prop_passes(tmp_path: Path) -> None:
++    row = _run(tmp_path, *_scene(tmp_path, [FAR]))
++    assert row["ok"] and row["frames_checked"] == 50 and row["occluded_frames"] == 0
++    assert row["min_prop_camera_distance_m"] > view.CAMERA_MIN
++    assert row["follow_distance_m"] == pytest.approx(21.0)  # DemoFramingV3.FollowDistance(4.2 m)
++
++
++def test_a_prop_between_the_camera_and_an_actor_fails(tmp_path: Path) -> None:
++    row = _run(tmp_path, *_scene(tmp_path, [FAR, BETWEEN]))
++    assert not row["ok"] and row["occluded_frames"] > 0
++    assert {o["prop"] for o in row["occlusions"]} == {"occluder"}
++    assert row["min_prop_camera_distance_m"] > view.CAMERA_MIN
++
++
++def test_a_prop_within_12_m_of_the_camera_fails(tmp_path: Path) -> None:
++    row = _run(tmp_path, *_scene(tmp_path, [NEAR]))
++    assert not row["ok"] and row["occluded_frames"] == 0
++    assert row["min_prop_camera_distance_m"] < view.CAMERA_MIN
++
++
++def test_a_scene_not_following_the_car_must_keep_no_props(tmp_path: Path) -> None:
++    assert _run(tmp_path, *_scene(tmp_path, [], is_car=False))["ok"]
++    other = tmp_path / "other"
++    other.mkdir()
++    assert not _run(other, *_scene(other, [FAR], is_car=False))["ok"]
++
++
++def test_layout_from_needs_the_same_scene_spec(tmp_path: Path) -> None:
++    layout, scenes = _scene(tmp_path, [FAR], scene_spec={"scene_id": "a"})
++    other_job = tmp_path / "other-job.json"
++    other_job.write_text(json.dumps({"scene": {"scene_id": "b"}}))
++    rows = json.loads(scenes.read_text())
++    rows[0]["layout_from"] = {"job": rows[0]["job"], "scene_key": "scene"}
++    rows[0]["job"] = str(other_job)
++    scenes.write_text(json.dumps(rows))
++    with pytest.raises(SystemExit):
++        _run(tmp_path, layout, scenes)
++    other_job.write_text(json.dumps({"scene": {"scene_id": "a"}}))
++    assert _run(tmp_path, layout, scenes)["ok"]
+diff --git a/tests/stage31/test_isarc27_redress_visual_only.py b/tests/stage31/test_isarc27_redress_visual_only.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d4a71f3e6ebbb1b09454c06d76d2f2e517831937
+--- /dev/null
++++ b/tests/stage31/test_isarc27_redress_visual_only.py
+@@ -0,0 +1,119 @@
++"""Task 19a, PM R48: the redress layer's VisualOnlyV3 marker adds one to build_manifest.visual_only.objects. The
++counted-run verifier (scenelab.stage31.verifier.make_verifier, as --production-verifier) gives the identical
++verification for an archived evidence dir with its build_manifest as archived and with visual_only.objects + 1:
++same predicates, outcome codes and verdict. The verifier fails only on visual_only colliders or bodies other than 0.
++
++Needs an archived evidence dir and its run record (defaults: the c08/C/11 adversarial execution); skipped without."""
++
++from __future__ import annotations
++
++import dataclasses
++import json
++import os
++import shutil
++from pathlib import Path
++
++import pytest
++
++EVIDENCE = Path(
++    os.environ.get(
++        "SCENELAB_R48_EVIDENCE",
++        "/mnt/cold/scenelab-isarc27/video/raw/adversarial/c8-s31-2be17464046a773db9ac-selected/evidence",
++    )
++)
++RECORD = Path(
++    os.environ.get(
++        "SCENELAB_R48_RECORD",
++        "/home/user/Dev/projects/SceneLab_ISARC2027-video/data/stage31/records/s31-2be17464046a773db9ac.json",
++    )
++)
++
++
++def _verify(evidence: Path, record: dict) -> dict:
++    from scenelab.paths import repo_root
++    from scenelab.stage31.core import Candidate, jsonable
++    from scenelab.stage31.task_sets import load_task_set
++    from scenelab.stage31.verifier import make_verifier
++
++    job = json.loads((evidence / "job.json").read_text())
++    task_set = repo_root() / "benchmarks" / "stage31" / f"{record['task_kind']}.json"
++    task = next(
++        s.to_task()
++        for s in load_task_set(task_set, validate_truth=True).tasks
++        if s.task_id == record["task_id"]
++    )
++    row = next(r for r in record["candidates"] if r["candidate_id"] == job["candidate_id"])
++    candidate = Candidate(
++        candidate_id=str(job["candidate_id"]),
++        scene=job["scene"],
++        parent_id=row.get("parent_id"),
++        round=int(row.get("round") or 0),
++    )
++    summary = json.loads((evidence / "summary.json").read_text())
++    verification = make_verifier()(
++        task=task,
++        candidate=candidate,
++        purpose=job["purpose"],
++        evidence_dir=evidence,
++        summary=summary,
++        goal=job.get("goal"),
++    )
++    return jsonable(dataclasses.asdict(verification))
++
++
++def _manifest(evidence: Path, extra_objects: int) -> None:
++    path = evidence / "build_manifest.json"
++    manifest = json.loads(path.read_text())
++    manifest["visual_only"]["objects"] += extra_objects
++    path.write_text(json.dumps(manifest, indent=1, sort_keys=True))
++
++
++@pytest.mark.skipif(
++    not (EVIDENCE / "build_manifest.json").is_file() or not RECORD.is_file(),
++    reason="needs the archived evidence dir and its run record",
++)
++def test_one_more_visual_only_object_changes_no_verification(tmp_path: Path) -> None:
++    record = json.loads(RECORD.read_text())
++    archived = tmp_path / "archived"
++    reserialized = tmp_path / "reserialized"
++    plus_one = tmp_path / "plus-one"
++    for target in (archived, reserialized, plus_one):
++        shutil.copytree(EVIDENCE, target)
++    _manifest(reserialized, 0)  # the same JSON written again: the file bytes alone change nothing
++    _manifest(plus_one, 1)
++    before = json.loads((archived / "build_manifest.json").read_text())["visual_only"]
++    after = json.loads((plus_one / "build_manifest.json").read_text())["visual_only"]
++    assert after == {**before, "objects": before["objects"] + 1}
++
++    results = {name: _verify(path, record) for name, path in (("archived", archived), ("reserialized", reserialized), ("plus_one", plus_one))}
++    assert results["archived"] == results["reserialized"]
++    differing = sorted(k for k in results["archived"] if results["archived"][k] != results["plus_one"].get(k))
++    assert differing == [], differing
++    # Not vacuous: a collider under a VisualOnlyV3 marker does change the verification.
++    collider = tmp_path / "plus-one-collider"
++    shutil.copytree(EVIDENCE, collider)
++    path = collider / "build_manifest.json"
++    manifest = json.loads(path.read_text())
++    manifest["visual_only"]["colliders"] += 1
++    path.write_text(json.dumps(manifest, indent=1, sort_keys=True))
++    assert _verify(collider, record) != results["archived"]
++    v = results["plus_one"]
++    predicates = v.get("predicates") or {}
++    print(
++        "R48 verifier equivalence:",
++        json.dumps(
++            {
++                "evidence": str(EVIDENCE),
++                "visual_only": {"archived": before, "plus_one": after},
++                "outcome_code": v.get("outcome_code"),
++                "control_outcome_code": v.get("control_outcome_code"),
++                "passed": v.get("passed"),
++                "control_passed": v.get("control_passed"),
++                "compile_fidelity": v.get("compile_fidelity"),
++                "predicates": len(predicates),
++                "false_predicates": sorted(k for k, ok in predicates.items() if not ok),
++                "identical_fields": len(results["archived"]),
++            },
++            sort_keys=True,
++        ),
++    )
