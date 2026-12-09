@@ -1,0 +1,495 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From request to trusted evidence",
+    "locale": "en",
+    "output": "docs/diagrams/evidence-loop.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/s2164908/SceneLab",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "440b05e5e284aa271a56490e09352ee434d089a1"
+    }
+  },
+  "lanes": [
+    {
+      "id": "question",
+      "label": "People set the task"
+    },
+    {
+      "id": "proposal",
+      "label": "AI proposes and repairs"
+    },
+    {
+      "id": "scene",
+      "label": "SceneLab code"
+    },
+    {
+      "id": "judgement",
+      "label": "Evidence decides"
+    },
+    {
+      "id": "verification",
+      "label": "Replay verification"
+    },
+    {
+      "id": "outcome",
+      "label": "Recorded outcome",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "frame_propose",
+      "label": "Frame and propose",
+      "fromCol": 0,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "build_observe",
+      "label": "Build and observe",
+      "fromCol": 3,
+      "toCol": 4,
+      "variant": "dashed"
+    },
+    {
+      "id": "decide",
+      "label": "Decide with evidence",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "groups": [
+    {
+      "id": "repair_loop",
+      "label": "Repair returns to the blueprint",
+      "lane": "proposal",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "dashed"
+    },
+    {
+      "id": "acceptance_gate",
+      "label": "Replay gate",
+      "lane": "verification",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "prompt",
+    "freeze_goal",
+    "planner",
+    "blueprint",
+    "validator",
+    "builder",
+    "runtime",
+    "evidence",
+    "compare",
+    "replay",
+    "accepted"
+  ],
+  "semanticChecks": {
+    "allowedRoots": ["prompt"],
+    "allowedTerminals": ["accepted", "rejected"],
+    "requiredEdges": [
+      {
+        "from": "compare",
+        "to": "critic"
+      },
+      {
+        "from": "critic",
+        "to": "blueprint"
+      },
+      {
+        "from": "replay",
+        "to": "accepted"
+      },
+      {
+        "from": "replay",
+        "to": "rejected"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "prompt",
+      "lane": "question",
+      "col": 0,
+      "type": "external",
+      "label": "Scene request",
+      "sublabel": "A natural-language prompt",
+      "icon": "person",
+      "width": 140,
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 7,
+          "end_line": 13,
+          "label": "Prompt to tested scene"
+        }
+      ]
+    },
+    {
+      "id": "freeze_goal",
+      "lane": "question",
+      "col": 1,
+      "type": "security",
+      "label": "Frame the goal",
+      "sublabel": "Key goals are reviewed",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 15,
+          "end_line": 19,
+          "label": "Reviewed goals"
+        }
+      ]
+    },
+    {
+      "id": "planner",
+      "lane": "proposal",
+      "col": 1,
+      "type": "cloud",
+      "label": "AI planner",
+      "sublabel": "Drafts a bounded scene",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 15,
+          "end_line": 19,
+          "label": "Describe stage"
+        }
+      ]
+    },
+    {
+      "id": "blueprint",
+      "lane": "proposal",
+      "col": 2,
+      "type": "database",
+      "label": "Scene blueprint",
+      "sublabel": "SceneSpec: structured data",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 15,
+          "end_line": 19,
+          "label": "SceneSpec"
+        },
+        {
+          "path": "docs/NEW_TEAM_GUIDE.md",
+          "line": 49,
+          "end_line": 59,
+          "label": "Vocabulary"
+        }
+      ]
+    },
+    {
+      "id": "validator",
+      "lane": "scene",
+      "col": 2,
+      "type": "security",
+      "label": "Validate blueprint",
+      "sublabel": "Allowed fields and refs",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 17,
+          "end_line": 25,
+          "label": "Checked before build"
+        }
+      ]
+    },
+    {
+      "id": "builder",
+      "lane": "scene",
+      "col": 3,
+      "type": "backend",
+      "label": "Deterministic build",
+      "sublabel": "C# builds inside Unity",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 21,
+          "end_line": 25,
+          "label": "Build stage"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "lane": "scene",
+      "col": 4,
+      "type": "backend",
+      "label": "Run the scene",
+      "sublabel": "Robot follows a route",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 27,
+          "end_line": 37,
+          "label": "Run and observe"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "lane": "scene",
+      "col": 5,
+      "type": "database",
+      "label": "Record evidence",
+      "sublabel": "Tests, metrics, and frames",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 27,
+          "end_line": 37,
+          "label": "Evidence bundle"
+        }
+      ]
+    },
+    {
+      "id": "critic",
+      "lane": "proposal",
+      "col": 3,
+      "type": "cloud",
+      "label": "AI critique",
+      "sublabel": "Suggests a bounded repair",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 39,
+          "end_line": 43,
+          "label": "Critique and repair"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "lane": "judgement",
+      "col": 5,
+      "type": "security",
+      "label": "Check and compare",
+      "sublabel": "Checks choose a candidate",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 45,
+          "end_line": 49,
+          "label": "Verification"
+        },
+        {
+          "path": "docs/FAQ.md",
+          "line": 17,
+          "end_line": 19,
+          "label": "Code decides hard checks"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "lane": "verification",
+      "col": 5,
+      "type": "security",
+      "label": "Replay three times",
+      "sublabel": "Three perturbed reruns",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 45,
+          "end_line": 49,
+          "label": "Perturbed replays"
+        },
+        {
+          "path": "docs/FAQ.md",
+          "line": 25,
+          "end_line": 27,
+          "label": "Replay meaning"
+        }
+      ]
+    },
+    {
+      "id": "rejected",
+      "lane": "outcome",
+      "col": 4,
+      "type": "external",
+      "label": "Not accepted",
+      "sublabel": "Diagnostics are retained",
+      "icon": "failure",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 49,
+          "end_line": 62,
+          "label": "Acceptance rule"
+        }
+      ]
+    },
+    {
+      "id": "accepted",
+      "lane": "outcome",
+      "col": 5,
+      "type": "external",
+      "label": "Accepted scene",
+      "sublabel": "All evidence checks pass",
+      "icon": "success",
+      "width": 140,
+      "sources": [
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 36,
+          "end_line": 40,
+          "label": "Accepted real repairs"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 57,
+          "end_line": 64,
+          "label": "Claim boundaries"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "prompt-to-goal",
+      "from": "prompt",
+      "to": "freeze_goal",
+      "label": "frame",
+      "variant": "emphasis"
+    },
+    {
+      "id": "goal-to-planner",
+      "from": "freeze_goal",
+      "to": "planner",
+      "label": "ask AI"
+    },
+    {
+      "id": "planner-to-blueprint",
+      "from": "planner",
+      "to": "blueprint",
+      "label": "draft"
+    },
+    {
+      "id": "blueprint-to-validator",
+      "from": "blueprint",
+      "to": "validator",
+      "label": "check"
+    },
+    {
+      "id": "validator-to-builder",
+      "from": "validator",
+      "to": "builder",
+      "label": "approved",
+      "variant": "emphasis"
+    },
+    {
+      "id": "builder-to-runtime",
+      "from": "builder",
+      "to": "runtime",
+      "label": "instantiate"
+    },
+    {
+      "id": "runtime-to-evidence",
+      "from": "runtime",
+      "to": "evidence",
+      "label": "observe"
+    },
+    {
+      "id": "evidence-to-compare",
+      "from": "evidence",
+      "to": "compare",
+      "label": "recompute",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compare-to-replay",
+      "from": "compare",
+      "to": "replay",
+      "label": "select",
+      "variant": "emphasis"
+    },
+    {
+      "id": "compare-to-critic",
+      "from": "compare",
+      "to": "critic",
+      "label": "fails a check",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "critic-to-blueprint",
+      "from": "critic",
+      "to": "blueprint",
+      "label": "bounded repair",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "compare-to-rejected",
+      "from": "compare",
+      "to": "rejected",
+      "label": "no acceptable candidate",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "replay-to-accepted",
+      "from": "replay",
+      "to": "accepted",
+      "label": "all three pass",
+      "variant": "emphasis"
+    },
+    {
+      "id": "replay-to-rejected",
+      "from": "replay",
+      "to": "rejected",
+      "label": "any replay fails",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "What counts as evidence",
+      "items": [
+        "Compiler and test results, route and contact measurements, and camera frames.",
+        "A screenshot is useful, but it is only one part of the recorded result."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "The hard boundary",
+      "items": [
+        "A persuasive AI explanation cannot override a failed code check.",
+        "Only the selected candidate is replayed in three perturbed episodes."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Current evidence",
+      "items": [
+        "The loop is demonstrated on a narrow robot-in-pipe benchmark.",
+        "Stage 3 is extending the work to new environments; its final results are pending."
+      ]
+    }
+  ]
+}

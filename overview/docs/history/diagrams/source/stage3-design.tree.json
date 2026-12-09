@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "What Stage 3 is testing",
+    "locale": "en",
+    "output": "docs/diagrams/stage3-design.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/s2164908/SceneLab",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "440b05e5e284aa271a56490e09352ee434d089a1"
+    }
+  },
+  "layout": {
+    "direction": "down",
+    "gapX": 34,
+    "gapY": 58,
+    "nodeW": 150,
+    "nodeMaxW": 210
+  },
+  "nodes": [
+    {
+      "id": "stage3",
+      "label": "Why might several agents help?",
+      "sublabel": "Stage 3 tests two linked explanations",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 44,
+          "end_line": 54,
+          "label": "Stage 3 question"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 46,
+          "end_line": 55,
+          "label": "Current study"
+        }
+      ]
+    },
+    {
+      "id": "evidence_timing",
+      "parent": "stage3",
+      "label": "Evidence timing",
+      "sublabel": "Does seeing motion reveal failures?",
+      "sources": [
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 48,
+          "end_line": 51,
+          "label": "Evidence question"
+        }
+      ]
+    },
+    {
+      "id": "plan_only",
+      "parent": "evidence_timing",
+      "label": "Plan-time view",
+      "sublabel": "Assess before the scene runs"
+    },
+    {
+      "id": "motion_view",
+      "parent": "evidence_timing",
+      "label": "Observe over time",
+      "sublabel": "Inspect what happens during execution"
+    },
+    {
+      "id": "organisation",
+      "parent": "stage3",
+      "label": "Agent organisation",
+      "sublabel": "Does separating contexts add value?",
+      "sources": [
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 48,
+          "end_line": 55,
+          "label": "Organisation question"
+        },
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 64,
+          "end_line": 68,
+          "label": "No assumed advantage"
+        }
+      ]
+    },
+    {
+      "id": "separate_contexts",
+      "parent": "organisation",
+      "label": "Separate agent contexts",
+      "sublabel": "Divide planning, critique, and repair"
+    },
+    {
+      "id": "single_context",
+      "parent": "organisation",
+      "label": "One structured context",
+      "sublabel": "Same workflow, tools, and evidence"
+    },
+    {
+      "id": "benchmarks",
+      "parent": "stage3",
+      "label": "Shared benchmarks",
+      "sublabel": "Both environments test robot scenes",
+      "sources": [
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 46,
+          "end_line": 55,
+          "label": "New environments"
+        }
+      ]
+    },
+    {
+      "id": "apartment",
+      "parent": "benchmarks",
+      "label": "Indoor apartment",
+      "sublabel": "A bounded indoor scene family"
+    },
+    {
+      "id": "street_yard",
+      "parent": "benchmarks",
+      "label": "Outdoor street yard",
+      "sublabel": "A bounded outdoor scene family"
+    },
+    {
+      "id": "shared_decision",
+      "parent": "stage3",
+      "label": "Shared acceptance",
+      "sublabel": "Every comparison uses the same rules",
+      "sources": [
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 53,
+          "end_line": 55,
+          "label": "Engine output decides"
+        }
+      ]
+    },
+    {
+      "id": "hard_checks",
+      "parent": "shared_decision",
+      "label": "Code-checked requirements",
+      "sublabel": "Model opinion cannot override a hard check"
+    },
+    {
+      "id": "replays",
+      "parent": "shared_decision",
+      "label": "Three perturbed replays",
+      "sublabel": "A screening check, not a reliability guarantee"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Current boundary",
+      "items": [
+        "Stage 1 and Stage 2 demonstrated the loop on a narrow robot benchmark.",
+        "Stage 3 environments and study infrastructure are in progress; no final causal result is available."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "How the comparison works",
+      "items": [
+        "The study matches tools, evidence, workflow, and budget where it compares agent organisation.",
+        "Several agents are not assumed to be better; one capable agent may be sufficient."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Do not infer",
+      "items": [
+        "Acceptance is specific to each benchmark and does not establish general scene generation.",
+        "This is controlled Unity motion, not a validated physical-robot or sim-to-real system."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+# Live preview for collaborators: a static site reachable only through a
+# Cloudflare quick tunnel. Start it through deploy/install.sh, which writes the
+# env file that sets the variables below. The token and the site files live
+# outside the repository.
+#
+# - site: serves the exported site read-only. No published ports; attached
+#   only to the internal network, which has no route out.
+# - netguard: holds the tunnel's network namespace, attached to the internal
+#   network (to reach the site) and to an egress network (to reach
+#   Cloudflare). At start it adds blackhole routes for private, carrier-grade
+#   NAT, and link-local ranges and for the Docker gateways, so that nothing
+#   in the namespace can reach this computer, the local network, or other
+#   Docker networks; then it only sleeps. It resolves names through public
+#   resolvers, because the local ones are blackholed.
+# - tunnel: the official cloudflared image, in netguard's namespace, with no
+#   capabilities, so it cannot change those routes.
+
+services:
+  site:
+    build: ./site
+    image: ${PREVIEW_NAME:?}-site:local
+    container_name: ${PREVIEW_NAME:?}-site
+    user: "${PREVIEW_UID:?}:${PREVIEW_GID:?}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    environment:
+      SITE_DIR: /export/site
+    volumes:
+      # The parent directory is mounted so that a rebuilt site, swapped in
+      # by rename, is visible without restarting the container.
+      - type: bind
+        source: ${PREVIEW_HOME:?}/export
+        target: /export
+        read_only: true
+    secrets:
+      - source: preview_token
+        target: preview_token
+    networks: [inner]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "3" }
+
+  netguard:
+    # busybox 1.37, pinned by digest.
+    image: busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    container_name: ${PREVIEW_NAME:?}-netguard
+    command:
+      - sh
+      - -c
+      - |
+        set -eu
+        # Docker attaches the second network and the default route shortly
+        # after start: wait for both, and never go on without a gateway.
+        i=0
+        until [ "$$(ip -4 -o addr show scope global | wc -l)" -ge 2 ] &&
+              ip route show default | grep -q '^default via '; do
+          i=$$((i + 1)); [ "$$i" -le 60 ] || { echo "netguard: networks not ready" >&2; exit 1; }
+          sleep 0.5
+        done
+        gw=$$(ip route show default | awk '/^default via /{print $$3; exit}')
+        case "$$gw" in *.*.*.*) ;; *) echo "netguard: no gateway" >&2; exit 1;; esac
+        # With reverse-path filtering on, the blackhole for the gateway would
+        # also make the kernel ignore the gateway's ARP requests, and traffic
+        # would drop out whenever the host's ARP entry expires (see sysctls).
+        for f in /proc/sys/net/ipv4/conf/*/rp_filter; do
+          case "$$f" in */lo/*) continue;; esac
+          [ "$$(cat "$$f")" = 0 ] || { echo "netguard: $$f is not 0" >&2; exit 1; }
+        done
+        for net in 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 169.254.0.0/16; do
+          ip route replace blackhole "$$net"
+        done
+        ip route replace blackhole "$$gw/32"
+        # The gateway of each attached network: the first address of its
+        # connected subnet, as Docker assigns it.
+        for net in $$(ip route | awk '$$1 ~ /^[0-9.]+\/[0-9]+$$/ && / scope link / {print $$1}'); do
+          g="$${net%.0/*}.1"
+          case "$$g" in *.*.*.1) ;; *) echo "netguard: bad subnet $$net" >&2; exit 1;; esac
+          [ "$$g" = "$$gw" ] || ip route replace blackhole "$$g/32"
+        done
+        # IPv6 is switched off here (see sysctls); a link-local address would
+        # reach the host's bridge past the IPv4 routes. Refuse to start if any
+        # interface other than lo still has an IPv6 address.
+        if ip -6 -o addr show | awk '$$2 != "lo"' | grep -q inet6; then
+          echo "netguard: IPv6 address present" >&2; exit 1
+        fi
+        echo "netguard: routes in place"
+        ip route
+        trap 'exit 0' TERM INT
+        sleep infinity & wait
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 16m
+    cpus: 0.1
+    pids_limit: 8
+    networks: [inner, egress]
+    # Only in this namespace: see the comment on reverse-path filtering above.
+    sysctls:
+      net.ipv4.conf.all.rp_filter: 0
+      net.ipv4.conf.default.rp_filter: 0
+      net.ipv6.conf.all.disable_ipv6: 1
+      net.ipv6.conf.default.disable_ipv6: 1
+    dns: [1.1.1.1, 1.0.0.1]
+    # No search domains: the host's would leak local names to the resolver.
+    dns_search: ["."]
+    healthcheck:
+      test: ["CMD", "sh", "-c", "ip route | grep -q '^blackhole 192.168.0.0/16' && ip route | grep -q '^default via '"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+      start_interval: 1s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "3" }
+
+  tunnel:
+    # cloudflare/cloudflared 2026.11.2, pinned by digest.
+    image: cloudflare/cloudflared@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
+    container_name: ${PREVIEW_NAME:?}-tunnel
+    command: ["tunnel", "--no-autoupdate", "--url", "http://site:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+    network_mode: "service:netguard"
+    depends_on:
+      site:
+        condition: service_started
+      netguard:
+        condition: service_healthy
+        # cloudflared does not recover its connections if netguard restarts
+        # under it; the routes stay in place, but the tunnel stays down.
+        restart: true
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "3" }
+
+networks:
+  inner:
+    internal: true
+  egress: {}
+
+secrets:
+  preview_token:
+    file: ${PREVIEW_HOME:?}/token

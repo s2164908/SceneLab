@@ -1,0 +1,320 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From scene specification to a verdict, and how the checker is tested",
+    "locale": "en",
+    "output": "docs/diagrams/verification-pipeline.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "questions",
+      "label": "What the paper asks"
+    },
+    {
+      "id": "evaluation",
+      "label": "This paper's tests of the checker"
+    },
+    {
+      "id": "specification",
+      "label": "An LLM edits only a specification"
+    },
+    {
+      "id": "code",
+      "label": "Rule-based code checks, builds, and runs"
+    },
+    {
+      "id": "verdict",
+      "label": "The checker decides"
+    },
+    {
+      "id": "outcome",
+      "label": "Recorded outcome",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "task",
+    "llm",
+    "spec",
+    "preengine",
+    "builder",
+    "evidence",
+    "checker",
+    "accepted"
+  ],
+  "semanticChecks": {
+    "allowedTerminals": [
+      "accepted",
+      "ended",
+      "rq1",
+      "rq2",
+      "rq3"
+    ],
+    "requiredEdges": [
+      {
+        "from": "checker",
+        "to": "llm"
+      },
+      {
+        "from": "mutation",
+        "to": "spec"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "rq1",
+      "lane": "questions",
+      "col": 2,
+      "type": "external",
+      "icon": "flag",
+      "label": "RQ1 Seeded faults",
+      "sublabel": "Which are detected, at which layer?"
+    },
+    {
+      "id": "rq2",
+      "lane": "questions",
+      "col": 3,
+      "type": "external",
+      "icon": "flag",
+      "label": "RQ2 Observed faults",
+      "sublabel": "Why did real faults pass?"
+    },
+    {
+      "id": "rq3",
+      "lane": "questions",
+      "col": 4,
+      "type": "external",
+      "icon": "flag",
+      "label": "RQ3 Rebuild stability",
+      "sublabel": "Does a verdict survive a rebuild?"
+    },
+    {
+      "id": "mutation",
+      "lane": "evaluation",
+      "col": 2,
+      "type": "security",
+      "label": "Seeded faults",
+      "sublabel": "Operators edit the specification"
+    },
+    {
+      "id": "census",
+      "lane": "evaluation",
+      "col": 3,
+      "type": "database",
+      "label": "Census",
+      "sublabel": "Rule-based, of stored generations"
+    },
+    {
+      "id": "rebuilds",
+      "lane": "evaluation",
+      "col": 4,
+      "type": "backend",
+      "label": "Rebuilds",
+      "sublabel": "Same specification, new launch"
+    },
+    {
+      "id": "task",
+      "lane": "specification",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "Task wording",
+      "sublabel": "Natural language"
+    },
+    {
+      "id": "llm",
+      "lane": "specification",
+      "col": 1,
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "Goal compiler, planner, repair"
+    },
+    {
+      "id": "spec",
+      "lane": "specification",
+      "col": 2,
+      "type": "database",
+      "label": "Scene specification",
+      "sublabel": "Typed, edited from a template"
+    },
+    {
+      "id": "preengine",
+      "lane": "code",
+      "col": 2,
+      "type": "security",
+      "label": "Pre-engine checks",
+      "sublabel": "Grammar, schema, goal obligations"
+    },
+    {
+      "id": "builder",
+      "lane": "code",
+      "col": 3,
+      "type": "backend",
+      "label": "Builder and executor",
+      "sublabel": "Unity physics; scripted controllers"
+    },
+    {
+      "id": "evidence",
+      "lane": "code",
+      "col": 4,
+      "type": "database",
+      "label": "Engine evidence",
+      "sublabel": "Telemetry, contacts, build record"
+    },
+    {
+      "id": "checker",
+      "lane": "verdict",
+      "col": 4,
+      "type": "security",
+      "label": "The checker",
+      "sublabel": "Recomputes the verdict from evidence"
+    },
+    {
+      "id": "ended",
+      "lane": "outcome",
+      "col": 2,
+      "type": "external",
+      "icon": "failure",
+      "label": "Run ended",
+      "sublabel": "Second rejection or unsupported capability"
+    },
+    {
+      "id": "accepted",
+      "lane": "outcome",
+      "col": 4,
+      "type": "external",
+      "icon": "success",
+      "label": "Accepted scene",
+      "sublabel": "Stored with its verdict"
+    }
+  ],
+  "edges": [
+    {
+      "id": "task-to-llm",
+      "from": "task",
+      "to": "llm",
+      "label": "goal",
+      "variant": "emphasis"
+    },
+    {
+      "id": "llm-to-spec",
+      "from": "llm",
+      "to": "spec",
+      "label": "spec only",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spec-to-preengine",
+      "from": "spec",
+      "to": "preengine",
+      "label": "check",
+      "variant": "emphasis"
+    },
+    {
+      "id": "preengine-to-builder",
+      "from": "preengine",
+      "to": "builder",
+      "label": "build and run",
+      "variant": "emphasis"
+    },
+    {
+      "id": "builder-to-evidence",
+      "from": "builder",
+      "to": "evidence",
+      "label": "record",
+      "variant": "emphasis"
+    },
+    {
+      "id": "evidence-to-checker",
+      "from": "evidence",
+      "to": "checker",
+      "label": "recompute",
+      "variant": "emphasis"
+    },
+    {
+      "id": "checker-to-accepted",
+      "from": "checker",
+      "to": "accepted",
+      "label": "passes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "checker-to-llm",
+      "from": "checker",
+      "to": "llm",
+      "label": "failed checks: repair",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "preengine-to-ended",
+      "from": "preengine",
+      "to": "ended",
+      "label": "rejected after one retry",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "mutation-to-spec",
+      "from": "mutation",
+      "to": "spec",
+      "label": "seed a fault",
+      "variant": "dashed"
+    },
+    {
+      "id": "mutation-to-rq1",
+      "from": "mutation",
+      "to": "rq1",
+      "label": "matched? where?"
+    },
+    {
+      "id": "census-to-rq2",
+      "from": "census",
+      "to": "rq2",
+      "label": "classify faults"
+    },
+    {
+      "id": "rebuilds-to-builder",
+      "from": "rebuilds",
+      "to": "builder",
+      "label": "build again",
+      "variant": "dashed"
+    },
+    {
+      "id": "rebuilds-to-rq3",
+      "from": "rebuilds",
+      "to": "rq3",
+      "label": "flips?"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "RQ1 Seeded faults",
+      "items": [
+        "Most seeded faults were caught by the pre-engine checks, before the engine ran.",
+        "Every seeded scene fault that reached the engine was failed, but often through a check that does not target the fault; none of the off-carriageway faults was matched. Some mutants that break general site rules passed."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "RQ2 Observed faults",
+      "items": [
+        "Two kinds of fault in generated scenes were not caught: vehicles the model started off the carriageway, and laydown tables inherited from a template as 8 cm platforms.",
+        "The checker has no predicate for either, so it misses both by construction. The aggregate mutation score did not show these gaps."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "RQ3 Rebuild stability",
+      "items": [
+        "Before a fix that writes the scene file's objects in a fixed order, some accepted humanoid scenes changed verdict when rebuilt; after it, none did.",
+        "All results come from one system and simulation only, and are descriptive."
+      ]
+    }
+  ]
+}

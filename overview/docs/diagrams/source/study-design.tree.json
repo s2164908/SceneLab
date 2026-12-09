@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "How the study is set up",
+    "locale": "en",
+    "output": "docs/diagrams/study-design.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "direction": "right",
+    "gapX": 40,
+    "gapY": 24,
+    "nodeW": 170,
+    "nodeMaxW": 230
+  },
+  "nodes": [
+    { "id": "root", "label": "Can a passing scene be trusted?", "sublabel": "Testing one scene checker" },
+
+    { "id": "registration", "parent": "root", "label": "Registered in advance", "sublabel": "Plans frozen before the runs they govern" },
+    { "id": "reg_files", "parent": "registration", "label": "Registration files", "sublabel": "Each frozen with a SHA-256 digest" },
+    { "id": "reg_operators", "parent": "registration", "label": "Operators and their checks", "sublabel": "Which check should catch each fault" },
+    { "id": "reg_outcomes", "parent": "registration", "label": "Outcomes and tests", "sublabel": "Matched detection, miss rate, flips" },
+    { "id": "reg_deviations", "parent": "registration", "label": "Deviation records", "sublabel": "Departures from a plan are recorded" },
+
+    { "id": "rq1", "parent": "root", "label": "RQ1 Seeded faults", "sublabel": "Which does the checker detect, and at which layer?" },
+    { "id": "classes", "parent": "rq1", "label": "Failure classes", "sublabel": "Ways a scene, behaviour, or verdict can be wrong" },
+    { "id": "operators", "parent": "rq1", "label": "Mutation operators", "sublabel": "One clearly wrong value of one class" },
+    { "id": "parents", "parent": "rq1", "label": "Parents and seeds", "sublabel": "Reference scenes, each run with several seeds" },
+    { "id": "matched", "parent": "rq1", "label": "Matched detection", "sublabel": "Caught for the right reason, by layer" },
+    { "id": "equivalent", "parent": "rq1", "label": "Equivalent mutants", "sublabel": "Change only unread fields; no false alarm expected" },
+
+    { "id": "rq2", "parent": "root", "label": "RQ2 Observed faults", "sublabel": "Why did faults in generated scenes pass?" },
+    { "id": "census", "parent": "rq2", "label": "Census of stored generations", "sublabel": "Rule-based; added afterwards" },
+    { "id": "offlane", "parent": "rq2", "label": "Off-carriageway starts", "sublabel": "Introduced by the model" },
+    { "id": "size", "parent": "rq2", "label": "Unrealistic table sizes", "sublabel": "Inherited from a template" },
+    { "id": "gap", "parent": "rq2", "label": "Specification gap", "sublabel": "Neither is in the checker's predicates" },
+    { "id": "author_check", "parent": "rq2", "label": "Author check", "sublabel": "One author, sampled census runs" },
+
+    { "id": "rq3", "parent": "root", "label": "RQ3 Rebuild stability", "sublabel": "Does a verdict stay the same when rebuilt?" },
+    { "id": "rebuild", "parent": "rq3", "label": "Rebuilds of accepted scenes", "sublabel": "Same specification, new launch" },
+    { "id": "fix", "parent": "rq3", "label": "Object-order fix", "sublabel": "The scene file is written in a fixed order" },
+    { "id": "cause", "parent": "rq3", "label": "Cause traced in one scene", "sublabel": "Joint order changed the trajectory" },
+
+    { "id": "not_reported", "parent": "root", "label": "Registered, not reported here", "sublabel": "Named so they are not assumed" },
+    { "id": "added_checks", "parent": "not_reported", "label": "Added checks", "sublabel": "And a second implementation of the checks" },
+    { "id": "sweep", "parent": "not_reported", "label": "Speed and timing sweep", "sublabel": "Vehicle speed and pedestrian timing" },
+    { "id": "thresholds", "parent": "not_reported", "label": "Threshold sensitivity", "sublabel": "Analyses of assumed thresholds" },
+    { "id": "repair_audit", "parent": "not_reported", "label": "Repair audit", "sublabel": "What the repair step changed" },
+    { "id": "human_review", "parent": "not_reported", "label": "Human review", "sublabel": "Too few responses to analyse" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Registered first, added afterwards",
+      "items": [
+        "The seeded faults and the rebuilds followed plans registered with SHA-256 digests before the runs they govern.",
+        "The split of matched detections by layer and the census came afterwards, so what rests on them is partly post hoc."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Where the truth comes from",
+      "items": [
+        "Conclusions are drawn only where the truth is known by construction, or follows from a stated geometric rule or an author-set size range.",
+        "The census uses computable rules, without LLM or visual judgement."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Reading the results",
+      "items": [
+        "All results come from one system, one generation model, and simulation only, and are descriptive.",
+        "The controllers use declared geometry or labelled ray hits; there is no perception."
+      ]
+    }
+  ]
+}

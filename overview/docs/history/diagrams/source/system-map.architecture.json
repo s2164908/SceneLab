@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SceneLab system map",
+    "locale": "en",
+    "output": "docs/diagrams/system-map.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/s2164908/SceneLab",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "440b05e5e284aa271a56490e09352ee434d089a1"
+    }
+  },
+  "components": [
+    {
+      "id": "requester",
+      "type": "external",
+      "label": "Scene requester",
+      "sublabel": "Describes the scene in plain language",
+      "icon": "person",
+      "pos": [20, 60],
+      "size": [150, 70],
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 7,
+          "end_line": 13,
+          "label": "Prompt-driven prototype"
+        }
+      ]
+    },
+    {
+      "id": "research_owner",
+      "type": "external",
+      "label": "Research owner",
+      "sublabel": "Sets goals, study rules, and public claims",
+      "icon": "person",
+      "pos": [20, 230],
+      "size": [160, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 53,
+          "end_line": 62,
+          "label": "Human responsibilities"
+        }
+      ]
+    },
+    {
+      "id": "run_coordinator",
+      "type": "backend",
+      "label": "SceneLab run",
+      "sublabel": "Coordinates one attempt and its candidates",
+      "pos": [190, 140],
+      "size": [160, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 39,
+          "end_line": 49,
+          "label": "Repair and replay stages"
+        },
+        {
+          "path": "docs/NEW_TEAM_GUIDE.md",
+          "line": 17,
+          "end_line": 27,
+          "label": "Proposal pipeline"
+        }
+      ]
+    },
+    {
+      "id": "ai_planner",
+      "type": "cloud",
+      "label": "AI planning agent",
+      "sublabel": "Turns the request into a scene proposal",
+      "tag": "proposes",
+      "pos": [360, 80],
+      "size": [160, 74],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 15,
+          "end_line": 19,
+          "label": "Describe stage"
+        }
+      ]
+    },
+    {
+      "id": "scene_blueprint",
+      "type": "database",
+      "label": "Scene blueprint",
+      "sublabel": "SceneSpec: bounded, structured data",
+      "pos": [530, 20],
+      "size": [170, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 15,
+          "end_line": 19,
+          "label": "SceneSpec definition"
+        },
+        {
+          "path": "docs/NEW_TEAM_GUIDE.md",
+          "line": 49,
+          "end_line": 59,
+          "label": "Plain-language terms"
+        }
+      ]
+    },
+    {
+      "id": "deterministic_builder",
+      "type": "backend",
+      "label": "Deterministic builder",
+      "sublabel": "Validates then builds the blueprint",
+      "tag": "code controls the build",
+      "pos": [710, 80],
+      "size": [160, 74],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 17,
+          "end_line": 25,
+          "label": "Checked builder"
+        }
+      ]
+    },
+    {
+      "id": "unity_runtime",
+      "type": "backend",
+      "label": "Unity scene",
+      "sublabel": "Runs the scene and records what happens",
+      "pos": [710, 230],
+      "size": [160, 74],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 27,
+          "end_line": 37,
+          "label": "Run and observe"
+        }
+      ]
+    },
+    {
+      "id": "evidence_store",
+      "type": "database",
+      "label": "Execution evidence",
+      "sublabel": "Tests, measurements, and camera frames",
+      "pos": [710, 380],
+      "size": [180, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 27,
+          "end_line": 37,
+          "label": "Evidence collected"
+        }
+      ]
+    },
+    {
+      "id": "verifier",
+      "type": "security",
+      "label": "Code checks and replay",
+      "sublabel": "Recomputes requirements and tests fragility",
+      "tag": "decides",
+      "pos": [710, 530],
+      "size": [170, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 45,
+          "end_line": 49,
+          "label": "Replay and verify"
+        },
+        {
+          "path": "docs/FAQ.md",
+          "line": 17,
+          "end_line": 19,
+          "label": "Hard checks"
+        }
+      ]
+    },
+    {
+      "id": "ai_critic",
+      "type": "cloud",
+      "label": "AI critique and repair",
+      "sublabel": "Reads evidence; suggests a repair",
+      "tag": "proposes",
+      "pos": [360, 320],
+      "size": [160, 74],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 39,
+          "end_line": 43,
+          "label": "Critique and repair"
+        }
+      ]
+    },
+    {
+      "id": "acceptance_result",
+      "type": "external",
+      "label": "Acceptance result",
+      "sublabel": "Accepted evidence or diagnostics",
+      "icon": "flag",
+      "pos": [710, 680],
+      "size": [160, 82],
+      "sources": [
+        {
+          "path": "docs/HOW_IT_WORKS.md",
+          "line": 45,
+          "end_line": 62,
+          "label": "Evidence decides"
+        },
+        {
+          "path": "docs/PROJECT_STATUS.md",
+          "line": 57,
+          "end_line": 64,
+          "label": "Evidence boundaries"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "People frame the task and govern claims",
+      "wraps": ["requester", "research_owner"],
+      "pad": 0
+    },
+    {
+      "kind": "region",
+      "label": "AI proposes and interprets",
+      "wraps": ["ai_planner", "ai_critic"],
+      "pad": 0
+    },
+    {
+      "kind": "security-group",
+      "label": "SceneLab code builds and verifies",
+      "wraps": ["deterministic_builder", "unity_runtime", "evidence_store", "verifier"],
+      "pad": 0
+    }
+  ],
+  "connections": [
+    {
+      "id": "request-to-run",
+      "from": "requester",
+      "to": "run_coordinator",
+      "label": "request",
+      "variant": "emphasis"
+    },
+    {
+      "id": "goals-to-run",
+      "from": "research_owner",
+      "to": "run_coordinator",
+      "label": "goals + rules"
+    },
+    {
+      "id": "run-to-planner",
+      "from": "run_coordinator",
+      "to": "ai_planner",
+      "label": "ask"
+    },
+    {
+      "id": "planner-to-blueprint",
+      "from": "ai_planner",
+      "to": "scene_blueprint",
+      "label": "draft"
+    },
+    {
+      "id": "blueprint-to-builder",
+      "from": "scene_blueprint",
+      "to": "deterministic_builder",
+      "label": "validate + build",
+      "variant": "emphasis"
+    },
+    {
+      "id": "builder-to-runtime",
+      "from": "deterministic_builder",
+      "to": "unity_runtime",
+      "label": "run"
+    },
+    {
+      "id": "runtime-to-evidence",
+      "from": "unity_runtime",
+      "to": "evidence_store",
+      "label": "record"
+    },
+    {
+      "id": "evidence-to-verifier",
+      "from": "evidence_store",
+      "to": "verifier",
+      "label": "check"
+    },
+    {
+      "id": "verifier-to-result",
+      "from": "verifier",
+      "to": "acceptance_result",
+      "label": "decides",
+      "variant": "emphasis"
+    },
+    {
+      "id": "verifier-to-critic",
+      "from": "verifier",
+      "to": "ai_critic",
+      "label": "failed evidence",
+      "variant": "dashed"
+    },
+    {
+      "id": "critic-to-blueprint",
+      "from": "ai_critic",
+      "to": "scene_blueprint",
+      "label": "bounded repair",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "AI proposes",
+      "items": [
+        "Agents interpret the prompt, inspect evidence, and suggest repairs.",
+        "They write a bounded blueprint rather than editing Unity files directly."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Code verifies",
+      "items": [
+        "Deterministic code validates the blueprint, builds the scene, and records the run.",
+        "Hard requirements are recomputed from captured evidence and cannot be waived by a model."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Evidence decides",
+      "items": [
+        "The most promising candidate is replayed under small perturbations.",
+        "Acceptance is benchmark-specific and requires the recorded checks to pass."
+      ]
+    }
+  ]
+}

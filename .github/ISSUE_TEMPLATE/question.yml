@@ -1,0 +1,31 @@
+name: Ask a question
+description: Ask for clarification about the project or a public page.
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make SceneLab clearer. Do not include credentials, personal information, raw experiment data, or confidential project material.
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      description: Which public page or section is your question about?
+      placeholder: "For example: docs/HOW_IT_WORKS.md — Replay and verify"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What would you like clarified?
+      placeholder: Describe the part that is unclear and what would help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-content
+    attributes:
+      label: Public information only
+      options:
+        - label: I have not included secrets, personal data, private links, or confidential research material.
+          required: true

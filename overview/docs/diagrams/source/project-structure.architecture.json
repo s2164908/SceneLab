@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "How the project is organised",
+    "locale": "en",
+    "output": "docs/diagrams/project-structure.html",
+    "visual_preset": "classic",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "unity_runtime",
+      "type": "backend",
+      "label": "Unity runtime",
+      "sublabel": "Builds and runs scenes",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "cold_disk",
+      "type": "database",
+      "label": "Cold disk",
+      "sublabel": "Run evidence and registration",
+      "pos": [
+        290,
+        200
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "data_disk",
+      "type": "database",
+      "label": "Data disk",
+      "sublabel": "Earlier archives and runs",
+      "pos": [
+        290,
+        360
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "system_disk",
+      "type": "database",
+      "label": "System disk",
+      "sublabel": "Clones, worktrees, caches",
+      "pos": [
+        290,
+        520
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "working_disk",
+      "type": "database",
+      "label": "Working disk",
+      "sublabel": "Scratch; can be rebuilt",
+      "pos": [
+        290,
+        680
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "import",
+      "type": "backend",
+      "label": "analysis/: import",
+      "sublabel": "Copies results into data/",
+      "pos": [
+        540,
+        200
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "data_dir",
+      "type": "database",
+      "label": "data/",
+      "sublabel": "MANIFEST.json: sha256 per file",
+      "pos": [
+        790,
+        200
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "make_all",
+      "type": "backend",
+      "label": "analysis/: make_all",
+      "sublabel": "Computes tables and numbers",
+      "pos": [
+        1040,
+        200
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "supplement",
+      "type": "frontend",
+      "label": "supplement/",
+      "sublabel": "Supplementary material",
+      "pos": [
+        1040,
+        40
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "paper",
+      "type": "frontend",
+      "label": "overleaf/main.tex",
+      "sublabel": "The paper; generated numbers",
+      "pos": [
+        1040,
+        360
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "support",
+      "type": "backend",
+      "label": "tests/, tools/, docs/",
+      "sublabel": "Tests, adapters, notes",
+      "pos": [
+        790,
+        520
+      ],
+      "size": [
+        160,
+        82
+      ]
+    },
+    {
+      "id": "overview_repo",
+      "type": "frontend",
+      "label": "These pages",
+      "sublabel": "Guides and diagrams",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        160,
+        82
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Runtime repository",
+      "wraps": [
+        "unity_runtime"
+      ],
+      "pad": 0
+    },
+    {
+      "kind": "region",
+      "label": "One machine, four disks",
+      "wraps": [
+        "cold_disk",
+        "data_disk",
+        "system_disk",
+        "working_disk"
+      ],
+      "pad": 0
+    },
+    {
+      "kind": "security-group",
+      "label": "Paper repository",
+      "wraps": [
+        "import",
+        "data_dir",
+        "make_all",
+        "supplement",
+        "paper",
+        "support"
+      ],
+      "pad": 0
+    },
+    {
+      "kind": "region",
+      "label": "Overview repository",
+      "wraps": [
+        "overview_repo"
+      ],
+      "pad": 0
+    }
+  ],
+  "connections": [
+    {
+      "id": "runtime-to-cold",
+      "from": "unity_runtime",
+      "to": "cold_disk",
+      "label": "evidence",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cold-to-import",
+      "from": "cold_disk",
+      "to": "import",
+      "label": "copied in",
+      "variant": "emphasis"
+    },
+    {
+      "id": "data-disk-to-import",
+      "from": "data_disk",
+      "to": "import",
+      "label": "earlier runs",
+      "variant": "dashed"
+    },
+    {
+      "id": "import-to-data",
+      "from": "import",
+      "to": "data_dir",
+      "label": "writes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "data-to-make-all",
+      "from": "data_dir",
+      "to": "make_all",
+      "label": "reads",
+      "variant": "emphasis"
+    },
+    {
+      "id": "make-all-to-paper",
+      "from": "make_all",
+      "to": "paper",
+      "label": "numbers",
+      "variant": "emphasis"
+    },
+    {
+      "id": "make-all-to-supplement",
+      "from": "make_all",
+      "to": "supplement",
+      "label": "tables"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Where numbers come from",
+      "items": [
+        "Every number in the paper is computed by make_all and written into a marked block of main.tex.",
+        "MANIFEST.json records a sha256 for each imported file, so a changed input is caught."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Frozen, read-only, or scratch",
+      "items": [
+        "Registration files are frozen with a SHA-256 digest before the runs they govern.",
+        "The cold disk holds the run evidence and registration files; treat it as read-only. The working disk can be rebuilt."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Three private repositories",
+      "items": [
+        "The runtime repository holds the Unity project, the builder, the executor, and the checker; the paper repository holds the analysis, data, paper, and supplement.",
+        "Only these pages are meant to be public."
+      ]
+    }
+  ]
+}

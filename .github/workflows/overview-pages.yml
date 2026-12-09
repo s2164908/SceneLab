@@ -1,0 +1,58 @@
+name: Visual guide Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "overview/docs/**"
+      - ".github/workflows/overview-pages.yml"
+  pull_request:
+    paths:
+      - "overview/docs/**"
+      - ".github/workflows/overview-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # A job-level `if: hashFiles(...)` cannot see the repository: job
+      # conditions are evaluated before checkout, and hashFiles is not
+      # available there. Fail here instead, so deploy (which needs build)
+      # never runs while the hold is in place.
+      - name: Respect the publish hold
+        run: |
+          if [ -f overview/PUBLISH_HOLD ]; then
+            echo "::error file=overview/PUBLISH_HOLD::PUBLISH_HOLD is present. Publication is held until peer review ends and the project owner approves. Neither build nor deploy will run."
+            exit 1
+          fi
+
+      - name: Upload visual guide
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: overview/docs
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy visual guide
+        id: deployment
+        uses: actions/deploy-pages@v4

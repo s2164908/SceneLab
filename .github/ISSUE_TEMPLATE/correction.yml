@@ -1,0 +1,37 @@
+name: Suggest a correction
+description: Report an unclear, inaccurate, or broken part of a public page.
+title: "[Correction]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the public material. Please keep the report public and do not paste confidential project material.
+  - type: input
+    id: location
+    attributes:
+      label: Page and section
+      description: Which public page and section need attention?
+      placeholder: "For example: docs/PROJECT_STATUS.md — What has been demonstrated"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: Quote only the public text needed to identify the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: What should the page say or link to instead?
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-content
+    attributes:
+      label: Public information only
+      options:
+        - label: I have not included secrets, personal data, private links, or confidential research material.
+          required: true
