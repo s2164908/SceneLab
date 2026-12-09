@@ -51,7 +51,7 @@ To see what these results look like in single runs, from the task wording to the
 | Experiments for the verification study | Complete |
 | Added analyses (detection layers, census) | Complete |
 | Authors' check of sampled census runs | Complete |
-| Paper | Being completed |
+| Paper | Written; not submitted. The project concluded in December 2026 |
 
 [Read the full status and evidence boundaries](docs/PROJECT_STATUS.md).
 
@@ -76,7 +76,7 @@ Read [How SceneLab works](docs/HOW_IT_WORKS.md).
 
 Open the [visual guide](docs/VISUAL_GUIDE.md) for the project structure, the verification pipeline, and the study design.
 
-Collaborators can open the interactive diagrams in a browser from the link in the pinned [live preview issue](https://github.com/s2164908/SceneLab/issues).
+The interactive diagrams open in the browser on the [project site](https://s2164908.github.io/SceneLab/).
 
 ### I want to see real examples
 

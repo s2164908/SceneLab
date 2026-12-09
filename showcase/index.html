@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SceneLab</title>
+<meta name="description" content="SceneLab: an LLM writes robot-simulation scenes, Unity builds and runs them, a checker decides from engine evidence, and a study tests the checker.">
+<style>
+  :root { --bg:#f7f7f5; --fg:#1b1d21; --muted:#5d636e; --card:#ffffff; --line:#e3e4e8; --accent:#0e7490; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111317; --fg:#e8eaee; --muted:#9aa1ad; --card:#1a1d23; --line:#2a2e36; --accent:#38bdf8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:2.4rem; margin:0 0 6px; letter-spacing:-.01em; }
+  .lead { font-size:1.15rem; color:var(--muted); margin:0 0 24px; max-width:860px; }
+  .hero { width:100%; border-radius:14px; border:1px solid var(--line); display:block; }
+  h2 { font-size:1.25rem; margin:40px 0 14px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .15s, border-color .15s; }
+  a.card:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:contain; background:#fff; display:block; border-bottom:1px solid var(--line); }
+  .card.photo img { object-fit:cover; background:#000; }
+  .card .t { padding:10px 14px 12px; font-weight:600; }
+  .card .s { padding:0 14px 14px; margin-top:-8px; color:var(--muted); font-size:.92rem; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .btn { border:1px solid var(--line); background:var(--card); color:var(--fg); padding:8px 14px; border-radius:999px; text-decoration:none; font-size:.95rem; }
+  .btn:hover { border-color:var(--accent); }
+  footer { margin-top:40px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SceneLab</h1>
+  <p class="lead">A language model writes a robot-simulation scene, Unity builds and runs it, and a checker decides from the engine's own evidence. Then we test how far that checker can be trusted.</p>
+  <img class="hero" src="img/case-e-featherweight.jpg" alt="A generated construction-site scene with an excavator, a worker, a pickup and a dump truck">
+
+  <h2>Interactive diagrams</h2>
+  <div class="grid">
+    <a class="card" href="diagrams/system-architecture.html"><img src="previews/system-architecture.png" alt=""><div class="t">System architecture</div><div class="s">Service, agents, Unity worker, evidence, checker</div></a>
+    <a class="card" href="diagrams/run-loop.html"><img src="previews/run-loop.png" alt=""><div class="t">One run</div><div class="s">From a prompt to an accepted scene</div></a>
+    <a class="card" href="overview/diagrams/verification-pipeline.html"><img src="overview/diagrams/previews/verification-pipeline.svg" alt=""><div class="t">Checking a scene, testing the checker</div><div class="s">Seeded faults, census, rebuilds</div></a>
+    <a class="card" href="overview/diagrams/study-design.html"><img src="overview/diagrams/previews/study-design.svg" alt=""><div class="t">Study design</div><div class="s">Three research questions and what answers them</div></a>
+    <a class="card" href="diagrams/project-timeline.html"><img src="previews/project-timeline.png" alt=""><div class="t">Timeline</div><div class="s">October to December 2026</div></a>
+    <a class="card" href="diagrams/repo-map.html"><img src="previews/repo-map.png" alt=""><div class="t">Repository map</div><div class="s">What is where</div></a>
+  </div>
+
+  <h2>Generated scenes</h2>
+  <div class="grid">
+    <div class="card photo"><img src="assets/generated-scenes.gif" alt="Pipe, apartment and yard runs"><div class="t">Pipe, apartment, yard</div></div>
+    <div class="card photo"><img src="img/case-c-laydown.jpg" alt="Jackal robot with a gripper at a laydown table"><div class="t">Manipulation on site</div></div>
+    <div class="card photo"><img src="img/i27-s5-w1-2-11.88.png" alt="Worker next to an excavation pit"><div class="t">Workers near hazards</div></div>
+    <div class="card photo"><img src="img/yard_ref_triplets_t10_t20.png" alt="Colour, grayscale and segmentation views"><div class="t">What the checker sees</div></div>
+  </div>
+
+  <div class="row">
+    <a class="btn" href="https://github.com/s2164908/SceneLab">Source on GitHub</a>
+    <a class="btn" href="overview/">Plain-language overview</a>
+    <a class="btn" href="https://github.com/s2164908/SceneLab/tree/main/isarc2027">Paper project</a>
+  </div>
+  <footer>Research prototype, concluded December 2026. Simulation only. Third-party assets keep their own licences.</footer>
+</main>
+</body>
+</html>

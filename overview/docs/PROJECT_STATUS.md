@@ -20,7 +20,7 @@ The verification study has finished its experiments, and the paper, which tests 
 | Experiments | Complete | The mutation batch and the rebuilds before and after the object-order fix have run |
 | Added analyses | Complete | The split of matched detections by layer and the census of stored generations, both added afterwards |
 | Authors' check | Complete | One author checked a sample of the census runs on fixed questions; it is in the paper |
-| Paper | Being completed | The wording is being checked |
+| Paper | Written; not submitted | The project concluded in December 2026 |
 
 ## Results so far
 

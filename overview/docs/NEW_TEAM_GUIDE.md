@@ -41,7 +41,7 @@ The [project structure diagram](VISUAL_GUIDE.md#1-how-the-project-is-organised) 
 | System disk | Clones, worktrees, and Unity caches |
 | Working disk | Scratch space that can be rebuilt at any time |
 
-All three repositories are private. Only these pages are meant to be public.
+During the project all three repositories were private. In December 2026 they were combined into this public repository.
 
 ## Where numbers come from
 

@@ -1,14 +1,16 @@
-name: Visual guide Pages
+name: Project site (GitHub Pages)
 
 on:
   push:
     branches:
       - main
     paths:
+      - "showcase/**"
       - "overview/docs/**"
       - ".github/workflows/overview-pages.yml"
   pull_request:
     paths:
+      - "showcase/**"
       - "overview/docs/**"
       - ".github/workflows/overview-pages.yml"
   workflow_dispatch:
@@ -34,10 +36,22 @@ jobs:
             exit 1
           fi
 
-      - name: Upload visual guide
+      # The site: the project page and the new diagrams at the root, the overview under /overview/,
+      # and the photographs the project page shows, copied from where the repository keeps them.
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/img _site/overview
+          cp -r showcase/. _site/
+          cp -r overview/docs/. _site/overview/
+          cp overview/docs/assets/cases/case-e-featherweight.jpg \
+             overview/docs/assets/cases/case-c-laydown.jpg \
+             isarc2027/data/figures/fig2/i27-s5-w1-2-11.88.png \
+             artifacts/s3b30-capture-rest-r1/figures/yard_ref_triplets_t10_t20.png _site/img/
+
+      - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: overview/docs
+          path: _site
 
   deploy:
     if: github.event_name != 'pull_request'

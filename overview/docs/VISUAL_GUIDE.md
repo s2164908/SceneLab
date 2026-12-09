@@ -8,21 +8,11 @@ The interactive versions support theme switching, search, and route tracing. The
 
 ## Opening the interactive diagrams
 
-The interactive diagrams are not published on a website. They are kept in this private repository, so only people with access to it can open them.
-
-The quickest way is the live preview: the pinned issue [Live preview: current link](https://github.com/s2164908/SceneLab/issues) holds a link that opens all three diagrams in a browser, with nothing to download. The link works while the computer that hosts it is on, and it changes when the preview restarts, so always take it from the issue. Anyone who has the link can open it without signing in, so please do not forward it.
-
-Otherwise, download a diagram. GitHub shows an HTML file as source code, not as a page, so open it like this:
-
-1. Sign in to GitHub and follow one of the "Open the interactive …" links below. It leads to the diagram's file page in this repository.
-2. On that page, choose **Download raw file**.
-3. Open the downloaded `.html` file in a web browser. Each diagram is a single file and works offline.
-
-To get all three at once, download `interactive-diagrams.zip` from the [latest release](https://github.com/s2164908/SceneLab/releases/latest), unzip it, and open `index.html`.
+Each diagram opens in the browser on the [project site](https://s2164908.github.io/SceneLab/), with nothing to download. Each is also a single HTML file in [`diagrams/`](diagrams/) that works offline.
 
 ## 1. How the project is organised
 
-Three private repositories and four disks. Run evidence lands on the cold disk. The paper repository imports it, records a SHA-256 for every file, and computes every table and number in one step, `make_all`, which writes them into the paper and the supplement.
+During the project: three repositories and four disks. Run evidence lands on the cold disk. The paper repository imports it, records a SHA-256 for every file, and computes every table and number in one step, `make_all`, which writes them into the paper and the supplement.
 
 ![Project structure. The Unity runtime writes run evidence to the cold disk. The paper repository's import step copies that evidence and earlier runs into data/, whose manifest records a SHA-256 for each file. make_all reads data/ and writes the paper's numbers and the supplement's tables.](diagrams/previews/project-structure.svg)
 
